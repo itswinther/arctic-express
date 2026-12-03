@@ -88,7 +88,8 @@ app.post('/api/verify', async (c) => {
   if (customer !== LOCAL_CUSTOMER_ID) {
     // CREEM customers need credits up front; the local demo ledger never blocks.
     const bal = await getBalance(customer).catch(() => undefined)
-    if (bal && bal.balance < CREDITS_PER_VERIFICATION) {
+    if (!bal) return c.json({ error: 'credits_unavailable', customerId: customer }, 503) // fail closed
+    if (bal.balance < CREDITS_PER_VERIFICATION) {
       return c.json({ error: 'insufficient_credits', customerId: customer, balance: bal.balance }, 402)
     }
   }
