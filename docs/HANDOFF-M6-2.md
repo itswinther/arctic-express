@@ -24,17 +24,26 @@ at 1440x900), look at it, and run the wow gate:
 the scar click with dated before/after, and the 20-second path. Fixes 1-5 and 8 are small; 6 (loader) and 7 (compare)
 are larger: if one is not done by 16:15, leave it and note it.
 
-Part B, when the owner says the fixes from the owner's laptop are pushed (about 16:00): re-run the judge and the critic on the M6.
-1. `git pull --no-rebase`, then `npm run demo` (builds and serves everything on http://localhost:8787, no auto-restart).
-2. Reset the demo credits so the runs start at 20: `curl -s -X POST localhost:8787/api/credits/reset`.
-3. Start the parallax-judge agent (it is in .claude/agents/): "Run 2, cold. URL http://localhost:8787. Chrome channel,
-   1440x900, motion on. Save screenshots to docs/parallax/judge-screens/run2-*." Wait for it, then save its report
-   unchanged as docs/parallax/judge-report-2.md.
-4. Reset the credits again, then start the parallax-critic agent: "Run 2. URL http://localhost:8787. Read
-   docs/parallax/findings-report-1.md first and check every finding marked fixed. Screens to
-   docs/parallax/critic-screens/run2-*. You may spend one live credit through presenter step 2." Save its report
-   unchanged as docs/parallax/critic-report-2.md.
-5. Do NOT fix what they find (the owner decides). Commit the two reports and the screenshots, push.
+Part B (start now; about 30 minutes): a fresh judge and critic look at the fixed app, on the M6.
+1. Stop every API and Vite you have running (Ctrl+C in their terminals; check with `lsof -i :8787 -i :5173`, which must
+   print nothing). Then `git pull --no-rebase` and start the built app in its own terminal and leave it running:
+   `npm run demo`. Wait until `curl -s localhost:8787/api/health` prints {"ok":true,...}.
+2. Reset the demo credits to 20: `curl -s -X POST localhost:8787/api/credits/reset` (must print "balance":20).
+3. Judge. Use the Agent tool with subagent_type "parallax-judge" (its instructions are in .claude/agents/parallax-judge.md;
+   do not add your own). Give it exactly this prompt:
+   "Run 2, cold. The app is at http://localhost:8787 . Chrome channel, 1440x900, motion on. Save screenshots to
+   /tmp/judge-2/ ." It takes about 5-8 minutes. When it reports, save its report word for word (do not shorten or
+   reword it) as docs/parallax/judge-report-2.md, with one first line: "# Judge report 2 (M6, <time>, http://localhost:8787)".
+4. Reset the credits again (step 2). Critic. Use the Agent tool with subagent_type "parallax-critic" and exactly this prompt:
+   "Run 2. The app is at http://localhost:8787 (built, served by the API). Read docs/parallax/findings-report-1.md and
+   docs/parallax/ultrareview-1.md first and check every finding marked fixed: say for each one fixed, partly fixed or not
+   fixed, with a screenshot. Then your normal pass. Screens to /tmp/critic-2/ . You may spend one live credit through
+   presenter step 2 (/?present, N); no other live checks." About 8-12 minutes. Save its report word for word as
+   docs/parallax/critic-report-2.md with the same kind of first line.
+5. Do NOT fix anything they find; the owner decides. Do not commit the screenshots (they are large). Commit the two
+   reports: `git add docs/parallax/judge-report-2.md docs/parallax/critic-report-2.md && git commit -m "Judge and critic
+   run 2 (M6)" -- docs/parallax/judge-report-2.md docs/parallax/critic-report-2.md`, then `git pull --no-rebase && git push`.
+   Then tell the owner they are pushed, and zip /tmp/judge-2 and /tmp/critic-2 for the owner if asked.
 
 Part C, after B: rehearse the live demo three times on the M6 and record the fallback video.
 1. Reset credits. Open http://localhost:8787/?present in Chrome, full screen (1440x900 or the M6 screen).
