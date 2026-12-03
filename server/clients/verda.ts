@@ -1,7 +1,7 @@
 // Thin client for Verda Inference (OpenAI-compatible chat completions).
 import { env } from '../env.ts'
 import { RateLimiter, retryAfterMs, retryStats, sleep } from './ratelimit.ts'
-import { Usage } from './usage.ts'
+import { loadVerdaPrices, Usage } from './usage.ts'
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant'
@@ -53,6 +53,7 @@ export function verdaModel(): string {
 
 export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usage?: Usage): Promise<string> {
   const base = env('VERDA_INFERENCE_BASE', 'https://inference.verda.com/v1').replace(/\/$/, '')
+  void loadVerdaPrices() // once per process, never throws; the cost uses the assumed constant until it lands
   const body: Record<string, unknown> = {
     model: verdaModel(),
     messages,
@@ -82,7 +83,9 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
       if (res.ok) {
         const d = JSON.parse(text)
         if (usage) {
+          usage.verdaModel = String(body.model)
           usage.verdaPromptTokens += d.usage?.prompt_tokens ?? 0
+          usage.verdaCachedPromptTokens += d.usage?.prompt_tokens_details?.cached_tokens ?? 0
           usage.verdaCompletionTokens += d.usage?.completion_tokens ?? 0
         }
         return String(d.choices?.[0]?.message?.content ?? '')

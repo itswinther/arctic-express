@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { dirname, join } from 'node:path'
 import { parseEnv } from 'node:util'
 import type { Flag, MerchantMonitor, MonitorCheck, Severity, SiteFacts, Verification } from '../shared/contract.ts'
+import { billMonitoredMerchant, customerForVerification, forgetLocalMonitoring } from './billing.ts'
 import * as keenable from './clients/keenable.ts'
 import { sleep } from './clients/ratelimit.ts'
 import { chatJson, type ChatMessage } from './clients/verda.ts'
@@ -212,7 +213,7 @@ export async function createForVerification(verificationId: string, find: (id: s
   if (!v) throw new MonitorError(404, 'verification not found')
   if (v.status !== 'done') throw new MonitorError(409, `verification is ${v.status}`)
   const newest = [...(v.layers ?? [])].reverse().find((l) => l.facts && Object.keys(l.facts).length)?.facts ?? {}
-  return watch({
+  const m = await watch({
     domain: v.domain,
     url: homepageFor(v),
     verificationId: v.id,
@@ -224,6 +225,23 @@ export async function createForVerification(verificationId: string, find: (id: s
       address: newest.address,
     },
   })
+  // Monitoring is billed per merchant per month through the CREEM usage meter (server/billing.ts), idempotent per
+  // (customer, domain, month). The monitor exists either way: a billing failure leaves `billing` absent and the event
+  // pending (retried on GET /api/credits), and is logged, never shown as billed.
+  try {
+    const billing = await billMonitoredMerchant({ customerId: customerForVerification(v.id), domain: m.domain })
+    const same = (b?: MerchantMonitor['billing']) => b?.eventId === billing.eventId
+    if (same(m.billing)) return m
+    return await locked((s) => {
+      const r = s.monitors[m.domain]
+      if (!r) return m
+      if (!same(r.monitor.billing)) r.monitor.billing = billing
+      return publicView(r)
+    })
+  } catch (e) {
+    console.warn(`monitor ${m.monitorId}: monitoring not billed yet (${(e as Error).message})`)
+    return m
+  }
 }
 
 /** A quick tunnel gets a new URL on every start: point an existing webhook monitor at the current one. */
@@ -252,6 +270,7 @@ export async function unwatch(domain: string): Promise<void> {
     if (!(e instanceof keenable.KeenableError && e.status === 404)) throw e
   })
   await locked((s) => void delete s.monitors[domain.toLowerCase()])
+  await forgetLocalMonitoring(domain) // a rehearsal starts unwatched and unbilled on the local meter; CREEM events stay
 }
 
 function normStatus(s: string): MerchantMonitor['status'] {
@@ -653,9 +672,35 @@ export async function replay(domain: string, port: number): Promise<MerchantMoni
 
 // ---------- tunnel guard ----------
 
-/** Requests that came through the Cloudflare tunnel may only POST to /api/webhooks/*. */
+/** Did this request come through Cloudflare (the tunnel)? Localhost requests have none of these headers. */
+export function viaTunnel(header: (name: string) => string | undefined): boolean {
+  return !!(header('cf-connecting-ip') || header('cf-ray') || header('cf-warp-tag-id') || /cloudflare/i.test(header('cdn-loop') ?? ''))
+}
+
+const WEBHOOK_PATH = /^\/api\/webhooks\/(keenable|creem)$/
+// Public read API and the public actions on tervas.app (everything else under /api is refused through the tunnel).
+const PUBLIC_GET = [/^\/api\/health$/, /^\/api\/cases$/, /^\/api\/cases\/[^/]+$/, /^\/api\/verify\/[^/]+$/, /^\/api\/verify\/[^/]+\/events$/, /^\/api\/credits$/, /^\/api\/monitors\/[^/]+$/]
+const PUBLIC_POST = [/^\/api\/verify$/, /^\/api\/credits\/checkout$/, /^\/api\/credits\/confirm$/, /^\/api\/monitors$/, /^\/api\/monitors\/[^/]+\/check$/]
+
+/**
+ * Host-aware guard for requests that came through the Cloudflare tunnel (localhost is never blocked here).
+ * - hooks.tervas.app: only POST /api/webhooks/(keenable|creem).
+ * - any other host (tervas.app, www.tervas.app): the web app (GET/HEAD outside /api), the public read API and the
+ *   public actions above, and the two signed webhooks. Never the dev endpoints (credits reset, monitor replay,
+ *   DELETE monitor) or anything not listed. The customerId check is separate (server/public.ts).
+ */
 export function tunnelBlocked(method: string, path: string, header: (name: string) => string | undefined): boolean {
-  const viaTunnel = !!(header('cf-connecting-ip') || header('cf-ray') || header('cf-warp-tag-id') || /cloudflare/i.test(header('cdn-loop') ?? ''))
-  if (!viaTunnel) return false
-  return !(method.toUpperCase() === 'POST' && /^\/api\/webhooks\/[a-z0-9_-]+\/?$/i.test(path))
+  if (!viaTunnel(header)) return false
+  const m = method.toUpperCase()
+  const host = (header('host') ?? '').toLowerCase().replace(/:\d+$/, '')
+  const isWebhook = m === 'POST' && WEBHOOK_PATH.test(path)
+  if (host.startsWith('hooks.')) return !isWebhook
+  if (isWebhook) return false
+  if (path.includes('..') || path.includes('%2e') || path.includes('%2E')) return true
+  if (path === '/api' || path.startsWith('/api/')) {
+    if (m === 'GET' || m === 'HEAD') return !PUBLIC_GET.some((r) => r.test(path))
+    if (m === 'POST') return !PUBLIC_POST.some((r) => r.test(path))
+    return true
+  }
+  return !(m === 'GET' || m === 'HEAD')
 }

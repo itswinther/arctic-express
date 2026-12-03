@@ -40,7 +40,7 @@ diagram_current() {
 
 # Nothing stray at the repo root: tracked or about-to-be-committed root files must be on this list.
 root_clean() {
-  allowed=" .claude .env.example .gitattributes .gitignore CONTRACT.md README.md STARTER.md LICENSE data docs evidence package-lock.json package.json server shared tools tsconfig.json verify.sh vite.config.ts web "
+  allowed=" .claude .env.example .gitattributes .gitignore CLAUDE.md CONTRACT.md README.md STARTER.md LICENSE data docs evidence package-lock.json package.json server shared tools tsconfig.json verify.sh vite.config.ts web "
   bad=0
   for f in $( { git ls-files; git diff --cached --name-only; } | cut -d/ -f1 | sort -u ); do
     case "$allowed" in *" $f "*) ;; *) echo "stray at repo root: $f"; bad=1 ;; esac
@@ -52,8 +52,10 @@ step "repo root clean" root_clean
 step "typecheck" npx tsc --noEmit -p .
 step "unit: sanitizer" npx tsx server/sanitize.test.ts
 step "unit: credits" npx tsx server/credits.test.ts
+step "unit: monitoring billing (CREEM meter)" npx tsx server/billing.test.ts
 step "unit: keenable limiter" npx tsx server/keenable.test.ts
 step "unit: monitors" npx tsx server/monitors.test.ts
+step "unit: public site (tunnel guard, limiter, persisted runs, Verda price)" npx tsx server/public.test.ts
 step "unit: eval fixes (address, grouping, fines, Verda limiter)" npx tsx server/evalfixes.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
 

@@ -71,6 +71,8 @@ export interface UnitEconomics {
   verdaCompletionTokens: number
   costEur: number // our cost for this verification
   priceEur: number // what the customer paid in credits, converted at the pack price
+  /** Where the Verda per-token price came from: Verda's public price list read at startup, or the labelled fallback constant. */
+  verdaPriceSource?: 'list-price' | 'assumed'
 }
 
 export interface Verification {
@@ -144,6 +146,10 @@ export interface MonitoringUsage {
   meter: 'creem' | 'local' // 'creem' when events reach a CREEM meter; 'local' for local-* customers
   meterId?: string // CREEM meter id
   lastEventAt?: string
+  /** Usage events CREEM has not accepted yet (retried on GET /api/credits); never counted in merchants. */
+  pending?: number
+  /** Usage is invoiced on the Platform plan (CREEM recurring product with a usage price); pack customers are metered only. */
+  invoicedOn?: 'platform_plan' | 'metered_only'
 }
 
 export const MONITORING_PRICE_EUR = 0.5 // per monitored merchant per month (docs/PRICING.md)

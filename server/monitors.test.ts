@@ -261,15 +261,16 @@ const signed = (e: object, secret = SECRET, ts = now()) => {
 {
   const h = (o: Record<string, string>) => (n: string) => o[n]
   assert.equal(M.tunnelBlocked('GET', '/api/cases', h({})), false)
-  assert.equal(M.tunnelBlocked('GET', '/api/cases', h({ 'cf-ray': 'x' })), true)
-  assert.equal(M.tunnelBlocked('POST', '/api/verify', h({ 'cf-connecting-ip': '1.1.1.1' })), true)
+  assert.equal(M.tunnelBlocked('GET', '/api/cases', h({ 'cf-ray': 'x', host: 'hooks.tervas.app' })), true)
+  assert.equal(M.tunnelBlocked('GET', '/api/cases', h({ 'cf-ray': 'x', host: 'tervas.app' })), false)
+  assert.equal(M.tunnelBlocked('POST', '/api/verify', h({ 'cf-connecting-ip': '1.1.1.1', host: 'hooks.tervas.app' })), true)
   assert.equal(M.tunnelBlocked('POST', '/api/monitors/x/replay', h({ 'cf-connecting-ip': '1.1.1.1' })), true)
   assert.equal(M.tunnelBlocked('POST', '/api/credits/reset', h({ 'cdn-loop': 'cloudflare' })), true)
   assert.equal(M.tunnelBlocked('GET', '/api/webhooks/keenable', h({ 'cf-ray': 'x' })), true)
   assert.equal(M.tunnelBlocked('POST', '/api/webhooks/keenable', h({ 'cf-ray': 'x' })), false)
   assert.equal(M.tunnelBlocked('POST', '/api/webhooks/creem', h({ 'cf-ray': 'x' })), false)
   assert.equal(M.tunnelBlocked('POST', '/api/webhooks/keenable/../../verify', h({ 'cf-ray': 'x' })), true)
-  ok('tunnel guard: only POST /api/webhooks/* through the tunnel')
+  ok('tunnel guard: dev endpoints never through the tunnel; hooks host only webhooks (full matrix in server/public.test.ts)')
 }
 
 // 9) unwatch (DELETE /api/monitors/:domain and the CLI): deletes at Keenable and locally; no-op when not watched
