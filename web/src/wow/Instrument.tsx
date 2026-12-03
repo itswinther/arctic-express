@@ -154,9 +154,12 @@ export function Aurora({ strength = 0.2, reducedMotion = false }: { strength?: n
       new THREE.ShaderMaterial({
         name: 'aurora',
         side: THREE.BackSide,
-        transparent: true,
+        // Behind everything: drawn first in the opaque pass (renderOrder) and depth-tested, so the tree, the disc and
+        // the ground always cover it; it never writes depth. Additive blending still applies when not transparent.
+        transparent: false,
         depthWrite: false,
-        depthTest: false,
+        depthTest: true,
+        fog: false,
         blending: THREE.AdditiveBlending,
         uniforms: { uTime: { value: 0 }, uStrength: { value: strength } },
         vertexShader: /* glsl */ `
