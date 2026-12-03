@@ -3,6 +3,8 @@
 //   npx tsx evidence/run-eval.ts --new           always start a new file
 //   npx tsx evidence/run-eval.ts --retry-errors  also re-run rows that failed (otherwise a failed row stays recorded)
 //   npx tsx evidence/run-eval.ts --only a.com,b.com   restrict to these domains
+//   npx tsx evidence/run-eval.ts --new --firms data/labelled/firms-young.json --prefix control
+//                                                    a separate labelled set into evidence/control-<time>.json (never eval-*, which the proof screen reads)
 //   npx tsx evidence/run-eval.ts --new --api http://localhost:8788   run against a separate API instance (no watch
 //                                                    restarts); API_URL=... works too. Default http://localhost:8787
 // Charges the separate local ledger `local-eval`, never the demo customer. Concurrency 4.
@@ -35,6 +37,8 @@ const opt = (n: string) => {
   const i = args.indexOf(`--${n}`)
   return i >= 0 ? args[i + 1] : undefined
 }
+const PREFIX = (opt('prefix') ?? 'eval').replace(/[^a-z0-9_-]/gi, '')
+const FIRMS = opt('firms') ?? join('data', 'labelled', 'firms.json')
 const API = (opt('api') ?? process.env.API_URL ?? 'http://localhost:8787').replace(/\/$/, '')
 
 function stamp(d = new Date()): string {
@@ -44,7 +48,7 @@ function stamp(d = new Date()): string {
 
 function pickFile(): { path: string; data: EvalFile } {
   const existing = readdirSync(evidenceDir)
-    .filter((f) => /^eval-\d{12}\.json$/.test(f))
+    .filter((f) => new RegExp(`^${PREFIX}-\\d{12}\\.json$`).test(f))
     .sort()
   const last = existing[existing.length - 1]
   if (!flag('new') && last) {
@@ -54,7 +58,7 @@ function pickFile(): { path: string; data: EvalFile } {
       return { path: join(evidenceDir, last), data }
     }
   }
-  return { path: join(evidenceDir, `eval-${stamp()}.json`), data: { startedAt: new Date().toISOString(), rows: [] } }
+  return { path: join(evidenceDir, `${PREFIX}-${stamp()}.json`), data: { startedAt: new Date().toISOString(), rows: [] } }
 }
 
 function save(path: string, data: EvalFile): void {
@@ -132,7 +136,7 @@ async function runOnce(f: Firm): Promise<{ row: Row; seconds: number; lost?: boo
 }
 
 async function main() {
-  const firmsFile = JSON.parse(readFileSync(join(root, 'data', 'labelled', 'firms.json'), 'utf8')) as { firms: Firm[] }
+  const firmsFile = JSON.parse(readFileSync(join(root, FIRMS), 'utf8')) as { firms: Firm[] }
   let firms = firmsFile.firms
   const only = opt('only')?.split(',').map((s) => s.trim())
   if (only) firms = firms.filter((f) => only.includes(f.domain))
