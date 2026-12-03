@@ -261,7 +261,8 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
 export function resetLocalCredits(customerId: string = LOCAL_CUSTOMER_ID): CreditBalance {
   if (!isLocalCustomer(customerId)) throw new Error('only local-ledger customers can be reset')
   const s = load()
-  s.localLedger = s.localLedger.filter((e) => e.customerId !== customerId || e.ref === 'local-allowance')
+  // Drop the old allowance too, so the reset always matches today's CREDIT_PACK (it was 10, now 20).
+  s.localLedger = s.localLedger.filter((e) => e.customerId !== customerId)
   ensureLocalAllowance(s, customerId)
   save(s)
   return { customerId, balance: localBalance(load(), customerId) }
