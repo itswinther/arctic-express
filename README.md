@@ -6,6 +6,11 @@
 </p>
 
 <p align="center">
+  <a href="https://tervas.app"><b>Live: https://tervas.app</b></a> · 5 free checks shared by all visitors, then €1.50 per check + VAT through CREEM (test mode)<br/>
+  <sub>Try <a href="https://tervas.app/cases/new">a live check</a> · <a href="https://tervas.app/wow">the tree rings</a> · <a href="https://tervas.app/proof">the proof</a> · <a href="https://tervas.app/pricing">pricing</a></sub>
+</p>
+
+<p align="center">
   <b>Tervas reads a company's web history like tree rings, so a risk analyst sees what a business used to be before they onboard it.</b><br/>
   <sub>company website → every archived capture (Keenable Time Machine) → what changed, adverse media, the regulator's register (Verda) → a dated, sourced memo → a person decides; €1.50 per check in CREEM credits</sub>
 </p>
