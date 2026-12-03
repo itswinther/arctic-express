@@ -2,6 +2,7 @@
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono, type Context } from 'hono'
+import { compress } from 'hono/compress'
 import { streamSSE } from 'hono/streaming'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -42,6 +43,9 @@ import { scrubVerification } from './sanitize.ts'
 
 loadEnv()
 const app = new Hono()
+// Compress JSON/HTML before it leaves the laptop: the tunnel's upload is the slow link at the venue. Hono's compressor
+// skips text/event-stream, so live progress still streams; webhooks keep their raw request bodies (this is responses only).
+app.use('*', compress())
 const port = Number(process.env.PORT ?? 8787)
 
 // The Cloudflare tunnel serves the public site (tervas.app) and the webhooks (hooks.tervas.app). Requests through it pass
