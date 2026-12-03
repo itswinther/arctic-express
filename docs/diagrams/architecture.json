@@ -1,0 +1,31 @@
+{
+  "title": "<Project> / system architecture",
+  "tag": "local demo",
+  "inputs": "<the data or capture that goes in> · <the user's request> · <any model or asset>",
+  "alt": "<One sentence: the browser client calls one local API; its two components read and write committed files, so the demo runs with no keys.>",
+  "rows": [
+    {"boxes": [
+      {"id": "client", "title": "Browser client", "tech": "<framework> · <3D library>",
+       "lines": ["<opening> · <proof> · <wow screen> · <working view>", "<the routes a judge opens>"]}
+    ]},
+    {"boxes": [
+      {"id": "api", "title": "<Service name>", "tech": ":8000", "code": "<module.server>",
+       "children": [
+         {"title": "<Component>", "code": "<method or model>", "lines": ["<what it decides>", "<its output>"]},
+         {"title": "<Component>", "code": "<method or model>", "lines": ["<what it decides>", "<its output>"]}
+       ],
+       "footer": "<what the service serves>"}
+    ]},
+    {"files": {"id": "files", "title": "Committed files", "note": "Demo data + generated outputs",
+      "columns": [
+        {"title": "<Input data>", "code": "data/"},
+        {"title": "<Derived data>", "code": "data/derived/"},
+        {"title": "Evidence", "code": "evidence/"},
+        {"title": "Wow scene data", "code": "public/wow/"}
+      ]}}
+  ],
+  "edges": [
+    {"from": "client", "to": "api", "label": "/api/*", "sub": "HTTP / JSON", "both": true},
+    {"from": "api", "to": "files", "label": "read / write", "dashed": true, "both": true}
+  ]
+}

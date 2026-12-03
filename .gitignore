@@ -1,0 +1,22 @@
+# Keys and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Dependencies and builds
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+.next/
+
+# Test and check output
+test-results/
+playwright-report/
+docs/parallax/wow-gate/*/run.webm
+
+# OS
+.DS_Store
+Thumbs.db

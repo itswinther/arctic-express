@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# One command that says whether the whole project works. Last line: PASS or FAIL.
+# The two README checks below fail until the README is filled in and the diagram is generated.
+# Add this project's real checks as `step` lines.
+set -u
+cd "$(dirname "$0")"
+log="$(mktemp)"
+trap 'rm -f "$log"' EXIT
+fail=0
+steps=0
+step() {
+  local name="$1"; shift
+  steps=$((steps + 1))
+  if "$@" >"$log" 2>&1; then
+    echo "ok    $name"
+  else
+    echo "FAIL  $name"
+    tail -n 15 "$log" | sed 's/^/      /'
+    fail=1
+  fi
+}
+py="$(command -v python3 || command -v python)"
+
+# README placeholders left (<...> anywhere but comments, code blocks included): fill them or delete the section.
+readme_filled() {
+  ! sed -e '/<!--/,/-->/d' README.md | grep -oE '<[^<>]+>' |
+    grep -vE '^</?(p|img|b|br|sub|sup|td|tr|th|table|picture|source|a|div|hr|details|summary|em|strong|code|kbd)( |/|>)'
+}
+step "README placeholders filled" readme_filled
+
+# The architecture SVGs match their JSON spec.
+diagram_current() {
+  tmp="$(mktemp -d)"
+  "$py" docs/diagrams/architecture.py docs/diagrams/architecture.json "$tmp" >/dev/null &&
+    cmp -s "$tmp/architecture.svg" docs/media/architecture.svg &&
+    cmp -s "$tmp/architecture-dark.svg" docs/media/architecture-dark.svg
+}
+step "architecture diagram up to date" diagram_current
+
+# step "tests"            <test command>
+# step "build"            <build command>
+# step "main flow"        <scripted end-to-end run>
+
+if [ "$steps" -eq 0 ]; then
+  echo "FAIL  no checks configured yet: add at least one step line to verify.sh"
+  fail=1
+fi
+if [ "$fail" -eq 0 ]; then echo PASS; else echo FAIL; fi
+exit "$fail"
