@@ -1,0 +1,176 @@
+{
+  "id": "v_nogginmobile.com_202612031238",
+  "domain": "nogginmobile.com",
+  "requestedAt": "2026-12-03T12:38:58.373Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_nogginmobile.com_202612031238:L0",
+      "capturedAt": "2025-06-17T20:37:17Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without credit score barriers.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L1",
+      "capturedAt": "2026-02-26T14:16:38Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without your credit score holding you back.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L2",
+      "capturedAt": "2026-06-28T11:11:12Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without credit score barriers.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L3",
+      "capturedAt": "2026-07-25T12:40:14Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without your credit score holding you back.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L4",
+      "capturedAt": "2026-08-30T13:59:17Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without credit score barriers.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L5",
+      "capturedAt": "2026-09-22T14:07:02Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without credit score barriers.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L6",
+      "capturedAt": "2026-10-31T12:57:59Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without credit score barriers.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L7",
+      "capturedAt": "2026-11-27T15:05:58Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without your credit score holding you back.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nogginmobile.com_202612031238:L8",
+      "capturedAt": "2026-12-01T15:34:59Z",
+      "url": "https://nogginmobile.com",
+      "title": "The Phone Contract You Can Access, Finally",
+      "facts": {
+        "companyName": "Noggin",
+        "businessDescription": "A phone contract that delivers impact, offering refurbished phone contracts without credit score barriers.",
+        "businessCategory": "refurbished phone contracts",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_nogginmobile.com_202612031238:F0"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_nogginmobile.com_202612031238:F0",
+      "kind": "policies_missing",
+      "severity": "low",
+      "at": "2026-12-01T15:34:59Z",
+      "title": "Merchant policies missing",
+      "detail": "No visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "visible pricing",
+      "sources": [
+        {
+          "url": "https://nogginmobile.com",
+          "capturedAt": "2026-12-01T15:34:59Z"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "The website for Noggin (nogginmobile.com) presents a phone contract offering refurbished handsets without credit score barriers, but shows no address and no visible pricing, and merchant policies are missing as of 2026-12-01 [v_nogginmobile.com_202612031238:F0]. The rule-based risk band is no_findings, though this reflects only the checks run. The regulator register lookup was not completed: the site names no country or licence, so no register could be chosen, and licensing remains unchecked [register]. A human should first establish the firm's jurisdiction and legal entity, then check the appropriate regulator's register and warning list for Noggin. The merchant should also be asked for its licence documents if it claims to be authorised, and for its pricing and policy pages, since these are absent from the site.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 23,
+    "verdaPromptTokens": 11712,
+    "verdaCompletionTokens": 2093,
+    "costEur": 0.0572,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2025-06-17T20:37:17Z",
+  "companyName": "Noggin",
+  "register": {
+    "register": "none",
+    "jurisdiction": "unknown",
+    "status": "not_checked",
+    "summary": "The site names no country or licence, so no regulator register could be chosen; Noggin's licensing was not checked.",
+    "checkedAt": "2026-12-03T12:39:26.606Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:39:27.880Z",
+  "label": "legitimate"
+}

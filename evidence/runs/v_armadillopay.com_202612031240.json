@@ -1,0 +1,114 @@
+{
+  "id": "v_armadillopay.com_202612031240",
+  "domain": "armadillopay.com",
+  "requestedAt": "2026-12-03T12:40:56.588Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_armadillopay.com_202612031240:L0",
+      "capturedAt": "2026-03-16T19:41:26Z",
+      "url": "https://armadillopay.com",
+      "title": "ArmadilloPay – Cross-Border Localized",
+      "facts": {
+        "companyName": "ArmadilloPay",
+        "businessDescription": "Providing Global Aggregators with final mile payment solutions for their B2B and B2B2C clients",
+        "businessCategory": "cross-border payment solutions",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_armadillopay.com_202612031240:L1",
+      "capturedAt": "2026-10-29T00:59:26Z",
+      "url": "https://armadillopay.com",
+      "title": "ArmadilloPay | Cross-Border Payments Infrastructure",
+      "facts": {
+        "companyName": "ArmadilloPay",
+        "businessDescription": "ArmadilloPay provides program managers one platform, one compliance framework and one contract to move money across Ireland, the EEA and internationally.",
+        "businessCategory": "cross-border payments infrastructure",
+        "address": "4th Floor, Harmony Court, Harmony Row, Dublin 2, D02 VY52, Ireland",
+        "country": "Ireland",
+        "contactEmail": "hello@armadillopay.com",
+        "teamMembers": [
+          "Person 635cb2",
+          "Person 9624ef",
+          "Person c3256d",
+          "Person 9cc6ab",
+          "Person 2ce3c5",
+          "Person 9429a1"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_armadillopay.com_202612031240:L2",
+      "capturedAt": "2026-11-30T20:13:26Z",
+      "url": "https://armadillopay.com",
+      "title": "ArmadilloPay | Cross-Border Payments Infrastructure",
+      "facts": {
+        "companyName": "ArmadilloPay",
+        "businessDescription": "ArmadilloPay provides program managers one platform, one compliance framework and one contract to move money across Ireland, the EEA and internationally.",
+        "businessCategory": "cross-border payments infrastructure",
+        "address": "ArmadilloPay Ireland Limited, 1st Floor, 12 Duke Lane Upper, Dublin 2, D02 DX07, Ireland",
+        "country": "Ireland",
+        "contactEmail": "hello@armadillopay.com",
+        "teamMembers": [
+          "Person 635cb2",
+          "Person 9624ef",
+          "Person c3256d",
+          "Person 9cc6ab",
+          "Person 2ce3c5",
+          "Person 9429a1"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [],
+  "riskBand": "no_findings",
+  "memo": "This memo covers ArmadilloPay Ireland Limited, which presents itself at armadillopay.com as a platform for program managers moving money across Ireland, the EEA and internationally, with a stated address at 1st Floor, 12 Duke Lane Upper, Dublin 2, D02 DX07. The rule-based checks returned a risk band of no_findings with no flags raised, and archived captures of the site span 2026-03-16 to 2026-11-30. The agent's own register lookup on 2026-12-03 [register] found ArmadilloPay Ireland Limited authorised on the Central Bank of Ireland register under reference C511576, also appearing on the EBA Payment and E-Money Institutions Register in Ireland. Because the register status is authorised, no further register or warning-list check is needed; a human should instead ask the merchant for its licence documents and confirm that the authorised entity is the one actually operating this website. A human should also confirm the legal entity and its registered address in the Irish company registry, since the site's address and company details were taken from the website itself. No adverse findings were recorded, but the absence of flags should not be read as a clean result, as the remaining entity and website-ownership checks have not been completed.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 11,
+    "timeMachineCalls": 14,
+    "verdaPromptTokens": 9269,
+    "verdaCompletionTokens": 1989,
+    "costEur": 0.0793,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-03-16T19:41:26Z",
+  "companyName": "ArmadilloPay",
+  "register": {
+    "register": "Central Bank of Ireland register; EBA Payment and E-Money Institutions Register",
+    "jurisdiction": "IE",
+    "status": "authorised",
+    "summary": "ArmadilloPay Ireland Limited is listed as authorised on the Central Bank of Ireland register (reference C511576), read 2026-12-03.",
+    "checkedAt": "2026-12-03T12:41:12.824Z",
+    "sources": [
+      {
+        "url": "https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C511576",
+        "capturedAt": "2026-12-03T12:41:12.824Z",
+        "quote": "This page lists what status a financial service provider has with the Central Bank of Ireland. For further information, click on the relevant link. Name: ArmadilloPay Ireland Limited Reference No: C511576 Trading Name: Entity Type Descripti"
+      },
+      {
+        "url": "https://registers.centralbank.ie/prerenderedreports/63.pdf",
+        "capturedAt": "2026-12-03T12:41:12.824Z",
+        "publishedAt": "2026-11-10T13:30:17Z",
+        "quote": "Freedom of Service C511576 ArmadilloPay Ireland Limited 1st Floor 12 Duke Lane Upper Dublin 2 Ireland 08 Oct 2026 3b, 3c, 5 Run Date: 10 November 2026 Register of Electronic Money Institutions who have been authorised by the Central Bank of"
+      }
+    ],
+    "entityName": "ArmadilloPay Ireland Limited",
+    "referenceNumber": "C511576"
+  },
+  "completedAt": "2026-12-03T12:41:30.655Z",
+  "label": "legitimate"
+}

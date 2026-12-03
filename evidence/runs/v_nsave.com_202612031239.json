@@ -1,0 +1,317 @@
+{
+  "id": "v_nsave.com_202612031239",
+  "domain": "nsave.com",
+  "requestedAt": "2026-12-03T12:39:48.467Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_nsave.com_202612031239:L0",
+      "capturedAt": "2023-06-04T23:19:25Z",
+      "url": "https://nsave.com",
+      "title": "Not a bank, a movement for inclusive finance",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "nsave is a secure and safe way to save in USD, EUR or GBP.",
+        "businessCategory": "digital savings account",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L1",
+      "capturedAt": "2023-09-27T04:25:31Z",
+      "url": "https://nsave.com",
+      "title": "nsave",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "A financial services website owned and operated by Masref Ltd. and nsave SA, offering GBP and EUR card accounts issued by AF Payments Limited, with USD card accounts coming soon.",
+        "businessCategory": "financial services",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L2",
+      "capturedAt": "2024-04-12T13:44:08Z",
+      "url": "https://nsave.com",
+      "title": "nsave",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "A trusted account with a Mastercard® for £69/year. Everything else at cost.",
+        "businessCategory": "digital banking",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L3",
+      "capturedAt": "2025-01-20T05:12:06Z",
+      "url": "https://nsave.com",
+      "title": "nsave - A Global Account for the Rest of Us",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "A global account offering safe and secure financial services for everyone.",
+        "businessCategory": "financial services",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L4",
+      "capturedAt": "2025-10-07T17:45:26Z",
+      "url": "https://nsave.com",
+      "title": "nsave - A Global Account for the Rest of Us",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "A global account for the rest of us, letting you send, receive & invest your money in USD.",
+        "businessCategory": "global financial account",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L5",
+      "capturedAt": "2026-03-14T05:25:30Z",
+      "url": "https://nsave.com",
+      "title": "nsave - A Global USD Account",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "A global account for the rest of us.",
+        "businessCategory": "global usd account",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 5dca4f",
+          "Person e06ac9",
+          "Person 6945d4",
+          "Person ae5a72",
+          "Person 8b4b7b",
+          "Person 88b6fd",
+          "Person 9f0f49",
+          "Person cce56e",
+          "Person c27851"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L6",
+      "capturedAt": "2026-05-30T06:36:30Z",
+      "url": "https://nsave.com",
+      "title": "nsave - A Global USD Account",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "A global USD account for the rest of us.",
+        "businessCategory": "global usd accounts",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 5dca4f",
+          "Person e06ac9",
+          "Person 6945d4",
+          "Person ae5a72",
+          "Person 8b4b7b",
+          "Person 88b6fd",
+          "Person 9f0f49",
+          "Person cce56e",
+          "Person c27851"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L7",
+      "capturedAt": "2026-07-29T10:41:32Z",
+      "url": "https://nsave.com",
+      "title": "Open a Global USD Account and Send Money Today",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "nsave opens up the global banking system to people traditional banks leave behind, letting users hold USD, GBP and EUR and move money across borders.",
+        "businessCategory": "global banking fintech",
+        "teamMembers": [
+          "Person 5dca4f",
+          "Person e06ac9",
+          "Person 6945d4",
+          "Person ae5a72",
+          "Person 8b4b7b",
+          "Person 88b6fd",
+          "Person 9f0f49",
+          "Person cce56e",
+          "Person c27851"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L8",
+      "capturedAt": "2026-08-31T11:48:33Z",
+      "url": "https://nsave.com",
+      "title": "Open a Global USD Account and Send Money Today",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "nsave opens up the global banking system to people traditional banks leave behind, letting users hold USD, GBP and EUR and move money across borders.",
+        "businessCategory": "global banking fintech",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_nsave.com_202612031239:F0"
+      ]
+    },
+    {
+      "id": "v_nsave.com_202612031239:L9",
+      "capturedAt": "2026-09-30T07:30:59Z",
+      "url": "https://nsave.com",
+      "title": "Open a Global USD Account and Send Money Today",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "nsave opens up the global banking system to people traditional banks leave behind, letting users hold USD, GBP and EUR and move money across borders.",
+        "businessCategory": "global banking fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L10",
+      "capturedAt": "2026-11-29T13:06:02Z",
+      "url": "https://nsave.com",
+      "title": "Open a Global USD Account and Send Money Today",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "nsave opens up the global banking system to people traditional banks leave behind, letting users hold USD, GBP and EUR and move money across borders.",
+        "businessCategory": "global banking fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nsave.com_202612031239:L11",
+      "capturedAt": "2026-12-01T14:51:07Z",
+      "url": "https://nsave.com",
+      "title": "Open a Global USD Account and Send Money Today",
+      "facts": {
+        "companyName": "nsave",
+        "businessDescription": "nsave opens up the global banking system to people traditional banks leave behind, letting users hold USD, GBP and EUR and move money across borders.",
+        "businessCategory": "global banking fintech",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_nsave.com_202612031239:F0",
+      "kind": "team_removed",
+      "severity": "medium",
+      "at": "2026-08-31T11:48:33Z",
+      "title": "Team removed from site",
+      "detail": "9 named people shown until 2026-07-29 are gone from the same pages on 2026-08-31.",
+      "before": "Person 5dca4f, Person e06ac9, Person 6945d4, Person ae5a72, Person 8b4b7b, Person 88b6fd, Person 9f0f49, Person cce56e",
+      "after": "no names shown",
+      "sources": [
+        {
+          "url": "https://nsave.com/about",
+          "capturedAt": "2026-05-16T12:52:11Z",
+          "quote": "Person 5dca4f Person e06ac9 Person 6945d4 Person ae5a72 Person 8b4b7b Person 88b6fd Person 9f0f49 Person cce56e Person c27851 Like so"
+        },
+        {
+          "url": "https://nsave.com",
+          "capturedAt": "2026-08-31T11:48:33Z"
+        }
+      ]
+    },
+    {
+      "id": "v_nsave.com_202612031239:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-19T13:52:37Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user complains funds were held and documents repeatedly requested after payment.",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/nsaveofficial/comments/1wkmtr3/got_scammed_by_this_app",
+          "publishedAt": "2026-09-19T13:52:37Z",
+          "quote": "Got scammed by this App. My client sent me $2200+ from wise to nsave."
+        }
+      ]
+    },
+    {
+      "id": "v_nsave.com_202612031239:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-24T13:04:39Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot review summary reports delayed transfers, stuck funds, account restrictions.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/www.nsave.com",
+          "publishedAt": "2026-11-24T13:04:39Z",
+          "quote": "Some reviewers were not happy with delayed transfers and funds getting stuck in the system for long periods."
+        }
+      ]
+    },
+    {
+      "id": "v_nsave.com_202612031239:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-12T16:35:59Z",
+      "title": "Negative press (youtube.com)",
+      "detail": "Video covers withdrawal complaints and frozen accounts.",
+      "sources": [
+        {
+          "url": "https://youtube.com/watch?v=Aafm-IRxa2g",
+          "publishedAt": "2026-11-12T16:35:59Z",
+          "quote": "create difficulties when immediate access to money is needed. [1:40] [snorts] nsave acknowledges that accounts can be temporarily frozen during security and compliance investigations. According to its help center, possible reasons include s"
+        }
+      ]
+    },
+    {
+      "id": "v_nsave.com_202612031239:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-10T00:00:00Z",
+      "title": "Negative press (forensicsourcegroup.com)",
+      "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+      "sources": [
+        {
+          "url": "https://forensicsourcegroup.com/broker-review/nsave-review",
+          "publishedAt": "2026-10-10T00:00:00Z",
+          "quote": "the complaints against nsave are under active investigation"
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "Memo for compliance review: nsave (nsave.com), rule-based band review. The site describes multi-currency accounts and cross-border transfers but shows no address, and archived captures record that nine named team members shown until 2026-07-29 were removed from the same pages by 2026-08-31 [v_nsave.com_202612031239:F0]. Adverse media flags cover a Reddit complaint about held funds and repeated document requests dated 2026-09-19 [v_nsave.com_202612031239:F1], a Trustpilot summary of delayed transfers, stuck funds and account restrictions dated 2026-11-24 [v_nsave.com_202612031239:F2], a YouTube video on withdrawal complaints and frozen accounts dated 2026-11-12 [v_nsave.com_202612031239:F3], and a misconduct allegation reported on 2026-10-10 [v_nsave.com_202612031239:F4]. The agent's own lookup of the UK FCA Financial Services Register on 2026-12-03 returned not_found, with no entry for nsave or nsave.com [register]. A human should next ask the merchant to explain the absence of any FCA entry and to provide its licence or registration documents, confirm the legal entity and its directors in the appropriate company registry, and establish who currently operates the site given the team-page removal; the adverse media items should be read at source. No ownership, address or director checks were completed in this pass, so those remain open rather than clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 9,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 13977,
+    "verdaCompletionTokens": 2969,
+    "costEur": 0.1246,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2023-06-04T23:19:25Z",
+  "companyName": "nsave",
+  "register": {
+    "register": "UK FCA Financial Services Register",
+    "jurisdiction": "GB",
+    "status": "not_found",
+    "summary": "No entry for nsave or nsave.com found on the FCA register, searched 2026-12-03.",
+    "checkedAt": "2026-12-03T12:40:02.354Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:40:09.825Z",
+  "label": "legitimate"
+}

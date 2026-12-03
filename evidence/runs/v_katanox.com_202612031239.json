@@ -1,0 +1,197 @@
+{
+  "id": "v_katanox.com_202612031239",
+  "domain": "katanox.com",
+  "requestedAt": "2026-12-03T12:39:28.425Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_katanox.com_202612031239:L0",
+      "capturedAt": "2021-02-27T12:06:36Z",
+      "url": "https://katanox.com",
+      "title": "Unleash and accelerate hotel sales",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox makes selling hotel rooms effortless.",
+        "businessCategory": "hotel distribution technology",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L1",
+      "capturedAt": "2021-09-22T23:07:57Z",
+      "url": "https://katanox.com",
+      "title": "Travel Accommodations sales made easy",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "A platform that lets travel accommodation owners distribute their inventory on their own terms, with full transparency and reduced commissions.",
+        "businessCategory": "travel distribution platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L2",
+      "capturedAt": "2024-12-02T23:46:02Z",
+      "url": "https://katanox.com",
+      "title": "Katanox - One platform for a unified hospitality transaction",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox offers a comprehensive solution that not only streamlines distribution and payment processes but also enhances commercial capabilities for TMCs, hotels and corporate customers.",
+        "businessCategory": "hospitality travel technology",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L3",
+      "capturedAt": "2026-01-19T23:11:35Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines booking, payment, and settlement into one automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality financial infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L4",
+      "capturedAt": "2026-02-26T12:39:57Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L5",
+      "capturedAt": "2026-05-31T06:07:13Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L6",
+      "capturedAt": "2026-06-26T12:00:14Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L7",
+      "capturedAt": "2026-07-29T15:47:14Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L8",
+      "capturedAt": "2026-08-31T20:07:15Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L9",
+      "capturedAt": "2026-09-29T02:41:12Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing new financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L10",
+      "capturedAt": "2026-10-30T03:33:13Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_katanox.com_202612031239:L11",
+      "capturedAt": "2026-11-30T04:11:14Z",
+      "url": "https://katanox.com",
+      "title": "Katanox",
+      "facts": {
+        "companyName": "Katanox",
+        "businessDescription": "Katanox streamlines payments, settlements, and bookings into a single automated process, providing financial infrastructure for hospitality.",
+        "businessCategory": "hospitality fintech",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [],
+  "riskBand": "no_findings",
+  "memo": "This memo concerns Katanox (katanox.com), whose site describes payment, settlement and booking infrastructure for hospitality but shows no address and names no country or licence. The rule-based risk band is no_findings with no flags raised. The regulator register lookup performed on 2026-12-03 returned not_checked [register], because no jurisdiction could be determined, so licensing remains unverified rather than clear. Archived captures of the site exist from 2021-02-27 to 2026-11-30, but no ownership or entity details were confirmed from them. A human should ask the merchant which legal entity operates the site and under which licence, confirm that entity in the relevant company registry, and establish the jurisdiction before any register check is attempted.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 11111,
+    "verdaCompletionTokens": 2387,
+    "costEur": 0.1577,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2021-02-27T12:06:36Z",
+  "companyName": "Katanox",
+  "register": {
+    "register": "none",
+    "jurisdiction": "unknown",
+    "status": "not_checked",
+    "summary": "The site names no country or licence, so no regulator register could be chosen; Katanox's licensing was not checked.",
+    "checkedAt": "2026-12-03T12:39:44.967Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:39:46.592Z",
+  "label": "legitimate"
+}

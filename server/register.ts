@@ -367,7 +367,7 @@ export function summaryFor(r: Pick<RegisterCheck, 'status' | 'register' | 'entit
     case 'warning':
       return `No authorisation entry for ${x.name} on ${on}; the regulator's warning list names ${x.warningNames === 'domain' ? x.domain : r.entityName ?? x.name}${x.warningDate ? ` (${day(x.warningDate)})` : ''}, read ${d}.`
     case 'not_found':
-      return `No entry for ${x.name} or ${x.domain} found on ${on}, searched ${d}.`
+      return `No register match found for ${x.name} or ${x.domain} on ${on}, searched ${d}; a search miss is not proof the firm is unlicensed.`
     case 'not_applicable':
       return `The site describes ${x.activity ?? 'a business'} that needs no financial licence, so no regulator register was checked.`
     case 'not_checked':
@@ -521,7 +521,7 @@ export async function registerCheck(input: RegisterInput, d: Deps): Promise<Regi
       ? `Looked up ${name} on ${plan.short}: authorised${c.referenceNumber ? ` (${c.referenceNumber})` : ''}${st.warning ? '; a warning on the same register names a firm with this name (possible clone)' : ''}`
       : st.status === 'warning'
         ? `Looked up ${name} on ${plan.short}: no authorisation entry; ${plan.jurisdiction === 'GB' ? 'FCA' : "the regulator's"} warning names ${st.warning?.matches === 'domain' ? 'the domain' : 'the firm'}`
-        : `Looked up ${name} on ${plan.short}: no entry`))
+        : `Looked up ${name} on ${plan.short}: no register match found`))
   return { check: c, event, keenableMs, ...(partial ? { incomplete: `Part of the register lookup for ${name} failed (${found.errors[0]})` } : {}) }
 }
 
@@ -529,8 +529,20 @@ function input_ask(d: Deps, m: ChatMessage[]): Promise<any> {
   return d.ask(m, { maxTokens: 600, temperature: 0 })
 }
 
-/** The step; each part has its own deadline (waiting for the other checks' findings is not counted). Never rejects. */
-export async function runRegisterStep(input: RegisterInput, d: Deps): Promise<RegisterOutcome> {
+/** A positive register reading (authorised or warning) is remembered per domain for this long. Register searches and
+ *  readings are not deterministic: one run can miss the register page the previous run read, or its model call can
+ *  time out, which would flip a licensed firm to "no match" or "not checked". So a miss or a failure is retried once,
+ *  and if it persists, a positive reading from the last 24 h is shown with its own read date and the event says this
+ *  run's lookup missed or failed. With nothing remembered, the miss or failure is reported as it is. */
+export const REGISTER_REMEMBER_MS = 24 * 60 * 60 * 1000
+const remembered = new Map<string, { at: number; outcome: RegisterOutcome }>()
+const positive = (o: RegisterOutcome) => !o.incomplete && (o.check.status === 'authorised' || o.check.status === 'warning')
+/** Tests and dev only. */
+export function forgetRegisterReadings(): void {
+  remembered.clear()
+}
+
+async function attempt(input: RegisterInput, d: Deps): Promise<RegisterOutcome> {
   try {
     return await registerCheck(input, d)
   } catch (e) {
@@ -542,4 +554,30 @@ export async function runRegisterStep(input: RegisterInput, d: Deps): Promise<Re
       incomplete: `Regulator register lookup for ${name} could not be completed (${why})`,
     }
   }
+}
+
+/** The step; each part has its own deadline (waiting for the other checks' findings is not counted). Never rejects.
+ *  "No match" is only concluded after a second search pass, and never over a positive reading from the last 24 h. */
+export async function runRegisterStep(input: RegisterInput, d: Deps): Promise<RegisterOutcome> {
+  const key = input.domain.toLowerCase()
+  const nowMs = (d.now?.() ?? new Date()).getTime()
+  const settled = (o: RegisterOutcome) => positive(o) || (o.check.status !== 'not_found' && !o.incomplete)
+  let out = await attempt(input, d)
+  if (!settled(out)) {
+    const again = await attempt(input, d)
+    // keep the more informative of the two: a reading beats a miss, a completed miss beats a failure
+    const rank = (o: RegisterOutcome) => (positive(o) ? 2 : o.incomplete ? 0 : 1)
+    if (rank(again) >= rank(out)) out = again
+  }
+  if (positive(out)) {
+    remembered.set(key, { at: nowMs, outcome: out })
+    return out
+  }
+  const prev = remembered.get(key)
+  const missed = out.check.status === 'not_found' || !!out.incomplete
+  if (prev && missed && nowMs - prev.at < REGISTER_REMEMBER_MS) {
+    const why = out.incomplete ? `this run's lookup failed: ${out.incomplete}` : "this run's search found no match"
+    return { ...prev.outcome, event: `${prev.outcome.event} (register read ${day(prev.outcome.check.checkedAt)}; ${why})`, keenableMs: out.keenableMs }
+  }
+  return out
 }

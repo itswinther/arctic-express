@@ -24,7 +24,20 @@ export function useWowInput(model: TreeModel | null) {
     if (!model) return
     useWow.getState().setRingCount(model.rings.length)
     const st = useWow.getState
-    const onWheel = (e: WheelEvent) => st().addScroll(e.deltaY)
+    // The scene owns the wheel: the page never scrolls or rubber-bands (Safari showed the white body under it).
+    // The evidence card keeps its own scrolling.
+    const onWheel = (e: WheelEvent) => {
+      if (e.target instanceof Element && e.target.closest('.wow-card')) return
+      e.preventDefault()
+      const px = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY
+      st().addScroll(px)
+    }
+    const root = document.documentElement
+    const prev = [root.style.overflow, root.style.overscrollBehavior, root.style.background, document.body.style.overflow]
+    root.style.overflow = 'hidden'
+    root.style.overscrollBehavior = 'none'
+    root.style.background = '#0b0d10'
+    document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return
       if (e.key === 'ArrowDown') st().addScroll(st().scroll < CUT_PX ? CUT_PX - st().scroll : RING_PX)
@@ -36,17 +49,19 @@ export function useWowInput(model: TreeModel | null) {
     let lastY: number | null = null
     const onTouch = (e: TouchEvent) => {
       if (e.touches.length !== 2) return (lastY = null)
+      e.preventDefault()
       const y = (e.touches[0].clientY + e.touches[1].clientY) / 2
       if (lastY !== null) st().addScroll((lastY - y) * 3)
       lastY = y
     }
-    addEventListener('wheel', onWheel, { passive: true })
+    addEventListener('wheel', onWheel, { passive: false })
     addEventListener('keydown', onKey)
-    addEventListener('touchmove', onTouch, { passive: true })
+    addEventListener('touchmove', onTouch, { passive: false })
     return () => {
       removeEventListener('wheel', onWheel)
       removeEventListener('keydown', onKey)
       removeEventListener('touchmove', onTouch)
+      ;[root.style.overflow, root.style.overscrollBehavior, root.style.background, document.body.style.overflow] = prev
     }
   }, [model])
 }

@@ -1,0 +1,125 @@
+{
+  "id": "v_atoa.me_202612031239",
+  "domain": "atoa.me",
+  "requestedAt": "2026-12-03T12:39:36.444Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_atoa.me_202612031239:L0",
+      "capturedAt": "2026-12-03T12:39:37.010Z",
+      "url": "https://atoa.me/",
+      "title": "Atoa Instant Bank Pay",
+      "facts": {
+        "companyName": "Atoa Payments Limited",
+        "businessDescription": "Atoa lets you pay in store within seconds.",
+        "businessCategory": "payment services",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "hello@paywithatoa.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_atoa.me_202612031239:F0",
+        "v_atoa.me_202612031239:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_atoa.me_202612031239:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T12:39:37.010Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://atoa.me/",
+          "capturedAt": "2026-12-03T12:39:37.010Z"
+        }
+      ]
+    },
+    {
+      "id": "v_atoa.me_202612031239:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T12:39:37.010Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, visible pricing",
+      "sources": [
+        {
+          "url": "https://atoa.me/",
+          "capturedAt": "2026-12-03T12:39:37.010Z"
+        }
+      ]
+    },
+    {
+      "id": "v_atoa.me_202612031239:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-17T09:26:09Z",
+      "title": "Customer complaints (forexq.com)",
+      "detail": "Complaint-aggregator site cites 4 Trustpilot 1-star complaints about refused applications and suspended accounts.",
+      "sources": [
+        {
+          "url": "https://forexq.com/en/institution/atoa",
+          "quote": "Across the complaints, applications refused without explanation, repeated document requests and suspended accounts stand out."
+        }
+      ]
+    },
+    {
+      "id": "v_atoa.me_202612031239:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-15T18:51:33Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot review snippet indicating a customer complaint about document requests.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/paywithatoa.co.uk",
+          "publishedAt": "2026-09-15T18:51:33Z",
+          "quote": "I provided Atoa with all the documents they"
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "This memo concerns Atoa Payments Limited, trading at atoa.me, which describes itself as an in-store payment service in the United Kingdom. The rule-based risk band is review. The site has no dated history before 2026-12-03, when the only capture was taken [v_atoa.me_202612031239:F0], and no Terms or visible pricing were found on the homepage or newest capture as of that date [v_atoa.me_202612031239:F1]. Two low-severity adverse media items were noted: a complaint-aggregator page dated 2026-10-17 citing four Trustpilot one-star complaints about refused applications and suspended accounts [v_atoa.me_202612031239:F2], and a Trustpilot snippet dated 2026-09-15 about document requests [v_atoa.me_202612031239:F3]. The regulator register lookup was not completed (it timed out after 8 seconds) [register], so licensing remains unchecked and a human should run the UK FCA Financial Services Register search for this entity. A human should also ask the merchant for its Terms and pricing, confirm the legal entity in the company registry, and review the complaint sources directly.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 17,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3768,
+    "verdaCompletionTokens": 1093,
+    "costEur": 0.0787,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "incomplete": [
+    {
+      "step": "register",
+      "message": "Regulator register lookup for Atoa Payments Limited could not be completed (register search took longer than 8 s)"
+    }
+  ],
+  "firstSeenAt": "2026-12-03T12:39:37.010Z",
+  "companyName": "Atoa Payments Limited",
+  "register": {
+    "register": "UK FCA Financial Services Register",
+    "jurisdiction": "GB",
+    "status": "not_checked",
+    "summary": "The register lookup could not be completed (register search took longer than 8 s); the firm's licensing was not checked.",
+    "checkedAt": "2026-12-03T12:39:56.918Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:40:03.306Z",
+  "label": "legitimate"
+}

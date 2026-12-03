@@ -1,0 +1,134 @@
+{
+  "id": "v_halmoslabs.com_202612031242",
+  "domain": "halmoslabs.com",
+  "requestedAt": "2026-12-03T12:42:18.723Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_halmoslabs.com_202612031242:L0",
+      "capturedAt": "2026-09-29T17:06:35Z",
+      "url": "https://halmoslabs.com",
+      "title": "Halmos Labs — Accelerating research",
+      "facts": {
+        "companyName": "Halmos Labs",
+        "businessDescription": "Halmos does computational analysis at a scale no team can, running alternative assumptions and methods in parallel where a person has to pick one.",
+        "businessCategory": "computational biology research",
+        "contactEmail": "[personal email removed]",
+        "teamMembers": [
+          "Person 6081f2"
+        ]
+      },
+      "flagIds": [
+        "v_halmoslabs.com_202612031242:F0"
+      ]
+    },
+    {
+      "id": "v_halmoslabs.com_202612031242:L1",
+      "capturedAt": "2026-10-28T17:00:36Z",
+      "url": "https://halmoslabs.com",
+      "title": "Halmos Labs — Accelerating research",
+      "facts": {
+        "companyName": "Halmos Labs",
+        "businessDescription": "A research system that runs computational analyses across methods and assumptions, producing findings traceable to the analysis behind them.",
+        "businessCategory": "computational research platform",
+        "address": "2261 Market St, STE 35785, San Francisco, CA 94114, USA",
+        "country": "USA",
+        "contactEmail": "hi@halmoslabs.com",
+        "teamMembers": [
+          "Person 6081f2",
+          "Person 46acf5",
+          "Person 439ebe"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_halmoslabs.com_202612031242:L2",
+      "capturedAt": "2026-11-28T06:06:35Z",
+      "url": "https://halmoslabs.com",
+      "title": "Halmos Labs — Rebuilding drug development for agents",
+      "facts": {
+        "companyName": "Halmos Labs",
+        "businessDescription": "Halmos Labs is rebuilding drug development, starting by letting any agent access any bio lab on earth.",
+        "businessCategory": "drug development automation",
+        "address": "2261 Market St, STE 35785, San Francisco, CA 94114, USA",
+        "country": "USA",
+        "contactEmail": "hi@halmoslabs.com",
+        "teamMembers": [
+          "Person 6081f2",
+          "Person 46acf5",
+          "Person 439ebe"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_halmoslabs.com_202612031242:L3",
+      "capturedAt": "2026-12-01T01:49:35Z",
+      "url": "https://halmoslabs.com",
+      "title": "Halmos Labs — Rebuilding drug development for agents",
+      "facts": {
+        "companyName": "Halmos Labs",
+        "businessDescription": "Halmos Labs is rebuilding drug development, starting by letting any agent access any bio lab on earth.",
+        "businessCategory": "drug discovery automation",
+        "address": "2261 Market St, STE 35785, San Francisco, CA 94114, USA",
+        "country": "USA",
+        "contactEmail": "hi@halmoslabs.com",
+        "teamMembers": [
+          "Person 6081f2",
+          "Person 46acf5",
+          "Person 439ebe"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_halmoslabs.com_202612031242:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-09-29T17:06:35Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-09-29, 65 days ago.",
+      "sources": [
+        {
+          "url": "https://halmoslabs.com",
+          "capturedAt": "2026-09-29T17:06:35Z"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "Memo for compliance review, Halmos Labs (halmoslabs.com). The site describes drug discovery automation and gives an address at 2261 Market St, STE 35785, San Francisco, CA 94114, USA; archived captures run from 2026-09-29 to 2026-12-01, and the rule-based band is escalate. The only flag is a young-site flag [v_halmoslabs.com_202612031242:F0], recording that the earliest capture was 2026-09-29, 65 days before the 2026-12-03 check. The agent's register lookup on 2026-12-03 returned not_applicable for US jurisdiction [register], since the described activity needs no financial licence, so that lookup is complete and no further register check is needed. A human should confirm the legal entity and its registration in the relevant company registry, verify that the stated address is genuinely tied to the business, and review the archived captures for changes in what the site claims. No ownership, director, or beneficial-ownership checks were completed, and no document or licence verification was done, so those remain open and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 13,
+    "verdaPromptTokens": 9914,
+    "verdaCompletionTokens": 2032,
+    "costEur": 0.0682,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-09-29T17:06:35Z",
+  "companyName": "Halmos Labs",
+  "register": {
+    "register": "none",
+    "jurisdiction": "US",
+    "status": "not_applicable",
+    "summary": "The site describes drug discovery automation that needs no financial licence, so no regulator register was checked.",
+    "checkedAt": "2026-12-03T12:42:23.319Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:42:30.737Z",
+  "label": "legitimate"
+}

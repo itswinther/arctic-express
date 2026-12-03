@@ -7,6 +7,7 @@ set -a; . ./.env; set +a
 py="$(command -v python3 || command -v python)"
 SITE="${SMOKE_SITE:-https://www.holvi.com}"
 fail=0
+# JSON bodies are built in $req before "$(...)": macOS bash 3.2 mangles \" inside a quoted command substitution.
 check() { # name, http code, body, python expression on parsed json `d` that must be truthy, summary expr
   local name="$1" code="$2" body="$3" test="$4" summary="$5"
   if [ "$code" = "200" ] || [ "$code" = "201" ]; then
@@ -23,7 +24,8 @@ post() { # url, json body, header...
 split() { body="${1%$'\n'*}"; code="${1##*$'\n'}"; }
 
 # 1. Verda Inference API answers
-split "$(post "$VERDA_INFERENCE_BASE/chat/completions" "{\"model\":\"$VERDA_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the word OK\"}],\"max_tokens\":5}" -H "Authorization: Bearer $VERDA_INFERENCE_API_KEY")"
+req="{\"model\":\"$VERDA_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the word OK\"}],\"max_tokens\":5}"
+split "$(post "$VERDA_INFERENCE_BASE/chat/completions" "$req" -H "Authorization: Bearer $VERDA_INFERENCE_API_KEY")"
 check "Verda chat ($VERDA_MODEL)" "$code" "$body" "d['choices'][0]['message']['content']" "repr(d['choices'][0]['message']['content'])"
 
 # 2. Keenable search returns results
@@ -31,15 +33,18 @@ split "$(post "$KEENABLE_API_BASE/search" '{"query":"Holvi business account frau
 check "Keenable search" "$code" "$body" "len(d['results'])>0" "f\"{len(d['results'])} results, first: {d['results'][0]['url']}\""
 
 # 3. Keenable fetch with a JSON schema extracts structured fields from a company site
-split "$(post "$KEENABLE_API_BASE/fetch" "{\"urls\":[\"$SITE\"],\"content\":{\"max_chars\":2000,\"schema\":{\"type\":\"object\",\"properties\":{\"business_description\":{\"type\":\"string\"},\"company_name\":{\"type\":\"string\"}}}}}" -H "X-API-Key: $KEENABLE_API_KEY")"
+req="{\"urls\":[\"$SITE\"],\"content\":{\"max_chars\":2000,\"schema\":{\"type\":\"object\",\"properties\":{\"business_description\":{\"type\":\"string\"},\"company_name\":{\"type\":\"string\"}}}}}"
+split "$(post "$KEENABLE_API_BASE/fetch" "$req" -H "X-API-Key: $KEENABLE_API_KEY")"
 check "Keenable fetch+schema ($SITE)" "$code" "$body" "d['results'][0].get('structured')" "d['results'][0]['structured']"
 
 # 4. Kill test: Keenable Time Machine lists at least 5 dated captures of the site
-split "$(post "$KEENABLE_API_BASE/time-machine/versions" "{\"url\":\"$SITE\"}" -H "X-API-Key: $KEENABLE_API_KEY")"
+req="{\"url\":\"$SITE\"}"
+split "$(post "$KEENABLE_API_BASE/time-machine/versions" "$req" -H "X-API-Key: $KEENABLE_API_KEY")"
 check "Keenable Time Machine versions >= 5 ($SITE)" "$code" "$body" "len(d.get('versions', d.get('results', [])))>=5" "f\"{len(d.get('versions', d.get('results', [])))} captures\""
 
 # 4b. Time Machine fetch as of a past date returns an archived copy (no schema: not supported on Time Machine)
-split "$(post "$KEENABLE_API_BASE/time-machine/fetch" "{\"urls\":[\"https://holvi.com/\"],\"as_of\":\"2020-06-01T00:00:00Z\",\"content\":{\"max_chars\":300}}" -H "X-API-Key: $KEENABLE_API_KEY")"
+req="{\"urls\":[\"https://holvi.com/\"],\"as_of\":\"2020-06-01T00:00:00Z\",\"content\":{\"max_chars\":300}}"
+split "$(post "$KEENABLE_API_BASE/time-machine/fetch" "$req" -H "X-API-Key: $KEENABLE_API_KEY")"
 check "Keenable Time Machine fetch as_of 2020-06-01" "$code" "$body" "d['results'][0]['status']=='ok'" "d['results'][0]['acquired_at']"
 
 # 4c. Keenable Monitors API answers (list only: creates nothing)
@@ -50,7 +55,8 @@ check "Keenable Monitors list" "$code" "$body" "isinstance(d.get('data'), list)"
 split "$(post "$CREEM_API_BASE/v1/products" '{"external_id":"smoke-credit-pack","name":"Verification credits (smoke test)","description":"Smoke test credit pack","price":300,"currency":"EUR","billing_type":"onetime"}' -H "x-api-key: $CREEM_API_KEY")"
 check "CREEM product" "$code" "$body" "d.get('id') or d.get('product',{}).get('id')" "d.get('id') or d.get('product',{}).get('id')"
 pid="$(printf '%s' "$body" | "$py" -c "import json,sys; d=json.load(sys.stdin); print(d.get('id') or d.get('product',{}).get('id',''))" 2>/dev/null)"
-split "$(post "$CREEM_API_BASE/v1/checkouts" "{\"product_id\":\"$pid\",\"request_id\":\"smoke-$(date +%s)\"}" -H "x-api-key: $CREEM_API_KEY")"
+req="{\"product_id\":\"$pid\",\"request_id\":\"smoke-$(date +%s)\"}"
+split "$(post "$CREEM_API_BASE/v1/checkouts" "$req" -H "x-api-key: $CREEM_API_KEY")"
 check "CREEM checkout" "$code" "$body" "d['checkout_url'].startswith('https://')" "d['checkout_url'][:60]"
 
 if [ "$fail" -eq 0 ]; then echo PASS; else echo FAIL; fi

@@ -1,0 +1,133 @@
+{
+  "id": "v_godhands.ai_202612031242",
+  "domain": "godhands.ai",
+  "requestedAt": "2026-12-03T12:42:00.696Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_godhands.ai_202612031242:L0",
+      "capturedAt": "2026-10-30T04:07:57Z",
+      "url": "https://godhands.ai",
+      "title": "GodHands | Turn how your team works into playbooks and agents",
+      "facts": {
+        "companyName": "GodHands",
+        "businessDescription": "GodHands learns the know-how nobody wrote down from the apps your team uses, shares it with people and AI agents, and builds agents that act on it.",
+        "businessCategory": "ai knowledge agents",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_godhands.ai_202612031242:F0"
+      ]
+    },
+    {
+      "id": "v_godhands.ai_202612031242:L1",
+      "capturedAt": "2026-11-21T12:35:00Z",
+      "url": "https://godhands.ai/use-cases/ai-agents",
+      "title": "Company Knowledge & Context for AI Agents | GodHands",
+      "facts": {
+        "companyName": "GodHands",
+        "businessDescription": "GodHands gives every coding and operations agent your team's conventions, decisions and playbooks, learned from real work, with the source behind each one.",
+        "businessCategory": "ai agent knowledge platform",
+        "address": "Any agent with a shell",
+        "teamMembers": [
+          "Person 2dd820",
+          "Person df48d5"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_godhands.ai_202612031242:L2",
+      "capturedAt": "2026-11-21T19:26:54Z",
+      "url": "https://godhands.ai/",
+      "title": "GodHands | Turn how your team works into playbooks and agents",
+      "facts": {
+        "companyName": "GodHands",
+        "businessDescription": "GodHands learns the know-how nobody wrote down from the apps your team uses, shares it with people and AI agents, and builds agents that act on it.",
+        "businessCategory": "artificial intelligence",
+        "address": "San Francisco, CA",
+        "country": "United States",
+        "contactEmail": "support@godhands.ai",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_godhands.ai_202612031242:L3",
+      "capturedAt": "2026-11-21T19:26:54Z",
+      "url": "https://godhands.ai",
+      "title": "GodHands | Turn how your team works into playbooks and agents",
+      "facts": {
+        "companyName": "GodHands",
+        "businessDescription": "GodHands learns the know-how nobody wrote down from the apps your team uses, shares it with people and AI agents, and builds agents that act on it.",
+        "businessCategory": "ai knowledge management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_godhands.ai_202612031242:L4",
+      "capturedAt": "2026-12-03T12:42:03.077Z",
+      "url": "https://godhands.ai/",
+      "title": "GodHands | Turn how your team works into playbooks and agents",
+      "facts": {
+        "companyName": "GodHands",
+        "businessDescription": "GodHands learns the know-how nobody wrote down from the apps your team uses, shares it with people and AI agents, and builds agents that act on it.",
+        "businessCategory": "artificial intelligence",
+        "address": "San Francisco, CA",
+        "country": "United States",
+        "contactEmail": "support@godhands.ai",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_godhands.ai_202612031242:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-10-30T04:07:57Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-10-30, 34 days ago.",
+      "sources": [
+        {
+          "url": "https://godhands.ai",
+          "capturedAt": "2026-10-30T04:07:57Z"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "Memo for compliance review, GodHands (godhands.ai), prepared 2026-12-03. The rule-based band is escalate, driven by a single high flag: the site is young, with the earliest web-index capture dated 2026-10-30, 34 days before this review [v_godhands.ai_202612031242:F0]. The agent's register lookup on 2026-12-03 returned not_applicable for the US, on the basis that the site describes an AI software platform needing no financial licence, so no register entry exists to compare against [register]. The site describes know-how capture and AI agents, and gives a San Francisco, CA location, but no legal entity name, registration number or licence documents were seen in the data. A human should confirm the legal entity and its registration in the relevant state company registry, and ask the merchant for incorporation documents matching the name and address on the site. Because the register result is not_applicable rather than a match, a human should also ask the merchant to explain why it considers no financial licence applies to its activities, and confirm whether any payments or financial data handling is involved. No other checks were completed in this data, so the ownership and control structure, beneficial owners, and the site's history before 2026-10-30 remain unverified and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 14,
+    "timeMachineCalls": 16,
+    "verdaPromptTokens": 6732,
+    "verdaCompletionTokens": 1408,
+    "costEur": 0.079,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-10-30T04:07:57Z",
+  "companyName": "GodHands",
+  "register": {
+    "register": "none",
+    "jurisdiction": "US",
+    "status": "not_applicable",
+    "summary": "The site describes AI software platform that needs no financial licence, so no regulator register was checked.",
+    "checkedAt": "2026-12-03T12:42:27.728Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:42:32.794Z",
+  "label": "legitimate"
+}
