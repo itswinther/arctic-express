@@ -1,0 +1,2354 @@
+{
+  "startedAt": "2026-12-03T11:00:20.009Z",
+  "rows": [
+    {
+      "domain": "gettempcover.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/gettempcover",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-28T00:01:17Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-11-27T20:55:17Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-02-12T10:18:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:01:52Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:01:22Z"
+        }
+      ],
+      "captures": 5,
+      "verificationId": "v_gettempcover.com_202612031100",
+      "firstSeenAt": "2026-07-28T00:01:17Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "greytrustsonline.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/grey-trusts-online",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:21.245Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:21.245Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-02-12T10:05:13Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_greytrustsonline.com_202612031100",
+      "firstSeenAt": "2026-12-03T11:00:21.245Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "niovi-cap.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/niovi-cap-niovi-capcom",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:21.855Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:21.855Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-02-12T10:34:36Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T02:11:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T06:33:10Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:04:17Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-03T11:58:34Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_niovi-cap.com_202612031100",
+      "firstSeenAt": "2026-12-03T11:00:21.855Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "pcp-claims.uk",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/pcp-claimsuk",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:22.494Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:22.494Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-01-12T10:05:05Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T02:11:46Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_pcp-claims.uk_202612031100",
+      "firstSeenAt": "2026-12-03T11:00:22.494Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "ashbrookliving.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/ashbrook-living-wwwashbrooklivingcom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-30T13:33:08Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-11-07T15:23:37Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-01-12T12:02:30Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T18:19:45Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-20T17:53:10Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "captures": 5,
+      "verificationId": "v_ashbrookliving.com_202612031100",
+      "firstSeenAt": "2026-07-30T13:33:08Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "ba-prime.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/breakaway",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:34.810Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:34.810Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T09:53:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-01-24T07:19:11Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-18T08:47:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-02-05T13:32:18Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-05-17T02:39:11Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_ba-prime.com_202612031100",
+      "firstSeenAt": "2026-12-03T11:00:34.810Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "goldenbridgelimited.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/goldenbridgelimitedcom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-27T11:26:02Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-11-30T04:20:10Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-02T09:01:23Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T16:44:28Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:02:38Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-01-23T00:00:00Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_goldenbridgelimited.com_202612031100",
+      "firstSeenAt": "2026-09-27T11:26:02Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "netassetlimited.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/netassetlimitedcom",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:54.957Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:00:54.957Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T09:02:37Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:02:33Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_netassetlimited.com_202612031100",
+      "firstSeenAt": "2026-12-03T11:00:54.957Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "aixinvestment.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/aix-investment-group-0",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "high",
+          "at": "2025-04-19T00:56:18Z"
+        },
+        {
+          "kind": "address_change",
+          "severity": "high",
+          "at": "2026-08-30T13:24:31Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-01T05:03:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2021-04-23T15:01:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-20T09:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-20T13:06:49Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-05T00:00:00Z"
+        }
+      ],
+      "captures": 11,
+      "verificationId": "v_aixinvestment.com_202612031100",
+      "firstSeenAt": "2020-07-05T03:48:15Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "karavests.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/karavestscom",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "high",
+          "at": "2026-12-03T11:01:06.282Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:07.331Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-02T15:04:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-30T17:38:36Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-27T00:00:00Z"
+        }
+      ],
+      "captures": 0,
+      "verificationId": "v_karavests.com_202612031101",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "wixfordsecurities.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/wixford-securities",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T10:04:14Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:07.287Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-27T11:52:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-02T15:04:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-30T15:40:08Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:04:38Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_wixfordsecurities.com_202612031101",
+      "firstSeenAt": "2026-12-03T10:04:14Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "globallegacycapitals.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/globallegacycapitalscom",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "high",
+          "at": "2026-12-03T11:01:17.048Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:17.842Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-20T15:07:19Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-02T15:04:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-30T14:36:42Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T04:39:04Z"
+        }
+      ],
+      "captures": 0,
+      "verificationId": "v_globallegacycapitals.com_202612031101",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "yieldphase.net",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/yieldphasenet-yieldphase",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "high",
+          "at": "2026-12-03T11:01:21.297Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:22.689Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-02T15:04:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-08-10T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-05T16:55:42Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:06:01Z"
+        }
+      ],
+      "captures": 0,
+      "verificationId": "v_yieldphase.net_202612031101",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "multisfxhub.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/multisfxhubcom-multifxs-hub",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-26T08:52:45Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-11-07T09:17:45Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-27T13:55:08Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-30T13:46:58Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T09:02:37Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-02-11T00:00:00Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_multisfxhub.com_202612031101",
+      "firstSeenAt": "2026-09-26T08:52:45Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "capitalfundstd.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/capitalfundstdcom-capitalfundsltd",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-10-24T13:28:45Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:28.310Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-03-02T15:19:30Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-11-14T16:09:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-05-05T09:38:52Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-07-15T07:24:13Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_capitalfundstd.com_202612031101",
+      "firstSeenAt": "2026-10-24T13:28:45Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "congloballimited.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/congloballimitedcom-con-global",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "high",
+          "at": "2026-12-03T11:01:33.376Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:35.210Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-02T15:04:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-30T16:36:49Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:06:01Z"
+        }
+      ],
+      "captures": 0,
+      "verificationId": "v_congloballimited.com_202612031101",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "westbournewealthproperty.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/westbourne-wealth-property-ltd",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:31.586Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:31.586Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-27T09:49:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-30T20:36:12Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-27T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-28T06:44:24Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_westbournewealthproperty.com_202612031101",
+      "firstSeenAt": "2026-12-03T11:01:31.586Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "atexcoin.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/atexcoincom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-11-29T22:24:34Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:01:44.647Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-26T09:49:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-28T11:56:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-24T12:55:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-02T02:35:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:05:33Z"
+        }
+      ],
+      "captures": 2,
+      "verificationId": "v_atexcoin.com_202612031101",
+      "firstSeenAt": "2026-11-29T22:24:34Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "shumbazs.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/shumbazscom",
+      "flags": [
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z"
+        },
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-01T15:34:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:20:03Z"
+        }
+      ],
+      "captures": 8,
+      "verificationId": "v_shumbazs.com_202612031101",
+      "firstSeenAt": "2018-06-22T03:13:29Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "captalassets.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/captalassetscom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-11-27T11:44:50Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:02:02.350Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-26T09:35:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-10T01:34:53Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-29T09:43:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-06-06T10:01:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-21T20:15:31Z"
+        }
+      ],
+      "captures": 2,
+      "verificationId": "v_captalassets.com_202612031101",
+      "firstSeenAt": "2026-11-27T11:44:50Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "nandportinvest.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/nandportinvestcom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-16T01:40:02Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-11-28T04:58:04Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T12:40:19Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-27T20:52:24Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_nandportinvest.com_202612031101",
+      "firstSeenAt": "2026-09-16T01:40:02Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "pytoxnetwork.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/pytox-network",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-11-30T05:44:53Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:12Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-01T01:04:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-29T17:18:41Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T04:32:40Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        }
+      ],
+      "captures": 5,
+      "verificationId": "v_pytoxnetwork.com_202612031114",
+      "firstSeenAt": "2026-11-30T05:44:53Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "bsfin-info.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/bsfin-infocom",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "high",
+          "at": "2026-12-03T11:02:19.786Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:02:23.658Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-26T09:43:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-01T01:04:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-07-01T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-02T02:35:56Z"
+        }
+      ],
+      "captures": 0,
+      "verificationId": "v_bsfin-info.com_202612031102",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "westventuregreat.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/westventuregreatcom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-11-15T19:31:50Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:02.973Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-26T09:46:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-01T01:04:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T02:35:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-09-22T19:45:50Z"
+        }
+      ],
+      "captures": 2,
+      "verificationId": "v_westventuregreat.com_202612031114",
+      "firstSeenAt": "2026-11-15T19:31:50Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "day-trader.net",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/day-tradernet",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:14:59.574Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:14:59.574Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-01T01:04:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T03:38:10Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T08:10:14Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-02T16:42:34Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_day-trader.net_202612031114",
+      "firstSeenAt": "2026-12-03T11:14:59.574Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "europe-coins.ltd",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/europe-coinsltd",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-11-16T01:01:04Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:02.853Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-08-19T19:29:54Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:06:01Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        }
+      ],
+      "captures": 2,
+      "verificationId": "v_europe-coins.ltd_202612031114",
+      "firstSeenAt": "2026-11-16T01:01:04Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "e-tradeservice.ltd",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/e-tradeserviceltd",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:14.686Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:14.686Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:06:01Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T12:40:19Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_e-tradeservice.ltd_202612031115",
+      "firstSeenAt": "2026-12-03T11:15:14.686Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "assetoracapital.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital",
+      "flags": [
+        {
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:16.709Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:16.709Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-01T01:04:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T02:35:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2020-02-02T16:16:55Z"
+        }
+      ],
+      "captures": 1,
+      "verificationId": "v_assetoracapital.com_202612031115",
+      "firstSeenAt": "2026-12-03T11:15:16.709Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "reflex-minepro.org",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/reflex-mineproorg-reflex-minepro",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-10-10T08:41:01Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:30.051Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-01T01:04:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-29T17:18:41Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-28T07:37:41Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T02:35:56Z"
+        }
+      ],
+      "captures": 2,
+      "verificationId": "v_reflex-minepro.org_202612031115",
+      "firstSeenAt": "2026-10-10T08:41:01Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "t-seedgrowth.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/t-seedgrowthcom-trust-seed-growth",
+      "flags": [
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T11:15:32.266Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-30T16:05:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-02T11:31:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-28T06:44:24Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-03T10:06:01Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_t-seedgrowth.com_202612031115",
+      "firstSeenAt": "2025-02-01T12:54:20Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "interactivecrypto.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/interactive-crypto-interactivecryptonet-interactivecryptocom",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-10-21T22:09:51Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_interactivecrypto.com_202612031115",
+      "firstSeenAt": "2018-01-24T03:26:38Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "investprotrading.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/invest-pro-trading-investprotradingcom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-08-28T11:22:22Z"
+        }
+      ],
+      "captures": 4,
+      "verificationId": "v_investprotrading.com_202612031115",
+      "firstSeenAt": "2026-07-29T03:52:22Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "cryptobrokerscapital.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/cryptobrokerscapitalcom",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-08-31T19:28:15Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-22T17:42:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-09-29T07:07:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-19T17:52:36Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-08T00:22:04Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-09-30T03:10:31Z"
+        }
+      ],
+      "captures": 3,
+      "verificationId": "v_cryptobrokerscapital.com_202612031115",
+      "firstSeenAt": "2026-08-31T19:28:15Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "revolut.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Revolut%20Ltd",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2024-04-14T04:01:39Z"
+        },
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2026-12-01T15:39:45Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-22T11:03:56Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-22T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-30T15:11:48Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-04-03T21:01:38Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2024-05-09T13:19:26Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_revolut.com_202612031115",
+      "firstSeenAt": "2016-07-23T13:04:25Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "wise.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Wise%20Payments%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-03-25T20:48:47Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-09-29T19:11:44Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-26T09:57:30Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-11T06:15:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-16T00:16:08Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_wise.com_202612031108_2",
+      "firstSeenAt": "2021-02-26T03:55:12Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "monzo.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Monzo%20Bank%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-12-03T10:11:15Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2025-08-07T20:34:28Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-10-09T07:02:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-02-07T11:00:01Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_monzo.com_202612031108_2",
+      "firstSeenAt": "2016-08-28T13:58:54Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "starlingbank.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Starling%20Bank%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2024-09-30T09:30:58Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-02-20T08:01:01Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-26T10:04:23Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_starlingbank.com_202612031108_2",
+      "firstSeenAt": "2016-07-28T12:22:44Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "tide.co",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Tide%20Platform%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-04-27T15:59:50Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2023-04-15T23:01:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-24T22:14:29Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_tide.co_202612031108_2",
+      "firstSeenAt": "2017-01-20T05:38:40Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "allica.bank",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Allica%20Bank%20Limited",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2023-03-27T01:03:45Z"
+        },
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2026-05-30T06:36:31Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-03-19T14:14:35Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-03-02T17:34:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-14T15:02:15Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-05-17T10:46:06Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-18T02:00:27Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_allica.bank_202612031109",
+      "firstSeenAt": "2019-10-14T06:01:33Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "zopa.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Zopa%20Bank%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-21T21:04:19Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-16T08:51:20Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_zopa.com_202612031109",
+      "firstSeenAt": "2016-02-06T20:13:26Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "clear.bank",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=ClearBank%20Limited",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2020-08-12T01:42:38Z"
+        },
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2022-06-29T19:59:37Z"
+        },
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2026-11-27T09:25:21Z"
+        },
+        {
+          "kind": "team_removed",
+          "severity": "medium",
+          "at": "2022-06-29T19:59:37Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-21T12:47:17Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2024-02-20T06:56:16Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_clear.bank_202612031109_2",
+      "firstSeenAt": "2018-02-20T20:53:57Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "modulrfinance.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Modulr%20FS%20Limited",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2026-06-19T18:03:34Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-01-19T10:20:29Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-07-30T16:00:52Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-26T11:33:38Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_modulrfinance.com_202612031109_2",
+      "firstSeenAt": "2017-01-19T12:58:44Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "gocardless.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=GoCardless%20Ltd",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-15T03:20:41Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-07-20T20:12:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-15T09:31:19Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2020-12-03T00:01:10Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-05-17T02:44:19Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_gocardless.com_202612031109_2",
+      "firstSeenAt": "2016-02-06T18:18:20Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "truelayer.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=TrueLayer%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-06-01T01:42:40Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-14T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-04T03:41:53Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-07T10:42:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-02T16:24:00Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_truelayer.com_202612031109_2",
+      "firstSeenAt": "2017-02-19T23:31:46Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "checkout.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Checkout%20Ltd",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-16T20:50:58Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-14T10:39:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-21T01:29:02Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-14T08:00:18Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_checkout.com_202612031109_2",
+      "firstSeenAt": "2016-02-14T03:41:20Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "ebury.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Ebury%20Partners%20UK%20Ltd",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-07-28T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-02-04T09:41:51Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-12T07:07:45Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-15T00:00:00Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_ebury.com_202612031110",
+      "firstSeenAt": "2016-02-06T13:11:20Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "curve.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Curve%20UK%20Limited",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2024-10-23T22:20:03Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_curve.com_202612031110_2",
+      "firstSeenAt": "2020-02-17T18:01:45Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "kroo.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Kroo%20Bank%20Ltd",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-05-28T12:19:23Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-01-19T00:01:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-12-08T12:42:52Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-31T02:14:56Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_kroo.com_202612031110_2",
+      "firstSeenAt": "2020-05-24T22:47:02Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "holvi.com",
+      "label": "legitimate",
+      "labelSource": "EBA payment institutions register (EUCLID), FIN-FSA (Finland): https://euclid.eba.europa.eu/register/ search \"Holvi Payment Services Oy\"",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_holvi.com_202612031110_2",
+      "firstSeenAt": "2019-06-16T08:52:10Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "qonto.com",
+      "label": "legitimate",
+      "labelSource": "REGAFI (ACPR, France): https://www.regafi.fr search \"Olinda\" (payment institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-04-02T23:54:17Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-16T09:03:43Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-27T02:03:58Z"
+        }
+      ],
+      "captures": 10,
+      "verificationId": "v_qonto.com_202612031110_2",
+      "firstSeenAt": "2026-02-28T17:01:48Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "n26.com",
+      "label": "legitimate",
+      "labelSource": "BaFin company database: https://portal.mvp.bafin.de/database/InstInfo/ search \"N26 Bank AG\" (credit institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-13T08:11:57Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-05-20T07:33:36Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_n26.com_202612031111_2",
+      "firstSeenAt": "2016-07-25T15:49:08Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "bunq.com",
+      "label": "legitimate",
+      "labelSource": "De Nederlandsche Bank public register: https://www.dnb.nl/en/public-register/ search \"bunq B.V.\" (bank)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2024-02-12T21:10:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-28T09:55:22Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_bunq.com_202612031111_2",
+      "firstSeenAt": "2017-03-28T10:04:57Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "lunar.app",
+      "label": "legitimate",
+      "labelSource": "Danish FSA (Finanstilsynet) register: https://virksomhedsregister.finanstilsynet.dk/ search \"Lunar Bank A/S\" (bank)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-07-07T23:16:28Z"
+        }
+      ],
+      "captures": 9,
+      "verificationId": "v_lunar.app_202612031111_2",
+      "firstSeenAt": "2026-02-28T16:59:53Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "mollie.com",
+      "label": "legitimate",
+      "labelSource": "De Nederlandsche Bank public register: https://www.dnb.nl/en/public-register/ search \"Mollie B.V.\" (payment institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-03-13T07:55:54Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-01T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-27T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-27T15:43:32Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-24T15:22:12Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_mollie.com_202612031111_2",
+      "firstSeenAt": "2022-11-27T19:51:40Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "adyen.com",
+      "label": "legitimate",
+      "labelSource": "De Nederlandsche Bank public register: https://www.dnb.nl/en/public-register/ search \"Adyen N.V.\" (bank)",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "high",
+          "at": "2018-06-23T11:56:21Z"
+        },
+        {
+          "kind": "address_change",
+          "severity": "medium",
+          "at": "2022-10-06T09:57:38Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-15T17:31:03Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2024-06-27T07:52:44Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-06-16T10:10:39Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-11-26T23:12:49Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-20T05:20:17Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_adyen.com_202612031112",
+      "firstSeenAt": "2016-07-25T04:16:57Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "klarna.com",
+      "label": "legitimate",
+      "labelSource": "Finansinspektionen company register: https://www.fi.se/en/our-registers/company-register/ search \"Klarna Bank AB\" (bank)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-08-26T14:01:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-06-06T00:43:18Z"
+        }
+      ],
+      "captures": 7,
+      "verificationId": "v_klarna.com_202612031112",
+      "firstSeenAt": "2016-02-05T22:03:32Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "swan.io",
+      "label": "legitimate",
+      "labelSource": "REGAFI (ACPR, France): https://www.regafi.fr search \"Swan\" (e-money institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-21T10:37:23Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-28T16:19:44Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_swan.io_202612031112",
+      "firstSeenAt": "2019-03-25T20:29:57Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "treezor.com",
+      "label": "legitimate",
+      "labelSource": "REGAFI (ACPR, France): https://www.regafi.fr search \"Treezor\" (e-money institution)",
+      "flags": [
+        {
+          "kind": "policies_missing",
+          "severity": "low",
+          "at": "2026-11-30T00:24:24Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-21T10:37:21Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_treezor.com_202612031112_2",
+      "firstSeenAt": "2017-02-22T11:40:38Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "mangopay.com",
+      "label": "legitimate",
+      "labelSource": "CSSF entity search (Luxembourg): https://edesk.apps.cssf.lu/search-entities/ search \"Mangopay\" (e-money institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-11-25T22:32:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-20T05:07:23Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-21T01:18:18Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-05-22T03:37:57Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_mangopay.com_202612031112_2",
+      "firstSeenAt": "2016-02-09T03:01:05Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "paysera.com",
+      "label": "legitimate",
+      "labelSource": "Bank of Lithuania register: https://www.lb.lt/en/sfi-financial-market-participants search \"Paysera LT\" (e-money institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-17T20:25:52Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2025-02-12T16:53:51Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-21T02:03:01Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-08-20T00:00:00Z"
+        }
+      ],
+      "captures": 10,
+      "verificationId": "v_paysera.com_202612031113_2",
+      "firstSeenAt": "2024-06-03T09:04:19Z",
+      "riskBand": "no_findings"
+    },
+    {
+      "domain": "satispay.com",
+      "label": "legitimate",
+      "labelSource": "CSSF entity search (Luxembourg): https://edesk.apps.cssf.lu/search-entities/ search \"Satispay Europe\" (e-money institution)",
+      "flags": [
+        {
+          "kind": "address_change",
+          "severity": "high",
+          "at": "2026-07-30T18:02:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-06-09T22:34:13Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-07-17T06:48:10Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T17:08:36Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-03-20T18:33:40Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-21T15:22:25Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_satispay.com_202612031113",
+      "firstSeenAt": "2016-02-11T10:30:00Z",
+      "riskBand": "escalate"
+    },
+    {
+      "domain": "trustly.com",
+      "label": "legitimate",
+      "labelSource": "Finansinspektionen company register: https://www.fi.se/en/our-registers/company-register/ search \"Trustly Group AB\" (payment institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-05-23T03:05:13Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-08-13T18:33:37Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-09-04T10:39:09Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2024-02-01T20:41:16Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2017-11-27T22:19:52Z"
+        }
+      ],
+      "captures": 9,
+      "verificationId": "v_trustly.com_202612031113",
+      "firstSeenAt": "2026-03-05T17:01:24Z",
+      "riskBand": "review"
+    },
+    {
+      "domain": "pleo.io",
+      "label": "legitimate",
+      "labelSource": "Danish FSA (Finanstilsynet) register: https://virksomhedsregister.finanstilsynet.dk/ search \"Pleo Financial Services\" (e-money institution)",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-02-05T10:55:08Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-03-31T13:18:12Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-21T10:37:26Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-07-11T12:52:25Z"
+        }
+      ],
+      "captures": 12,
+      "verificationId": "v_pleo.io_202612031113_2",
+      "firstSeenAt": "2016-08-26T08:25:27Z",
+      "riskBand": "no_findings"
+    }
+  ],
+  "finishedAt": "2026-12-03T11:15:58.740Z"
+}

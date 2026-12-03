@@ -1,0 +1,244 @@
+{
+  "id": "v_paysera.com_202612031113",
+  "domain": "paysera.com",
+  "requestedAt": "2026-12-03T11:13:06.043Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_paysera.com_202612031113:L0",
+      "capturedAt": "2024-06-03T09:04:19Z",
+      "url": "https://support.paysera.com/en-us/10-9-visa-payment-card/112-9-22-how-to-permanently-block-cancel-a-visa-payment-card",
+      "title": "Paysera Knowledge Base - 9.22 How to permanently block/cancel a Visa payment card?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera provides online account and payment card services.",
+        "businessCategory": "financial services",
+        "address": "Vilnius, Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L1",
+      "capturedAt": "2024-06-07T11:49:01Z",
+      "url": "https://support.paysera.com/en-us/10-9-visa-payment-card/101-9-11-how-to-check-the-balance-on-the-visa-payment-card-account",
+      "title": "Paysera Knowledge Base - 9.11 How to check the balance on the Visa payment card account?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera provides online payment and account management services including Visa payment cards.",
+        "businessCategory": "financial services",
+        "address": "Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L2",
+      "capturedAt": "2026-05-20T04:40:34Z",
+      "url": "https://www.paysera.com/v2/en/blog/app-vs-desktop",
+      "title": "Differences between Paysera mobile and desktop versions",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "When talking about day-to-day finance management via Paysera we often refer to our mobile app, which is a must-have if you want to open a Paysera account.",
+        "businessCategory": "financial services",
+        "address": "Pilies st. 7, LT-01123 Vilnius",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L3",
+      "capturedAt": "2026-05-21T15:54:33Z",
+      "url": "https://www.paysera.com/v2/en/blog/paysera-savings-account",
+      "title": "Paysera account for savings: what is it and how to use it?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera provides online payment and financial management services, including accounts, transfers, and savings features.",
+        "businessCategory": "financial services",
+        "address": "Vilnius, Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L4",
+      "capturedAt": "2026-11-15T00:09:59Z",
+      "url": "https://www.paysera.com/v2/en/faq/where-paysera-works",
+      "title": "Which countries does Paysera operate in?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "The Paysera system connects local and international banks, international payment systems, and payment partners.",
+        "businessCategory": "payments",
+        "address": "Lithuania",
+        "country": "Lithuania",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L5",
+      "capturedAt": "2026-11-24T06:03:05Z",
+      "url": "https://www.paysera.com/v2/en/business-account-opening",
+      "title": "Paysera",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Start accepting payments for your business, get favourable currency exchange rates, and make cheaper transfers.",
+        "businessCategory": "business banking",
+        "address": "Lithuania, Latvia, Estonia, Bulgaria, or Romania",
+        "country": "Lithuania, Latvia, Estonia, Bulgaria, or Romania",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L6",
+      "capturedAt": "2026-11-27T00:22:49Z",
+      "url": "https://www.paysera.com/v2/en/paysera-in-social-media",
+      "title": "Official Paysera social media accounts",
+      "facts": {
+        "companyName": "Paysera",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L7",
+      "capturedAt": "2026-11-27T07:13:37Z",
+      "url": "https://www.paysera.com/v2/en/blog/how-to-use-atm",
+      "title": "How to use Paysera ATMs?",
+      "facts": {
+        "companyName": "Paysera LT",
+        "businessDescription": "Paysera provides financial services and a Super App for managing money, including cash deposits and withdrawals via Paysera ATMs.",
+        "businessCategory": "financial services",
+        "address": "Pilaitės pr. 16, Vilnius, Lithuania",
+        "country": "Lithuania",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L8",
+      "capturedAt": "2026-11-27T09:37:06Z",
+      "url": "https://www.paysera.com/v2/en/paysera-account",
+      "title": "Better alternative to a bank account | Paysera benefits",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Open your free personal Paysera IBAN account online and access fast transfers, effortless currency exchange, a convenient card, and the all-in-one Super App – everything you need in one place.",
+        "businessCategory": "financial services",
+        "address": "Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031113:L9",
+      "capturedAt": "2026-11-30T18:03:35Z",
+      "url": "https://www.paysera.com/v2/en/blog/money-transfer-abroad-paysera",
+      "title": "Looking to transfer money abroad? Here’s what Paysera has to offer",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera provides a wide range of online international money transfer options that cater to all your international money transfer needs.",
+        "businessCategory": "financial services",
+        "address": "Pilies st. 7, Vilnius",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_paysera.com_202612031113:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-17T20:25:52Z",
+      "title": "Customer complaints (uk.trustpilot.com)",
+      "detail": "Trustpilot reviews of Paysera complaining about frozen funds and account restrictions",
+      "sources": [
+        {
+          "url": "https://uk.trustpilot.com/review/www.paysera.com",
+          "publishedAt": "2026-09-17T20:25:52Z",
+          "quote": "some customers also noted significant frustration regarding unexpected account restrictions, lengthy verification checks, and temporarily frozen funds"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031113:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-02-12T16:53:51Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user complaint that Paysera closed account and withheld funds",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/fintech/comments/1invis8/paysera_closed_my_account_and_is_holding_my_money",
+          "publishedAt": "2025-02-12T16:53:51Z",
+          "quote": "did the call, and everything went fine. They told me that since it was Friday, I’d have to wait until Monday for my account to be restored. Monday came and went – no update, no access to my money. Then, on Tuesday at 5 PM, I received an ema"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031113:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-21T02:03:01Z",
+      "title": "Customer complaints (smartcustomer.com)",
+      "detail": "Review-site customer complaint about closed account and stuck funds",
+      "sources": [
+        {
+          "url": "https://smartcustomer.com/reviews/paysera.com",
+          "quote": "I received an email saying my account was permanently closed with a very vague reason"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031113:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2022-08-20T00:00:00Z",
+      "title": "Customer complaints (g2.com)",
+      "detail": "G2 reviewer complaint about Paysera account restriction and KYC rejection",
+      "sources": [
+        {
+          "url": "https://g2.com/products/paysera/reviews/paysera-review-7012336",
+          "publishedAt": "2022-08-20T00:00:00Z",
+          "quote": "They restricted my account without any prior notice while I receive funds to pay this weeks medical bills"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Paysera (Pilies st. 7, Vilnius), whose website describes online international money transfer services. The rule-based screen returned a risk band of no_findings, but four low-severity adverse-media flags were raised: customer complaints about frozen funds and account restrictions on Trustpilot dated 2026-09-17 [v_paysera.com_202612031113:F0], a Reddit complaint dated 2025-02-12 about a closed account and withheld funds [v_paysera.com_202612031113:F1], a review-site complaint dated 2026-11-21 about a closed account and stuck funds [v_paysera.com_202612031113:F2], and a G2 complaint dated 2022-08-20 about an account restriction and KYC rejection [v_paysera.com_202612031113:F3]. The history source was dated pages of the domain from web search with no archived snapshots, covering 10 captures from 2024-06-03 to 2026-11-30. A human should check next whether these complaints reflect a pattern of account closures or fund holds, review the company's licensing and complaints-handling record with the relevant regulator, and confirm the entity details at the stated Vilnius address. Note that the adverse-media review and the archived-history check were not completed as full verifications, so they should not be described as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 14,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3785,
+    "verdaCompletionTokens": 1123,
+    "costEur": 0.1029,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2024-06-03T09:04:19Z",
+  "companyName": "Paysera",
+  "completedAt": "2026-12-03T11:14:06.189Z",
+  "label": "legitimate"
+}

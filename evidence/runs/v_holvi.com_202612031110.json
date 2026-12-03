@@ -1,0 +1,257 @@
+{
+  "id": "v_holvi.com_202612031110",
+  "domain": "holvi.com",
+  "requestedAt": "2026-12-03T11:10:12.999Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_holvi.com_202612031110:L0",
+      "capturedAt": "2019-06-16T08:52:10Z",
+      "url": "https://holvi.com",
+      "title": "Holvi | Better than any traditional business bank account",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "A complete set of tools to run your business in one powerful current account, helping freelancers and entrepreneurs start, run and grow a thriving business.",
+        "businessCategory": "business banking fintech",
+        "country": "Finland",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L1",
+      "capturedAt": "2019-12-07T05:59:09Z",
+      "url": "https://holvi.com",
+      "title": "Holvi",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Digital banking for freelancers and small business owners, combining powerful money management tools with an easy-to-use business current account.",
+        "businessCategory": "digital business banking",
+        "address": "Helsinki, Finland",
+        "country": "Finland",
+        "teamMembers": [
+          "Person b9dc65",
+          "Person ba1652"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L2",
+      "capturedAt": "2021-03-08T12:41:46Z",
+      "url": "https://holvi.com",
+      "title": "Calm the chaos of self-employment | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Holvi's all-in-one business account helps you calm the chaos of self-employment.",
+        "businessCategory": "business banking",
+        "address": "Helsinki, Finland",
+        "country": "Finland",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L3",
+      "capturedAt": "2022-05-28T04:13:21Z",
+      "url": "https://holvi.com",
+      "title": "Calm the chaos of self-employment | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Your all-in-one account for self-employment: banking, invoicing and bookkeeping – plus a new business credit card.",
+        "businessCategory": "small business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L4",
+      "capturedAt": "2022-12-06T23:26:50Z",
+      "url": "https://holvi.com",
+      "title": "Calm the chaos of self-employment | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Your all-in-one account for self-employment: banking, invoicing and bookkeeping – plus a new business credit card.",
+        "businessCategory": "business banking fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L5",
+      "capturedAt": "2024-02-28T23:29:50Z",
+      "url": "https://holvi.com",
+      "title": "Business account for solopreneurs and teams | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Banking, invoicing and bookkeeping – plus smart payment cards. All in one place, so you can focus on what matters.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L6",
+      "capturedAt": "2025-06-19T12:21:10Z",
+      "url": "https://holvi.com",
+      "title": "Business account for solopreneurs and teams | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Banking, invoicing and bookkeeping – plus smart payment cards. All in one place, so you can focus on what matters.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L7",
+      "capturedAt": "2026-02-28T16:58:30Z",
+      "url": "https://holvi.com",
+      "title": "Business account for solopreneurs and teams | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Banking, invoicing and bookkeeping – plus smart payment cards. All in one place, so you can focus on what matters.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L8",
+      "capturedAt": "2026-05-29T19:25:31Z",
+      "url": "https://holvi.com",
+      "title": "Business account for solopreneurs and teams | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Banking, invoicing and bookkeeping – plus smart payment cards. All in one place, so you can focus on what matters.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L9",
+      "capturedAt": "2026-07-31T14:54:32Z",
+      "url": "https://holvi.com",
+      "title": "Business account for solopreneurs and teams | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Banking, invoicing and bookkeeping – plus smart payment cards. All in one place, so you can focus on what matters.",
+        "businessCategory": "business banking fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L10",
+      "capturedAt": "2026-09-30T03:02:42Z",
+      "url": "https://holvi.com",
+      "title": "Business account for solopreneurs and teams | Holvi Europe",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "Banking, invoicing and bookkeeping – plus smart payment cards. All in one place, so you can focus on what matters.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_holvi.com_202612031110:L11",
+      "capturedAt": "2026-11-30T13:24:41Z",
+      "url": "https://holvi.com",
+      "title": "More than just business banking - Holvi",
+      "facts": {
+        "companyName": "Holvi",
+        "businessDescription": "A business account you can rely on: accounts, cards, invoicing and expense management, all in one place. Built for freelancers, founders and growing teams across Europe.",
+        "businessCategory": "business banking",
+        "country": "Finland",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_holvi.com_202612031110:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2022-12-21T15:10:27Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer reports account closure and lost funds at Holvi",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/holvi.com?page=5",
+          "publishedAt": "2022-12-21T15:10:27Z",
+          "quote": "they closed our account and asked us to provide a bank account where they would send the remaining balance. It has been 3 weeks since this ordeal and no one is telling us what is happening. The money is vanished."
+        }
+      ]
+    },
+    {
+      "id": "v_holvi.com_202612031110:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-13T22:16:22Z",
+      "title": "Customer complaints (g2.com)",
+      "detail": "G2 reviewer complains of frozen account and blocked funds",
+      "sources": [
+        {
+          "url": "https://g2.com/products/holvi/reviews",
+          "quote": "Holvi first froze our account without previous warning or any communication, preventing us from accessing our funds. Shortly after they closed our account and terminated the contract, without any justification."
+        }
+      ]
+    },
+    {
+      "id": "v_holvi.com_202612031110:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-30T12:00:00Z",
+      "title": "Customer complaints (vivid.money)",
+      "detail": "Review roundup citing customer complaints about restricted/closed accounts",
+      "sources": [
+        {
+          "url": "https://vivid.money/en-de/blog/holvi-reviews",
+          "publishedAt": "2026-11-30T12:00:00Z",
+          "quote": "Some report an account that was restricted or closed, and they say they were never told the reasons for it."
+        }
+      ]
+    },
+    {
+      "id": "v_holvi.com_202612031110:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-10T16:04:15Z",
+      "title": "Customer complaints (de.trustpilot.com)",
+      "detail": "German Trustpilot customer alleges account closed and money withheld",
+      "sources": [
+        {
+          "url": "https://de.trustpilot.com/review/holvi.com",
+          "publishedAt": "2026-10-10T16:04:15Z",
+          "quote": "Finger weg! SCAM!!! Unser Geschäftskonto wurde einfach geschlossen und unser Geld wird nicht freigegeben."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "The website for Holvi (holvi.com) currently describes a business account product for freelancers and teams across Europe, with no address shown on the page reviewed. Archived captures of the site exist from 2019-06-16 through 2026-11-30, and the rule-based risk band is no_findings. Four low-severity adverse media flags were raised: customer complaints about account closure and lost funds dated 2022-12-21 [v_holvi.com_202612031110:F0], a frozen account and blocked funds dated 2026-11-13 [v_holvi.com_202612031110:F1], a review roundup citing restricted or closed accounts dated 2026-11-30 [v_holvi.com_202612031110:F2], and a German Trustpilot allegation of account closure and withheld money dated 2026-10-10 [v_holvi.com_202612031110:F3]. A human should check next whether these complaints reflect a pattern, how the company responds to them, and whether the company's registered address and corporate details can be confirmed from an independent source, since none appear on the site. It is not clear from the data which checks were completed beyond the website review and archived-capture history, so any remaining verification steps should be treated as outstanding rather than clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 15596,
+    "verdaCompletionTokens": 2897,
+    "costEur": 0.1198,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2019-06-16T08:52:10Z",
+  "companyName": "Holvi",
+  "completedAt": "2026-12-03T11:11:13.280Z",
+  "label": "legitimate"
+}

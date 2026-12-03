@@ -1,0 +1,334 @@
+{
+  "id": "v_allica.bank_202612031109",
+  "domain": "allica.bank",
+  "requestedAt": "2026-12-03T11:09:13.916Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_allica.bank_202612031109:L0",
+      "capturedAt": "2019-10-14T06:01:33Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Allica | SME Bank",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A bespoke SME bank offering tailored support and financial expertise to help SMEs advance their business.",
+        "businessCategory": "sme business banking",
+        "teamMembers": [
+          "Person 4e45b1"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L1",
+      "capturedAt": "2020-11-30T14:09:45Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Expert SME banking",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank provides expert SME banking.",
+        "businessCategory": "sme banking",
+        "address": "First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L2",
+      "capturedAt": "2023-03-27T01:03:45Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | UK Business Lending",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank provides UK business lending and SME banking with a team of SME lending experts and an Introducer Portal for brokers.",
+        "businessCategory": "business lending banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_allica.bank_202612031109:F0"
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:L3",
+      "capturedAt": "2023-12-06T11:19:11Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | No-nonsense banking for established businesses",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank is on a mission to give established businesses the banking they deserve, through a unique mix of real human expertise and powerful technology.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L4",
+      "capturedAt": "2024-05-18T01:46:48Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank is on a mission to give established businesses the banking they deserve, through a unique mix of real human expertise and powerful technology.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L5",
+      "capturedAt": "2024-12-03T02:19:08Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Business banking with a business current account offering no monthly fees, interest on savings pots, cashback on eligible card spend, a dedicated relationship manager and UK-based customer support.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L6",
+      "capturedAt": "2025-03-15T14:06:16Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A no-nonsense bank built specifically to give established businesses with between 5 and 250 employees the banking they deserve.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L7",
+      "capturedAt": "2026-02-07T13:09:16Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A no-nonsense bank built specifically to give established businesses with between 5 and 250 employees the banking they deserve.",
+        "businessCategory": "business banking",
+        "address": "Milton Keynes, London and Manchester",
+        "country": "United Kingdom",
+        "contactEmail": "customer.services@allica.bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L8",
+      "capturedAt": "2026-05-30T06:36:31Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A business bank offering business current accounts, borrowing, savings and money management for UK SMEs.",
+        "businessCategory": "business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_allica.bank_202612031109:F1"
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:L9",
+      "capturedAt": "2026-07-30T10:35:31Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A business bank offering business current accounts, borrowing, savings and money management for SMEs.",
+        "businessCategory": "sme business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L10",
+      "capturedAt": "2026-09-30T22:11:33Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A business bank offering business current accounts, borrowing, savings and money management for SMEs.",
+        "businessCategory": "business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031109:L11",
+      "capturedAt": "2026-11-30T20:34:33Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Business current account, business borrowing, business savings and money management for SMEs.",
+        "businessCategory": "sme business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_allica.bank_202612031109:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2023-03-27T01:03:45Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS\" (2020-11-30) to \"4th Floor, 164 Bishopsgate, London EC2M 4LX\" (2023-03-27).",
+      "before": "First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS",
+      "after": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+      "sources": [
+        {
+          "url": "https://allica.bank",
+          "capturedAt": "2020-11-30T14:09:45Z",
+          "quote": "Registered office: First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS."
+        },
+        {
+          "url": "https://allica.bank/contact",
+          "capturedAt": "2023-02-02T14:57:10Z",
+          "quote": "Registered office: 4th Floor, 164 Bishopsgate, London EC2M 4LX."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:F1",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-05-30T06:36:31Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"4th Floor, 164 Bishopsgate, London EC2M 4LX\" (2025-03-15) to \"4th/5th Floor, 15 Worship Street, London EC2A 2DT\" (2026-05-30).",
+      "before": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+      "after": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+      "sources": [
+        {
+          "url": "https://allica.bank/contact",
+          "capturedAt": "2025-02-18T19:44:31Z",
+          "quote": "Registered office: 4th Floor, 164 Bishopsgate, London EC2M 4LX."
+        },
+        {
+          "url": "https://allica.bank/contact",
+          "capturedAt": "2026-05-17T01:21:34Z",
+          "quote": "Registered office: 4th/5th Floor, 15 Worship Street, London EC2A 2DT."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-19T14:14:35Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman decision about Allica Bank refusing scam refund; customer loss complaint.",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5915302.pdf",
+          "publishedAt": "2026-03-19T14:14:35Z",
+          "quote": "G, a limited company, complains that ALLICA BANK LIMITED won’t refund money it lost when it was a victim of a scam."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-02T17:34:27Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot reviewer says Allica refused reimbursement after scam loss.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/www.allica.bank",
+          "publishedAt": "2026-03-02T17:34:27Z",
+          "quote": "I was the victim of a sophisticated bank impersonation scam and lost £43,821.59. Despite clear evidence of fraud — including real-time knowledge of my transactions and recovery of £22,441 by a receiving bank — Allica Bank refused reimbursement."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-14T15:02:15Z",
+      "title": "Customer complaints (consumer-rights.org)",
+      "detail": "Claims site soliciting complaints against Allica over financial loss and refused scam refunds.",
+      "sources": [
+        {
+          "url": "https://consumer-rights.org/complaints/finance/allica-bank/make-a-claim",
+          "quote": "If Allica Bank has caused you a financial loss, you may have grounds to claim compensation."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-05-17T10:46:06Z",
+      "title": "Customer complaints (smartmoneypeople.com)",
+      "detail": "Review-site repost of customer complaint about Allica refusing scam reimbursement.",
+      "sources": [
+        {
+          "url": "https://smartmoneypeople.com/allica-bank-reviews/products",
+          "quote": "Scammed for £43,821 – Bank Refused to Apply APP Protections I was the victim of a sophisticated bank impersonation scam and lost £43,821.59."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031109:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-18T02:00:27Z",
+      "title": "Customer complaints (forexq.com)",
+      "detail": "Aggregated customer complaints about Allica, including account blocks and freezes.",
+      "sources": [
+        {
+          "url": "https://forexq.com/en/institution/allica-bank",
+          "quote": "User reports found online are classified by topic. The reports are compiled from records on Trustpilot, WikiFX and Şikayetvar, and one person's records count once. **89** COMPLAINTS · Period reviewed: June 2023 – October 2026 ### COMPLAINT "
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "This memo covers Allica Bank (allica.bank), whose site currently describes business current accounts, borrowing, savings and money management for SMEs at 4th/5th Floor, 15 Worship Street, London EC2A 2DT. The rule-based checks place the case in the review band, driven mainly by two recorded address changes: from Eldon House, 2-3 Eldon Street to 4th Floor, 164 Bishopsgate on 2023-03-27 [v_allica.bank_202612031109:F0], and from 164 Bishopsgate to 15 Worship Street on 2026-05-30 [v_allica.bank_202612031109:F1]. Six low-severity adverse media items were also logged between 2026-03-02 and 2026-10-18, mostly customer complaints about refused scam refunds, plus one Ombudsman decision dated 2026-03-19 [v_allica.bank_202612031109:F2] and reports of account blocks and freezes [v_allica.bank_202612031109:F6]. A human should verify the two address changes against Companies House and the FCA register, confirm the current registered and trading addresses, and review the Ombudsman decision and complaint sources to judge whether the pattern is material. The case data does not show which checks, if any, were completed beyond the website history and rule-based flags, so no check should be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 3393,
+    "verdaCompletionTokens": 1157,
+    "costEur": 0.1586,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2019-10-14T06:01:33Z",
+  "companyName": "Allica Bank",
+  "completedAt": "2026-12-03T11:09:41.278Z",
+  "label": "legitimate"
+}

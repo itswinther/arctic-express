@@ -1,0 +1,253 @@
+{
+  "id": "v_pleo.io_202612031113",
+  "domain": "pleo.io",
+  "requestedAt": "2026-12-03T11:13:14.061Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_pleo.io_202612031113:L0",
+      "capturedAt": "2016-08-26T08:25:27Z",
+      "url": "https://pleo.io",
+      "title": "Pleo.io - A Company Payment Card That Works For You",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "A company payment card that works for you, with virtual and plastic cards managed through the Pleo app.",
+        "businessCategory": "business payment cards",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L1",
+      "capturedAt": "2016-09-26T00:11:52Z",
+      "url": "https://pleo.io",
+      "title": "Pleo.io - A Company Payment Card That Works For You",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Company cards for employees that empower your team while staying in control, with automated expense reporting and real-time spending overview.",
+        "businessCategory": "company payment cards",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L2",
+      "capturedAt": "2017-06-26T00:13:31Z",
+      "url": "https://pleo.io",
+      "title": "Pleo.io - A Company Payment Card That Works For You",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Company cards for employees that enable every employee with a company card, with individual spending limits, automated expense reports, and real-time spending overview.",
+        "businessCategory": "company payment cards",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L3",
+      "capturedAt": "2018-01-17T08:29:26Z",
+      "url": "https://pleo.io",
+      "title": "Company card that does your expense reports!",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Company cards for employees with automated expense reports, real-time spending overview, and accounting integration.",
+        "businessCategory": "company expense cards",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L4",
+      "capturedAt": "2020-04-06T18:16:08Z",
+      "url": "https://pleo.io",
+      "title": "Pleo – Smart Credit Cards For Your Business",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Company cards for employees that let you empower your team while staying in control, with automated expense reports and real-time spending overview.",
+        "businessCategory": "business expense cards",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L5",
+      "capturedAt": "2026-03-22T21:31:12Z",
+      "url": "https://pleo.io",
+      "title": "Smarter spending for your business - Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Centralize your business spending for complete financial efficiency and balance the books effortlessly with Pleo.",
+        "businessCategory": "business expense management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L6",
+      "capturedAt": "2026-04-23T18:02:44Z",
+      "url": "https://pleo.io",
+      "title": "Smarter spending for your business - Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Centralize your business spending for complete financial efficiency and balance the books effortlessly with Pleo.",
+        "businessCategory": "business expense management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L7",
+      "capturedAt": "2026-06-29T16:08:12Z",
+      "url": "https://pleo.io",
+      "title": "Smarter spending for your business - Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Centralize your business spending for complete financial efficiency and balance the books effortlessly with Pleo.",
+        "businessCategory": "business expense management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L8",
+      "capturedAt": "2026-07-30T10:21:12Z",
+      "url": "https://pleo.io",
+      "title": "Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Centralize your business spending for complete financial efficiency and balance the books effortlessly with Pleo.",
+        "businessCategory": "business expense management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L9",
+      "capturedAt": "2026-08-31T14:49:12Z",
+      "url": "https://pleo.io",
+      "title": "Smarter spending for your business - Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Centralize your business spending for complete financial efficiency and balance the books effortlessly with Pleo.",
+        "businessCategory": "business expense management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L10",
+      "capturedAt": "2026-10-30T20:38:13Z",
+      "url": "https://pleo.io",
+      "title": "Smarter spending for your business - Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Issue cards, pay bills, and automatically sync your books in the background",
+        "businessCategory": "spend management",
+        "address": "18th Ave S & Chet Atkins Pl, Nashville, TN 37212",
+        "country": "United States",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_pleo.io_202612031113:L11",
+      "capturedAt": "2026-11-29T21:00:11Z",
+      "url": "https://pleo.io",
+      "title": "Smarter spending for your business - Pleo",
+      "facts": {
+        "companyName": "Pleo",
+        "businessDescription": "Spend management that matches your scale: from the first card tap to final reconciliation, Pleo gives you total control over company spend.",
+        "businessCategory": "spend management software",
+        "address": "Pleo North America, Inc., 18th Ave S & Chet Atkins Pl, Nashville, TN 37212",
+        "country": "United States",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_pleo.io_202612031113:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-02-05T10:55:08Z",
+      "title": "Customer complaints (ie.trustpilot.com)",
+      "detail": "Trustpilot customer complaint about lost funds and slow refunds",
+      "sources": [
+        {
+          "url": "https://ie.trustpilot.com/review/pleo.io?page=3",
+          "publishedAt": "2026-02-05T10:55:08Z",
+          "quote": "Avoid Pleo at all costs. Since April 2026, Pleo has deducted over £1,000+ from my account, and by July 2026 I am still chasing my own money."
+        }
+      ]
+    },
+    {
+      "id": "v_pleo.io_202612031113:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-31T13:18:12Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot review alleging fraud loss and no help from Pleo",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/pleo.io/location/uk",
+          "publishedAt": "2026-03-31T13:18:12Z",
+          "quote": "We had about £8k stolen from our account after one of our staff members inadvertently added the card to his apple wallet."
+        }
+      ]
+    },
+    {
+      "id": "v_pleo.io_202612031113:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-21T10:37:26Z",
+      "title": "Negative press (listings.ratex42.com)",
+      "detail": "Third-party compliance radar summarizing customer complaints about lost funds",
+      "sources": [
+        {
+          "url": "https://listings.ratex42.com/radar/pleo",
+          "publishedAt": "2026-10-21T10:37:26Z",
+          "quote": "Trustpilot shows a mixed rating (~3.5–3.8) with recurring complaints about slow support, and some individual reviews (2026) alleging inaccessible topped-up funds, a missing €16,000 transfer, or disputed fraud refunds"
+        }
+      ]
+    },
+    {
+      "id": "v_pleo.io_202612031113:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-07-11T12:52:25Z",
+      "title": "Customer complaints (apps.apple.com)",
+      "detail": "App Store review complaint about missing funds",
+      "sources": [
+        {
+          "url": "https://apps.apple.com/gb/app/1110743278?platform=iphone&see-all=reviews",
+          "publishedAt": "2026-07-11T12:52:25Z",
+          "quote": "Since April 2026, Pleo has deducted over £1,000+ from my account, and by July 2026 I am still chasing my own money."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Pleo (pleo.io), whose site currently describes spend management services and lists Pleo North America, Inc. at 18th Ave S & Chet Atkins Pl, Nashville, TN 37212. The rule-based risk band shows no findings, but four low-severity adverse media flags were recorded: a Trustpilot complaint about lost funds and slow refunds dated 2026-02-05 [v_pleo.io_202612031113:F0], a Trustpilot review alleging fraud loss and no help dated 2026-03-31 [v_pleo.io_202612031113:F1], a third-party compliance radar summary dated 2026-10-21 [v_pleo.io_202612031113:F2], and an App Store review about missing funds dated 2026-07-11 [v_pleo.io_202612031113:F3]. History was drawn from 12 archived captures spanning 2016-08-26 to 2026-11-29. The case data does not show which checks were completed, so no check should be described as clear. A human should review the underlying complaint sources for the four flags, confirm the entity and address details against official registries, and determine whether any further verification steps remain outstanding.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 9839,
+    "verdaCompletionTokens": 2712,
+    "costEur": 0.1624,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-08-26T08:25:27Z",
+  "companyName": "Pleo",
+  "completedAt": "2026-12-03T11:14:06.724Z",
+  "label": "legitimate"
+}

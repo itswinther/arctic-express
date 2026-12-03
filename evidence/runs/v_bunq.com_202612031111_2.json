@@ -1,0 +1,224 @@
+{
+  "id": "v_bunq.com_202612031111_2",
+  "domain": "bunq.com",
+  "requestedAt": "2026-12-03T11:11:12.845Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_bunq.com_202612031111_2:L0",
+      "capturedAt": "2017-03-28T10:04:57Z",
+      "url": "https://bunq.com",
+      "title": "bunq - bank of the free",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "An alternative to regular banks. At bunq we are constantly creating new ways to deal with money.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L1",
+      "capturedAt": "2017-11-23T01:47:40Z",
+      "url": "https://bunq.com",
+      "title": "bunq - bank of the free",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "A mobile bank offering an alternative to traditional banking with no branches, instant payments, shared bank accounts and a Worldwide Mastercard.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L2",
+      "capturedAt": "2018-09-19T21:34:37Z",
+      "url": "https://bunq.com",
+      "title": "Homepage",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "Bank of the free: get your account and join us, with 1000+ features, worldwide cards, instant joint accounts, personal payment links and multiple bank accounts.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L3",
+      "capturedAt": "2018-12-10T11:34:46Z",
+      "url": "https://bunq.com",
+      "title": "Homepage",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "A mobile bank account with 1000+ features, set up in under 5 minutes with no paperwork or branch visits.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L4",
+      "capturedAt": "2019-03-20T22:11:22Z",
+      "url": "https://bunq.com",
+      "title": "Homepage",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "World-class mobile banking that helps you save time, every time, with all you will ever need being your phone.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L5",
+      "capturedAt": "2020-03-28T11:18:14Z",
+      "url": "https://bunq.com",
+      "title": "Homepage",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "Purely digital banking that lets you enjoy life without worrying about money.",
+        "businessCategory": "digital banking",
+        "contactEmail": "report@bunq.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L6",
+      "capturedAt": "2021-10-16T11:06:53Z",
+      "url": "https://bunq.com",
+      "title": "bunq | bank of The Free",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "Mobile banking that Makes Life Easy.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L7",
+      "capturedAt": "2022-07-07T10:19:15Z",
+      "url": "https://bunq.com",
+      "title": "bunq | bank of The Free",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "Mobile banking that makes life easy, letting you choose how your money is invested.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L8",
+      "capturedAt": "2023-09-21T18:13:07Z",
+      "url": "https://bunq.com",
+      "title": "bunq | bank of The Free",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "A fully mobile bank offering a banking app to spend, save, budget and invest effortlessly from your phone.",
+        "businessCategory": "mobile banking",
+        "contactEmail": "support@bunq.com",
+        "teamMembers": [
+          "Person 6cc1f0"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L9",
+      "capturedAt": "2026-03-21T17:10:17Z",
+      "url": "https://bunq.com/about",
+      "title": "About Us | bunq",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "A user-centric, sustainable neobank offering mobile banking and financial products across Europe and expanding to the US.",
+        "businessCategory": "neobank digital banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L10",
+      "capturedAt": "2026-08-31T12:58:33Z",
+      "url": "https://bunq.com",
+      "title": "Banking made easy with bunq",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "Banking made easy with bunq",
+        "businessCategory": "digital banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:L11",
+      "capturedAt": "2026-11-30T06:04:06Z",
+      "url": "https://bunq.com/about",
+      "title": "About bunq: Mission, Team & How We Build",
+      "facts": {
+        "companyName": "bunq",
+        "businessDescription": "bunq becomes the first company in 35 years to receive a greenfield banking license, a full Dutch license from De Nederlandsche Bank (DNB) that can be passported across the EEA.",
+        "businessCategory": "digital bank",
+        "country": "Netherlands",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_bunq.com_202612031111_2:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2024-02-12T21:10:26Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user complaint about losing money via bunq, calls it a scam",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/bunq/comments/1apb4c4/why_im_leaving_bunq_after_3_years_and_being",
+          "publishedAt": "2024-02-12T21:10:26Z",
+          "quote": "Please avoid bunq at all costs. I was scammed several thousand dollars and the scammers used bunq as the gateway bunq to commit wire and securities fraud."
+        }
+      ]
+    },
+    {
+      "id": "v_bunq.com_202612031111_2:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-28T09:55:22Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot review complaining about locked account and blocked withdrawals",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/bunq.com",
+          "publishedAt": "2026-10-28T09:55:22Z",
+          "quote": "When I tried to transfer money to another account of mine, bunq locked my account in \"Safe Mode\". They promised to resolve it within 72 hours, but they didn't"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers bunq (bunq.com), whose site states it holds a full Dutch banking license from De Nederlandsche Bank that can be passported across the EEA, though no address is shown on the site. Two low-severity adverse media flags were raised: a Reddit customer complaint dated 2024-02-12 about losing money [v_bunq.com_202612031111_2:F0] and a Trustpilot review dated 2026-10-28 about a locked account and blocked withdrawals [v_bunq.com_202612031111_2:F1]. The rule-based risk band is no_findings, and the history source shows 12 archived captures from 2017-03-28 to 2026-11-30. A human should verify the license claim directly with DNB's public register and confirm the company's registered address and legal entity details, since the site shows none. The reviewer should also read the two complaints in full to judge whether they reflect isolated service issues or a pattern, and note that no other checks are described here as complete or clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 4345,
+    "verdaCompletionTokens": 1464,
+    "costEur": 0.1593,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2017-03-28T10:04:57Z",
+  "companyName": "bunq",
+  "completedAt": "2026-12-03T11:12:08.723Z",
+  "label": "legitimate"
+}

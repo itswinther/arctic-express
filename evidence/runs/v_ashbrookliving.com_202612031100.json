@@ -1,0 +1,220 @@
+{
+  "id": "v_ashbrookliving.com_202612031100",
+  "domain": "ashbrookliving.com",
+  "requestedAt": "2026-12-03T11:00:32.197Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_ashbrookliving.com_202612031100:L0",
+      "capturedAt": "2026-07-30T13:33:08Z",
+      "url": "https://ashbrookliving.com",
+      "title": "ASHBROOK LIVING",
+      "facts": {
+        "companyName": "Ashbrook Living",
+        "businessDescription": "A specialist UK property developer focused on delivering premium development schemes and high-quality assisted living schemes in carefully selected, high-demand locations.",
+        "businessCategory": "property developer",
+        "address": "128 City Road, London, United Kingdom, EC1V 2NX",
+        "country": "United Kingdom",
+        "contactEmail": "info@ashbrookliving.com",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_ashbrookliving.com_202612031100:F0"
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:L1",
+      "capturedAt": "2026-08-30T04:38:09Z",
+      "url": "https://ashbrookliving.com",
+      "title": "ASHBROOK LIVING",
+      "facts": {
+        "companyName": "Ashbrook Living",
+        "businessDescription": "A specialist UK property developer focused on delivering premium development schemes and high-quality assisted living schemes for over 60s in carefully selected, high-demand locations.",
+        "businessCategory": "assisted living property developer",
+        "address": "128 City Road, London, United Kingdom, EC1V 2NX",
+        "country": "United Kingdom",
+        "contactEmail": "info@ashbrookliving.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:L2",
+      "capturedAt": "2026-09-27T14:36:36Z",
+      "url": "https://ashbrookliving.com",
+      "title": "ASHBROOK LIVING",
+      "facts": {
+        "companyName": "Ashbrook Living",
+        "businessDescription": "A specialist UK property developer focused on delivering high-quality assisted living schemes in carefully selected, high-demand locations.",
+        "businessCategory": "property developer",
+        "address": "128 City Road, London, United Kingdom, EC1V 2NX",
+        "country": "United Kingdom",
+        "contactEmail": "info@ashbrookliving.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:L3",
+      "capturedAt": "2026-10-31T18:27:37Z",
+      "url": "https://ashbrookliving.com",
+      "title": "ASHBROOK LIVING",
+      "facts": {
+        "companyName": "Ashbrook Living",
+        "businessDescription": "A specialist UK property developer focused on delivering high-quality assisted living schemes in carefully selected, high-demand locations.",
+        "businessCategory": "assisted living property developer",
+        "address": "128 City Road, London, United Kingdom, EC1V 2NX",
+        "country": "United Kingdom",
+        "contactEmail": "info@ashbrookliving.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:L4",
+      "capturedAt": "2026-11-07T15:23:37Z",
+      "url": "https://ashbrookliving.com",
+      "title": "ASHBROOK LIVING",
+      "facts": {
+        "companyName": "Ashbrook Living",
+        "businessDescription": "A specialist UK property developer focused on delivering high-quality assisted living schemes in carefully selected, high-demand locations.",
+        "businessCategory": "assisted living property developer",
+        "address": "128 City Road, London, United Kingdom, EC1V 2NX",
+        "country": "United Kingdom",
+        "contactEmail": "info@ashbrookliving.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_ashbrookliving.com_202612031100:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_ashbrookliving.com_202612031100:F0",
+      "kind": "young_site",
+      "severity": "medium",
+      "at": "2026-07-30T13:33:08Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-07-30, 126 days ago.",
+      "sources": [
+        {
+          "url": "https://ashbrookliving.com",
+          "capturedAt": "2026-07-30T13:33:08Z"
+        }
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-11-07T15:23:37Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, visible pricing",
+      "sources": [
+        {
+          "url": "https://ashbrookliving.com",
+          "capturedAt": "2026-11-07T15:23:37Z"
+        }
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-01-12T12:02:30Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning naming Ashbrook Living and its website",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/ashbrook-living-wwwashbrooklivingcom",
+          "publishedAt": "2026-01-12T12:02:30Z",
+          "quote": "This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of scams. **This firm is not authorised by us**"
+        }
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-01T18:19:45Z",
+      "title": "Regulator warning reported (tradersunion.com)",
+      "detail": "News coverage of FCA warning about same firm",
+      "sources": [
+        {
+          "url": "https://tradersunion.com/news/regulators/show/4494616-uk-warning-ashbrook-unauthorised-services",
+          "publishedAt": "2026-12-01T18:19:45Z",
+          "quote": "The FCA says the firm is not authorised by it and may be targeting people in the UK. The regulator says consumers should avoid dealing with the firm and remain alert to possible scams."
+        }
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Fraud center listing of FCA warning for this firm",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "### [Ashbrook Living (www.ashbrookliving.com)](https://www.fraudcenter.co.uk/warnings/ashbrook-living-www-ashbrookliving-com-38) - New [Source: FCA Warning List entry](https://www.fca.org.uk/news/warnings/ashbrook-living-wwwashbrooklivingco"
+        }
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-20T17:53:10Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "Article reporting FCA warning for this firm",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams/fca-warns-aurexoptions-net-is-not-authorised-and-may-target-23743d",
+          "publishedAt": "2026-11-20T17:53:10Z",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"Ashbrook Living (www.ashbrookliving.com)\" to its Warning List"
+        }
+      ]
+    },
+    {
+      "id": "v_ashbrookliving.com_202612031100:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-01T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "Syndicated FCA warning headline for this firm",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/12/01/Warning_Ashbrook_Living_wwwashbrooklivingcom_FCA_Financial_C",
+          "publishedAt": "2026-12-01T00:00:00Z",
+          "quote": "Warning (Ashbrook Living (www.ashbrookliving.com)) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website ashbrookliving.com presents Ashbrook Living as a UK property developer of assisted living schemes at 128 City Road, London, but the earliest archived capture is only from 2026-07-30, making the site young [v_ashbrookliving.com_202612031100:F0], and no Terms or visible pricing were found as of the 2026-11-07 capture [v_ashbrookliving.com_202612031100:F1]. Most significantly, an FCA warning naming Ashbrook Living and this website was published on 2026-01-12 [v_ashbrookliving.com_202612031100:F2], and this warning was subsequently reported by Traders Union on 2026-12-01 [v_ashbrookliving.com_202612031100:F3], Fraud Center on 2026-12-02 [v_ashbrookliving.com_202612031100:F4], Scammers.com on 2026-11-20 [v_ashbrookliving.com_202612031100:F5], and a syndicated headline on 2026-12-01 [v_ashbrookliving.com_202612031100:F6]. The rule-based risk band is escalate. A human should verify the FCA warning directly on the regulator's site, confirm whether the company has any corporate registration or property development track record, and check the claimed London address; note that no ownership, director, or financial checks are recorded here, so those remain incomplete and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 14,
+    "verdaPromptTokens": 11472,
+    "verdaCompletionTokens": 1942,
+    "costEur": 0.0839,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-07-30T13:33:08Z",
+  "companyName": "Ashbrook Living",
+  "completedAt": "2026-12-03T11:00:51.599Z",
+  "label": "regulator_warning"
+}

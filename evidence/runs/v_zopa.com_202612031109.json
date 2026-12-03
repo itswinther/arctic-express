@@ -1,0 +1,248 @@
+{
+  "id": "v_zopa.com_202612031109",
+  "domain": "zopa.com",
+  "requestedAt": "2026-12-03T11:09:13.926Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_zopa.com_202612031109:L0",
+      "capturedAt": "2016-02-06T20:13:26Z",
+      "url": "https://zopa.com",
+      "title": "Zopa | Peer-to-Peer Lending & Loans",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "Zopa is the UK's leading peer-to-peer lending service, providing low rate loans and high interest returns.",
+        "businessCategory": "peer-to-peer lending",
+        "address": "London Office, UK",
+        "country": "United Kingdom",
+        "contactEmail": "pr@zopa.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L1",
+      "capturedAt": "2018-03-19T08:54:49Z",
+      "url": "https://zopa.com",
+      "title": "Simple loans & smart investments",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "Zopa is the pioneer of peer-to-peer lending, which uses the internet to cut out the banks entirely, matching savers with individuals who want to borrow.",
+        "businessCategory": "peer-to-peer lending",
+        "address": "Zopa Ltd. 1st Floor, Cottons Centre, Tooley Street, London, SE1 2QG",
+        "country": "United Kingdom",
+        "contactEmail": "contactus@zopa.com",
+        "teamMembers": [
+          "Person 1ccb5c",
+          "Person 4805b7",
+          "Person 0814e5",
+          "Person 54dc8d",
+          "Person 27f645",
+          "Person 5b0308",
+          "Person 844507"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L2",
+      "capturedAt": "2020-06-06T06:37:08Z",
+      "url": "https://zopa.com",
+      "title": "Simple loans & investments | Zopa - The Feel Good Money company - zopa.com",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "In 2005 we built the first ever peer-to-peer (P2P) lending company to give people access to simpler, better-value loans and investments.",
+        "businessCategory": "peer-to-peer lending bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L3",
+      "capturedAt": "2020-11-27T07:46:14Z",
+      "url": "https://zopa.com",
+      "title": "Simple loans & investments | Zopa - The Feel Good Money company - zopa.com",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "In 2005 we built the first ever peer-to-peer (P2P) lending company to give people access to simpler, better-value loans and investments.",
+        "businessCategory": "peer-to-peer lending bank",
+        "country": "United Kingdom",
+        "contactEmail": "repayments@zopa.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L4",
+      "capturedAt": "2021-04-15T18:06:34Z",
+      "url": "https://zopa.com",
+      "title": "Zopa - Apply for a credit card or loan - Save or invest",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "In 2005 we built the first ever peer-to-peer (P2P) lending company to give people access to simpler, better-value loans and investments.",
+        "businessCategory": "peer-to-peer lending and banking",
+        "country": "United Kingdom",
+        "contactEmail": "repayments@zopa.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L5",
+      "capturedAt": "2021-11-29T23:24:10Z",
+      "url": "https://zopa.com",
+      "title": "Zopa - Apply for a credit card or loan - Save or invest",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "A bank and peer-to-peer lending company offering loans, credit cards, savings and investments, aiming to make money work better for customers.",
+        "businessCategory": "banking and lending",
+        "country": "United Kingdom",
+        "contactEmail": "repayments@zopa.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L6",
+      "capturedAt": "2022-08-15T00:25:54Z",
+      "url": "https://zopa.com",
+      "title": "Zopa - Apply for a credit card or loan - Save or invest",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "A bank offering credit cards, loans, savings and investments, aiming to make money work better for customers.",
+        "businessCategory": "banking and lending",
+        "country": "United Kingdom",
+        "contactEmail": "cm@zopa.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L7",
+      "capturedAt": "2023-12-01T16:38:40Z",
+      "url": "https://zopa.com",
+      "title": "Apply for a credit card or loan — Open a savings account",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "A bank offering personal loans, credit cards, car finance and fixed term savings, built on honesty, transparency and trust.",
+        "businessCategory": "online bank lending savings",
+        "country": "United Kingdom",
+        "contactEmail": "repayments@zopa.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L8",
+      "capturedAt": "2025-09-07T09:11:30Z",
+      "url": "https://zopa.com",
+      "title": "Zopa | Easy banking - current accounts, loans & savings",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "A UK bank offering current accounts, loans, credit cards and savings, with over 1.4 million customers.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L9",
+      "capturedAt": "2026-03-22T20:59:31Z",
+      "url": "https://zopa.com",
+      "title": "Zopa | Easy banking - current accounts, loans & savings",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "A digital bank offering current accounts, loans, credit cards and savings, combining the reliability of a high street bank with the ease of app-based banking.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L10",
+      "capturedAt": "2026-08-30T15:49:31Z",
+      "url": "https://zopa.com",
+      "title": "Zopa | Easy banking - current accounts, loans & savings",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "A digital bank offering current accounts, loans, credit cards and savings, combining the reliability of a high street bank with the ease of app-based banking.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_zopa.com_202612031109:L11",
+      "capturedAt": "2026-12-01T05:45:36Z",
+      "url": "https://zopa.com",
+      "title": "Zopa | Easy banking - current accounts, loans & savings",
+      "facts": {
+        "companyName": "Zopa",
+        "businessDescription": "Combining the reliability of a high street bank with the ease of app-based banking, we aim to offer our customers more value than both.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_zopa.com_202612031109:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-21T21:04:19Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaint about Zopa's conduct",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/zopa.com",
+          "publishedAt": "2026-11-21T21:04:19Z",
+          "quote": "debt collection firm. This was despite Zopa confirming in writing that collections were on hold while the Financial Ombudsman reviews my complaint."
+        }
+      ]
+    },
+    {
+      "id": "v_zopa.com_202612031109:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-16T08:51:20Z",
+      "title": "Customer complaints (goodmoneyguide.com)",
+      "detail": "Customer review complaining about Zopa account restriction and locked funds",
+      "sources": [
+        {
+          "url": "https://goodmoneyguide.com/review/zopa",
+          "publishedAt": "2026-09-16T08:51:20Z",
+          "quote": "#### appalling experince Appalling experience with Zopa. Their computer decided to “restrict” my account- fair enough, I understand that they are regulated and need to monitor transactions, but I hadn’t done anything that major on the accou"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo concerns Zopa (zopa.com), whose current site describes app-based banking with high-street-bank reliability and shows no address. Archived captures of the site span 12 snapshots from 2016-02-06 to 2026-12-01, and the rule-based risk band is no_findings. Two low-severity adverse media flags were recorded: a Trustpilot customer complaint dated 2026-11-21 [v_zopa.com_202612031109:F0] and a goodmoneyguide.com review dated 2026-09-16 complaining about an account restriction and locked funds [v_zopa.com_202612031109:F1]. A human should review both complaint sources for substance and volume, and confirm the company's registered address and identity independently, since the site shows none. It is not recorded here which checks were completed beyond the archived-site history and adverse media screening, so any remaining verification steps should be treated as outstanding rather than clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 19,
+    "verdaPromptTokens": 3380,
+    "verdaCompletionTokens": 1219,
+    "costEur": 0.2034,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-02-06T20:13:26Z",
+  "companyName": "Zopa",
+  "completedAt": "2026-12-03T11:09:33.523Z",
+  "label": "legitimate"
+}

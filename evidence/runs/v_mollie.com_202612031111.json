@@ -1,0 +1,265 @@
+{
+  "id": "v_mollie.com_202612031111",
+  "domain": "mollie.com",
+  "requestedAt": "2026-12-03T11:11:15.351Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_mollie.com_202612031111:L0",
+      "capturedAt": "2022-11-27T19:51:40Z",
+      "url": "https://mollie.com",
+      "title": "Mollie - Accept online payments today.",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "Accept online payments today and start growing your business with effortless payments.",
+        "businessCategory": "online payment processing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L1",
+      "capturedAt": "2023-06-01T04:48:43Z",
+      "url": "https://mollie.com",
+      "title": "Mollie - Accept online payments today.",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "A finance industry pioneer and one of Europe's fastest-growing fintechs offering effortless payments, flexible financing, and powerful integrations.",
+        "businessCategory": "fintech payments provider",
+        "address": "Amsterdam, Netherlands",
+        "country": "Netherlands",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L2",
+      "capturedAt": "2025-03-18T22:20:22Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Effortless online and in-person payments – built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "Mollie provides an all-in-one solution that simplifies payments and money management for businesses across Europe.",
+        "businessCategory": "payments and money management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L3",
+      "capturedAt": "2025-12-17T00:44:00Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Online and in-person payments built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "Online and in-person payments built for businesses of every size.",
+        "businessCategory": "payment services",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L4",
+      "capturedAt": "2026-02-28T17:09:39Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Online and in-person payments built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "Online and in-person payments built for businesses of every size.",
+        "businessCategory": "payment services",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L5",
+      "capturedAt": "2026-03-22T15:43:12Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Online and in-person payments built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "An all-in-one solution that simplifies payments and money management for businesses across Europe and the UK.",
+        "businessCategory": "payments and money management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L6",
+      "capturedAt": "2026-05-31T02:49:11Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Online and in-person payments built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "An all-in-one solution that simplifies payments and money management for businesses across Europe and the UK.",
+        "businessCategory": "payments and money management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L7",
+      "capturedAt": "2026-06-21T12:04:21Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Online and in-person payments built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "An all-in-one solution that simplifies payments and money management for businesses across Europe and the UK.",
+        "businessCategory": "payments and money management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L8",
+      "capturedAt": "2026-07-28T06:43:13Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – Online and in-person payments built for businesses of every size",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "Mollie provides an all-in-one solution that simplifies payments and money management for businesses across Europe and the UK.",
+        "businessCategory": "payments and money management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L9",
+      "capturedAt": "2026-09-30T14:41:14Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – the platform for online and in-person payments",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "At Mollie, we're on a mission to make payments and money management effortless for every business in Europe and the UK.",
+        "businessCategory": "payments platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L10",
+      "capturedAt": "2026-10-31T21:49:16Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – the platform for online and in-person payments",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "At Mollie, we’re on a mission to make payments and money management effortless for every business in Europe and the UK.",
+        "businessCategory": "payments platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mollie.com_202612031111:L11",
+      "capturedAt": "2026-11-30T01:43:13Z",
+      "url": "https://mollie.com",
+      "title": "Mollie – the platform for online and in-person payments",
+      "facts": {
+        "companyName": "Mollie",
+        "businessDescription": "A platform for online and in-person payments that simplifies payments and money management for businesses in Europe and the UK.",
+        "businessCategory": "payments platform",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_mollie.com_202612031111:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2022-03-13T07:55:54Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Customer reports losing money via Mollie-processed payment",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/Netherlands/comments/td21ej/i_paid_via_mollie_and_i_got_scammed",
+          "publishedAt": "2022-03-13T07:55:54Z",
+          "quote": "payment service. I do not have any information with regards to seller so I contacted Mollie to report the webshop and helped with receiving back my money. Incredibly, they account no responsibility and claim that they're not able to refund."
+        }
+      ]
+    },
+    {
+      "id": "v_mollie.com_202612031111:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-01T00:00:00Z",
+      "title": "Customer complaints (paymentprocessingguide.com)",
+      "detail": "Customer complaints about held funds",
+      "sources": [
+        {
+          "url": "https://paymentprocessingguide.com/processor/mollie/reviews",
+          "publishedAt": "2026-09-01T00:00:00Z",
+          "quote": "Reviewers describe payouts stretched well past the five business days quoted at onboarding, accounts closed after being verified and accepted with no explanation, and in one case 12,000 euros held for six months"
+        }
+      ]
+    },
+    {
+      "id": "v_mollie.com_202612031111:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-27T00:00:00Z",
+      "title": "Customer complaints (g2.com)",
+      "detail": "G2 reviewer complaint about withheld payouts",
+      "sources": [
+        {
+          "url": "https://g2.com/products/mollie/reviews",
+          "publishedAt": "2026-11-27T00:00:00Z",
+          "quote": "I've had problems with payouts delayed beyond 45 business days"
+        }
+      ]
+    },
+    {
+      "id": "v_mollie.com_202612031111:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-27T15:43:32Z",
+      "title": "Customer complaints (capterra.co.uk)",
+      "detail": "Customer complaint about unexplained account suspension",
+      "sources": [
+        {
+          "url": "https://capterra.co.uk/software/195767/mollie?countries%5B%5D=de",
+          "quote": "after just a few days, my account was suspended—without any specific reason being given"
+        }
+      ]
+    },
+    {
+      "id": "v_mollie.com_202612031111:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-24T15:22:12Z",
+      "title": "Negative press (paymentreview.com)",
+      "detail": "Critical review summarizing account suspensions and held balances",
+      "sources": [
+        {
+          "url": "https://paymentreview.com/reviews/mollie",
+          "publishedAt": "2026-08-24T15:22:12Z",
+          "quote": "The negative reviews are consistent about what goes wrong: accounts suspended, balances held while a review runs."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Mollie (mollie.com), a European/UK online and in-person payments platform; the site currently shows no registered address. The rule-based risk band returned no_findings, but five low-severity adverse-media flags were recorded: customer complaints about lost funds via Mollie-processed payments dated 2022-03-13 [v_mollie.com_202612031111:F0], held funds dated 2026-09-01 [v_mollie.com_202612031111:F1], withheld payouts dated 2026-11-27 [v_mollie.com_202612031111:F2], an unexplained account suspension dated 2026-08-27 [v_mollie.com_202612031111:F3], and a critical review summarizing suspensions and held balances dated 2026-08-24 [v_mollie.com_202612031111:F4]. History was drawn from 12 archived captures spanning 2022-11-27 to 2026-11-30, so the site's earlier content is only partially evidenced. A human should check the company's registered address and legal entity details, review the substance and volume of the complaints behind [F1] through [F4], and confirm whether any regulatory or licensing records exist. Identity, ownership, and registry checks were not completed in this review and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 13000,
+    "verdaCompletionTokens": 2662,
+    "costEur": 0.1633,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2022-11-27T19:51:40Z",
+  "companyName": "Mollie",
+  "completedAt": "2026-12-03T11:12:17.482Z",
+  "label": "legitimate"
+}

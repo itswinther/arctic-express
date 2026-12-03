@@ -1,0 +1,154 @@
+{
+  "id": "v_day-trader.net_202612031114",
+  "domain": "day-trader.net",
+  "requestedAt": "2026-12-03T11:14:57.950Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_day-trader.net_202612031114:L0",
+      "capturedAt": "2026-12-03T11:14:59.574Z",
+      "url": "https://day-trader.net/",
+      "title": "Providing Private, Corporate, and Institutional Clients with Personalized Wealth Management",
+      "facts": {
+        "companyName": "day-trader.net",
+        "businessDescription": "day-trader.net is a cryptocurrency trading and investments service company founded by professional brokerage traders who have been working in stock market for more than 10 years licensed under",
+        "businessCategory": "cryptocurrency trading and investments",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "support@day-trader.net",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_day-trader.net_202612031114:F0",
+        "v_day-trader.net_202612031114:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_day-trader.net_202612031114:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T11:14:59.574Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://day-trader.net/",
+          "capturedAt": "2026-12-03T11:14:59.574Z"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031114:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:14:59.574Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://day-trader.net/",
+          "capturedAt": "2026-12-03T11:14:59.574Z"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031114:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for this domain",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [day-trader.net (new)](https://fca.org.uk/news/warnings/day-tradernet) | 26/11/2026 | Thu, 26/11/2026 - 09:32 |"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031114:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "I-SCAN alert tied to FCA warning for this domain",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "day-trader.net www.day-trader.net [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031114:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T03:38:10Z",
+      "title": "Regulator warning reported (trademirage.com)",
+      "detail": "FCA warning about this exact domain",
+      "sources": [
+        {
+          "url": "https://trademirage.com/day-trader-net-review",
+          "publishedAt": "2026-12-02T03:38:10Z",
+          "quote": "[I-SCAN 58332](https://www.iosco.org/i-scan/?id=58332) | The [FCA](https://www.fca.org.uk/news/warnings/day-tradernet) warned on 26 November 2026 that Day-trader.net is not authorised and may be providing or promoting financial services in "
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031114:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T08:10:14Z",
+      "title": "Fraud allegation (scamwatcher.com)",
+      "detail": "Scam-watch site lists this domain as fraudulent",
+      "sources": [
+        {
+          "url": "https://scamwatcher.com",
+          "quote": "| [![](https://www.scamwatcher.com/images/uploads/scam_files/533212/Capture dcran 20261201 223521_1796161864__thumb.webp)](https://scamwatcher.com/scam/view/962242) [ support@day-trader.net day-trader.net ](https://scamwatcher.com/scam/view"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031114:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-02T16:42:34Z",
+      "title": "Fraud allegation (gridinsoft.com)",
+      "detail": "Scanner classifies the exact domain as phishing",
+      "sources": [
+        {
+          "url": "https://gridinsoft.com/online-virus-scanner/url/day_trader-net",
+          "publishedAt": "2026-11-02T16:42:34Z",
+          "quote": "site is classified as Phishing based on multiple risk signals, including 1 We flagged **Day-trader.net** as phishing. The page behavior matches a common credential-theft flow: impersonation first, urgency second, data request last. Typical "
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website day-trader.net presents itself as a cryptocurrency trading and investment service founded by traders licensed in the United Kingdom, but no dated history for the domain was found before 2026-12-03 [v_day-trader.net_202612031114:F0], and no Terms, Privacy Policy, or visible pricing were located on the site as of that date [v_day-trader.net_202612031114:F1]. Regulator warnings are recorded against this exact domain: an FCA warning-list entry dated 2026-11-30 [v_day-trader.net_202612031114:F2] and an IOSCO I-SCAN alert tied to that FCA warning dated 2026-12-01 [v_day-trader.net_202612031114:F3]. Additional adverse reports include a 2026-12-02 review site repeating the FCA warning [v_day-trader.net_202612031114:F4], a 2026-12-02 scam-watch listing [v_day-trader.net_202612031114:F5], and a 2026-11-02 scanner classification as phishing [v_day-trader.net_202612031114:F6]. A human should verify the FCA and IOSCO warning entries directly against the regulator databases, confirm whether any UK license or registration actually exists for the named operators, and check corporate registry records for the entity behind the domain. Ownership and identity checks beyond the website text were not completed, so they should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3510,
+    "verdaCompletionTokens": 1041,
+    "costEur": 0.0655,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T11:14:59.574Z",
+  "companyName": "day-trader.net",
+  "completedAt": "2026-12-03T11:15:13.300Z",
+  "label": "regulator_warning"
+}

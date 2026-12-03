@@ -1,0 +1,448 @@
+{
+  "id": "v_adyen.com_202612031112",
+  "domain": "adyen.com",
+  "requestedAt": "2026-12-03T11:12:07.165Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_adyen.com_202612031112:L0",
+      "capturedAt": "2016-07-25T04:16:57Z",
+      "url": "https://adyen.com",
+      "title": "Adyen - Wherever people pay",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "Adyen provides a single payments platform supporting 250+ payment methods and 150+ currencies for online, in-store and in-app payments.",
+        "businessCategory": "payments technology",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person 9b55d7",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person bdd969"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L1",
+      "capturedAt": "2017-03-26T18:44:01Z",
+      "url": "https://adyen.com",
+      "title": "Adyen - Wherever people pay",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "Adyen's platform lets you expand quickly, manage risk, and track results – one platform, one partner, no hassle.",
+        "businessCategory": "payments technology provider",
+        "address": "274 Brannan Street Suite 600 San Francisco, CA 94107 United States",
+        "country": "United States",
+        "contactEmail": "us@adyen.com",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person 9b55d7",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person bdd969"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L2",
+      "capturedAt": "2018-06-23T11:56:21Z",
+      "url": "https://adyen.com",
+      "title": "Adyen - Wherever people pay",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "The Adyen platform enables merchants to accept payments in a single system, enabling revenue growth online, on mobile devices and at the point of sale.",
+        "businessCategory": "payments platform",
+        "address": "Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person 9b55d7",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person bdd969",
+          "Person e8a957",
+          "Person c883a6",
+          "Person 38581e",
+          "Person 98a30a",
+          "Person 4bc784",
+          "Person e98861",
+          "Person cd745c",
+          "Person 790d9d",
+          "Person 21ab4d",
+          "Person d93d93",
+          "Person 2f363f",
+          "Person 8e3cf6",
+          "Person 5605c5",
+          "Person 3ed4f0",
+          "Person 44e1f1",
+          "Person 80c56f",
+          "Person 34344c",
+          "Person 7bfeb2"
+        ]
+      },
+      "flagIds": [
+        "v_adyen.com_202612031112:F0"
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:L3",
+      "capturedAt": "2021-04-15T17:36:44Z",
+      "url": "https://adyen.com",
+      "title": "The payments platform built for growth online and in store",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "The payments platform built for growth online and in store, enabling merchants to accept payments in a single system online, on mobile devices and at the point of sale.",
+        "businessCategory": "payments platform",
+        "address": "Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person 6de1d7",
+          "Person ec988e",
+          "Person 98a30a",
+          "Person cd745c",
+          "Person 3b6773",
+          "Person a4aa0f",
+          "Person 2f363f",
+          "Person 38581e",
+          "Person e98861",
+          "Person c0affc",
+          "Person c883a6"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L4",
+      "capturedAt": "2022-01-16T09:43:04Z",
+      "url": "https://adyen.com",
+      "title": "Adyen | The platform to help your business grow",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "End-to-end payments, data, and financial management in a single solution.",
+        "businessCategory": "payments technology platform",
+        "address": "Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person 6de1d7",
+          "Person ec988e",
+          "Person 98a30a",
+          "Person cd745c",
+          "Person 3b6773",
+          "Person 2f363f",
+          "Person 201764",
+          "Person c883a6",
+          "Person 208805",
+          "Person 5b53bd",
+          "Person 44e1f1",
+          "Person 80d89b",
+          "Person e3a92e",
+          "Person c92e3d",
+          "Person 34344c",
+          "Person 9189e0",
+          "Person 319450",
+          "Person 3ed4f0",
+          "Person 80c56f",
+          "Person 0e668c",
+          "Person 913919",
+          "Person 5605c5",
+          "Person 9b55d7"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L5",
+      "capturedAt": "2022-10-06T09:57:38Z",
+      "url": "https://adyen.com",
+      "title": "The platform to help your business grow",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "End-to-end payments, data, and financial management in a single solution.",
+        "businessCategory": "financial technology payments",
+        "address": "Rokin 49, 1012 KK Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person 6de1d7",
+          "Person ec988e",
+          "Person 98a30a",
+          "Person cd745c",
+          "Person 3b6773"
+        ]
+      },
+      "flagIds": [
+        "v_adyen.com_202612031112:F1"
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:L6",
+      "capturedAt": "2025-06-20T13:34:22Z",
+      "url": "https://adyen.com",
+      "title": "Engineered for ambition - Adyen",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "A financial technology platform providing end-to-end payment capabilities, data enhancements, and financial products in a single solution.",
+        "businessCategory": "payments fintech platform",
+        "address": "Amsterdam, Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person cd745c",
+          "Person 2a1630",
+          "Person 57f404",
+          "Person 02ee97"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L7",
+      "capturedAt": "2026-03-21T18:07:39Z",
+      "url": "https://adyen.com",
+      "title": "Adyen: Fintech platform for enterprises - Adyen",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "A financial technology platform providing end-to-end payment capabilities, data enhancements, and financial products in a single solution.",
+        "businessCategory": "fintech payments platform",
+        "address": "PO Box 10095, 1001 EB Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L8",
+      "capturedAt": "2026-06-26T16:42:10Z",
+      "url": "https://adyen.com",
+      "title": "Adyen: Fintech platform for enterprises - Adyen",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "One platform for payments, data, and financial products. Built to scale with the world's leading businesses.",
+        "businessCategory": "fintech payments platform",
+        "address": "PO Box 10095, 1001 EB Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L9",
+      "capturedAt": "2026-08-31T13:57:15Z",
+      "url": "https://adyen.com",
+      "title": "Adyen: Fintech platform for enterprises - Adyen",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "One platform for payments, data, and financial products. Built to scale with the world's leading businesses.",
+        "businessCategory": "fintech payments platform",
+        "address": "PO Box 10095, 1001 EB Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person cd745c",
+          "Person 2a1630",
+          "Person 57f404",
+          "Person 02ee97"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L10",
+      "capturedAt": "2026-10-31T00:28:07Z",
+      "url": "https://adyen.com",
+      "title": "Adyen: Fintech platform for enterprises - Adyen",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "A financial technology platform providing end-to-end payment capabilities, data enhancements, and financial products in a single solution.",
+        "businessCategory": "fintech payments platform",
+        "address": "PO Box 10095, 1001 EB Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person cd745c",
+          "Person 2a1630",
+          "Person 02ee97",
+          "Person 2c4211"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_adyen.com_202612031112:L11",
+      "capturedAt": "2026-12-01T12:08:07Z",
+      "url": "https://adyen.com",
+      "title": "Adyen: Fintech platform for enterprises - Adyen",
+      "facts": {
+        "companyName": "Adyen",
+        "businessDescription": "One platform for payments, data, and financial products, built to scale with the world's leading businesses.",
+        "businessCategory": "fintech payments platform",
+        "address": "PO Box 10095, 1001 EB Amsterdam, The Netherlands",
+        "country": "Netherlands",
+        "teamMembers": [
+          "Person ad4b08",
+          "Person ec988e",
+          "Person 6de1d7",
+          "Person cd745c",
+          "Person 2a1630",
+          "Person 02ee97",
+          "Person 2c4211"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_adyen.com_202612031112:F0",
+      "kind": "address_change",
+      "severity": "high",
+      "at": "2018-06-23T11:56:21Z",
+      "title": "Address moved country",
+      "detail": "Address shown changed from \"274 Brannan Street Suite 600 San Francisco, CA 94107 United States\" (2017-03-26) to \"Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands\" (2018-06-23).",
+      "before": "274 Brannan Street Suite 600 San Francisco, CA 94107 United States",
+      "after": "Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands",
+      "sources": [
+        {
+          "url": "https://adyen.com/contact",
+          "capturedAt": "2017-02-20T15:50:09Z",
+          "quote": "Address 274 Brannan Street Suite 600 San Francisco, CA 94107 United States"
+        },
+        {
+          "url": "https://adyen.com/contact",
+          "capturedAt": "2018-05-20T23:28:40Z",
+          "quote": "Amsterdam Simon Carmiggeltstraat 6-50 1011 DJ Amsterdam The Netherlands"
+        }
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:F1",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2022-10-06T09:57:38Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands\" (2022-01-16) to \"Rokin 49, 1012 KK Amsterdam, The Netherlands\" (2022-10-06).",
+      "before": "Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands",
+      "after": "Rokin 49, 1012 KK Amsterdam, The Netherlands",
+      "sources": [
+        {
+          "url": "https://adyen.com/contact",
+          "capturedAt": "2021-10-28T19:40:54Z",
+          "quote": "Amsterdam Simon Carmiggeltstraat 6-50 1011 DJ The Netherlands"
+        },
+        {
+          "url": "https://adyen.com/contact",
+          "capturedAt": "2022-10-01T23:13:09Z",
+          "quote": "Amsterdam Rokin 49 1012 KK The Netherlands"
+        }
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-15T17:31:03Z",
+      "title": "Customer complaints (ie.trustpilot.com)",
+      "detail": "Trustpilot reviewer alleges withheld/delayed payouts by Adyen.",
+      "sources": [
+        {
+          "url": "https://ie.trustpilot.com/review/adyen.com",
+          "publishedAt": "2026-09-15T17:31:03Z",
+          "quote": "Every aspect of what Adyen do is finding ways and excuses not to pay out quickly."
+        }
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2024-06-27T07:52:44Z",
+      "title": "Customer complaints (adyen.pissedconsumer.com)",
+      "detail": "PissedConsumer complaint alleging fraud/theft involving Adyen brand.",
+      "sources": [
+        {
+          "url": "https://adyen.pissedconsumer.com/reviews/RT-P.html",
+          "publishedAt": "2024-06-27T07:52:44Z",
+          "quote": "Adyen (or an imposter of Adyen using their brand and logo) got away with cybercrime theft of $2300 USD."
+        }
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-06-16T10:10:39Z",
+      "title": "Customer complaints (asksilver.com)",
+      "detail": "Aggregated negative reviews alleging withheld money.",
+      "sources": [
+        {
+          "url": "https://asksilver.com/check/adyen.com",
+          "publishedAt": "2026-06-16T10:10:39Z",
+          "quote": "numerous users reporting blocked funds, poor customer support, and frustrating identity verification processes"
+        }
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-11-26T23:12:49Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user complaint about unexplained payments and unreachable Adyen.",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/LegalAdviceUK/comments/1p7mljr/adyen_payments_into_my_account_unsure_why_or_who",
+          "publishedAt": "2025-11-26T23:12:49Z",
+          "quote": "Monzo are refusing to help me and told me to contact Adyen, but they are IMPOSSIBLE to contact."
+        }
+      ]
+    },
+    {
+      "id": "v_adyen.com_202612031112:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-20T05:20:17Z",
+      "title": "Negative press (paymentpop.com)",
+      "detail": "Critical review summarizing payout delays and support complaints.",
+      "sources": [
+        {
+          "url": "https://paymentpop.com/merchant-accounts/adyen-reviews",
+          "publishedAt": "2026-10-20T05:20:17Z",
+          "quote": "External Adyen feedback includes delayed marketplace payouts, difficulty getting an explanation, and frustration with integration support."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website currently presents Adyen as a payments, data, and financial products platform with a contact address of PO Box 10095, 1001 EB Amsterdam, The Netherlands. Archived captures show a high-severity address change on 2018-06-23, when the listed address moved from 274 Brannan Street Suite 600, San Francisco, CA 94107, United States to Simon Carmiggeltstraat 6-50, 1011 DJ Amsterdam, The Netherlands [v_adyen.com_202612031112:F0], followed by a medium-severity change on 2022-10-06 to Rokin 49, 1012 KK Amsterdam, The Netherlands [v_adyen.com_202612031112:F1]. Six low-severity adverse media items were recorded between 2024-06-27 and 2026-10-20, including Trustpilot and PissedConsumer complaints alleging withheld or delayed payouts and fraud [v_adyen.com_202612031112:F2] [v_adyen.com_202612031112:F3] [v_adyen.com_202612031112:F4] [v_adyen.com_202612031112:F5] [v_adyen.com_202612031112:F6]. The rule-based risk band is escalate. A human should verify the current registered address and any country-of-incorporation history against official company registries, and review the adverse media sources for substance and relevance. The case data does not indicate which checks, if any, were completed, so none should be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 20,
+    "verdaPromptTokens": 3656,
+    "verdaCompletionTokens": 1144,
+    "costEur": 0.2033,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-07-25T04:16:57Z",
+  "companyName": "Adyen",
+  "completedAt": "2026-12-03T11:12:24.954Z",
+  "label": "legitimate"
+}

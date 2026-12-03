@@ -1,0 +1,268 @@
+{
+  "id": "v_monzo.com_202612031108_2",
+  "domain": "monzo.com",
+  "requestedAt": "2026-12-03T11:08:47.747Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_monzo.com_202612031108_2:L0",
+      "capturedAt": "2016-08-28T13:58:54Z",
+      "url": "https://monzo.com",
+      "title": "It's time for a new kind of bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built for your smartphone that updates your balance instantly, gives intelligent notifications, and is easy to use.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L1",
+      "capturedAt": "2017-10-20T03:55:13Z",
+      "url": "https://monzo.com",
+      "title": "It's time for a new kind of bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "We’re building the best current account on the planet and we want you on board.",
+        "businessCategory": "digital bank",
+        "address": "East London",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L2",
+      "capturedAt": "2018-03-24T19:45:59Z",
+      "url": "https://monzo.com",
+      "title": "It's time for a new kind of bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A new kind of bank that lives on your smartphone, offering a full UK bank account with spending targets, instant notifications and card controls.",
+        "businessCategory": "digital bank",
+        "address": "East London, five minutes walk from Old Street",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L3",
+      "capturedAt": "2019-01-18T07:59:12Z",
+      "url": "https://monzo.com",
+      "title": "The bank of the future",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank that lives on your smartphone, offering a full UK current account you can open from your phone in minutes.",
+        "businessCategory": "mobile bank",
+        "address": "East London, five minutes walk from Moorgate, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L4",
+      "capturedAt": "2019-09-15T16:30:46Z",
+      "url": "https://monzo.com",
+      "title": "Banking made easy",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built with everyone, for everyone, focused on solving problems rather than selling financial products.",
+        "businessCategory": "digital bank",
+        "address": "London, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L5",
+      "capturedAt": "2020-08-05T19:05:52Z",
+      "url": "https://monzo.com",
+      "title": "Banking made easy",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built to make money work for everyone, offering current accounts, budgeting, spending notifications, travel spending, overdrafts and loans through its app.",
+        "businessCategory": "digital bank",
+        "address": "London, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L6",
+      "capturedAt": "2021-09-17T09:03:01Z",
+      "url": "https://monzo.com",
+      "title": "Banking made easy",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank offering full financial visibility, budgeting, spending notifications, travel spending without fees, overdrafts and loans, with FSCS protection up to £85,000.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L7",
+      "capturedAt": "2024-09-10T20:11:09Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Your New Favourite Bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A fully regulated UK current account on Britain's Best Banking App, with tools to automate bills, organise spending and save.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L8",
+      "capturedAt": "2025-07-10T13:20:21Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Your New Favourite Bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built with its community, focused on solving problems, treating customers fairly and being totally transparent to make money work for everyone.",
+        "businessCategory": "digital bank",
+        "address": "London, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L9",
+      "capturedAt": "2026-05-31T18:40:17Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Your New Favourite Bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank building an alternative to the banking of the past, focused on solving problems rather than selling financial products, with more than 15 million personal and business customers.",
+        "businessCategory": "digital bank",
+        "address": "London, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L10",
+      "capturedAt": "2026-08-31T10:00:19Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Open a Free Account",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built with everyone, for everyone, offering a free current account and making money work for everyone.",
+        "businessCategory": "digital bank",
+        "address": "London, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:L11",
+      "capturedAt": "2026-11-05T01:36:17Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Open a Free Account",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A regulated bank offering personal and business current accounts through its app, with Pots, savings and 24/7 support.",
+        "businessCategory": "digital bank",
+        "address": "Monzo, Broadwalk House, 5 Appold St, London EC2A 2AG",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_monzo.com_202612031108_2:F0",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-03T10:11:15Z",
+      "title": "Regulator action (register.fca.org.uk)",
+      "detail": "FCA register entry for Monzo noting regulatory action.",
+      "sources": [
+        {
+          "url": "https://register.fca.org.uk/s/firm?nocache=https://register.fca.org.uk/s/firm?id%3D001b000002syvKiAAI%26utm%253A42%253A9%3D%253A42%253A9%253A42%253A9",
+          "quote": "There has been disciplinary or regulatory action involving this firm."
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:F1",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2025-08-07T20:34:28Z",
+      "title": "Regulator action (fca.org.uk)",
+      "detail": "FCA fine of Monzo for financial crime control failings.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/press-releases/fca-fines-monzo-21m-failings-financial-crime-controls",
+          "publishedAt": "2025-08-07T20:34:28Z",
+          "quote": "Monzo failed to design, implement and maintain adequate customer onboarding, customer risk assessment and transaction monitoring systems to mitigate the risk of financial crime. These systemic failings resulted in the FCA requiring a compre"
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-10-09T07:02:21Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint about Monzo refusing scam refund.",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5711545.pdf",
+          "publishedAt": "2025-10-09T07:02:21Z",
+          "quote": "Ms F complains that Monzo Bank Ltd (Monzo) won’t refund the money she lost to a job and investment scam."
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031108_2:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-02-07T11:00:01Z",
+      "title": "Negative press (theguardian.com)",
+      "detail": "Guardian report on Monzo wrongly rejecting fraud/scam complaints.",
+      "sources": [
+        {
+          "url": "https://theguardian.com/money/2026/feb/07/monzo-natwest-hsbc-refunds-fraud-scam-fos-ombudsman",
+          "publishedAt": "2026-02-07T11:00:01Z",
+          "quote": "Monzo has wrongly denied refunds to thousands of fraud and scam victims"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website monzo.com describes a regulated bank offering personal and business current accounts, with a listed address at Broadwalk House, 5 Appold St, London EC2A 2AG, and archived captures span 2016-08-28 to 2026-11-05. The rule-based risk band is escalate, driven by two high-severity adverse media flags: an FCA register entry noting regulatory action dated 2026-12-03 [v_monzo.com_202612031108_2:F0] and an FCA fine of 21m for financial crime control failings dated 2025-08-07 [v_monzo.com_202612031108_2:F1]. Two lower-severity items also appear: an Ombudsman complaint about a refused scam refund dated 2025-10-09 [v_monzo.com_202612031108_2:F2] and a Guardian report on wrongly rejected fraud/scam complaints dated 2026-02-07 [v_monzo.com_202612031108_2:F3]. A human should verify the FCA register entry and the final notice behind the fine, confirm the firm's current regulatory permissions and any remediation status, and check whether the complaint decisions reflect a pattern. The case data does not show which checks were completed beyond the website history and adverse media review, so identity, ownership and control, and sanctions screening should be treated as not confirmed rather than clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 3630,
+    "verdaCompletionTokens": 1091,
+    "costEur": 0.1586,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-08-28T13:58:54Z",
+  "companyName": "Monzo",
+  "completedAt": "2026-12-03T11:09:14.282Z",
+  "label": "legitimate"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "v_yieldphase.net_202612031101",
+  "domain": "yieldphase.net",
+  "requestedAt": "2026-12-03T11:01:12.493Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [],
+  "flags": [
+    {
+      "id": "v_yieldphase.net_202612031101:F0",
+      "kind": "no_history",
+      "severity": "high",
+      "at": "2026-12-03T11:01:21.297Z",
+      "title": "No web history",
+      "detail": "No dated capture of this website was found in the web index.",
+      "sources": []
+    },
+    {
+      "id": "v_yieldphase.net_202612031101:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:01:22.689Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://yieldphase.net/"
+        }
+      ]
+    },
+    {
+      "id": "v_yieldphase.net_202612031101:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-02T15:04:00Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert referencing FCA warning for yieldphase.net.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan",
+          "quote": "yieldphase.net / Yieldphase www.yieldphase.net [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_yieldphase.net_202612031101:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-08-10T00:00:00Z",
+      "title": "Regulator warning reported (scametric.com)",
+      "detail": "Regulator warning about Yieldphase; note snippet references yieldphase.ltd, a related domain, but names the same firm.",
+      "sources": [
+        {
+          "url": "https://scametric.com/reviews/yieldphase-ltd",
+          "publishedAt": "2026-08-10T00:00:00Z",
+          "quote": "Keep records and report the site. A first tiny payout is advertising for the next deposit. **Short answer:** treat [yieldphase.ltd](https://yieldphase.ltd/) as **high risk**. The [Bank of Russia](https://www.cbr.ru/eng/inside/warning-list/d"
+        }
+      ]
+    },
+    {
+      "id": "v_yieldphase.net_202612031101:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for yieldphase.net.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "### [yieldphase.net / Yieldphase](https://www.fraudcenter.co.uk/warnings/yieldphase-net-yieldphase-14) - New - Website published Website published by the FCA: yieldphase.net [Source: FCA Warning List entry](https://www.fca.org.uk/news/warni"
+        }
+      ]
+    },
+    {
+      "id": "v_yieldphase.net_202612031101:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-05T16:55:42Z",
+      "title": "Regulator warning reported (reviewcompass.live)",
+      "detail": "Regulator warning plus reports of blocked withdrawals for YieldPhase.",
+      "sources": [
+        {
+          "url": "https://reviewcompass.live/reviews/yieldphase",
+          "publishedAt": "2026-10-05T16:55:42Z",
+          "quote": "**YieldPhase** has been reported by the Russia regulator, the The Central Bank of Russian Federation (CBR). ## YieldPhase Explained People who have sent funds to YieldPhase frequently report that withdrawal requests go unanswered and that c"
+        }
+      ]
+    },
+    {
+      "id": "v_yieldphase.net_202612031101:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:06:01Z",
+      "title": "Regulator warning reported (due-diligence-hub.com)",
+      "detail": "FCA unauthorised-firm warning for yieldphase.net.",
+      "sources": [
+        {
+          "url": "https://due-diligence-hub.com/public/en/news/rss?categories%5B0%5D=Warnings&categories%5B10%5D=Stock%20Markets&categories%5B11%5D=Financial%20Innovation&categories%5B12%5D=Technology%20%26%20Trends&categories%5B13%5D=Politics&categories%5B14%5D=Misc&categories%5B15%5D=Sector%20Watch&categories%5B16%5D=Infographics&categories%5B17%5D=EU&categories%5B1%5D=Authorities&categories%5B2%5D=Trends%20%26%20Innovation&categories%5B3%5D=Regulation&categories%5B4%5D=Trading&categories%5B5%5D=Financial%20Markets&categories%5B6%5D=FX&categories%5B7%5D=Technology&categories%5B8%5D=Stock%20Market&categories%5B9%5D=Sports&display=grid&page=1&sub_cat=3",
+          "quote": "yieldphase.net / Yieldphase (new) UnauthorizedThis firm may be providing or promoting financial services or products without our permission."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "Memo for compliance review: yieldphase.net. No dated web capture of this site was found, so the no-history flag [v_yieldphase.net_202612031101:F0] stands as of 2026-12-03, and the site's current content and any stated address remain unverified. Merchant policies are missing, with no Terms, Privacy Policy, or visible pricing found on the homepage or newest capture [v_yieldphase.net_202612031101:F1]. Multiple regulator-warning reports name the domain or the same firm: an IOSCO I-SCAN alert referencing an FCA warning dated 2026-12-02 [v_yieldphase.net_202612031101:F2], an FCA warning-list entry dated 2026-12-02 [v_yieldphase.net_202612031101:F4], an FCA unauthorised-firm warning dated 2026-12-03 [v_yieldphase.net_202612031101:F6], a warning plus blocked-withdrawal reports dated 2026-10-05 [v_yieldphase.net_202612031101:F5], and a warning dated 2026-08-10 that references the related domain yieldphase.ltd [v_yieldphase.net_202612031101:F3]. A human should next verify the FCA and IOSCO alerts directly at source, confirm whether yieldphase.ltd and yieldphase.net are the same operator, and establish the entity's legal name, registration, and address. Ownership, corporate-registry, and site-content checks were not completed, so none of these should be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3738,
+    "verdaCompletionTokens": 1173,
+    "costEur": 0.0658,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "completedAt": "2026-12-03T11:01:29.107Z",
+  "label": "regulator_warning"
+}

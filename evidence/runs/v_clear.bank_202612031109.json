@@ -1,0 +1,448 @@
+{
+  "id": "v_clear.bank_202612031109",
+  "domain": "clear.bank",
+  "requestedAt": "2026-12-03T11:09:02.228Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_clear.bank_202612031109:L0",
+      "capturedAt": "2018-02-20T20:53:57Z",
+      "url": "https://clear.bank",
+      "title": "Welcome to ClearBank®",
+      "facts": {
+        "companyName": "ClearBank®",
+        "businessDescription": "ClearBank® is the UK’s first clearing bank in more than 250 years and delivers new standards in market competition and transparency.",
+        "businessCategory": "clearing bank",
+        "address": "Floor 29, 30 St Mary Axe, London EC3A 8BF, United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "careers@clear.bank",
+        "teamMembers": [
+          "Person 084dd7",
+          "Person 27a4be"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L1",
+      "capturedAt": "2018-07-17T03:24:37Z",
+      "url": "https://clear.bank",
+      "title": "Welcome to ClearBank®",
+      "facts": {
+        "companyName": "ClearBank®",
+        "businessDescription": "ClearBank® delivers essential clearing and settlement capabilities for any organisation that provides financial services, opening up competition in UK banking.",
+        "businessCategory": "clearing and settlement bank",
+        "address": "Floor 29, 30 St Mary Axe, London EC3A 8BF, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 084dd7",
+          "Person 27a4be"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L2",
+      "capturedAt": "2020-08-12T01:42:38Z",
+      "url": "https://clear.bank",
+      "title": "Welcome to ClearBank®",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "Through our banking licence and intelligent, robust technology solutions, we enable our partners to offer real-time payment and innovative banking services to their customers.",
+        "businessCategory": "clearing bank",
+        "address": "133 Houndsditch, London, EC3A 7BX",
+        "country": "United Kingdom",
+        "contactEmail": "enquiries@clear.bank",
+        "teamMembers": [
+          "Person 4926e7",
+          "Person 27a4be",
+          "Person 696a72",
+          "Person cbf6ae",
+          "Person 42e226",
+          "Person 6e8c07",
+          "Person 7086f7",
+          "Person 25d1c9",
+          "Person 084dd7"
+        ]
+      },
+      "flagIds": [
+        "v_clear.bank_202612031109:F0"
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:L3",
+      "capturedAt": "2022-06-29T19:59:37Z",
+      "url": "https://clear.bank",
+      "title": "Home",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "Financial institutions — from fintechs and crypto platforms, to banks and credit unions — use our API to offer their customers fully regulated banking infrastructure and real-time clearing access.",
+        "businessCategory": "banking infrastructure api",
+        "address": "ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_clear.bank_202612031109:F1",
+        "v_clear.bank_202612031109:F3"
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:L4",
+      "capturedAt": "2026-01-22T21:38:15Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "A fully regulated bank in both the United Kingdom and Europe offering cloud-based API banking infrastructure and real-time payments access.",
+        "businessCategory": "banking infrastructure api",
+        "address": "United Kingdom and Europe",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person b7493b",
+          "Person 825455",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person c94ccb",
+          "Person 7200e4",
+          "Person 1316d5",
+          "Person b8e375",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L5",
+      "capturedAt": "2026-02-28T14:40:07Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "A fully regulated bank in both the United Kingdom and Europe offering cloud-based API banking infrastructure and real-time payments access.",
+        "businessCategory": "banking infrastructure api",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person b7493b",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person 46ec98",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L6",
+      "capturedAt": "2026-05-31T05:39:17Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "A tech-bank focused on creating the best and most sustainable banking and payment infrastructure in the world, offering fully regulated banking infrastructure and real-time payments access via its cloud-based API.",
+        "businessCategory": "banking infrastructure api",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person b7493b",
+          "Person cd3581",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person 46ec98",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L7",
+      "capturedAt": "2026-06-28T07:54:19Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "A tech-bank focused on creating the best and most sustainable banking and payment infrastructure in the world, offering a cloud-based API and fully regulated banking infrastructure.",
+        "businessCategory": "banking infrastructure api",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person b7493b",
+          "Person cd3581",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person 46ec98",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L8",
+      "capturedAt": "2026-07-27T13:42:25Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "ClearBank provides fully regulated, API-native banking products and solutions, focusing on unlocking the potential of your business.",
+        "businessCategory": "banking and payments infrastructure",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person b7493b",
+          "Person cd3581",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person 46ec98",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L9",
+      "capturedAt": "2026-08-31T10:25:20Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "ClearBank provides fully regulated, API-native banking products and solutions, focusing on unlocking the potential of your business.",
+        "businessCategory": "banking and payments infrastructure",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person b7493b",
+          "Person cd3581",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person 46ec98",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L10",
+      "capturedAt": "2026-10-29T10:34:20Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "ClearBank provides fully regulated, API-native banking products and solutions, focusing on unlocking the potential of your business.",
+        "businessCategory": "banking and payments infrastructure",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person b7493b",
+          "Person cd3581",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person cecd72",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person caa65c"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_clear.bank_202612031109:L11",
+      "capturedAt": "2026-11-27T09:25:21Z",
+      "url": "https://clear.bank",
+      "title": "The bank built for game changers",
+      "facts": {
+        "companyName": "ClearBank",
+        "businessDescription": "ClearBank provides fully regulated, API-native banking products and solutions, focusing on unlocking the potential of your business.",
+        "businessCategory": "banking and payments infrastructure",
+        "address": "Level 27 The Broadgate Tower 20 Primrose Street EC2A 2EW, London",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f84dfe",
+          "Person 825455",
+          "Person 46ec98",
+          "Person cd3581",
+          "Person 8f767f",
+          "Person 7200e4",
+          "Person cecd72",
+          "Person 2697c2",
+          "Person b379d3",
+          "Person 37420f",
+          "Person 1316d5",
+          "Person 08a2ca"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_clear.bank_202612031109:F2"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_clear.bank_202612031109:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2020-08-12T01:42:38Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"Floor 29, 30 St Mary Axe, London EC3A 8BF, United Kingdom\" (2018-07-17) to \"133 Houndsditch, London, EC3A 7BX\" (2020-08-12).",
+      "before": "Floor 29, 30 St Mary Axe, London EC3A 8BF, United Kingdom",
+      "after": "133 Houndsditch, London, EC3A 7BX",
+      "sources": [
+        {
+          "url": "https://clear.bank/contact",
+          "capturedAt": "2018-01-20T10:35:14Z",
+          "quote": "Floor 29 30 St Mary Axe London EC3A 8BF United Kingdom"
+        },
+        {
+          "url": "https://clear.bank/contact",
+          "capturedAt": "2020-02-20T04:27:24Z",
+          "quote": "133 Houndsditch, London, EC3A 7BX"
+        }
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:F1",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2022-06-29T19:59:37Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"133 Houndsditch, London, EC3A 7BX\" (2020-08-12) to \"ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX\" (2022-06-29).",
+      "before": "133 Houndsditch, London, EC3A 7BX",
+      "after": "ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX",
+      "sources": [
+        {
+          "url": "https://clear.bank/contact",
+          "capturedAt": "2020-02-20T04:27:24Z",
+          "quote": "133 Houndsditch, London, EC3A 7BX"
+        },
+        {
+          "url": "https://clear.bank/contact",
+          "capturedAt": "2021-06-13T05:06:39Z",
+          "quote": "ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX"
+        }
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:F2",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-11-27T09:25:21Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX\" (2022-06-29) to \"Level 27 The Broadgate Tower 20 Primrose Street EC2A 2EW, London\" (2026-11-27).",
+      "before": "ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX",
+      "after": "Level 27 The Broadgate Tower 20 Primrose Street EC2A 2EW, London",
+      "sources": [
+        {
+          "url": "https://clear.bank/contact",
+          "capturedAt": "2021-06-13T05:06:39Z",
+          "quote": "ClearBank, 4th Floor, Prologue Works, 25 Marsh St, Bristol BS1 4AX"
+        },
+        {
+          "url": "https://clear.bank/about",
+          "capturedAt": "2026-11-27T08:23:56Z",
+          "quote": "London Level 27 The Broadgate Tower 20 Primrose Street EC2A 2EW"
+        }
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:F3",
+      "kind": "team_removed",
+      "severity": "medium",
+      "at": "2022-06-29T19:59:37Z",
+      "title": "Team removed from site",
+      "detail": "9 named people shown until 2020-08-12 are gone from the same pages on 2022-06-29.",
+      "before": "Person 4926e7, Person 27a4be, Person 696a72, Person cbf6ae, Person 42e226, Person 6e8c07, Person 7086f7, Person 25d1c9",
+      "after": "no names shown",
+      "sources": [
+        {
+          "url": "https://clear.bank/about",
+          "capturedAt": "2019-10-16T01:57:59Z",
+          "quote": "Person 4926e7 Chair & Independent Non-Executive Director Person 27a4be Group CEO & Executive Director Person 696a72 CFO & Executive Director"
+        },
+        {
+          "url": "https://clear.bank",
+          "capturedAt": "2022-06-29T19:59:37Z"
+        }
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-21T12:47:17Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot reviewer alleges ClearBank scam and lost money",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/clear.bank",
+          "publishedAt": "2026-11-21T12:47:17Z",
+          "quote": "This is a scam banking. I was scammed by clear bank as money was taken from my TSB account and was transferred or in this account"
+        }
+      ]
+    },
+    {
+      "id": "v_clear.bank_202612031109:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2024-02-20T06:56:16Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint about ClearBank customer scammed via impersonation",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-4446001.pdf",
+          "publishedAt": "2024-02-20T06:56:16Z",
+          "quote": "Mrs S says that in October 2022 she received a message in her usual thread with ClearBank. The message referred to a transaction to a retailer for £1,989.99 and provided a number to call if the payment wasn’t made by S. Mrs S didn’t recogni"
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "This memo summarizes rule-based checks on ClearBank (clear.bank) for human review. The site currently lists Level 27 The Broadgate Tower, 20 Primrose Street, EC2A 2EW, London, and archived captures show three address changes: from 30 St Mary Axe to 133 Houndsditch on 2020-08-12 [v_clear.bank_202612031109:F0], to Prologue Works, Bristol on 2022-06-29 [v_clear.bank_202612031109:F1], and to the current London address on 2026-11-27 [v_clear.bank_202612031109:F2]. Nine named team members shown until 2020-08-12 were removed from the same pages by 2022-06-29 [v_clear.bank_202612031109:F3]. Two low-severity adverse media items were noted: a Trustpilot reviewer alleging a scam and lost money on 2026-11-21 [v_clear.bank_202612031109:F4], and a Financial Ombudsman complaint about a customer scammed via impersonation on 2024-02-20 [v_clear.bank_202612031109:F5]. A human should verify the current registered address and any Companies House or regulatory records against these changes, confirm the reason for the team page removals, and review the complaint sources in context. Identity, ownership, and sanctions checks were not completed in this pass and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 21877,
+    "verdaCompletionTokens": 3827,
+    "costEur": 0.212,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2018-02-20T20:53:57Z",
+  "companyName": "ClearBank",
+  "completedAt": "2026-12-03T11:09:28.167Z",
+  "label": "legitimate"
+}

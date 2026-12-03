@@ -1,0 +1,227 @@
+{
+  "id": "v_treezor.com_202612031112",
+  "domain": "treezor.com",
+  "requestedAt": "2026-12-03T11:12:15.757Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_treezor.com_202612031112:L0",
+      "capturedAt": "2017-02-22T11:40:38Z",
+      "url": "https://treezor.com",
+      "title": "Les solutions de paiement Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Un acteur 100% made in France, agréé établissement de monnaie électronique avec services de paiement",
+        "businessCategory": "banking as a service",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L1",
+      "capturedAt": "2018-01-18T07:21:14Z",
+      "url": "https://treezor.com",
+      "title": "Plateforme Banking as a Service",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor est un établissement de monnaie électronique avec services de paiement agréé par l'ACPR, membre principal du réseau Mastercard et raccordé au réseau SEPA.",
+        "businessCategory": "banking as a service",
+        "address": "150 Rue Gallieni 92100 Boulogne-Billancourt",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L2",
+      "capturedAt": "2022-07-04T05:12:12Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is an Electronic Money Institution (EMI) authorized by the ACPR (the French regulator) to operate in 25 countries and is a Principal Member of the Mastercard network.",
+        "businessCategory": "banking-as-a-service",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L3",
+      "capturedAt": "2024-02-24T08:11:40Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is an Electronic Money Institution (EMI) authorized by the ACPR (the French regulator) to operate in 25 countries and is a Principal Member of the Mastercard network.",
+        "businessCategory": "banking-as-a-service",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L4",
+      "capturedAt": "2025-03-24T03:28:15Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European Banking-as-a-Service leader, providing a modular one-stop shop solution that lets any company embed payments into their customer journey via API.",
+        "businessCategory": "banking-as-a-service",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L5",
+      "capturedAt": "2025-09-15T22:12:32Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European Banking-as-a-Service leader, providing a modular one-stop shop solution that lets any company accelerate its banking projects by outsourcing payment needs via API.",
+        "businessCategory": "banking-as-a-service",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L6",
+      "capturedAt": "2026-02-28T17:02:57Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European leader in embedded finance, offering a modular platform to embed white-label payment services into applications.",
+        "businessCategory": "banking-as-a-service",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L7",
+      "capturedAt": "2026-03-11T06:59:23Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European leader in embedded finance, offering a modular platform to embed white-label payment services into applications.",
+        "businessCategory": "banking-as-a-service",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L8",
+      "capturedAt": "2026-06-28T11:09:24Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European leader in embedded finance, offering a modular platform to embed white-label payment services into applications.",
+        "businessCategory": "banking-as-a-service",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L9",
+      "capturedAt": "2026-08-30T03:25:23Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European leader in embedded finance, offering a modular platform to embed white-label payment services into applications.",
+        "businessCategory": "banking-as-a-service",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L10",
+      "capturedAt": "2026-09-23T01:22:23Z",
+      "url": "https://treezor.com",
+      "title": "Your One-stop shop for embedded finance - Treezor",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "Treezor is the European leader in embedded finance, offering a modular platform to embed white-label payment services into applications.",
+        "businessCategory": "banking-as-a-service",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_treezor.com_202612031112:L11",
+      "capturedAt": "2026-11-30T00:24:24Z",
+      "url": "https://treezor.com",
+      "title": "Treezor, the leading payment infrastructure to power your payments",
+      "facts": {
+        "companyName": "Treezor",
+        "businessDescription": "The leading payment infrastructure to power your payments, combining API-first technology with a European license.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_treezor.com_202612031112:F0"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_treezor.com_202612031112:F0",
+      "kind": "policies_missing",
+      "severity": "low",
+      "at": "2026-11-30T00:24:24Z",
+      "title": "Merchant policies missing",
+      "detail": "No visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "visible pricing",
+      "sources": [
+        {
+          "url": "https://treezor.com",
+          "capturedAt": "2026-11-30T00:24:24Z"
+        }
+      ]
+    },
+    {
+      "id": "v_treezor.com_202612031112:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-21T10:37:21Z",
+      "title": "Negative press (listings.ratex42.com)",
+      "detail": "Compliance radar listing alleges AML/CFT failings and recurring customer complaints about Treezor",
+      "sources": [
+        {
+          "url": "https://listings.ratex42.com/radar/treezor",
+          "publishedAt": "2026-10-21T10:37:21Z",
+          "quote": "serious AML/CFT failings (customer risk profiling, transaction … - Trustpilot, GoWork and partner-comparison sites carry recurring complaints from end-customers of partner fintechs about blocked accounts or funds and poor reachability; … Ar"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Treezor (treezor.com), whose current site describes an API-first payment infrastructure with a European license but shows no address. The rule-based risk band is no_findings, with two low-severity flags: missing merchant policies and no visible pricing as of the 2026-11-30 capture [v_treezor.com_202612031112:F0], and an adverse-media item dated 2026-10-21 from listings.ratex42.com alleging AML/CFT failings and recurring customer complaints [v_treezor.com_202612031112:F1]. The site history draws on 12 archived captures spanning 2017-02-22 to 2026-11-30. A human should verify the company's registered address and license directly with the relevant regulator, assess the credibility and substance of the adverse-media listing, and confirm whether merchant policies and pricing exist elsewhere. Note that the adverse-media source is a single listing site and its allegations have not been independently substantiated here, and no ownership, director, or sanctions checks are described in the data provided, so those should be treated as not completed rather than clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 23,
+    "verdaPromptTokens": 14184,
+    "verdaCompletionTokens": 3033,
+    "costEur": 0.1641,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2017-02-22T11:40:38Z",
+  "companyName": "Treezor",
+  "completedAt": "2026-12-03T11:13:11.360Z",
+  "label": "legitimate"
+}

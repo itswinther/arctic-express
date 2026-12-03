@@ -1,0 +1,157 @@
+{
+  "id": "v_europe-coins.ltd_202612031114",
+  "domain": "europe-coins.ltd",
+  "requestedAt": "2026-12-03T11:14:57.961Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_europe-coins.ltd_202612031114:L0",
+      "capturedAt": "2026-11-16T01:01:04Z",
+      "url": "https://europe-coins.ltd",
+      "title": "Europecoins Ltd - Make Money Online",
+      "facts": {
+        "companyName": "Europecoins Ltd",
+        "businessDescription": "Europecoins Ltd is a financial organization built to provide a source of passive income for investors around the globe, investing in cryptocurrency and Bitcoin mining as well as land, real estate, stocks and bonds.",
+        "businessCategory": "investment services",
+        "address": "Manchester House, Grosvenor Hill, Cardigan, United Kingdom, SA43 1HY",
+        "country": "United Kingdom",
+        "contactEmail": "support@europecoins.ltd",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_europe-coins.ltd_202612031114:F0"
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031114:L1",
+      "capturedAt": "2026-12-03T11:15:02.853Z",
+      "url": "https://europe-coins.ltd/",
+      "title": "Europecoins Ltd - Make Money Online",
+      "facts": {
+        "companyName": "Europecoins Ltd",
+        "businessDescription": "Europecoins Ltd, is a financial organization build up to provide a source of passive income for the investors round the globe.",
+        "businessCategory": "financial organization",
+        "address": "Manchester House, Grosvenor Hill, Cardigan, United Kingdom, SA43 1HY",
+        "country": "United Kingdom",
+        "contactEmail": "support@europecoins.ltd",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_europe-coins.ltd_202612031114:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_europe-coins.ltd_202612031114:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-11-16T01:01:04Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-11-16, 17 days ago.",
+      "sources": [
+        {
+          "url": "https://europe-coins.ltd",
+          "capturedAt": "2026-11-16T01:01:04Z"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031114:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:15:02.853Z",
+      "title": "Merchant policies missing",
+      "detail": "No Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Privacy Policy",
+      "sources": [
+        {
+          "url": "https://europe-coins.ltd/",
+          "capturedAt": "2026-12-03T11:15:02.853Z"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031114:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for europe-coins.ltd.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [europe-coins.ltd (new)](https://fca.org.uk/news/warnings/europe-coinsltd) | 26/11/2026 | Thu, 26/11/2026 - 13:29 |"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031114:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2024-08-19T19:29:54Z",
+      "title": "Fraud allegation (scam-detector.com)",
+      "detail": "Scam-watch validator flags the same domain as low-trust/controversial.",
+      "sources": [
+        {
+          "url": "https://scam-detector.com/validator/europecoins-ltd-review",
+          "publishedAt": "2024-08-19T19:29:54Z",
+          "quote": "The Scam Detector website Validator gives **europecoins.ltd** a fairly low trust score on the platform: **26.6**. It signals that the business could be defined by the following tags: **Debatable. Contentious. Controversial.**. We are confid"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031114:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:06:01Z",
+      "title": "Regulator warning reported (due-diligence-hub.com)",
+      "detail": "FCA unauthorised-firm warning naming Europecoins Ltd and europe-coins.ltd.",
+      "sources": [
+        {
+          "url": "https://due-diligence-hub.com/public/en/news/rss?categories%5B0%5D=Warnings&categories%5B10%5D=Stock%20Markets&categories%5B11%5D=Financial%20Innovation&categories%5B12%5D=Technology%20%26%20Trends&categories%5B13%5D=Politics&categories%5B14%5D=Misc&categories%5B15%5D=Sector%20Watch&categories%5B16%5D=Infographics&categories%5B17%5D=EU&categories%5B1%5D=Authorities&categories%5B2%5D=Trends%20%26%20Innovation&categories%5B3%5D=Regulation&categories%5B4%5D=Trading&categories%5B5%5D=Financial%20Markets&categories%5B6%5D=FX&categories%5B7%5D=Technology&categories%5B8%5D=Stock%20Market&categories%5B9%5D=Sports&display=grid&page=1&sub_cat=3",
+          "quote": "This firm is not authorised by us and may be targeting people in the UK. Search our Warning List for other unauthorised firms and individuals we're aware of. Unauthorised firm details Name: europe-coins.ltd Address: Europecoins Ltd, Manchester House, Grosvenor Hill, UNITED KINGDOM, SA43 1HY"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031114:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News report of FCA warning against europe-coins.ltd.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_europecoinsltd_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "- Financial Conduct Authority)](https://article.wn.com/view/2026/11/26/Warning_europecoinsltd_FCA_Financial_Conduct_Authority/) Posted 2026-11-26, [Public Technologies ](https://www.publicnow.com/view/8844D3103FB3DC183673820D4DD11BE7B059EDC"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website europe-coins.ltd presents itself as Europecoins Ltd, a financial organization offering passive income to investors, with a listed address at Manchester House, Grosvenor Hill, Cardigan, United Kingdom, SA43 1HY. The domain is very young: the earliest capture in the web index is dated 2026-11-16, only 17 days before the latest check on 2026-12-03 [v_europe-coins.ltd_202612031114:F0], and no Privacy Policy was found on the site as of 2026-12-03 [v_europe-coins.ltd_202612031114:F1]. Several adverse-media items require attention: an FCA warning-list entry for europe-coins.ltd dated 2026-11-30 [v_europe-coins.ltd_202612031114:F2], a fraud allegation from scam-detector.com dated 2024-08-19 [v_europe-coins.ltd_202612031114:F3], a reported FCA unauthorised-firm warning naming Europecoins Ltd and the domain dated 2026-12-03 [v_europe-coins.ltd_202612031114:F4], and a news report of the FCA warning dated 2026-11-26 [v_europe-coins.ltd_202612031114:F5]. The rule-based risk band is escalate. A human should next verify the FCA warning directly on the regulator's site, confirm whether the company is registered at Companies House and whether the Cardigan address is genuine, and check for any completed ownership or identity verification, since the available data does not show which checks were completed and none should be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 10,
+    "verdaPromptTokens": 5388,
+    "verdaCompletionTokens": 1533,
+    "costEur": 0.0779,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-11-16T01:01:04Z",
+  "companyName": "Europecoins Ltd",
+  "completedAt": "2026-12-03T11:15:15.167Z",
+  "label": "regulator_warning"
+}

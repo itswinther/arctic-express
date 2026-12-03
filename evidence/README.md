@@ -1,7 +1,34 @@
 # Evidence: does a firm's web history separate regulator-warned firms from legitimate fintechs?
 
-**Result file:** `eval-202612031002.json` (shape `EvalFile` in `shared/contract.ts`), run 2026-12-03 10:02–10:18 UTC against the live API
-(Keenable Time Machine + search, Verda Inference). Full run records with every flag's sources: `runs/<verificationId>.json`.
+Two runs over the same 63 firms (`data/labelled/firms.json`), both against the live API (Keenable Time Machine + search,
+Verda Inference). Full run records with every flag's sources: `runs/<verificationId>.json`. Shape: `EvalFile` in `shared/contract.ts`.
+
+| Run | File | Pipeline | FCA-warned: Escalate | Legitimate: Escalate | Warned: any finding | Legitimate: any finding | Errors |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `eval-202612031002.json` (10:02–10:18 UTC) | before the fixes below | 32 / 33 | 5 / 30 | 33 / 33 | 13 / 30 | 0 |
+| **2** | **`eval-202612031100.json`** (from 11:00 UTC) | **after the fixes; shown on the proof screen** | **33 / 33** | **4 / 30** | 33 / 33 | 12 / 30 | 0 |
+
+The proof screen leads with **Escalate** (risk band Escalate = at least one high-severity finding; a person decides).
+"Any finding" = Review or Escalate (`riskBand !== 'no_findings'`), shown in the proof screen's ⓘ panel.
+
+**Run 2 changed the pipeline, not the firms:** address comparison at the right granularity (city vs full street address),
+deterministic business grouping, a separate "Regulator action" title for fines (vs warning-list entries), a Verda rate limiter,
+per-request nonce prompt delimiters. The firm list and labels are unchanged. 12 of run 2's 63 rows (11 warned, 1 legitimate)
+first failed with "API down for 120 s" because the evaluation API was shut down mid-run for a session handover; they were
+re-run once with `--retry-errors` on the same code, whatever the outcome. Both runs are kept.
+
+**Escalate leans on adverse media; "any finding" does not.** Without adverse media (whose top hit is often the regulator's
+own warning page), run 2 escalates 17 / 33 warned vs 2 / 30 legitimate, while any finding stays 32 / 33 vs 7 / 30; with only
+the history checks (site age, business line, name, address, team) any finding is 31 / 33 vs 6 / 30. So the web history
+alone separates the groups; the Escalate headline also uses the regulator's public warning when search finds it.
+
+Run 2 false positives (legitimate firms Escalated, 4): monzo.com and starlingbank.com (real FCA fines found as adverse media,
+high), adyen.com and satispay.com (address change, high). Review (8): revolut, allica.bank, clear.bank (also team page),
+modulrfinance (address, medium); gocardless, truelayer, ebury, trustly (adverse media, medium).
+
+Run 1 notes below are kept as written at the time.
+
+### Run 1 (as written after it)
 
 | | Raised a finding (Review or Escalate) | Escalate | Errors |
 | --- | --- | --- | --- |

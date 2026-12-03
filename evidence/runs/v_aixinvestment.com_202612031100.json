@@ -1,0 +1,337 @@
+{
+  "id": "v_aixinvestment.com_202612031100",
+  "domain": "aixinvestment.com",
+  "requestedAt": "2026-12-03T11:00:56.343Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_aixinvestment.com_202612031100:L0",
+      "capturedAt": "2020-07-05T03:48:15Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessCategory": "investment",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L1",
+      "capturedAt": "2021-03-07T07:51:51Z",
+      "url": "https://aixinvestment.com",
+      "title": "Financial Institution In Dubai - AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "We are distinguished by the integrity of our offering, our transparency, and our exceptional performance on Forex, Commodities, and Digital Assets markets.",
+        "businessCategory": "investment management",
+        "address": "United Arab Emirates",
+        "country": "United Arab Emirates",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L2",
+      "capturedAt": "2021-09-20T22:15:58Z",
+      "url": "https://aixinvestment.com",
+      "title": "Financial Institution In Dubai - AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "We are distinguished by the integrity of our offering, our transparency, and our exceptional performance on Forex, Commodities, and Digital Assets markets.",
+        "businessCategory": "investment management",
+        "address": "Dubai, United Arab Emirates",
+        "country": "United Arab Emirates",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L3",
+      "capturedAt": "2022-05-18T18:43:17Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group - Investment Advisory Firm in Dubai",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "Investment advisory firm in Dubai offering innovation technology based investment strategies.",
+        "businessCategory": "investment advisory firm",
+        "address": "Burj Khalifa, 144th & 146th Floor, Downtown, Dubai - United Arab Emirates",
+        "country": "United Arab Emirates",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L4",
+      "capturedAt": "2022-12-01T09:08:25Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group - Investment Advisory Firm in Dubai",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "Investment advisory firm in Dubai offering innovation technology based investment strategies.",
+        "businessCategory": "investment advisory",
+        "address": "Dubai",
+        "country": "United Arab Emirates",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L5",
+      "capturedAt": "2023-09-22T00:26:48Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "An investment advisory firm offering client-centric investment advisory and technology-based investment strategies.",
+        "businessCategory": "investment advisory",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L6",
+      "capturedAt": "2025-04-19T00:56:18Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "With over a decade of proven excellence, AIX Investment Group has earned its reputation as a trusted leader in the financial industry, providing diverse investment solutions through its several regulated entities.",
+        "businessCategory": "financial investment services",
+        "address": "Brandschenkestrasse 43 1st Floor, Switzerland 8002, Zürich; Bahnhofstrasse 26 4th & 5th Floor, Switzerland 8001, Zürich",
+        "country": "Switzerland",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_aixinvestment.com_202612031100:F0"
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L7",
+      "capturedAt": "2025-09-09T09:12:38Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "AIX Investment Group provides diverse investment solutions through its several regulated entities, including financial consultations and property leasing and management.",
+        "businessCategory": "investment and financial services",
+        "address": "Brandschenkestrasse 43, 1st Floor, 8002 Zürich, Switzerland; Bahnhofstrasse 26, 4th & 5th Floor, 8001 Zürich, Switzerland",
+        "country": "Switzerland",
+        "teamMembers": [
+          "Person 1699e0"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L8",
+      "capturedAt": "2026-01-14T19:40:37Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "With over a decade of proven excellence, AIX Investment Group has earned its reputation as a trusted leader in the financial industry.",
+        "businessCategory": "financial investment services",
+        "address": "Brandschenkestrasse 43 1st Floor, 8002 Zürich, Switzerland; Bahnhofstrasse 26 4th & 5th Floor, 8001 Zürich, Switzerland",
+        "country": "Switzerland",
+        "teamMembers": [
+          "Person 1699e0"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L9",
+      "capturedAt": "2026-08-30T13:24:31Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "With over a decade of proven excellence, AIX Investment Group has earned its reputation as a trusted leader in the financial industry.",
+        "businessCategory": "financial investment services",
+        "address": "Downtown, Dubai, Burj Khalifa 144th, 145th & 146th Floor, United Arab Emirates",
+        "country": "United Arab Emirates",
+        "contactEmail": "support@aixinvestment.ch",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_aixinvestment.com_202612031100:F1"
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:L10",
+      "capturedAt": "2026-12-01T05:03:46Z",
+      "url": "https://aixinvestment.com",
+      "title": "AIX Investment Group | Investment Advisory Firm",
+      "facts": {
+        "companyName": "AIX Investment Group",
+        "businessDescription": "An investment advisory firm and dynamic partnership vertical that unites visionaries, innovators, and changemakers to shape a better tomorrow.",
+        "businessCategory": "investment advisory firm",
+        "address": "Downtown, Dubai, Burj Khalifa 144th, 145th & 146th Floor, United Arab Emirates",
+        "country": "United Arab Emirates",
+        "contactEmail": "support@aixinvestment.ch",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_aixinvestment.com_202612031100:F2"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_aixinvestment.com_202612031100:F0",
+      "kind": "address_change",
+      "severity": "high",
+      "at": "2025-04-19T00:56:18Z",
+      "title": "Address moved country",
+      "detail": "Address shown changed from \"Dubai\" (2022-12-01) to \"Brandschenkestrasse 43 1st Floor, Switzerland 8002, Zürich; Bahnhofstrasse 26 4th & 5th Floor, Switzerland 8001, Zürich\" (2025-04-19).",
+      "before": "Dubai",
+      "after": "Brandschenkestrasse 43 1st Floor, Switzerland 8002, Zürich; Bahnhofstrasse 26 4th & 5th Floor, Switzerland 8001, Zürich",
+      "sources": [
+        {
+          "url": "https://aixinvestment.com",
+          "capturedAt": "2022-12-01T09:08:25Z"
+        },
+        {
+          "url": "https://aixinvestment.com",
+          "capturedAt": "2025-04-19T00:56:18Z",
+          "quote": "Switzerland 8002, Zürich Brandschenkestrasse 43 1st Floor Switzerland 8001, Zürich Bahnhofstrasse 26 4th & 5th Floor"
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F1",
+      "kind": "address_change",
+      "severity": "high",
+      "at": "2026-08-30T13:24:31Z",
+      "title": "Address moved country",
+      "detail": "Address shown changed from \"Brandschenkestrasse 43 1st Floor, 8002 Zürich, Switzerland; Bahnhofstrasse 26 4th & 5th Floor, 8001 Zürich, Switzerland\" (2026-01-14) to \"Downtown, Dubai, Burj Khalifa 144th, 145th & 146th Floor, United Arab Emirates\" (2026-08-30).",
+      "before": "Brandschenkestrasse 43 1st Floor, 8002 Zürich, Switzerland; Bahnhofstrasse 26 4th & 5th Floor, 8001 Zürich, Switzerland",
+      "after": "Downtown, Dubai, Burj Khalifa 144th, 145th & 146th Floor, United Arab Emirates",
+      "sources": [
+        {
+          "url": "https://aixinvestment.com",
+          "capturedAt": "2026-01-14T19:40:37Z",
+          "quote": "Switzerland 8002, Zürich Brandschenkestrasse 43 1st Floor"
+        },
+        {
+          "url": "https://aixinvestment.com/contact",
+          "capturedAt": "2026-05-16T23:54:08Z",
+          "quote": "United Arab Emirates Downtown, Dubai Burj Khalifa 144th, 145th & 146th Floor"
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F2",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-01T05:03:46Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, visible pricing",
+      "sources": [
+        {
+          "url": "https://aixinvestment.com",
+          "capturedAt": "2026-12-01T05:03:46Z"
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2021-04-23T15:01:56Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning about unauthorised AIX Investment Group",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/aix-investment-group",
+          "publishedAt": "2021-04-23T15:01:56Z",
+          "quote": "This firm is not authorised by us and is targeting people in the UK."
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Archive entry of FCA warning for AIX Investment Group",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Website published by the FCA: aixinvestment.com"
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-20T09:00:00Z",
+      "title": "Regulator warning reported (japanrealguide.com)",
+      "detail": "Cayman regulator notice about AIX vehicle",
+      "sources": [
+        {
+          "url": "https://japanrealguide.com/aix-investment-group-payment-delays-japan-investors",
+          "publishedAt": "2026-10-20T09:00:00Z",
+          "quote": "CIMA issued a public notice “in response to multiple complaints” about references to the company’s purported regulation in the Cayman Islands."
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-20T13:06:49Z",
+      "title": "Negative press (gulfnews.com)",
+      "detail": "Critical news about AIX payment delays and investor claims",
+      "sources": [
+        {
+          "url": "https://gulfnews.com/business/markets/aix-investors-seek-10-million-over-missing-payments-amid-restructuring-1.500717271",
+          "publishedAt": "2026-10-20T13:06:49Z",
+          "quote": "An August court claim described payment performance as “delayed, irregular and opaque”, according to the newspaper."
+        }
+      ]
+    },
+    {
+      "id": "v_aixinvestment.com_202612031100:F7",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-05T00:00:00Z",
+      "title": "Negative press (advocatesdxb.ae)",
+      "detail": "Critical legal/regulatory news about AIX",
+      "sources": [
+        {
+          "url": "https://advocatesdxb.ae/2026/10/05/aix-investment-group-legal-action-dubai",
+          "publishedAt": "2026-10-05T00:00:00Z",
+          "quote": "In 2024, the firm paid a fine to Qatar’s regulator after an investigation found that the company made false claims and misleading statements on its website."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo summarizes rule-based checks on AIX Investment Group (aixinvestment.com) as of the latest capture dated 2026-12-01. The site's stated address moved from Dubai to Zürich, Switzerland on 2025-04-19 [v_aixinvestment.com_202612031100:F0], then back to Dubai (Burj Khalifa, 144th–146th floors) on 2026-08-30 [v_aixinvestment.com_202612031100:F1]. A high-severity adverse media flag records an FCA warning about an unauthorised entity using this name, dated 2021-04-23 [v_aixinvestment.com_202612031100:F3], with later reports of regulator warnings on 2026-12-02 [v_aixinvestment.com_202612031100:F4] and 2026-10-20 [v_aixinvestment.com_202612031100:F5], plus negative press on 2026-10-20 [v_aixinvestment.com_202612031100:F6] and 2026-10-05 [v_aixinvestment.com_202612031100:F7]. Merchant policies are missing: no Terms or visible pricing were found as of 2026-12-01 [v_aixinvestment.com_202612031100:F2]. A human should verify the current registered entity and licence status with the relevant regulators (FCA, Cayman, UAE), confirm which legal entity operates the site today, and reconcile the two country-level address changes; the policy review was not completed and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 23,
+    "verdaPromptTokens": 14738,
+    "verdaCompletionTokens": 3026,
+    "costEur": 0.1197,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2020-07-05T03:48:15Z",
+  "companyName": "AIX Investment Group",
+  "completedAt": "2026-12-03T11:01:24.355Z",
+  "label": "regulator_warning"
+}
