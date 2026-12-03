@@ -1,0 +1,259 @@
+// The instrument HUD over the scene: headline and ring counter, capture-date readout, chapter counter,
+// findings rail, evidence card (sources inside its ⓘ), and a crosshair that reads out pointer coordinates.
+import { useEffect, useRef, useState } from 'react'
+import type { Flag, Severity } from '../../../shared/contract'
+import { SEVERITY_COLOR, type TreeModel } from './rings'
+import { cutOf, scrubOf, useWow } from './store'
+import { CUT_PX, RING_PX } from './theme'
+
+const SEVERITY_TEXT: Record<Severity, string> = { high: 'High', medium: 'Medium', low: 'Low' }
+export const isoDate = (t: string | number) => new Date(t).toISOString().slice(0, 10)
+const pad = (n: number, w = 3) => String(n).padStart(w, '0')
+
+function Sev({ s }: { s: Severity }) {
+  return (
+    <span className="wow-sev" style={{ color: SEVERITY_COLOR[s], borderColor: SEVERITY_COLOR[s] }}>
+      {SEVERITY_TEXT[s]}
+    </span>
+  )
+}
+
+/** Wheel, keys and touch drive the cut and the ring readout. */
+export function useWowInput(model: TreeModel | null) {
+  useEffect(() => {
+    if (!model) return
+    useWow.getState().setRingCount(model.rings.length)
+    const st = useWow.getState
+    const onWheel = (e: WheelEvent) => st().addScroll(e.deltaY)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return
+      if (e.key === 'ArrowDown') st().addScroll(st().scroll < CUT_PX ? CUT_PX - st().scroll : RING_PX)
+      else if (e.key === 'ArrowUp') st().addScroll(st().scroll <= CUT_PX ? -CUT_PX : -RING_PX)
+      else if (e.key === 'c' || e.key === 'C') st().toggleCompare()
+      else if (e.key === 'Escape') st().selected ? st().select(null) : st().resetScroll()
+    }
+    // Touch: a vertical two-finger swipe scrolls (one finger turns the tree).
+    let lastY: number | null = null
+    const onTouch = (e: TouchEvent) => {
+      if (e.touches.length !== 2) return (lastY = null)
+      const y = (e.touches[0].clientY + e.touches[1].clientY) / 2
+      if (lastY !== null) st().addScroll((lastY - y) * 3)
+      lastY = y
+    }
+    addEventListener('wheel', onWheel, { passive: true })
+    addEventListener('keydown', onKey)
+    addEventListener('touchmove', onTouch, { passive: true })
+    return () => {
+      removeEventListener('wheel', onWheel)
+      removeEventListener('keydown', onKey)
+      removeEventListener('touchmove', onTouch)
+    }
+  }, [model])
+}
+
+/** Counts 0 → n over the tree's growth (3 s), in step with the scene. */
+function useCountUp(n: number) {
+  const readyAt = useWow((s) => s.readyAt)
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    if (!readyAt) return
+    let raf = 0
+    const tick = () => {
+      const k = Math.min((performance.now() - readyAt) / 3000, 1)
+      setV(Math.round(n * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    tick()
+    return () => cancelAnimationFrame(raf)
+  }, [readyAt, n])
+  return v
+}
+
+export function Headline({ model }: { model: TreeModel }) {
+  const count = useCountUp(model.rings.length)
+  const ready = useWow((s) => !!s.readyAt)
+  return (
+    <section className={`wow-headline${ready ? ' is-in' : ''}`} aria-label="Company">
+      <p className="wow-mono wow-domain">{model.domain}</p>
+      <h1>{model.name}</h1>
+      <p className="wow-mono wow-counter">
+        <span>Rings</span> <strong>{pad(count)}</strong>
+        <span className="wow-sep" aria-hidden />
+        <span>First seen</span> <strong>{model.rings.length ? isoDate(model.rings[0].start) : 'never'}</strong>
+      </p>
+    </section>
+  )
+}
+
+const CHAPTERS = ['Growth', 'Cross-section', 'Findings']
+
+export function Chapter({ model }: { model: TreeModel }) {
+  const scroll = useWow((s) => s.scroll)
+  const scrub = scrubOf(scroll, model.rings.length)
+  const firstScar = model.rings.findIndex((r) => r.flags.length)
+  const ch = cutOf(scroll) < 1 ? 0 : firstScar >= 0 && scrub >= firstScar ? 2 : 1
+  return (
+    <div className="wow-chapter wow-mono">
+      <span>{pad(ch + 1, 2)} / {pad(CHAPTERS.length, 2)}</span>
+      <span className="wow-chapter-name">{CHAPTERS[ch]}</span>
+    </div>
+  )
+}
+
+/** The capture-date readout: counts outward ring by ring (oldest → newest) as you scroll. */
+export function Readout({ model }: { model: TreeModel }) {
+  const scroll = useWow((s) => s.scroll)
+  const scrub = scrubOf(scroll, model.rings.length)
+  const ring = scrub >= 0 ? model.rings[scrub] : undefined
+  const last = model.rings[model.rings.length - 1]
+  return (
+    <dl className="wow-readout wow-mono">
+      <div>
+        <dt>Capture</dt>
+        <dd>{ring ? isoDate(ring.start) : last ? isoDate(last.start) : '—'}</dd>
+      </div>
+      <div>
+        <dt>Ring</dt>
+        <dd>
+          {pad(ring ? ring.index + 1 : model.rings.length)} / {pad(model.rings.length)}
+        </dd>
+      </div>
+      {ring && (
+        <div className="wow-readout-wide">
+          <dt>Site said</dt>
+          <dd>{ring.layer.facts.businessCategory ?? ring.layer.facts.companyName ?? ring.layer.title ?? 'not readable'}</dd>
+        </div>
+      )}
+    </dl>
+  )
+}
+
+/** Findings by date; each one lights when the readout reaches its ring. */
+export function Rail({ model }: { model: TreeModel }) {
+  const scroll = useWow((s) => s.scroll)
+  const selected = useWow((s) => s.selected)
+  const select = useWow((s) => s.select)
+  const scrub = scrubOf(scroll, model.rings.length)
+  if (cutOf(scroll) < 1 || selected) return null
+  const flagged = model.rings.filter((r) => r.flags.length)
+  return (
+    <aside className="wow-rail" aria-label="Findings by date">
+      <p className="wow-mono wow-rail-head">
+        Findings <strong>{pad(model.flagCount, 2)}</strong>
+      </p>
+      {flagged.length === 0 ? (
+        <p className="wow-rail-calm">No findings in {model.rings.length} captures.</p>
+      ) : (
+        <ol>
+          {flagged.flatMap((r) =>
+            r.flags.map((f) => (
+              <li key={f.id} className={scrub >= r.index ? 'is-lit' : undefined}>
+                <button type="button" data-flag={f.kind} onClick={() => select({ modelId: model.id, ring: r.index })}>
+                  <span className="wow-mono">{f.at.slice(0, 10)}</span>
+                  <span>{f.title}</span>
+                  <Sev s={f.severity} />
+                </button>
+              </li>
+            )),
+          )}
+        </ol>
+      )}
+    </aside>
+  )
+}
+
+function Evidence({ flag }: { flag: Flag }) {
+  const [info, setInfo] = useState(false)
+  return (
+    <article className="wow-flag">
+      <header>
+        <Sev s={flag.severity} />
+        <h3>{flag.title}</h3>
+      </header>
+      <p>{flag.detail}</p>
+      {(flag.before || flag.after) && (
+        <div className="wow-diff">
+          {flag.before && (
+            <div>
+              <span className="wow-mono">Before</span>
+              <p>{flag.before}</p>
+            </div>
+          )}
+          {flag.after && (
+            <div className="is-after">
+              <span className="wow-mono">After</span>
+              <p>{flag.after}</p>
+            </div>
+          )}
+        </div>
+      )}
+      <p className="wow-captured">
+        Captured by Keenable Time Machine
+        <button type="button" className="wow-info" aria-expanded={info} aria-label="Sources" onClick={() => setInfo((v) => !v)}>
+          ⓘ
+        </button>
+      </p>
+      {info && (
+        <ol className="wow-sources wow-mono">
+          {flag.sources.map((s, i) => (
+            <li key={i}>
+              <a href={s.url} target="_blank" rel="noreferrer">
+                {s.url.replace(/^https?:\/\//, '')}
+              </a>
+              <span>{s.capturedAt ? `captured ${isoDate(s.capturedAt)}` : s.publishedAt ? `published ${isoDate(s.publishedAt)}` : ''}</span>
+              {s.quote && <q>{s.quote}</q>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </article>
+  )
+}
+
+export function EvidenceCard({ model }: { model: TreeModel }) {
+  const selected = useWow((s) => (s.selected?.modelId === model.id ? s.selected.ring : -1))
+  const select = useWow((s) => s.select)
+  const ring = selected >= 0 ? model.rings[selected] : undefined
+  if (!ring) return null
+  return (
+    <aside className="wow-card" data-wow-card>
+      <button type="button" className="wow-card-close" onClick={() => select(null)}>
+        Close
+      </button>
+      <p className="wow-mono wow-card-date">{isoDate(ring.start)}</p>
+      <p className="wow-mono wow-card-meta">
+        Ring {pad(ring.index + 1)} / {pad(model.rings.length)}
+      </p>
+      {ring.flags.map((f) => (
+        <Evidence key={f.id} flag={f} />
+      ))}
+    </aside>
+  )
+}
+
+/** Crosshair brackets that follow the pointer with its normalised coordinates, as on a scope. */
+export function Crosshair() {
+  const el = useRef<HTMLDivElement>(null)
+  const txt = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      if (!el.current || !txt.current) return
+      el.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
+      el.current.style.opacity = '1'
+      txt.current.textContent = `${(e.clientX / innerWidth).toFixed(2)}, ${(e.clientY / innerHeight).toFixed(2)}`
+    }
+    const leave = () => el.current && (el.current.style.opacity = '0')
+    addEventListener('pointermove', move)
+    document.addEventListener('pointerleave', leave)
+    return () => {
+      removeEventListener('pointermove', move)
+      document.removeEventListener('pointerleave', leave)
+    }
+  }, [])
+  return (
+    <div ref={el} className="wow-crosshair" aria-hidden>
+      <span className="wow-crosshair-box" />
+      <span ref={txt} className="wow-mono wow-crosshair-xy" />
+    </div>
+  )
+}

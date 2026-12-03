@@ -33,10 +33,11 @@ export interface TreeModel {
 
 const SEVERITY_RANK: Record<Severity, number> = { low: 1, medium: 2, high: 3 }
 
+/** Chip colours in the HUD (always shown with their word). On the tree every scar uses the one accent. */
 export const SEVERITY_COLOR: Record<Severity, string> = {
-  high: '#ff4a2e',
-  medium: '#ffae2b',
-  low: '#ffe08a',
+  high: '#FF5A36',
+  medium: '#E8B341',
+  low: '#8A8F98',
 }
 
 export function worst(flags: Flag[]): Severity | undefined {

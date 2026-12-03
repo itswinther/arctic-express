@@ -1,27 +1,46 @@
-// Scene state shared between the 3D scene and the DOM overlays, without re-rendering the canvas.
+// Scene state shared between the 3D scene and the DOM HUD, without re-rendering the canvas.
 import { create } from 'zustand'
+import { CUT_PX, RING_PX } from './theme'
 
 export type RingRef = { modelId: string; ring: number }
 
 type WowState = {
   hover: RingRef | null
   selected: RingRef | null
-  /** Ring the scroll wheel has travelled to, per tree (time scrub). */
-  scrub: Record<string, number>
-  ready: boolean
+  /** Accumulated scroll in px: 0..CUT_PX slices the disc out, then one ring per RING_PX (oldest → newest). */
+  scroll: number
+  ringCount: number
+  readyAt: number | null
+  compare: boolean
   setHover: (r: RingRef | null) => void
   select: (r: RingRef | null) => void
-  setScrub: (modelId: string, ring: number) => void
+  addScroll: (dy: number) => void
+  resetScroll: () => void
+  setRingCount: (n: number) => void
   setReady: () => void
+  toggleCompare: () => void
 }
 
 export const useWow = create<WowState>((set) => ({
   hover: null,
   selected: null,
-  scrub: {},
-  ready: false,
+  scroll: 0,
+  ringCount: 0,
+  readyAt: null,
+  compare: false,
   setHover: (hover) => set({ hover }),
   select: (selected) => set({ selected }),
-  setScrub: (modelId, ring) => set((s) => ({ scrub: { ...s.scrub, [modelId]: ring } })),
-  setReady: () => set({ ready: true }),
+  addScroll: (dy) =>
+    set((s) => ({ scroll: Math.min(Math.max(s.scroll + dy, 0), CUT_PX + Math.max(s.ringCount, 1) * RING_PX) })),
+  resetScroll: () => set({ scroll: 0, selected: null }),
+  setRingCount: (ringCount) => set({ ringCount }),
+  setReady: () => set((s) => (s.readyAt ? s : { readyAt: performance.now() })),
+  toggleCompare: () => set((s) => ({ compare: !s.compare, selected: null })),
 }))
+
+/** 0..1, how far the disc has been cut out of the trunk. */
+export const cutOf = (scroll: number) => Math.min(scroll / CUT_PX, 1)
+
+/** The ring the date readout has reached (oldest = 0), or -1 before the cut is finished. */
+export const scrubOf = (scroll: number, ringCount: number) =>
+  scroll < CUT_PX ? -1 : Math.min(Math.floor((scroll - CUT_PX) / RING_PX), ringCount - 1)

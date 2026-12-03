@@ -1,5 +1,12 @@
-// /wow: each company is a tree; its rings are the captures of its website, scarred rings are the flags.
+// /wow: each company is a tree; its rings are the captures of its website, scarred rings are the findings.
 // Reads frozen cases from GET /api/cases and falls back to the hand-written fixture, so it always cold-opens.
+import '@fontsource/inter-tight/800.css'
+import '@fontsource/inter-tight/900.css'
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/500.css'
 import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { fixtureCases } from './fixture'
@@ -8,6 +15,7 @@ import { Specimen, specimenLayout } from './Specimen'
 import { Stage, pickQuality } from './Stage'
 import { useReducedMotion } from './useReducedMotion'
 import { useWow } from './store'
+import { Chapter, Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import './wow.css'
 
 export { CoreSample } from './CoreSample'
@@ -25,7 +33,7 @@ function useCases(): Verification[] | null {
   return cases
 }
 
-/** The case with the most flags is the story; a ?case=<id> picks one explicitly. */
+/** The case with the most findings is the story; ?case=<id> picks one explicitly. */
 function pickStory(cases: Verification[]): Verification {
   const id = new URLSearchParams(location.search).get('case')
   return cases.find((c) => c.id === id) ?? [...cases].sort((a, b) => b.flags.length - a.flags.length)[0]
@@ -35,14 +43,14 @@ function Loading({ ready }: { ready: boolean }) {
   const [gone, setGone] = useState(false)
   useEffect(() => {
     if (!ready) return
-    const t = setTimeout(() => setGone(true), 320)
+    const t = setTimeout(() => setGone(true), 200)
     return () => clearTimeout(t)
   }, [ready])
   if (gone) return null
   return (
     <div className={`wow-loading${ready ? ' is-done' : ''}`} data-wow-loading>
       <div className="wow-loading-rings" aria-hidden />
-      <p>Reading the web history</p>
+      <p className="wow-mono">Reading the web history</p>
     </div>
   )
 }
@@ -65,32 +73,49 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 export default function Wow() {
   const cases = useCases()
-  const ready = useWow((s) => s.ready)
+  const ready = useWow((s) => !!s.readyAt)
   const reducedMotion = useReducedMotion()
   const quality = useMemo(pickQuality, [])
   const story = useMemo(() => (cases ? pickStory(cases) : null), [cases])
   const model = useMemo(() => (story ? toTreeModel(story) : null), [story])
   const layout = useMemo(() => (model ? specimenLayout(model) : null), [model])
+  useWowInput(model)
 
   return (
     <div className="wow-root">
       <SceneBoundary>
         {model && layout && (
-          <Stage focus={layout.focus} distance={Math.max(6, layout.height * 1.7)} quality={quality} reducedMotion={reducedMotion}>
+          <Stage views={layout} quality={quality} reducedMotion={reducedMotion}>
             <Specimen model={model} reducedMotion={reducedMotion} />
           </Stage>
         )}
       </SceneBoundary>
+      <div className="wow-grid" aria-hidden />
 
-      <a className="wow-back" href="/" data-wow-back>
-        Back to the case list
-      </a>
+      <nav className="wow-nav">
+        <a href="/" data-wow-back>
+          Back
+        </a>
+        <a href="/proof">See the proof</a>
+      </nav>
+
+      {model && (
+        <>
+          <Chapter model={model} />
+          <Headline model={model} />
+          <Readout model={model} />
+          <Rail model={model} />
+          <EvidenceCard model={model} />
+        </>
+      )}
 
       <div className="wow-hint" data-wow-hint>
+        <span>Scroll to cut</span>
         <span>Drag to turn</span>
-        <span>Click a glowing ring</span>
+        <span>Click a scar</span>
       </div>
 
+      <Crosshair />
       <Loading ready={ready && !!model} />
     </div>
   )

@@ -103,12 +103,12 @@ function buildTree(ageYears: number, seed: number): TreeShape {
 
     if (level === 0) {
       // Leaf cluster around the tip.
-      const count = years < 0.6 ? 7 : 16
+      const count = years < 0.6 ? 10 : 30
       const spread = 0.18 + 0.05 * Math.min(years, 6)
       for (let i = 0; i < count; i++) {
         const p = end.clone().add(new THREE.Vector3(rand() - 0.5, rand() * 0.8 - 0.2, rand() - 0.5).multiplyScalar(spread * 2))
         const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI))
-        const s = (0.7 + rand() * 0.6) * (years < 0.6 ? 0.8 : 1)
+        const s = 0.7 + rand() * 0.6
         leaves.push(new THREE.Matrix4().compose(p, q, new THREE.Vector3(s, s, s)))
         top = Math.max(top, p.y)
       }
@@ -145,15 +145,15 @@ export function leafTexture(): THREE.CanvasTexture {
   g.translate(64, 64)
   g.rotate(-Math.PI / 4)
   const grad = g.createLinearGradient(-50, 0, 50, 0)
-  grad.addColorStop(0, '#5f7a3a')
-  grad.addColorStop(1, '#8ea456')
+  grad.addColorStop(0, '#d9d9d9')
+  grad.addColorStop(1, '#ffffff')
   g.fillStyle = grad
   g.beginPath()
   g.moveTo(-56, 0)
   g.quadraticCurveTo(0, -34, 56, 0)
   g.quadraticCurveTo(0, 34, -56, 0)
   g.fill()
-  g.strokeStyle = 'rgba(40,52,22,0.55)'
+  g.strokeStyle = 'rgba(90,90,90,0.5)'
   g.lineWidth = 2.5
   g.beginPath()
   g.moveTo(-54, 0)
