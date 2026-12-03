@@ -62,3 +62,52 @@ export function buyerFromCookie(cookieHeader: string | undefined): string | unde
   }
   return undefined
 }
+
+// ---------- checkout binding (closes the gap left open in ultrareview-1: a checkout id alone must not earn the buyer cookie) ----------
+export const CHECKOUT_COOKIE = 'tervas_checkout'
+const CHECKOUT_MAX_AGE_S = 2 * 3600
+const NONCE = /^pack-pub-[a-f0-9]{32}$/
+const signNonce = (nonce: string): string => createHmac('sha256', cookieSecret()).update(`checkout:${nonce}`).digest('base64url')
+
+/** A fresh request_id for a public checkout; the browser that started it gets it in a signed cookie. */
+export function newCheckoutNonce(): string {
+  return `pack-pub-${randomBytes(16).toString('hex')}`
+}
+
+export function checkoutCookie(nonce: string): string {
+  if (!NONCE.test(nonce)) throw new Error('not a checkout nonce')
+  return `${CHECKOUT_COOKIE}=${nonce}.${signNonce(nonce)}; Path=/api/credits; Max-Age=${CHECKOUT_MAX_AGE_S}; HttpOnly; Secure; SameSite=Lax`
+}
+
+/** The checkout request_id this browser started (signed cookie), or undefined. */
+export function checkoutNonceFromCookie(cookieHeader: string | undefined): string | undefined {
+  if (!cookieHeader) return undefined
+  for (const part of cookieHeader.split(';')) {
+    const i = part.indexOf('=')
+    if (i < 0 || part.slice(0, i).trim() !== CHECKOUT_COOKIE) continue
+    const value = part.slice(i + 1).trim()
+    const dot = value.lastIndexOf('.')
+    if (dot < 0) return undefined
+    const nonce = value.slice(0, dot)
+    if (!NONCE.test(nonce)) return undefined
+    const got = Buffer.from(value.slice(dot + 1), 'utf8')
+    const want = Buffer.from(signNonce(nonce), 'utf8')
+    return got.length === want.length && timingSafeEqual(got, want) ? nonce : undefined
+  }
+  return undefined
+}
+
+/**
+ * May this browser receive the buyer cookie for this checkout? A checkout started through the tunnel (request_id
+ * pack-pub-…) only by the browser holding its signed nonce. Older or local checkouts (other request_id, or CREEM
+ * returning none) keep the earlier behaviour. PARALLAX-QUESTION: if CREEM's GET /v1/checkouts never echoes request_id,
+ * the binding is inert (no worse than before); check once on a real test checkout.
+ */
+export function checkoutBoundToBrowser(requestId: string | undefined, cookieHeader: string | undefined): boolean {
+  if (!requestId || !requestId.startsWith('pack-pub-')) return true
+  const mine = checkoutNonceFromCookie(cookieHeader)
+  if (!mine) return false
+  const a = Buffer.from(mine)
+  const b = Buffer.from(requestId)
+  return a.length === b.length && timingSafeEqual(a, b)
+}

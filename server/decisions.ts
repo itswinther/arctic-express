@@ -45,6 +45,7 @@ export function recordDecision(
   const b = (body && typeof body === 'object' ? body : {}) as { decision?: unknown; note?: unknown }
   if (!isDecisionKind(b.decision)) return { ok: false, status: 400, error: `decision must be one of ${DECISION_KINDS.join(', ')}` }
   if (b.note !== undefined && b.note !== null && typeof b.note !== 'string') return { ok: false, status: 400, error: 'note must be text' }
+  if (typeof b.note === 'string' && b.note.length > NOTE_MAX) return { ok: false, status: 400, error: `note must be at most ${NOTE_MAX} characters` }
   const note = typeof b.note === 'string' ? b.note.replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX) : ''
   const d: CaseDecision = {
     verificationId: id,

@@ -121,6 +121,7 @@ export function NewCheckForm({
           name="url"
           type="text"
           inputMode="url"
+          maxLength={253}
           autoComplete="off"
           spellCheck={false}
           placeholder="company website"

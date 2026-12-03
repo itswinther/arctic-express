@@ -54,11 +54,19 @@ export class InvalidDomainError extends Error {}
 
 export function normalizeDomain(input: string): string {
   const s = input.trim()
+  if (s.length > 253) throw new InvalidDomainError('at most 253 characters')
   const u = new URL(s.includes('://') ? s : `https://${s}`)
+  // Only web addresses (A10): no file:, ftp:, javascript: or other schemes, no credentials in the URL.
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new InvalidDomainError('only http and https websites')
+  if (u.username || u.password) throw new InvalidDomainError('a website address cannot carry a user name or password')
   const host = u.hostname.toLowerCase().replace(/\.+$/, '').replace(/^www\./, '')
   if (host.startsWith('[') || host.includes(':') || /^\d+(\.\d+){3}$/.test(host))
     throw new InvalidDomainError("IP addresses are not supported: enter the website's domain name")
   if (host.includes('_')) throw new InvalidDomainError('a domain name cannot contain "_"')
+  // Never a local or internal name (A10 SSRF): our server never fetches the site itself, and Keenable is not sent
+  // to localhost, single-label intranet names, or reserved suffixes either.
+  if (!host.includes('.') || /(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|home\.arpa|in-addr\.arpa|ip6\.arpa|invalid|test|onion)$/.test(host))
+    throw new InvalidDomainError('not a public website')
   if (!host || !validRunId(makeId(host))) throw new InvalidDomainError('not a domain name a check can be stored under')
   return host
 }
