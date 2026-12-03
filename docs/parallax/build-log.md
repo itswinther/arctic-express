@@ -3,7 +3,9 @@
 Orchestrator: `docs/parallax/orchestrator-prompt.md`. Unattended: no (owner present).
 
 ## State
-_Updated 13:30 EET by the resumed orchestrator (new account, same laptop). Older notes below this block still apply unless this block says otherwise._
+_Updated 13:50 EET by the resumed orchestrator (new account, same laptop). Older notes below this block still apply unless this block says otherwise._
+
+**13:50 update (supersedes the run-2 and pricing lines below):** run 2 complete and committed (1bd8348): Escalate 33/33 warned vs 4/30 legitimate, 0 errors; /proof shows it. Pricing branch merged (d82f504, owner OK 13:40 "if safe"): CREDIT_PACK 20 checks / EUR 30; frozen cases keep priceEur 3; wow fixture untouched. UI pass 3 committed (40deeec). Contract f778ea5: GET monitor answers 200 null. parallax-logic still running (unwatch endpoint, English gloss, no "fraud" wording, GET monitor null). Owner will log in to Cloudflare to finish the tunnel. Lesson: after a local merge commit, push without `pull --rebase` (rebase replays the merged commit and re-opens its conflicts); use `git pull --ff-only` / `--no-rebase`.
 
 **Since 13:06 (this session)**
 - Committed the stopped delegate's pipeline fixes (3865e1a, verify.sh PASS). Proof leads with Escalate (ea3f527): "32 of 33 regulator-warned firms were escalated for review. 5 of 30 legitimate fintechs were." + mono line "Escalate = at least one high-severity finding. A person decides."; any-finding counts in ⓘ; incomplete runs excluded from both counts. Contract (c86d73c): dev `DELETE /api/monitors/:domain`; `Flag.before/after` always English.
@@ -101,3 +103,5 @@ _Updated 13:30 EET by the resumed orchestrator (new account, same laptop). Older
 - 13:25 Proof headline switched to Escalate per owner 12:55 (ea3f527). Captions built from counts ("of 33 regulator-warned firms were escalated for review"), not from splitting the sentence, so each half reads alone. Disc outer ring = escalated.
 - 13:28 Eval run 2 had 12 rows erroring "API down for 120 s" (the previous session killed :8788 at 13:04 mid-run): not pipeline failures; re-run with --retry-errors rather than reported.
 - 13:30 Teammate pricing branch checked: conflicts in server/credits.ts and web/src/lib/api.ts; not merged (owner said merge only if clean).
+- 13:40 Owner: "the price fixes can be merged if safe". Merged in a separate worktree (builders' uncommitted edits untouched): credits.ts keeps main's product key (credit-pack-<credits>-<cents>c covers both); frozen cases keep the priceEur they were charged; Wow fixture not edited (lane rule). verify.sh PASS. A follow-up `pull --rebase` replayed the branch commit and stopped on conflicts; aborted cleanly (autostash restored, a stray unpushed commit with conflict markers discarded), then pushed by fast-forward.
+- 13:45 Run 2 complete after the retry: Escalate 33/33 vs 4/30; any finding 33/33 vs 12/30. Disclosed: Escalate without adverse media is 17/33 vs 2/30 (the regulator's own warning page drives many Escalates); history-only any-finding 31/33 vs 6/30.
