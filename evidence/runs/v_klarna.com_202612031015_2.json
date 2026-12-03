@@ -1,0 +1,174 @@
+{
+  "id": "v_klarna.com_202612031015_2",
+  "domain": "klarna.com",
+  "requestedAt": "2026-12-03T10:15:29.368Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_klarna.com_202612031015_2:L0",
+      "capturedAt": "2016-02-05T22:03:32Z",
+      "url": "https://klarna.com",
+      "title": "Klarna - Making Buying and Selling Online Simple",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "Klarna streamlines one solution for all payments, saving you both time and money on administration.",
+        "businessCategory": "online payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:L1",
+      "capturedAt": "2022-09-26T00:49:51Z",
+      "url": "https://klarna.com",
+      "title": "Klarna: Shopping levelled-up on a global scale",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "Klarna was founded in 2005 in Stockholm, Sweden with the aim of making it easier for people to shop online.",
+        "businessCategory": "online payments shopping",
+        "address": "Stockholm, Sweden",
+        "country": "Sweden",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:L2",
+      "capturedAt": "2026-02-28T17:08:15Z",
+      "url": "https://klarna.com",
+      "title": "A secure, flexible way to manage your money",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "A secure, flexible way to manage your money with flexible payment options, smooth checkout, and buyer protection.",
+        "businessCategory": "payments fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:L3",
+      "capturedAt": "2026-03-19T04:10:20Z",
+      "url": "https://klarna.com",
+      "title": "A secure, flexible way to manage your money",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "A secure, flexible way to manage your money with flexible payment options, smooth checkout, and buyer protection.",
+        "businessCategory": "payments fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:L4",
+      "capturedAt": "2026-05-31T17:42:31Z",
+      "url": "https://klarna.com",
+      "title": "A secure, flexible way to manage your money",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "A secure, flexible way to manage your money: pay, save, and stay on top of your money all in one place.",
+        "businessCategory": "payments and finance",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:L5",
+      "capturedAt": "2026-06-22T12:06:24Z",
+      "url": "https://klarna.com",
+      "title": "A secure, flexible way to manage your money",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "We're setting the new standard for how to shop and pay–the smarter, distinctly Swedish way.",
+        "businessCategory": "payments and shopping",
+        "country": "Sweden",
+        "contactEmail": "feedback@klarna.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:L6",
+      "capturedAt": "2026-11-29T21:59:08Z",
+      "url": "https://klarna.com",
+      "title": "A secure, flexible way to manage your money",
+      "facts": {
+        "companyName": "Klarna",
+        "businessDescription": "Klarna is the everyday money app that helps 122m people manage spending, payments, and rewards — all in one place.",
+        "businessCategory": "digital payments banking",
+        "address": "Stockholm, Sweden",
+        "country": "Sweden",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_klarna.com_202612031015_2:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-26T14:01:46Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit customer post alleging Klarna scam and lost money",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/klarna/comments/1vyxz4z/bait_switch_price_rise_and_deposit_swipe_avoid",
+          "publishedAt": "2026-08-26T14:01:46Z",
+          "quote": "This is a scam, and terribly designed app, and ended up costing me more in the long run because I could not use my funds to book rooms in advance"
+        }
+      ]
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-12-11T15:12:48Z",
+      "title": "Customer complaints (joindeleteme.com)",
+      "detail": "Article notes Klarna not a scam but cites complaints; borderline customer complaint",
+      "sources": [
+        {
+          "url": "https://joindeleteme.com/is-it-scam/is-klarna-a-scam",
+          "publishedAt": "2025-12-11T15:12:48Z",
+          "quote": "The company has received 2,652 total complaints on the BBB"
+        }
+      ]
+    },
+    {
+      "id": "v_klarna.com_202612031015_2:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-06-06T00:43:18Z",
+      "title": "Customer complaints (apps.shopify.com)",
+      "detail": "Merchant review complaining about Klarna and financial loss",
+      "sources": [
+        {
+          "url": "https://apps.shopify.com/klarna/reviews?ratings%5B%5D=1",
+          "quote": "Klarna offers no real protection for merchants, no transparent appeal process and no accountability."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Klarna (klarna.com), a Stockholm-based money app, based on archived site captures spanning 2016-02-05 to 2026-11-29 and rule-based checks that returned a no_findings risk band. Three low-severity adverse media flags were recorded: a Reddit customer post dated 2026-08-26 alleging a scam and lost money [v_klarna.com_202612031015_2:F0], an article dated 2025-12-11 that states Klarna is not a scam but cites complaints [v_klarna.com_202612031015_2:F1], and a Shopify merchant review dated 2026-06-06 complaining of financial loss [v_klarna.com_202612031015_2:F2]. The human reviewer should assess whether these complaints reflect a pattern or isolated incidents, and check the underlying sources directly. Note that the case data does not show which verification checks were completed, so none should be treated as clear. The reviewer should also confirm the company's legal entity and registration details, which are not included here.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 20,
+    "verdaPromptTokens": 10349,
+    "verdaCompletionTokens": 1998,
+    "costEur": 0.0799,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-02-05T22:03:32Z",
+  "companyName": "Klarna",
+  "completedAt": "2026-12-03T10:15:49.763Z",
+  "label": "legitimate"
+}

@@ -1,0 +1,157 @@
+{
+  "id": "v_europe-coins.ltd_202612031008",
+  "domain": "europe-coins.ltd",
+  "requestedAt": "2026-12-03T10:08:40.259Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_europe-coins.ltd_202612031008:L0",
+      "capturedAt": "2026-11-16T01:01:04Z",
+      "url": "https://europe-coins.ltd",
+      "title": "Europecoins Ltd - Make Money Online",
+      "facts": {
+        "companyName": "Europecoins Ltd",
+        "businessDescription": "Europecoins Ltd is a financial organization built up to provide a source of passive income for investors around the globe, investing in cryptocurrency and Bitcoin mining as well as land, real estate, stocks and bonds.",
+        "businessCategory": "investment platform",
+        "address": "Manchester House, Grosvenor Hill, Cardigan, United Kingdom, SA43 1HY",
+        "country": "United Kingdom",
+        "contactEmail": "support@europecoins.ltd",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_europe-coins.ltd_202612031008:F0"
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031008:L1",
+      "capturedAt": "2026-12-03T10:08:41.448Z",
+      "url": "https://europe-coins.ltd/",
+      "title": "Europecoins Ltd - Make Money Online",
+      "facts": {
+        "companyName": "Europecoins Ltd",
+        "businessDescription": "Europecoins Ltd, is a financial organization build up to provide a source of passive income for the investors round the globe.",
+        "businessCategory": "financial organization",
+        "address": "Manchester House, Grosvenor Hill, Cardigan, United Kingdom, SA43 1HY",
+        "country": "United Kingdom",
+        "contactEmail": "support@europecoins.ltd",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_europe-coins.ltd_202612031008:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_europe-coins.ltd_202612031008:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-11-16T01:01:04Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-11-16, 17 days ago.",
+      "sources": [
+        {
+          "url": "https://europe-coins.ltd",
+          "capturedAt": "2026-11-16T01:01:04Z"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031008:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:08:41.448Z",
+      "title": "Merchant policies missing",
+      "detail": "No Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Privacy Policy",
+      "sources": [
+        {
+          "url": "https://europe-coins.ltd/",
+          "capturedAt": "2026-12-03T10:08:41.448Z"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031008:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for europe-coins.ltd.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [europe-coins.ltd (new)](https://fca.org.uk/news/warnings/europe-coinsltd) | 26/11/2026 |"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031008:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2024-08-19T19:29:54Z",
+      "title": "Fraud allegation (scam-detector.com)",
+      "detail": "Scam-watch validator flags the exact domain as low-trust/controversial.",
+      "sources": [
+        {
+          "url": "https://scam-detector.com/validator/europecoins-ltd-review",
+          "publishedAt": "2024-08-19T19:29:54Z",
+          "quote": "The Scam Detector website Validator gives **europecoins.ltd** a fairly low trust score on the platform: **26.6**. It signals that the business could be defined by the following tags: **Debatable. Contentious. Controversial.**."
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031008:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T07:02:37Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "Reports FCA warning against europe-coins.ltd / Europecoins Ltd.",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams?category=investment-fraud&page=2",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"europe-coins.ltd\" to its Warning List, first published on 26 November 2026. The regulator warns that this firm is not authorised by the FCA"
+        }
+      ]
+    },
+    {
+      "id": "v_europe-coins.ltd_202612031008:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News report of FCA warning on europe-coins.ltd.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_europecoinsltd_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "- Financial Conduct Authority)](https://article.wn.com/view/2026/11/26/Warning_europecoinsltd_FCA_Financial_Conduct_Authority/) Posted 2026-11-26, [Public Technologies ](https://www.publicnow.com/view/8844D3103FB3DC183673820D4DD11BE7B059EDC"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website europe-coins.ltd presents itself as Europecoins Ltd, a financial organization offering passive income to investors worldwide, with an address at Manchester House, Grosvenor Hill, Cardigan, United Kingdom, SA43 1HY. The earliest capture in the web index is dated 2026-11-16, making the site roughly 17 days old as of the 2026-12-03 check [v_europe-coins.ltd_202612031008:F0], and no Privacy Policy was found on the live homepage or newest capture [v_europe-coins.ltd_202612031008:F1]. An FCA warning list entry for europe-coins.ltd was recorded on 2026-11-30 [v_europe-coins.ltd_202612031008:F2], with secondary reports of that warning on the same date [v_europe-coins.ltd_202612031008:F4] and on 2026-11-26 [v_europe-coins.ltd_202612031008:F5]. Separately, a scam-watch validator flagged the exact domain as low-trust/controversial on 2024-08-19 [v_europe-coins.ltd_202612031008:F3]. A human should verify the FCA warning directly on the regulator's site, confirm whether the company is registered at Companies House and whether it holds any FCA authorization, and check the claimed Cardigan address against public records.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 10,
+    "verdaPromptTokens": 4679,
+    "verdaCompletionTokens": 1505,
+    "costEur": 0.0776,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-11-16T01:01:04Z",
+  "companyName": "Europecoins Ltd",
+  "completedAt": "2026-12-03T10:08:54.779Z",
+  "label": "regulator_warning"
+}

@@ -1,0 +1,171 @@
+{
+  "id": "v_assetoracapital.com_202612031008",
+  "domain": "assetoracapital.com",
+  "requestedAt": "2026-12-03T10:08:54.625Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_assetoracapital.com_202612031008:L0",
+      "capturedAt": "2026-12-03T10:08:54.860Z",
+      "url": "https://assetoracapital.com/",
+      "title": "HOME | Assetoracapital",
+      "facts": {
+        "companyName": "Assetoracapital",
+        "businessDescription": "We are involved in, Financial Market Trading business and other fantastic ventures.",
+        "businessCategory": "financial investment",
+        "address": "20 Ashburnham Rd, Bedford MK40 1DS, UK",
+        "country": "UK",
+        "contactEmail": "support@Assetoracapital.com",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_assetoracapital.com_202612031008:F0"
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:L1",
+      "capturedAt": "2026-12-03T10:09:05Z",
+      "url": "https://assetoracapital.com/",
+      "title": "HOME | Assetoracapital",
+      "facts": {
+        "companyName": "Assetoracapital",
+        "businessDescription": "Established in 2017, the Assetoracapital today is the largest investment company by volume worldwide as well as the largest vertically integrated company in the industry with all stages of the value chain in-house.",
+        "businessCategory": "financial market trading",
+        "address": "20 Ashburnham Rd, Bedford MK40 1DS, UK",
+        "country": "UK",
+        "contactEmail": "support@Assetoracapital.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_assetoracapital.com_202612031008:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_assetoracapital.com_202612031008:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:08:54.860Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://assetoracapital.com/",
+          "capturedAt": "2026-12-03T10:08:54.860Z"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:09:05Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://assetoracapital.com/",
+          "capturedAt": "2026-12-03T10:09:05Z"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning listing for exact domain.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [assetoracapital.com / Assetoracapital (updated)](https://fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital) | 26/11/2026 | Thu, 26/11/2026 - 10:41 |"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO alert network entry citing FCA warning for exact firm.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "assetoracapital.com / Assetoracapital www.assetoracapital.com [United Kingdom - Financial Conduct Authority](https://www.fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital) 2026-11-26 [View More ](https://iosco.org/i-scan?id=58333)"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T06:46:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for the exact domain/name.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA published and the dates, and we link to the FCA page so you can read the original. ### [assetoracapita"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "FCA warning about the exact firm/domain.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_assetoracapitalcom_Assetoracapital_FCA_Financial_Con",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (assetoracapital.com / Assetoracapital) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031008:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2020-02-02T16:16:55Z",
+      "title": "Fraud allegation (scamnewschannel.com)",
+      "detail": "Scam list names the exact site with FCA warning.",
+      "sources": [
+        {
+          "url": "https://scamnewschannel.com/updated-crypto-scam-list-2020",
+          "publishedAt": "2020-02-02T16:16:55Z",
+          "quote": "- Assetoracapital (assetoracapital.com). [FCA warning](https://www.fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital) the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/), and the [SEC](https://www.sec.gov/tcr) or [CFTC]"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website assetoracapital.com presents itself as an investment company established in 2017 and claims to be the largest investment company by volume worldwide, listing an address at 20 Ashburnham Rd, Bedford MK40 1DS, UK. Rule-based checks found no dated history for the domain before 2026-12-03, with only two captures from that same day [v_assetoracapital.com_202612031008:F0], and no Terms, Privacy Policy, or visible pricing on the site [v_assetoracapital.com_202612031008:F1]. Most significantly, an FCA warning listing for the exact domain was recorded on 2026-11-30 [v_assetoracapital.com_202612031008:F2], and an IOSCO alert network entry citing that FCA warning for the exact firm was recorded on 2026-12-01 [v_assetoracapital.com_202612031008:F3]. Further regulator-warning reports referencing the same domain or firm appeared on 2026-11-30 [v_assetoracapital.com_202612031008:F4] and 2026-11-26 [v_assetoracapital.com_202612031008:F5], and a 2020-02-02 scam list entry names the exact site alongside an FCA warning [v_assetoracapital.com_202612031008:F6]. A human should verify the FCA and IOSCO warning entries directly against the exact domain and firm name, confirm whether the Bedford address and claimed 2017 establishment can be substantiated, and check for any corporate registration or licensing records before deciding how to proceed.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 14,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3961,
+    "verdaCompletionTokens": 1106,
+    "costEur": 0.0695,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:08:54.860Z",
+  "companyName": "Assetoracapital",
+  "completedAt": "2026-12-03T10:09:21.539Z",
+  "label": "regulator_warning"
+}

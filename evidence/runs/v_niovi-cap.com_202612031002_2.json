@@ -1,0 +1,124 @@
+{
+  "id": "v_niovi-cap.com_202612031002_2",
+  "domain": "niovi-cap.com",
+  "requestedAt": "2026-12-03T10:02:53.364Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_niovi-cap.com_202612031002_2:L0",
+      "capturedAt": "2026-12-03T10:02:53.614Z",
+      "url": "https://niovi-cap.com/",
+      "title": "A clearer way to run every client touchpoint",
+      "facts": {
+        "companyName": "Niovi Cap",
+        "businessDescription": "Niovi Cap brings onboarding, account actions, live updates, and support flows into one streamlined workspace.",
+        "businessCategory": "connected service workspace",
+        "teamMembers": [],
+        "address": "Niovi Cap",
+        "contactEmail": "support@niovi-cap.com",
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_niovi-cap.com_202612031002_2:F0",
+        "v_niovi-cap.com_202612031002_2:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_niovi-cap.com_202612031002_2:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:02:53.614Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://niovi-cap.com/",
+          "capturedAt": "2026-12-03T10:02:53.614Z"
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031002_2:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:02:53.614Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://niovi-cap.com/",
+          "capturedAt": "2026-12-03T10:02:53.614Z"
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031002_2:F2",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T06:33:10Z",
+      "title": "Regulator warning reported (forexrev.com)",
+      "detail": "FCA warning naming Niovi Capital AG and niovi-cap.com",
+      "sources": [
+        {
+          "url": "https://forexrev.com/regulator-warnings-amf-bcsc-asc-december-3-2026",
+          "publishedAt": "2026-12-03T06:33:10Z",
+          "quote": "The UK's FCA noted that this firm may be providing or promoting financial services without authorisation."
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031002_2:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-03T11:58:34Z",
+      "title": "Fraud allegation (asksilver.com)",
+      "detail": "Scam-check site flags niovi-cap.com as likely scam",
+      "sources": [
+        {
+          "url": "https://asksilver.com/check/niovi-cap.com",
+          "publishedAt": "2026-10-03T11:58:34Z",
+          "quote": "has a very low trust score This suggests it may not be a safe or reliable platform to use."
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031002_2:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-24T08:48:21Z",
+      "title": "Fraud allegation (trustedrevie.ws)",
+      "detail": "Review site questions legitimacy of niovi-cap.com",
+      "sources": [
+        {
+          "url": "https://trustedrevie.ws/reviews/niovi-cap.com",
+          "quote": "The domain name was registered within 6 months. So it may not be a reliable website."
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "The site niovi-cap.com presents itself as \"Niovi Cap,\" a workspace for onboarding, account actions, live updates, and support flows, but no dated history for the domain was found before 2026-12-03, when the only capture was taken [v_niovi-cap.com_202612031002_2:F0]. As of that same date, no Terms, Privacy Policy, or visible pricing could be located on the archived or live pages [v_niovi-cap.com_202612031002_2:F1]. A regulator warning dated 2026-12-03 from forexrev.com reports an FCA warning naming Niovi Capital AG and niovi-cap.com [v_niovi-cap.com_202612031002_2:F2], and two scam-check sites flagged the domain as likely fraudulent on 2026-10-03 [v_niovi-cap.com_202612031002_2:F3] and 2026-10-24 [v_niovi-cap.com_202612031002_2:F4]. A human should verify the FCA warning directly against the FCA register, confirm whether Niovi Capital AG is a registered entity and under what jurisdiction, and check the corporate identity and ownership behind the domain. The reviewer should also determine whether the missing policies and pricing are genuinely absent or simply not linked, and assess whether the adverse media reports are independent or derivative of one another.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3115,
+    "verdaCompletionTokens": 884,
+    "costEur": 0.0652,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:02:53.614Z",
+  "companyName": "Niovi Cap",
+  "completedAt": "2026-12-03T10:03:10.469Z",
+  "label": "regulator_warning"
+}

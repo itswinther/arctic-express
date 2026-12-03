@@ -1,0 +1,245 @@
+{
+  "id": "v_shumbazs.com_202612031019",
+  "domain": "shumbazs.com",
+  "requestedAt": "2026-12-03T10:19:13.833Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_shumbazs.com_202612031019:L0",
+      "capturedAt": "2018-06-22T03:13:29Z",
+      "url": "http://shumbazs.com",
+      "title": "美国西顿西东大学MBA上海教育中心|国际MBA|美国MBA|在职MBA",
+      "facts": {
+        "companyName": "美国西顿西东大学MBA上海教育中心",
+        "businessDescription": "美国西顿西东大学MBA上海教育中心提供国际MBA、在职MBA教育项目。",
+        "businessCategory": "mba education",
+        "address": "上海, China",
+        "country": "China",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L1",
+      "capturedAt": "2024-11-03T21:24:31Z",
+      "url": "http://shumbazs.com",
+      "title": "www.shumbazs.com-官网首页",
+      "facts": {
+        "businessDescription": "This domain name is for sale via 4.cn domain escrow service.",
+        "businessCategory": "domain name marketplace",
+        "contactEmail": "support@goldenname.com",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_shumbazs.com_202612031019:F0"
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L2",
+      "capturedAt": "2026-06-19T07:59:18Z",
+      "url": "http://shumbazs.com",
+      "title": "Shumba Capital Ltd",
+      "facts": {
+        "companyName": "Shumba Capital Ltd",
+        "businessDescription": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+        "businessCategory": "crypto investment trading",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_shumbazs.com_202612031019:F1"
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L3",
+      "capturedAt": "2026-07-28T16:29:15Z",
+      "url": "http://shumbazs.com",
+      "title": "Shumba Capital Ltd",
+      "facts": {
+        "companyName": "Shumba Capital Ltd",
+        "businessDescription": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+        "businessCategory": "crypto investment trading",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L4",
+      "capturedAt": "2026-09-25T19:18:16Z",
+      "url": "http://shumbazs.com",
+      "title": "Shumba Capital Ltd",
+      "facts": {
+        "companyName": "Shumba Capital Ltd",
+        "businessDescription": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+        "businessCategory": "crypto investment trading",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L5",
+      "capturedAt": "2026-10-28T18:08:16Z",
+      "url": "http://shumbazs.com",
+      "title": "Shumba Capital Ltd",
+      "facts": {
+        "companyName": "Shumba Capital Ltd",
+        "businessDescription": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+        "businessCategory": "crypto investment trading",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L6",
+      "capturedAt": "2026-11-23T20:46:16Z",
+      "url": "http://shumbazs.com",
+      "title": "Shumba Capital Ltd",
+      "facts": {
+        "companyName": "Shumba Capital Ltd",
+        "businessDescription": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+        "businessCategory": "crypto investment trading",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:L7",
+      "capturedAt": "2026-12-01T15:34:16Z",
+      "url": "http://shumbazs.com",
+      "title": "Shumba Capital Ltd",
+      "facts": {
+        "companyName": "Shumba Capital Ltd",
+        "businessDescription": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+        "businessCategory": "crypto investment trading",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_shumbazs.com_202612031019:F2"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_shumbazs.com_202612031019:F0",
+      "kind": "business_change",
+      "severity": "high",
+      "at": "2024-11-03T21:24:31Z",
+      "title": "Business line changed",
+      "detail": "The site described a different business from 2024-11-03: from mba education to domain name marketplace.",
+      "before": "美国西顿西东大学MBA上海教育中心提供国际MBA、在职MBA教育项目。",
+      "after": "This domain name is for sale via 4.cn domain escrow service.",
+      "sources": [
+        {
+          "url": "http://shumbazs.com",
+          "capturedAt": "2018-06-22T03:13:29Z"
+        },
+        {
+          "url": "http://shumbazs.com",
+          "capturedAt": "2024-11-03T21:24:31Z"
+        }
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:F1",
+      "kind": "business_change",
+      "severity": "high",
+      "at": "2026-06-19T07:59:18Z",
+      "title": "Business line changed",
+      "detail": "The site described a different business from 2026-06-19: from domain name marketplace to crypto investment trading.",
+      "before": "This domain name is for sale via 4.cn domain escrow service.",
+      "after": "An international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders.",
+      "sources": [
+        {
+          "url": "http://shumbazs.com",
+          "capturedAt": "2024-11-03T21:24:31Z"
+        },
+        {
+          "url": "http://shumbazs.com",
+          "capturedAt": "2026-06-19T07:59:18Z",
+          "quote": "We are an international financial company focused exclusively on cryptocurrency investments and trading, managed by a team of experienced professional traders."
+        }
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:F2",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-01T15:34:16Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "http://shumbazs.com",
+          "capturedAt": "2026-12-01T15:34:16Z"
+        }
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry naming the company's website shumbazs.com.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [shumbazs.com (new)](https://fca.org.uk/news/warnings/shumbazscom) | 26/11/2026 |"
+        }
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News item reporting FCA warning on shumbazs.com.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_shumbazscom_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (shumbazs.com) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_shumbazs.com_202612031019:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-21T12:14:29Z",
+      "title": "Fraud allegation (remoty.work)",
+      "detail": "Scam-watch site flags Shumba Capital job listing on shumbazs.com as scam.",
+      "sources": [
+        {
+          "url": "https://remoty.work/scam-alerts",
+          "quote": "Shumba Capital · Anywhere in the World Flagged as scam scam: The application link on this listing is https://shumbazs.com/work/realworkfromanywhere"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website shumbazs.com currently presents Shumba Capital Ltd as a crypto investment and trading firm with no address shown, and archived captures record two business-line changes: from MBA education to a domain name marketplace on 2024-11-03 [v_shumbazs.com_202612031019:F0], then to crypto investment trading on 2026-06-19 [v_shumbazs.com_202612031019:F1]. A rule-based check on 2026-12-01 found no Terms, Privacy Policy, or visible pricing on the site [v_shumbazs.com_202612031019:F2]. Adverse media includes an FCA warning list entry naming shumbazs.com dated 2026-11-30 [v_shumbazs.com_202612031019:F3], a news item reporting that warning on 2026-11-26 [v_shumbazs.com_202612031019:F4], and a scam-watch site flagging a Shumba Capital job listing on the domain as a scam on 2026-11-21 [v_shumbazs.com_202612031019:F5]. The rule-based band is escalate, and checks on the company's registration, ownership, and address were not completed, so these should not be treated as clear. A human should next verify the FCA warning directly against the official register, confirm the legal entity and any registration for Shumba Capital Ltd, and review the archived captures around both business-line changes before deciding how to proceed.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 22,
+    "verdaPromptTokens": 10015,
+    "verdaCompletionTokens": 2269,
+    "costEur": 0.0578,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "label": "regulator_warning",
+  "firstSeenAt": "2018-06-22T03:13:29Z",
+  "companyName": "Shumba Capital Ltd",
+  "completedAt": "2026-12-03T10:19:25.317Z"
+}

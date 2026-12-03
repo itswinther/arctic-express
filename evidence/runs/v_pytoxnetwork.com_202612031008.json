@@ -1,0 +1,166 @@
+{
+  "id": "v_pytoxnetwork.com_202612031008",
+  "domain": "pytoxnetwork.com",
+  "requestedAt": "2026-12-03T10:08:15.869Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_pytoxnetwork.com_202612031008:L0",
+      "capturedAt": "2026-11-30T05:44:53Z",
+      "url": "https://pytoxnetwork.com",
+      "title": "Shaping the future of institutional asset management",
+      "facts": {
+        "companyName": "Pytox Network",
+        "businessDescription": "Invest with a world-leading investment company Our goal is to help users maximize their assets and achieve financial growth.",
+        "businessCategory": "investment asset management",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_pytoxnetwork.com_202612031008:F0"
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:L1",
+      "capturedAt": "2026-12-03T10:08:19.282Z",
+      "url": "https://pytoxnetwork.com/",
+      "title": "Shaping the future of institutional asset management",
+      "facts": {
+        "companyName": "Pytox Network",
+        "businessDescription": "Our goal is to help users maximize their assets and achieve financial growth.",
+        "businessCategory": "investment company",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "contactEmail": "support@pytoxnetwork.com",
+        "policies": {
+          "terms": false,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_pytoxnetwork.com_202612031008:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-11-30T05:44:53Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-11-30, 3 days ago.",
+      "sources": [
+        {
+          "url": "https://pytoxnetwork.com",
+          "capturedAt": "2026-11-30T05:44:53Z"
+        }
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:08:19.282Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, visible pricing",
+      "sources": [
+        {
+          "url": "https://pytoxnetwork.com/",
+          "capturedAt": "2026-12-03T10:08:19.282Z"
+        }
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert citing FCA warning on Pytox Network",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "Pytox Network https://pytoxnetwork.com/ [United Kingdom - Financial Conduct Authority](https://www.fca.org.uk/news/warnings/pytox-network) 2026-11-26 [View More ](https://iosco.org/i-scan?id=58329)"
+        }
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-29T17:18:41Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA unauthorised firms warning list entry",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/consumers/rhestr-rhybuddion-fca-o-gwmniau-anawdurdodedig",
+          "quote": "| [Pytox Network (new)](https://fca.org.uk/cy/node/178151) | 26/11/2026 | 26/11/2026 |"
+        }
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T07:02:37Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "FCA warning about Pytox Network at pytoxnetwork.com",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams?category=investment-fraud&page=2",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"Pytox Network\" to its Warning List, first published on 26 November 2026. The regulator warns that this firm is not authorised by the FCA"
+        }
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T06:46:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for Pytox Network",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Website published by the FCA: pytoxnetwork.com Telephone numbers published by the FCA: 2222345686 FCA Warning List· 26 Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "v_pytoxnetwork.com_202612031008:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "FCA warning republished for Pytox Network",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_Pytox_Network_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (Pytox Network) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website pytoxnetwork.com presents itself as helping users maximize assets and achieve financial growth, and the earliest capture in the web index is dated 2026-11-30, making the site only three days old at review time [v_pytoxnetwork.com_202612031008:F0]. No Terms or visible pricing were found across the archived policy URLs, live homepage, and newest capture as of 2026-12-03 [v_pytoxnetwork.com_202612031008:F1]. Multiple regulator warnings are recorded: an IOSCO I-SCAN alert citing an FCA warning dated 2026-12-01 [v_pytoxnetwork.com_202612031008:F2], an FCA unauthorised firms warning list entry dated 2026-11-29 [v_pytoxnetwork.com_202612031008:F3], and further reports of the FCA warning on 2026-11-26 and 2026-11-30 [v_pytoxnetwork.com_202612031008:F4][v_pytoxnetwork.com_202612031008:F5][v_pytoxnetwork.com_202612031008:F6]. A human should verify the FCA warning entry directly against the official register, confirm whether the company name and domain match the listed entity, and check the claimed United Kingdom location against any corporate registration. The officer should also review the site's ownership and contact details and assess whether the missing policies and very recent domain creation are consistent with the stated business.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 10,
+    "verdaPromptTokens": 4354,
+    "verdaCompletionTokens": 1346,
+    "costEur": 0.0773,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-11-30T05:44:53Z",
+  "companyName": "Pytox Network",
+  "completedAt": "2026-12-03T10:08:39.631Z",
+  "label": "regulator_warning"
+}

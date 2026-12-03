@@ -1,0 +1,171 @@
+{
+  "id": "v_reflex-minepro.org_202612031008",
+  "domain": "reflex-minepro.org",
+  "requestedAt": "2026-12-03T10:08:54.849Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_reflex-minepro.org_202612031008:L0",
+      "capturedAt": "2026-10-10T08:41:01Z",
+      "url": "https://reflex-minepro.org",
+      "title": "Future of online investment",
+      "facts": {
+        "companyName": "reflex-minepro.org",
+        "businessDescription": "A UK based registered investment platform for regular investors, professionally engaged in real estate investments and digital asset investment management services.",
+        "businessCategory": "real estate investment",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_reflex-minepro.org_202612031008:F0"
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:L1",
+      "capturedAt": "2026-12-03T10:08:58.255Z",
+      "url": "https://reflex-minepro.org/",
+      "title": "Future of online investment",
+      "facts": {
+        "companyName": "reflex-minepro.org",
+        "businessDescription": "reflex-minepro.org is a UK Based Registered Investment platform for regular Investors.",
+        "businessCategory": "investment platform",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 548401",
+          "Person fbfa85",
+          "Person aeb4d0",
+          "Person 249c96"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_reflex-minepro.org_202612031008:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_reflex-minepro.org_202612031008:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-10-10T08:41:01Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-10-10, 54 days ago.",
+      "sources": [
+        {
+          "url": "https://reflex-minepro.org",
+          "capturedAt": "2026-10-10T08:41:01Z"
+        }
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:08:58.255Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy",
+      "sources": [
+        {
+          "url": "https://reflex-minepro.org/",
+          "capturedAt": "2026-12-03T10:08:58.255Z"
+        }
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert citing FCA warning for this domain",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "reflex-minepro.org / Reflex Minepro www.reflex-minepro.org [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-29T17:18:41Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA unauthorised firms warning list entry",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/consumers/rhestr-rhybuddion-fca-o-gwmniau-anawdurdodedig",
+          "quote": "| [reflex-minepro.org / Reflex Minepro (new)](https://fca.org.uk/cy/node/178156) | 26/11/2026 | 26/11/2026 |"
+        }
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:F4",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-28T07:37:41Z",
+      "title": "Regulator warning (finanstilsynet.no)",
+      "detail": "Norwegian regulator market warning referencing this domain",
+      "sources": [
+        {
+          "url": "https://finanstilsynet.no/markedsadvarsler",
+          "quote": "reflex-minepro.org / Reflex Minepro"
+        }
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T07:02:37Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "FCA warning about this exact domain",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams?category=investment-fraud&page=2",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"reflex-minepro.org / Reflex Minepro\" to its Warning List, first published on 26 November 2026. The regulator warns that this firm is not authorised by the FCA"
+        }
+      ]
+    },
+    {
+      "id": "v_reflex-minepro.org_202612031008:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T06:46:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for this domain",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA published and the dates, and we link to the FCA page so you can read the original. ### [reflex-minepro"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website reflex-minepro.org presents itself as a UK-based registered investment platform, but the earliest capture in the web index is 2026-10-10, making it a young site of 54 days at that point [v_reflex-minepro.org_202612031008:F0]. No Terms or Privacy Policy were found when archived policy URLs, the live homepage, and the newest capture were checked on 2026-12-03 [v_reflex-minepro.org_202612031008:F1]. Multiple regulator warnings reference this domain: an IOSCO I-SCAN alert citing an FCA warning dated 2026-12-01 [v_reflex-minepro.org_202612031008:F2], an FCA unauthorised firms warning list entry dated 2026-11-29 [v_reflex-minepro.org_202612031008:F3], and a Norwegian Finanstilsynet market warning dated 2026-11-28 [v_reflex-minepro.org_202612031008:F4]. Secondary reports of FCA warnings appeared on scammers.com on 2026-11-30 [v_reflex-minepro.org_202612031008:F5] and fraudcenter.co.uk on 2026-11-30 [v_reflex-minepro.org_202612031008:F6]. A human should verify the FCA and IOSCO warning entries directly against the primary regulator sources, confirm whether the domain has any legitimate corporate registration or authorization, and check the site's ownership and contact details before deciding next steps.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 15,
+    "verdaPromptTokens": 4596,
+    "verdaCompletionTokens": 1377,
+    "costEur": 0.07,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-10-10T08:41:01Z",
+  "companyName": "reflex-minepro.org",
+  "completedAt": "2026-12-03T10:09:29.854Z",
+  "label": "regulator_warning"
+}

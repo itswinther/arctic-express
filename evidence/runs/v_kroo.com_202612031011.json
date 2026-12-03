@@ -1,0 +1,274 @@
+{
+  "id": "v_kroo.com_202612031011",
+  "domain": "kroo.com",
+  "requestedAt": "2026-12-03T10:11:52.125Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_kroo.com_202612031011:L0",
+      "capturedAt": "2020-05-24T22:47:02Z",
+      "url": "https://kroo.com",
+      "title": "Kroo - Where friends & money meet.",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "A new bank that's as social as you are, helping friends split costs, track who owes who, and settle up instantly.",
+        "businessCategory": "social banking app",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L1",
+      "capturedAt": "2021-09-18T03:40:55Z",
+      "url": "https://kroo.com",
+      "title": "Kroo - Where friends & money meet.",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "We’re building a bank as social as you are. One that’s better for you, your friends, and the world we share.",
+        "businessCategory": "social banking app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L2",
+      "capturedAt": "2022-01-23T09:18:21Z",
+      "url": "https://kroo.com",
+      "title": "Kroo: Award-winning free accounts",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "A digital only e-money account with no paperwork, no credit checks and no fuss.",
+        "businessCategory": "e-money account",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L3",
+      "capturedAt": "2022-12-04T22:21:59Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank - Kroo: Award-winning free accounts",
+      "facts": {
+        "companyName": "Kroo Bank Ltd",
+        "businessDescription": "Kroo Bank Ltd specialises in financial services for retail customers.",
+        "businessCategory": "retail banking",
+        "address": "LABS House, 15-19 Bloomsbury Way, London WC1A 2TH",
+        "country": "United Kingdom",
+        "contactEmail": "help@kroo.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L4",
+      "capturedAt": "2023-02-01T18:03:07Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank - Kroo: Award-winning free accounts",
+      "facts": {
+        "companyName": "Kroo Bank Ltd",
+        "businessDescription": "Kroo is an award-winning digital bank offering a free FSCS-protected current account with interest, zero fees on spending abroad and UK-based customer support.",
+        "businessCategory": "digital retail bank",
+        "address": "LABS House, 15-19 Bloomsbury Way, London WC1A 2TH",
+        "country": "United Kingdom",
+        "contactEmail": "help@kroo.com",
+        "teamMembers": [
+          "Person f3274f"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L5",
+      "capturedAt": "2023-06-01T11:10:33Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank - Kroo: Award-winning free accounts",
+      "facts": {
+        "companyName": "Kroo Bank Ltd",
+        "businessDescription": "Kroo is an award-winning digital bank offering a free FSCS-protected current account with interest, an overdraft and zero fees on spending abroad.",
+        "businessCategory": "digital retail bank",
+        "address": "LABS House, 15-19 Bloomsbury Way, London WC1A 2TH",
+        "country": "United Kingdom",
+        "contactEmail": "help@kroo.com",
+        "teamMembers": [
+          "Person f3274f"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L6",
+      "capturedAt": "2023-11-30T08:05:16Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank | Home",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "An award-winning digital bank offering an FSCS-protected current account with interest, no monthly fees and zero fees on spending abroad.",
+        "businessCategory": "digital bank",
+        "teamMembers": [
+          "Person f3274f"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L7",
+      "capturedAt": "2025-05-17T18:05:47Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank | Home",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "A bank with a conscience, built to change banking, offering a FSCS-protected current account, overdraft, deposit protection up to £85,000 and zero fees on spending abroad.",
+        "businessCategory": "digital bank",
+        "teamMembers": [
+          "Person f3274f"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L8",
+      "capturedAt": "2026-03-08T19:17:02Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank | Home",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "A bank that pays you interest on your current account and your savings.",
+        "businessCategory": "digital bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L9",
+      "capturedAt": "2026-07-30T08:17:17Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank | Home",
+      "facts": {
+        "companyName": "Kroo",
+        "businessDescription": "A bank with a conscience, built to change banking, offering an FSCS-protected current account, overdraft, deposit protection up to £120,000 and zero fees on spending abroad.",
+        "businessCategory": "digital bank",
+        "teamMembers": [
+          "Person f3274f"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L10",
+      "capturedAt": "2026-09-30T17:22:16Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank | Home",
+      "facts": {
+        "companyName": "Kroo Bank",
+        "businessDescription": "A fully licensed UK bank offering an interest-earning current account, Pots, a Flexible Cash ISA, personal loans and fee-free spending abroad through a modern app.",
+        "businessCategory": "digital retail bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_kroo.com_202612031011:L11",
+      "capturedAt": "2026-11-30T01:23:16Z",
+      "url": "https://kroo.com",
+      "title": "Kroo Bank | Home",
+      "facts": {
+        "companyName": "Kroo Bank",
+        "businessDescription": "A fully licensed UK bank offering an interest-earning current account, Pots, a Flexible Cash ISA, personal loans up to £25,000 and fee-free spending abroad through a modern app.",
+        "businessCategory": "digital retail bank",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person f3274f",
+          "Person 6736b9"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_kroo.com_202612031011:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-09-09T17:31:55Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Customer complaint that Kroo refused to refund scam payments.",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5749278.pdf",
+          "publishedAt": "2025-09-09T17:31:55Z",
+          "quote": "The complaint Mrs H complains that Kroo Bank Ltd (“Kroo”) won’t refund payments made as part of a scam."
+        }
+      ]
+    },
+    {
+      "id": "v_kroo.com_202612031011:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-01-19T00:01:00Z",
+      "title": "Negative press (thetimes.com)",
+      "detail": "Critical press about frozen customer funds and 250 Ombudsman complaints.",
+      "sources": [
+        {
+          "url": "https://thetimes.com/money/article/i-have-85k-stuck-with-kroo-bank-what-is-going-on-q0ftzpxwj",
+          "publishedAt": "2025-01-19T00:01:00Z",
+          "quote": "The Financial Ombudsman Service received 250 complaints about Kroo Kroo said: “As with other banks and financial providers, certain actions can trigger risk-based alerts which we need to investigate fully. These checks may require additiona"
+        }
+      ]
+    },
+    {
+      "id": "v_kroo.com_202612031011:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-12-08T12:42:52Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaint about fraud handling.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/kroo.com",
+          "publishedAt": "2025-12-08T12:42:52Z",
+          "quote": "Tried to contact support about a fraudulant transaction, there is no way to report fraud on the app."
+        }
+      ]
+    },
+    {
+      "id": "v_kroo.com_202612031011:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-31T02:14:56Z",
+      "title": "Customer complaints (crowdtrust.ai)",
+      "detail": "Customer review alleging scam and unauthorized account opening.",
+      "sources": [
+        {
+          "url": "https://crowdtrust.ai/review/kroo.com",
+          "quote": "So I found it basically it’s a scam and suddenly opened me a bank account with my details without my permission."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Kroo Bank (kroo.com), whose site describes a fully licensed UK bank offering an interest-earning current account, Pots, a Flexible Cash ISA, personal loans up to £25,000 and fee-free spending abroad, with no address shown. The rule-based risk band is no_findings, but four LOW adverse_media flags are recorded: an Ombudsman complaint about refused scam-payment refunds dated 2025-09-09 [v_kroo.com_202612031011:F0], critical Times press on frozen customer funds and 250 Ombudsman complaints dated 2025-01-19 [v_kroo.com_202612031011:F1], a Trustpilot complaint on fraud handling dated 2025-12-08 [v_kroo.com_202612031011:F2], and a review alleging scam and unauthorized account opening dated 2026-10-31 [v_kroo.com_202612031011:F3]. Archived captures of the site span 2020-05-24 to 2026-11-30, and the absence of a stated address on the current site is worth noting. A human should check the FCA register entry and registered address for Kroo Bank, review the Ombudsman decision and Times article behind [v_kroo.com_202612031011:F0] and [v_kroo.com_202612031011:F1], and assess whether the fraud-handling and unauthorized-account-opening allegations in [v_kroo.com_202612031011:F2] and [v_kroo.com_202612031011:F3] form a pattern.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 25,
+    "verdaPromptTokens": 16696,
+    "verdaCompletionTokens": 3248,
+    "costEur": 0.1205,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2020-05-24T22:47:02Z",
+  "companyName": "Kroo Bank",
+  "completedAt": "2026-12-03T10:12:18.773Z",
+  "label": "legitimate"
+}

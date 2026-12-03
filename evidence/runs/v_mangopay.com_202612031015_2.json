@@ -1,0 +1,253 @@
+{
+  "id": "v_mangopay.com_202612031015_2",
+  "domain": "mangopay.com",
+  "requestedAt": "2026-12-03T10:15:29.326Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_mangopay.com_202612031015_2:L0",
+      "capturedAt": "2016-02-09T03:01:05Z",
+      "url": "https://mangopay.com",
+      "title": "Home - MANGOPAY",
+      "facts": {
+        "companyName": "MANGOPAY",
+        "businessDescription": "Developer friendly solution with a fully RESTful API, open-source SDK/libraries, comprehensive documentation and code samples.",
+        "businessCategory": "payment api platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L1",
+      "capturedAt": "2018-01-19T05:16:45Z",
+      "url": "https://mangopay.com",
+      "title": "MANGOPAY - Payment Solution for Marketplaces - Accept payments, Escrow and Pay-out",
+      "facts": {
+        "companyName": "MANGOPAY",
+        "businessDescription": "MANGOPAY is an online payment technology designed for marketplaces, crowdfunding platforms and sharing economy businesses.",
+        "businessCategory": "payment technology",
+        "teamMembers": [
+          "Person df2808"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L2",
+      "capturedAt": "2019-02-16T03:26:56Z",
+      "url": "https://mangopay.com",
+      "title": "MANGOPAY - Payment solution for marketplaces, crowdfunding platforms and FinTechs",
+      "facts": {
+        "companyName": "MANGOPAY",
+        "businessDescription": "An online payment technology designed for marketplaces, crowdfunding platforms and sharing economy businesses, embedding white-label technology that can accept multi-currency payments and pay out automatically.",
+        "businessCategory": "payment technology",
+        "teamMembers": [
+          "Person df2808"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L3",
+      "capturedAt": "2021-04-21T08:42:39Z",
+      "url": "https://mangopay.com",
+      "title": "MANGOPAY - Payment solution for marketplaces and platforms",
+      "facts": {
+        "companyName": "MANGOPAY",
+        "businessDescription": "Payment solution for marketplaces and platforms that lets you accept, secure and redistribute funds your own way.",
+        "businessCategory": "payment solutions",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L4",
+      "capturedAt": "2023-05-30T00:14:56Z",
+      "url": "https://mangopay.com",
+      "title": "Home - Mangopay",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Mangopay provides modular payment infrastructure for platforms and marketplaces, enabling them to accept payments, send payouts, and onboard sellers.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": [
+          "Person 208de0"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L5",
+      "capturedAt": "2024-05-22T07:35:24Z",
+      "url": "https://mangopay.com",
+      "title": "Home - Mangopay",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Modular payment infrastructure for platforms, offering pay-in to payout and everything in between.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L6",
+      "capturedAt": "2025-03-15T18:16:51Z",
+      "url": "https://mangopay.com",
+      "title": "Mangopay flexible wallets built to move money your way",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Wallet infrastructure to orchestrate fund flows and monetize payment experiences.",
+        "businessCategory": "payment wallet infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L7",
+      "capturedAt": "2026-02-28T13:57:24Z",
+      "url": "https://mangopay.com",
+      "title": "Multi-party payment flows, built for revenue growth",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Wallet-based payment infrastructure for multi-party payment flows, enabling platforms to control, scale, and monetize payments.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L8",
+      "capturedAt": "2026-05-31T06:37:13Z",
+      "url": "https://mangopay.com",
+      "title": "Multi-party payment flows, built for revenue growth",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Flexible wallet infrastructure for global money movement, providing a wallet-based payment infrastructure for multi-party payment flows.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L9",
+      "capturedAt": "2026-08-31T06:05:15Z",
+      "url": "https://mangopay.com",
+      "title": "Multi-party payment flows, built for revenue growth",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Wallet-based infrastructure that enables enterprise platforms to control, scale, and monetize payments.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L10",
+      "capturedAt": "2026-10-29T08:03:37Z",
+      "url": "https://mangopay.com",
+      "title": "Multi-party payment flows, built for revenue growth",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Wallet-based infrastructure that enables enterprise platforms to control, scale, and monetize payments.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:L11",
+      "capturedAt": "2026-12-01T11:13:37Z",
+      "url": "https://mangopay.com",
+      "title": "Multi-party payment flows, built for revenue growth",
+      "facts": {
+        "companyName": "Mangopay",
+        "businessDescription": "Mangopay provides wallet-first payment infrastructure for platforms with complex, multi-party money flows.",
+        "businessCategory": "payment infrastructure",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_mangopay.com_202612031015_2:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-11-25T22:32:46Z",
+      "title": "Customer complaints (uk.trustpilot.com)",
+      "detail": "Trustpilot reviews of Mangopay complaining about blocked funds and fees",
+      "sources": [
+        {
+          "url": "https://uk.trustpilot.com/review/www.mangopay.com",
+          "publishedAt": "2025-11-25T22:32:46Z",
+          "quote": "Considering 80 reviews, most reviewers were unhappy with their experience overall due to severe payment delays, unexpected fees, and balance discrepancies."
+        }
+      ]
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-20T05:07:23Z",
+      "title": "Customer complaints (mangopay.pissedconsumer.com)",
+      "detail": "Customer complaint about withheld funds and failed verification",
+      "sources": [
+        {
+          "url": "https://mangopay.pissedconsumer.com/review.html",
+          "publishedAt": "2026-10-20T05:07:23Z",
+          "quote": "Raised an issue as mangopay hood my money on behalf of vinted and since I became a pro seller I have tried 10 times to pass the verification process ."
+        }
+      ]
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-21T01:18:18Z",
+      "title": "Customer complaints (g2.com)",
+      "detail": "G2 review criticizing Mangopay terms and pricing",
+      "sources": [
+        {
+          "url": "https://g2.com/products/nethone-mangopay/reviews",
+          "quote": "Over time, the relationship has changed for the worse. They have started to impose new conditions with very little room for reaction"
+        }
+      ]
+    },
+    {
+      "id": "v_mangopay.com_202612031015_2:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-05-22T03:37:57Z",
+      "title": "Negative press (scamadviser.com)",
+      "detail": "Scamadviser notes negative reviews and hidden WHOIS identity",
+      "sources": [
+        {
+          "url": "https://scamadviser.com/check-website/mangopay.com",
+          "quote": "We found several negative reviews about this site"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Mangopay (mangopay.com), a wallet-first payment infrastructure provider whose site shows no registered address. The rule-based risk band is no_findings, but four low-severity adverse-media flags were recorded: customer complaints about blocked funds and fees on Trustpilot dated 2025-11-25 [v_mangopay.com_202612031015_2:F0], a complaint about withheld funds and failed verification dated 2026-10-20 [v_mangopay.com_202612031015_2:F1], a G2 review criticizing terms and pricing dated 2026-11-21 [v_mangopay.com_202612031015_2:F2], and a Scamadviser note on negative reviews and hidden WHOIS identity dated 2026-05-22 [v_mangopay.com_202612031015_2:F3]. Site history is available through 12 archived captures spanning 2016-02-09 to 2026-12-01, which a human can use to confirm continuity of the business description. The case data does not show that corporate registry, ownership, address, or sanctions checks were completed, so those should not be treated as clear. A human should next verify the legal entity and registered address, reconcile the WHOIS identity concern in [v_mangopay.com_202612031015_2:F3], and assess whether the complaint pattern in [v_mangopay.com_202612031015_2:F0] and [v_mangopay.com_202612031015_2:F1] reflects a customer-service issue or a funds-handling concern.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 22,
+    "verdaPromptTokens": 14542,
+    "verdaCompletionTokens": 2873,
+    "costEur": 0.1641,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-02-09T03:01:05Z",
+  "companyName": "Mangopay",
+  "completedAt": "2026-12-03T10:15:45.469Z",
+  "label": "legitimate"
+}

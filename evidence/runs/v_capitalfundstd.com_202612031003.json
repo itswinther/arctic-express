@@ -1,0 +1,230 @@
+{
+  "id": "v_capitalfundstd.com_202612031003",
+  "domain": "capitalfundstd.com",
+  "requestedAt": "2026-12-03T10:03:52.458Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_capitalfundstd.com_202612031003:L0",
+      "capturedAt": "2026-10-24T13:28:45Z",
+      "url": "https://capitalfundstd.com",
+      "title": "Capitalfundsltd Investment | Welcome - Invest with us- England united kingdom.",
+      "facts": {
+        "companyName": "Capitalfundsltd Investment Company",
+        "businessDescription": "An investment fund focused on maximizing profitability with minimum risk, combining a pool of investors' assets managed by professionals.",
+        "businessCategory": "investment fund",
+        "address": "England, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 955ccf",
+          "Person 071bd5",
+          "Person 7094db",
+          "Person 87d9d6",
+          "Person 3d46a7",
+          "Person 47afdd"
+        ]
+      },
+      "flagIds": [
+        "v_capitalfundstd.com_202612031003:F0"
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:L1",
+      "capturedAt": "2026-11-04T05:39:44Z",
+      "url": "https://capitalfundstd.com",
+      "title": "Capitalfundsltd Investment | Welcome - Invest with us- England united kingdom.",
+      "facts": {
+        "companyName": "Capitalfundsltd Investment Company",
+        "businessDescription": "An investment fund focused on maximizing profitability with minimum risk, combining a pool of investors' assets managed by professionals.",
+        "businessCategory": "investment fund",
+        "address": "England, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 955ccf",
+          "Person 071bd5",
+          "Person 7094db",
+          "Person 87d9d6",
+          "Person 3d46a7",
+          "Person 47afdd"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:L2",
+      "capturedAt": "2026-12-03T10:03:55.432Z",
+      "url": "https://capitalfundstd.com/",
+      "title": "Capitalfundsltd Investment | Welcome - Invest with us- England united kingdom.",
+      "facts": {
+        "companyName": "Capitalfundsltd Investment Company",
+        "businessDescription": "Capitalfundsltd Investment Company - an investment fund focused on maximizing profitability with minimum risk.",
+        "businessCategory": "investment fund",
+        "address": "capitalfundstd.com",
+        "country": "130+",
+        "contactEmail": "support@capitalfundstd.com",
+        "teamMembers": [
+          "Person 955ccf",
+          "Person 8c46ed",
+          "Person 7094db",
+          "Person 87d9d6",
+          "Person 3d46a7",
+          "Person 47afdd"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_capitalfundstd.com_202612031003:F1",
+        "v_capitalfundstd.com_202612031003:F2"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_capitalfundstd.com_202612031003:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-10-24T13:28:45Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-10-24, 40 days ago.",
+      "sources": [
+        {
+          "url": "https://capitalfundstd.com",
+          "capturedAt": "2026-10-24T13:28:45Z"
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F1",
+      "kind": "address_change",
+      "severity": "high",
+      "at": "2026-12-03T10:03:55.432Z",
+      "title": "Address moved country",
+      "detail": "Address shown changed from \"England, United Kingdom\" (2026-11-04) to \"capitalfundstd.com\" (2026-12-03).",
+      "before": "England, United Kingdom",
+      "after": "capitalfundstd.com",
+      "sources": [
+        {
+          "url": "https://capitalfundstd.com",
+          "capturedAt": "2026-11-04T05:39:44Z"
+        },
+        {
+          "url": "https://capitalfundstd.com/",
+          "capturedAt": "2026-12-03T10:03:55.432Z",
+          "quote": "[#](https://capitalfundstd.com/img/blog/p1.jpeg) ### 15% After 12 hours - Rating : ** Min - 20 USD Max - 299 USD Instant Withdrawal 5% Referral Bonus Free Consultancy** Principal return - YE"
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F2",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:55.432Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://capitalfundstd.com/",
+          "capturedAt": "2026-12-03T10:03:55.432Z"
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-03-02T15:19:30Z",
+      "title": "Regulator warning (cnmv.es)",
+      "detail": "CNMV official warning naming the company and domain",
+      "sources": [
+        {
+          "url": "https://cnmv.es/webservices/verdocumento/ver?t=%7B2611f4fb-52e4-4316-a01d-555691b9d3f4%7D",
+          "publishedAt": "2026-03-02T15:19:30Z",
+          "quote": "capitalfundsltd.com/ CAPITAL FUNDS LIMITED CAPITALFUNDSLTD INVESTMENT COMPANY"
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F4",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry matching company website",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "capitalfundstd.com / Capitalfundsltd (new)"
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2024-11-14T16:09:56Z",
+      "title": "Regulator warning reported (cryptoblackbird.com)",
+      "detail": "Regulator warning list flag for the named company",
+      "sources": [
+        {
+          "url": "https://cryptoblackbird.com/capitalfundsltd-investment-company",
+          "publishedAt": "2024-11-14T16:09:56Z",
+          "quote": "Capitalfundsltd Investment Company has been flagged as a fake broker/platform by IOSCO I-SCAN (United Kingdom – Financial Conduct Authority)."
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-05-05T09:38:52Z",
+      "title": "Regulator warning reported (mtiexpert.com)",
+      "detail": "Same regulator warning, company named",
+      "sources": [
+        {
+          "url": "https://mtiexpert.com/capitalfundsltd-com",
+          "publishedAt": "2025-05-05T09:38:52Z",
+          "quote": "Capitalfundsltd Investment Company has been flagged as a fake broker/platform by IOSCO I-SCAN (United Kingdom – Financial Conduct Authority)."
+        }
+      ]
+    },
+    {
+      "id": "v_capitalfundstd.com_202612031003:F7",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-07-15T07:24:13Z",
+      "title": "Fraud allegation (digitalassetden.com)",
+      "detail": "Scam-watch site alleges high-risk unregistered scheme tied to domain",
+      "sources": [
+        {
+          "url": "https://digitalassetden.com/capitalfundsltd-com",
+          "publishedAt": "2025-07-15T07:24:13Z",
+          "quote": "- **Platform:** Capitalfundsltd Investment Company - **Domain on record:** `capitalfundsltd.com` - **Den read:** high-risk; treated as unregistered venue until a verifiable charter number is produced - **Typical claimant outcome without fil"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website capitalfundstd.com presents itself as Capitalfundsltd Investment Company, an investment fund, but the earliest capture in the web index is 2026-10-24, making the site roughly 40 days old at review [v_capitalfundstd.com_202612031003:F0]. The displayed address changed from \"England, United Kingdom\" on 2026-11-04 to \"capitalfundstd.com\" on 2026-12-03, which is not a valid address [v_capitalfundstd.com_202612031003:F1], and no Terms, Privacy Policy, or visible pricing were found as of 2026-12-03 [v_capitalfundstd.com_202612031003:F2]. Regulator warnings name the company and domain: CNMV dated 2026-03-02 [v_capitalfundstd.com_202612031003:F3] and an FCA warning list entry dated 2026-11-30 [v_capitalfundstd.com_202612031003:F4], with further warning reports from cryptoblackbird.com on 2024-11-14 [v_capitalfundstd.com_202612031003:F5] and mtiexpert.com on 2025-05-05 [v_capitalfundstd.com_202612031003:F6], plus a fraud allegation from digitalassetden.com on 2025-07-15 [v_capitalfundstd.com_202612031003:F7]. A human should verify the CNMV and FCA warning entries directly against the official registers, confirm the corporate identity and any registration of \"Capitalfundsltd Investment Company,\" and establish why the address field changed to a domain string. The officer should also check whether the site's claimed fund status is registered with any regulator and document the outcome before any further decision.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 16,
+    "verdaPromptTokens": 5584,
+    "verdaCompletionTokens": 1637,
+    "costEur": 0.0743,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-10-24T13:28:45Z",
+  "companyName": "Capitalfundsltd Investment Company",
+  "completedAt": "2026-12-03T10:04:30.332Z",
+  "label": "regulator_warning"
+}

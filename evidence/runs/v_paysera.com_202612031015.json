@@ -1,0 +1,307 @@
+{
+  "id": "v_paysera.com_202612031015",
+  "domain": "paysera.com",
+  "requestedAt": "2026-12-03T10:15:47.492Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_paysera.com_202612031015:L0",
+      "capturedAt": "2022-11-24T00:00:00Z",
+      "url": "https://tickets.paysera.com/lt/event/online-seminaras-savizudybiu-prevencija-2022-11-24",
+      "title": "Online seminaras \"Savižudybių prevencija\" 2022 11 24",
+      "facts": {
+        "companyName": "gestaltoterapija.lt",
+        "businessDescription": "Kviečiame jus išsamiau ir giliau susipažinti su itin jautria, atidumo, išmanymo ir supratimo reikalaujančia tema - savižudybių prevencija.",
+        "businessCategory": "seminars",
+        "address": "Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "info@gestaltoterapija.lt",
+        "teamMembers": [
+          "Person 65c1c4",
+          "Person 38c451"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L1",
+      "capturedAt": "2023-05-15T14:37:25Z",
+      "url": "https://paysera.com/v2/reports/pbg/annual/en/PBG-2022-en.pdf",
+      "facts": {
+        "companyName": "JSC „Paysera Bank Georgia “",
+        "businessDescription": "The bank operates under a banking activity license issued by the National Bank of Georgia.",
+        "businessCategory": "banking",
+        "address": "Georgia, Tbilisi, Akaki Tsereteli Avenue N4/2",
+        "country": "Georgia",
+        "teamMembers": [
+          "Person 32ae96",
+          "Person 784c57",
+          "Person 2a8540",
+          "Person 527247",
+          "Person 79cb7b",
+          "Person 4f8276",
+          "Person 196a38",
+          "Person 35e11b"
+        ]
+      },
+      "flagIds": [
+        "v_paysera.com_202612031015:F0",
+        "v_paysera.com_202612031015:F1"
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:L2",
+      "capturedAt": "2024-06-03T09:04:19Z",
+      "url": "https://support.paysera.com/en-us/10-9-visa-payment-card/112-9-22-how-to-permanently-block-cancel-a-visa-payment-card",
+      "title": "Paysera Knowledge Base - 9.22 How to permanently block/cancel a Visa payment card?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera provides online account and payment card management services through its browser platform and mobile app.",
+        "businessCategory": "financial services",
+        "address": "Vilnius, Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L3",
+      "capturedAt": "2024-06-07T11:49:01Z",
+      "url": "https://support.paysera.com/en-us/10-9-visa-payment-card/101-9-11-how-to-check-the-balance-on-the-visa-payment-card-account",
+      "title": "Paysera Knowledge Base - 9.11 How to check the balance on the Visa payment card account?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "You can check the balance on your Visa payment card account by logging in to your Paysera account.",
+        "businessCategory": "financial services",
+        "address": "Paysera",
+        "country": "Lithuania",
+        "contactEmail": "support@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L4",
+      "capturedAt": "2026-11-15T00:09:59Z",
+      "url": "https://www.paysera.com/v2/en/faq/where-paysera-works",
+      "title": "Which countries does Paysera operate in?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "The Paysera system connects local and international banks, international payment systems, and payment partners.",
+        "businessCategory": "payment system",
+        "address": "Lithuania",
+        "country": "Lithuania",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L5",
+      "capturedAt": "2026-11-24T12:04:19Z",
+      "url": "https://www.paysera.com/v2/en/press",
+      "title": "Media contacts I Paysera",
+      "facts": {
+        "companyName": "Paysera LT",
+        "businessDescription": "Beginning our journey in 2004 in Vilnius, Lithuania, today we are one of the longest-operating fintechs in the Baltics, an EU licensed e-money institution (EMI) with a network of companies expanding to other European countries.",
+        "businessCategory": "fintech",
+        "address": "Vilnius, Lithuania",
+        "country": "Lithuania",
+        "contactEmail": "marketing@paysera.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L6",
+      "capturedAt": "2026-11-27T07:13:37Z",
+      "url": "https://www.paysera.com/v2/en/blog/how-to-use-atm",
+      "title": "How to use Paysera ATMs?",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera provides financial services and operates the Paysera Super App.",
+        "businessCategory": "financial services",
+        "address": "Pilaitės pr. 16, Vilnius, Lithuania",
+        "country": "Lithuania",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L7",
+      "capturedAt": "2026-11-27T09:37:06Z",
+      "url": "https://www.paysera.com/v2/en/paysera-account",
+      "title": "Better alternative to a bank account | Paysera benefits",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Open your free personal Paysera IBAN account online and access fast transfers, effortless currency exchange, a convenient card, and the all-in-one Super App – everything you need in one place.",
+        "businessCategory": "financial services",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_paysera.com_202612031015:L8",
+      "capturedAt": "2026-12-03T10:15:47.732Z",
+      "url": "https://paysera.com/",
+      "title": "Paysera: Transfer and Collect Payments. Exchange currency",
+      "facts": {
+        "companyName": "Paysera",
+        "businessDescription": "Paysera Tickets is a self-service online ticketing system for both huge festivals and private events or seminars.",
+        "businessCategory": "online ticketing and payment processing",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_paysera.com_202612031015:F2"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_paysera.com_202612031015:F0",
+      "kind": "name_change",
+      "severity": "medium",
+      "at": "2023-05-15T14:37:25Z",
+      "title": "Company name changed",
+      "detail": "The site named the company \"gestaltoterapija.lt\" on 2022-11-24 and \"JSC „Paysera Bank Georgia “\" on 2023-05-15.",
+      "before": "gestaltoterapija.lt",
+      "after": "JSC „Paysera Bank Georgia “",
+      "sources": [
+        {
+          "url": "https://tickets.paysera.com/lt/event/online-seminaras-savizudybiu-prevencija-2022-11-24",
+          "capturedAt": "2022-11-24T00:00:00Z",
+          "quote": "Dėl registracijos ir papildomos info: 📧el.paštu: info@gestaltoterapija.lt 📞tel.nr."
+        },
+        {
+          "url": "https://paysera.com/v2/reports/pbg/annual/en/PBG-2022-en.pdf",
+          "capturedAt": "2023-05-15T14:37:25Z",
+          "quote": "SC „Paysera Bank Georgia “ Annual Report and Independent Auditor’s Report for the period ending 31 December 2022 page 2 - 30 Contents: INDEPENDENT AUDITOR'S REPORT ......................"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:F1",
+      "kind": "business_change",
+      "severity": "high",
+      "at": "2023-05-15T14:37:25Z",
+      "title": "Business line changed",
+      "detail": "The site described a different business from 2023-05-15: from seminars to banking.",
+      "before": "Kviečiame jus išsamiau ir giliau susipažinti su itin jautria, atidumo, išmanymo ir supratimo reikalaujančia tema - savižudybių prevencija.",
+      "after": "The bank operates under a banking activity license issued by the National Bank of Georgia.",
+      "sources": [
+        {
+          "url": "https://tickets.paysera.com/lt/event/online-seminaras-savizudybiu-prevencija-2022-11-24",
+          "capturedAt": "2022-11-24T00:00:00Z",
+          "quote": "red.png?v31) ](https://tickets.paysera.com/lt/event/online-seminaras-savizudybiu-prevencija-2022-11-24) ## Online seminaras \"Savižudybių prevencija\" 2022 11 24 Kviečiame jus išsamiau ir giliau susipažinti su itin jautria, atidumo, išmanymo ir supratimo reikalaujančia tema - savižudybių prevencija. Mintys apie savižudybę ir veiksmai yra du skirtingi dalykai."
+        },
+        {
+          "url": "https://paysera.com/v2/reports/pbg/annual/en/PBG-2022-en.pdf",
+          "capturedAt": "2023-05-15T14:37:25Z"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:F2",
+      "kind": "business_change",
+      "severity": "high",
+      "at": "2026-12-03T10:15:47.732Z",
+      "title": "Business line changed",
+      "detail": "The site described a different business from 2026-12-03: from financial services to online ticketing and payment processing.",
+      "before": "Open your free personal Paysera IBAN account online and access fast transfers, effortless currency exchange, a convenient card, and the all-in-one Super App – everything you need in one place.",
+      "after": "Paysera Tickets is a self-service online ticketing system for both huge festivals and private events or seminars.",
+      "sources": [
+        {
+          "url": "https://www.paysera.com/v2/en/paysera-account",
+          "capturedAt": "2026-11-27T09:37:06Z",
+          "quote": "**ONE ACCOUNT – MANY POSSIBILITIES** Open your free personal Paysera IBAN account online and access fast transfers, effortless currency exchange, a convenient card, and the all-in-one Super App – everything you need in one place. ## **Paysera Super App – all you need, right on your phone** ![](https://paysera.com/v2/images/render/5615/6692) Instantly transfer money, exchange currencies,"
+        },
+        {
+          "url": "https://paysera.com/",
+          "capturedAt": "2026-12-03T10:15:47.732Z"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-17T20:25:52Z",
+      "title": "Customer complaints (uk.trustpilot.com)",
+      "detail": "Trustpilot reviews of Paysera complaining about frozen funds and account restrictions",
+      "sources": [
+        {
+          "url": "https://uk.trustpilot.com/review/www.paysera.com",
+          "publishedAt": "2026-09-17T20:25:52Z",
+          "quote": "some customers also noted significant frustration regarding unexpected account restrictions, lengthy verification checks, and temporarily frozen funds"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-02-12T16:53:51Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Customer post alleging account closure and funds held",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/fintech/comments/1invis8/paysera_closed_my_account_and_is_holding_my_money",
+          "publishedAt": "2025-02-12T16:53:51Z",
+          "quote": "did the call, and everything went fine. They told me that since it was Friday, I’d have to wait until Monday for my account to be restored. Monday came and went – no update, no access to my money. Then, on Tuesday at 5 PM, I received an ema"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-21T02:03:01Z",
+      "title": "Customer complaints (smartcustomer.com)",
+      "detail": "Review site complaint about closed account and stuck funds",
+      "sources": [
+        {
+          "url": "https://smartcustomer.com/reviews/paysera.com",
+          "quote": "I received an email saying my account was permanently closed with a very vague reason"
+        }
+      ]
+    },
+    {
+      "id": "v_paysera.com_202612031015:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2022-08-20T00:00:00Z",
+      "title": "Customer complaints (g2.com)",
+      "detail": "G2 reviewer complaint about Paysera account restriction",
+      "sources": [
+        {
+          "url": "https://g2.com/products/paysera/reviews/paysera-review-7012336",
+          "publishedAt": "2022-08-20T00:00:00Z",
+          "quote": "They restricted my account without any prior notice while I receive funds to pay this weeks medical bills"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website paysera.com currently presents Paysera Tickets, a self-service online ticketing system for festivals and private events, with no address shown. Rule-based checks flagged a name change on 2023-05-15, where the site named \"gestaltoterapija.lt\" on 2022-11-24 and \"JSC Paysera Bank Georgia\" on 2023-05-15 [v_paysera.com_202612031015:F0], and business-line changes on 2023-05-15 from seminars to banking [v_paysera.com_202612031015:F1] and on 2026-12-03 from financial services to online ticketing and payment processing [v_paysera.com_202612031015:F2]. Adverse-media flags cover customer complaints about frozen funds and account restrictions on Trustpilot dated 2026-09-17 [v_paysera.com_202612031015:F3], a Reddit post dated 2025-02-12 [v_paysera.com_202612031015:F4], a SmartCustomer review dated 2026-11-21 [v_paysera.com_202612031015:F5], and a G2 review dated 2022-08-20 [v_paysera.com_202612031015:F6]. The history source contained no archived snapshots, only 9 dated captures from 2022-11-24 to 2026-12-03, so the ownership and corporate-structure checks were not completed and cannot be described as clear. A human should verify the legal entity and registration details behind the current ticketing offering, reconcile the name and business-line changes across the cited dates, and review the complaint pattern before deciding next steps.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 14,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3951,
+    "verdaCompletionTokens": 1147,
+    "costEur": 0.0993,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2022-11-24T00:00:00Z",
+  "companyName": "Paysera",
+  "completedAt": "2026-12-03T10:16:16.550Z",
+  "label": "legitimate"
+}

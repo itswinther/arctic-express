@@ -1,0 +1,201 @@
+{
+  "id": "v_curve.com_202612031011",
+  "domain": "curve.com",
+  "requestedAt": "2026-12-03T10:11:46.053Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_curve.com_202612031011:L0",
+      "capturedAt": "2020-02-17T18:01:45Z",
+      "url": "https://curve.com",
+      "title": "Beyond Banking App & Card",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve connects All Your Cards in One Smart Card and One Even Smarter App, bringing you financial freedom and endless opportunities.",
+        "businessCategory": "fintech banking app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L1",
+      "capturedAt": "2020-09-21T18:22:45Z",
+      "url": "https://curve.com",
+      "title": "Curve | One Card to Rule them All",
+      "facts": {},
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L2",
+      "capturedAt": "2021-04-14T23:27:36Z",
+      "url": "https://curve.com",
+      "title": "Curve | One Card to Rule them All",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve connects your debit and credit cards into one so it's the only card you ever need to carry, with great exchange rates, rewards, and insights across your accounts.",
+        "businessCategory": "fintech card app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L3",
+      "capturedAt": "2021-07-29T18:11:16Z",
+      "url": "https://curve.com",
+      "title": "Curve | The rewarding way to pay",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve connects your debit and credit cards into one so it's the only card you ever need to carry.",
+        "businessCategory": "fintech payments app",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L4",
+      "capturedAt": "2021-10-27T09:56:42Z",
+      "url": "https://curve.com",
+      "title": "All Your Cards in One Payment Card | The Most Rewarding Way to Pay",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve combines all your credit cards, debit cards, and loyalty cards in one card and app.",
+        "businessCategory": "personal finance app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L5",
+      "capturedAt": "2025-12-07T03:03:32Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve Pay is a digital wallet that helps you save with every payment, combining all your cards into a single, secure wallet.",
+        "businessCategory": "digital wallet payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L6",
+      "capturedAt": "2026-03-22T17:34:09Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {},
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L7",
+      "capturedAt": "2026-05-31T20:09:08Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {
+        "companyName": "Curve Pay",
+        "businessDescription": "The Only Wallet That Saves You Money",
+        "businessCategory": "digital wallet app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L8",
+      "capturedAt": "2026-07-31T02:52:11Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {
+        "companyName": "Curve Pay",
+        "businessDescription": "The Only Wallet That Saves You Money",
+        "businessCategory": "digital wallet app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L9",
+      "capturedAt": "2026-08-31T14:00:09Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve Pay is described as the only wallet that saves you money, with a Curve Card and e-money services.",
+        "businessCategory": "digital wallet fintech",
+        "address": "1-10 Praed Mews, London, W2 1QY",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L10",
+      "capturedAt": "2026-10-31T12:13:02Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve Pay - The Only Wallet That Saves You Money",
+        "businessCategory": "digital wallet payments",
+        "address": "1-10 Praed Mews, London, W2 1QY",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_curve.com_202612031011:L11",
+      "capturedAt": "2026-12-01T11:52:01Z",
+      "url": "https://curve.com",
+      "title": "Curve Pay - The Only Wallet That Saves You Money",
+      "facts": {
+        "companyName": "Curve",
+        "businessDescription": "Curve Pay is described as the only wallet that saves you money, with a mobile app downloadable via QR code.",
+        "businessCategory": "fintech payments wallet",
+        "address": "1-10 Praed Mews, London, W2 1QY",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_curve.com_202612031011:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2024-10-23T22:20:03Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Curve customer reports fraudulent charges not reversed by support",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/CurveCard/comments/1gan3l8/fraudulent_transactions",
+          "publishedAt": "2024-10-23T22:20:03Z",
+          "quote": "I contacted support, and they issued a new card. However, they did **not reverse** the charges."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo concerns Curve, whose website (curve.com) currently describes Curve Pay as a money-saving wallet app with a QR download and lists an address of 1-10 Praed Mews, London, W2 1QY. The rule-based risk band is no_findings, and the only flag on file is a LOW adverse_media item dated 2024-10-23 [v_curve.com_202612031011:F0], citing Reddit customer reports of fraudulent charges not reversed by support. The history source is archived captures of the site (Keenable Time Machine), with 12 captures spanning 2020-02-17 to 2026-12-01. A human should review the underlying Reddit thread and any related complaint volume to judge whether the fraud and chargeback reports are isolated or a pattern [v_curve.com_202612031011:F0]. The reviewer should also confirm the company's registered identity and status against the stated London address and check whether the site's current product description matches the entity being verified.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 11722,
+    "verdaCompletionTokens": 2474,
+    "costEur": 0.1627,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2020-02-17T18:01:45Z",
+  "companyName": "Curve",
+  "completedAt": "2026-12-03T10:12:12.743Z",
+  "label": "legitimate"
+}

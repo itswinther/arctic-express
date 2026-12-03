@@ -1,0 +1,363 @@
+{
+  "id": "v_revolut.com_202612031009",
+  "domain": "revolut.com",
+  "requestedAt": "2026-12-03T10:09:31.716Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_revolut.com_202612031009:L0",
+      "capturedAt": "2016-07-23T13:04:25Z",
+      "url": "https://revolut.com",
+      "title": "Revolut - Simply Revolutionary",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "The new fair way to instantly send and spend money globally.",
+        "businessCategory": "international money transfer",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L1",
+      "capturedAt": "2017-11-23T11:08:37Z",
+      "url": "https://revolut.com",
+      "title": "Revolut | Your Digital Banking Alternative",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "A digital banking alternative offering free international money transfers, fee-free global spending, always at the interbank exchange rate.",
+        "businessCategory": "digital banking fintech",
+        "address": "Level 39, One Canada Square, E14 5AB London, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 5e1090",
+          "Person 2334a5"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L2",
+      "capturedAt": "2018-02-24T10:21:50Z",
+      "url": "https://revolut.com",
+      "title": "Revolut | Your Digital Banking Alternative",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "A digital banking alternative offering free international money transfers, fee-free global spending, and currency exchange at the interbank rate.",
+        "businessCategory": "digital banking fintech",
+        "address": "Level 39, One Canada Square, E14 5AB London, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 5e1090",
+          "Person 2334a5"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L3",
+      "capturedAt": "2022-05-16T07:37:35Z",
+      "url": "https://revolut.com",
+      "title": "Revolut – One app, all things money",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "One app, all things money: from easy money management, to travel perks and investments.",
+        "businessCategory": "fintech banking app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L4",
+      "capturedAt": "2023-05-28T00:11:32Z",
+      "url": "https://revolut.com",
+      "title": "One app, all things money | Revolut",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "One app for all things money, from easy money management to travel perks and investments.",
+        "businessCategory": "fintech banking app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L5",
+      "capturedAt": "2024-04-14T04:01:39Z",
+      "url": "https://revolut.com",
+      "title": "Revolut | All-in-one Finance App for your Money | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Revolut helps you spend, send, and save smarter through an all-in-one finance app.",
+        "businessCategory": "fintech finance app",
+        "address": "7 Westferry Circus, Canary Wharf, London, England, E14 4HD",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 46d12b",
+          "Person 5e1090"
+        ]
+      },
+      "flagIds": [
+        "v_revolut.com_202612031009:F0"
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:L6",
+      "capturedAt": "2024-12-04T03:27:59Z",
+      "url": "https://revolut.com",
+      "title": "Revolut | All-in-one Finance App for your Money | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Revolut helps you spend, send, and save smarter through an all-in-one finance app.",
+        "businessCategory": "fintech finance app",
+        "address": "7 Westferry Circus, Canary Wharf, London, England, E14 4HD",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 4e098f",
+          "Person 46d12b",
+          "Person 5e1090"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L7",
+      "capturedAt": "2025-08-08T11:20:22Z",
+      "url": "https://revolut.com",
+      "title": "Revolut | All-in-one finance app for your money | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Revolut helps you spend, send, and save smarter.",
+        "businessCategory": "finance app",
+        "address": "7 Westferry Circus, Canary Wharf, London, England, E14 4HD",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 4e098f",
+          "Person 46d12b",
+          "Person 5e1090"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L8",
+      "capturedAt": "2026-04-06T16:37:38Z",
+      "url": "https://revolut.com",
+      "title": "Banking & Beyond | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Revolut helps you spend, send, and save smarter, with a mission for every person and business to do all things money in just a few taps.",
+        "businessCategory": "financial services app",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 4e098f",
+          "Person 46d12b",
+          "Person 5e1090"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L9",
+      "capturedAt": "2026-06-23T10:55:46Z",
+      "url": "https://revolut.com",
+      "title": "Banking & Beyond | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Revolut helps you spend, send, and save smarter.",
+        "businessCategory": "digital banking fintech",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 4e098f",
+          "Person 46d12b",
+          "Person 5e1090"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L10",
+      "capturedAt": "2026-10-31T23:37:02Z",
+      "url": "https://revolut.com",
+      "title": "Banking & Beyond | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Banking that goes beyond: everyday spending and saving, investing and global transfers, made elegant, borderless, and secure.",
+        "businessCategory": "digital banking",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 4e098f",
+          "Person 46d12b",
+          "Person 5e1090",
+          "Person a54072"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_revolut.com_202612031009:L11",
+      "capturedAt": "2026-12-01T15:39:45Z",
+      "url": "https://revolut.com",
+      "title": "Banking & Beyond | Revolut United Kingdom",
+      "facts": {
+        "companyName": "Revolut",
+        "businessDescription": "Banking that goes beyond — a global bank offering everyday spending, saving, investing and global transfers.",
+        "businessCategory": "digital banking",
+        "address": "30 South Colonnade, Canary Wharf, London, England, E14 5HX",
+        "country": "United Kingdom",
+        "contactEmail": "support@revolut.com",
+        "teamMembers": [
+          "Person 4e098f",
+          "Person 46d12b",
+          "Person 5e1090",
+          "Person a54072"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_revolut.com_202612031009:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_revolut.com_202612031009:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2024-04-14T04:01:39Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"Level 39, One Canada Square, E14 5AB London, United Kingdom\" (2018-02-24) to \"7 Westferry Circus, Canary Wharf, London, England, E14 4HD\" (2024-04-14).",
+      "before": "Level 39, One Canada Square, E14 5AB London, United Kingdom",
+      "after": "7 Westferry Circus, Canary Wharf, London, England, E14 4HD",
+      "sources": [
+        {
+          "url": "https://revolut.com/contact",
+          "capturedAt": "2017-11-21T19:08:37Z",
+          "quote": "Revolut Limited Level 39, One Canada Square E14 5AB London, United Kingdom"
+        },
+        {
+          "url": "https://revolut.com",
+          "capturedAt": "2024-04-14T04:01:39Z",
+          "quote": "The registered address of Revolut Trading Ltd is at 7 Westferry Circus, Canary Wharf, London, England, E14 4HD."
+        }
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:F1",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-12-01T15:39:45Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"7 Westferry Circus, Canary Wharf, London, England, E14 4HD\" (2025-08-08) to \"30 South Colonnade, Canary Wharf, London, England, E14 5HX\" (2026-12-01).",
+      "before": "7 Westferry Circus, Canary Wharf, London, England, E14 4HD",
+      "after": "30 South Colonnade, Canary Wharf, London, England, E14 5HX",
+      "sources": [
+        {
+          "url": "https://revolut.com",
+          "capturedAt": "2025-08-08T11:20:22Z",
+          "quote": "The registered address of Revolut Trading Ltd is at 7 Westferry Circus, Canary Wharf, London, England, E14 4HD."
+        },
+        {
+          "url": "https://revolut.com",
+          "capturedAt": "2026-12-01T15:39:45Z",
+          "quote": "The registered address of Revolut Trading Ltd is at 30 South Colonnade, Canary Wharf, London, England, E14 5HX."
+        }
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-22T11:03:56Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint against Revolut over scam loss and refusal to refund",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-6584850.pdf",
+          "publishedAt": "2026-09-22T11:03:56Z",
+          "quote": "from his Revolut account as part of the scam. The investigator set out the transactions in their view in detail, so I won’t repeat them here. When Mr H was unable to withdraw his investment funds, he realised it was a scam and reported it t"
+        }
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-22T00:00:00Z",
+      "title": "Negative press (consumerprotection.org.uk)",
+      "detail": "Consumer site critical of Revolut's scam refund practices",
+      "sources": [
+        {
+          "url": "https://consumerprotection.org.uk/revolut-scam-refund",
+          "publishedAt": "2026-10-22T00:00:00Z",
+          "quote": "Revolut Says You Were Very Careless"
+        }
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-30T15:11:48Z",
+      "title": "Negative press (bbc.com)",
+      "detail": "News report of customers scammed via Revolut impersonation scams",
+      "sources": [
+        {
+          "url": "https://bbc.com/news/articles/cj3d06eppyzo",
+          "publishedAt": "2026-08-30T15:11:48Z",
+          "quote": "A spokesperson for Revolut said it took fraud and the risk of its customers being targeted by impersonation scams \"extremely seriously\". \"We urge customers to remain vigilant when receiving unexpected calls and remind them that Revolut will"
+        }
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-04-03T21:01:38Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot one-star review complaining about withheld funds",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/www.revolut.com?stars=1",
+          "publishedAt": "2026-04-03T21:01:38Z",
+          "quote": "What a bunch of thieves!!! It's all okay until you want to do whatever the hell you want with your money."
+        }
+      ]
+    },
+    {
+      "id": "v_revolut.com_202612031009:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2024-05-09T13:19:26Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user reports unauthorized transactions and loss on Revolut",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/Revolut/comments/1cnx43o/beware_scammed_on_revolutcom_unauthorized",
+          "publishedAt": "2024-05-09T13:19:26Z",
+          "quote": "experience with a scam on Revolut.com. I want to warn everyone to stay vigilant"
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "The website currently lists Revolut at 30 South Colonnade, Canary Wharf, London, E14 5HX, a change from 7 Westferry Circus recorded on 2026-12-01 [v_revolut.com_202612031009:F1]; an earlier move from Level 39, One Canada Square, E14 5AB to 7 Westferry Circus was recorded on 2024-04-14 [v_revolut.com_202612031009:F0]. The rule-based band is review, driven mainly by these two address changes. Adverse-media flags are all low severity: an ombudsman complaint over a scam loss and refund refusal dated 2026-09-22 [v_revolut.com_202612031009:F2], critical consumer coverage of scam refund practices dated 2026-10-22 [v_revolut.com_202612031009:F3], a BBC report on impersonation scams dated 2026-08-30 [v_revolut.com_202612031009:F4], a Trustpilot complaint about withheld funds dated 2026-04-03 [v_revolut.com_202612031009:F5], and a Reddit report of unauthorized transactions dated 2024-05-09 [v_revolut.com_202612031009:F6]. A human should verify the current registered office and any Companies House filings covering the 2024 and 2026 address changes, and confirm the entity's regulatory permissions match the banking claims on the site. The officer should also review the underlying ombudsman decision and press items to judge whether they reflect isolated cases or a pattern.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 22922,
+    "verdaCompletionTokens": 3369,
+    "costEur": 0.1672,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-07-23T13:04:25Z",
+  "companyName": "Revolut",
+  "completedAt": "2026-12-03T10:10:00.514Z",
+  "label": "legitimate"
+}

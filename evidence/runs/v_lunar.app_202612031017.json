@@ -1,0 +1,180 @@
+{
+  "id": "v_lunar.app_202612031017",
+  "domain": "lunar.app",
+  "requestedAt": "2026-12-03T10:17:07.870Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_lunar.app_202612031017:L0",
+      "capturedAt": "2026-02-28T16:59:53Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank where you can feel safe, offering a free account and digital card, budgeting, saving, investing, and crypto trading.",
+        "businessCategory": "digital bank",
+        "address": "Denmark",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L1",
+      "capturedAt": "2026-03-12T14:22:17Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank with a banking license, supervised by the DFSA, offering a free account and digital card, saving, investing, and crypto trading.",
+        "businessCategory": "digital bank",
+        "address": "Denmark",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L2",
+      "capturedAt": "2026-05-30T06:38:19Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank where you can feel safe, offering a free account and digital card, budgeting, saving, investing, and crypto trading.",
+        "businessCategory": "digital bank",
+        "address": "Denmark",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L3",
+      "capturedAt": "2026-06-20T23:27:42Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank where you can feel safe, offering a free account and digital card, budgeting, saving, investing, and crypto trading.",
+        "businessCategory": "digital bank",
+        "address": "Denmark",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L4",
+      "capturedAt": "2026-08-20T17:48:19Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank with a banking license offering a free account and digital card, budgeting, saving, investing, and crypto trading.",
+        "businessCategory": "digital bank",
+        "address": "Denmark",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L5",
+      "capturedAt": "2026-09-29T04:42:49Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank where you can feel safe, offering a free account and digital card, budgeting, saving, and investing tools.",
+        "businessCategory": "digital bank",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L6",
+      "capturedAt": "2026-10-31T14:49:19Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank offering a free account and digital card, budgeting, savings, investing, and crypto trading.",
+        "businessCategory": "digital banking",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L7",
+      "capturedAt": "2026-11-29T08:11:19Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank offering a free account and digital card, budgeting tools, savings and travel benefits across four plans.",
+        "businessCategory": "digital banking",
+        "address": "Denmark",
+        "country": "Denmark",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_lunar.app_202612031017:L8",
+      "capturedAt": "2026-12-01T10:19:18Z",
+      "url": "https://lunar.app",
+      "title": "Personal - EN",
+      "facts": {
+        "companyName": "Lunar",
+        "businessDescription": "A Danish bank offering a free account and digital card, budgeting tools, savings, and travel benefits across four plans.",
+        "businessCategory": "digital banking",
+        "country": "Denmark",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_lunar.app_202612031017:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-07-07T23:16:28Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Customer complaint about lunar.app bank, funds restricted",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/lunar.app/no/privat",
+          "publishedAt": "2025-07-07T23:16:28Z",
+          "quote": "Terrible bank, deposited a lot of money into lunar, and now they put my account under a suspended, and I’m restricted from withdrawing my funds."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Lunar (lunar.app), a Danish bank site offering a free account, digital card, budgeting tools, savings, and travel benefits across four plans, with no address shown on the current site. The rule-based risk band is no_findings, but one flag is present: a LOW adverse_media item dated 2025-07-07 concerning customer complaints on Trustpilot about restricted funds [v_lunar.app_202612031017:F0]. Site history comes from nine archived captures spanning 2026-02-28 to 2026-12-01, which is a limited window and does not by itself establish continuity of ownership or operations. The adverse media item is a single complaint source and has not been corroborated here. A human should review the Trustpilot complaint and any related regulatory or consumer-authority records, confirm the legal entity name, registration number, and registered address, and check licensing status with the relevant Danish authority. Note that identity, ownership, and address verification were not completed in this review, so those checks should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 23,
+    "verdaPromptTokens": 12722,
+    "verdaCompletionTokens": 2429,
+    "costEur": 0.0625,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-02-28T16:59:53Z",
+  "companyName": "Lunar",
+  "completedAt": "2026-12-03T10:17:26.585Z",
+  "label": "legitimate"
+}

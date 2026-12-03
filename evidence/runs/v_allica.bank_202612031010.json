@@ -1,0 +1,344 @@
+{
+  "id": "v_allica.bank_202612031010",
+  "domain": "allica.bank",
+  "requestedAt": "2026-12-03T10:10:10.569Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_allica.bank_202612031010:L0",
+      "capturedAt": "2019-10-14T06:01:33Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Allica | SME Bank",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A bespoke SME bank offering tailored support and financial expertise to help SMEs advance their business.",
+        "businessCategory": "sme business banking",
+        "teamMembers": [
+          "Person 4e45b1"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L1",
+      "capturedAt": "2020-11-30T14:09:45Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Expert SME banking",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Expert SME banking.",
+        "businessCategory": "sme banking",
+        "address": "First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L2",
+      "capturedAt": "2023-03-27T01:03:45Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | UK Business Lending",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank is a UK business lender offering SME lending and banking services.",
+        "businessCategory": "sme business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_allica.bank_202612031010:F0"
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:L3",
+      "capturedAt": "2023-12-06T11:19:11Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | No-nonsense banking for established businesses",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank is on a mission to give established businesses the banking they deserve, through a unique mix of real human expertise and powerful technology.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L4",
+      "capturedAt": "2024-05-18T01:46:48Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Allica Bank is on a mission to give established businesses the banking they deserve, through a unique mix of real human expertise and powerful technology.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L5",
+      "capturedAt": "2024-12-03T02:19:08Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A UK business bank offering a business current account with no monthly fees, interest on savings pots, cashback on card spend, and a dedicated relationship manager.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L6",
+      "capturedAt": "2025-03-15T14:06:16Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A no-nonsense bank built specifically to give established businesses with between 5 and 250 employees the banking they deserve.",
+        "businessCategory": "business banking",
+        "address": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L7",
+      "capturedAt": "2026-02-07T13:09:16Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | How business banking used to be, just better.",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A no-nonsense bank built specifically to give established businesses with between 5 and 250 employees the banking they deserve.",
+        "businessCategory": "business banking",
+        "address": "Milton Keynes, London and Manchester",
+        "country": "United Kingdom",
+        "contactEmail": "customer.services@allica.bank",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_allica.bank_202612031010:F1"
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:L8",
+      "capturedAt": "2026-05-30T06:36:31Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A UK business bank offering business current accounts, borrowing, savings, and money management for SMEs.",
+        "businessCategory": "sme business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_allica.bank_202612031010:F2"
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:L9",
+      "capturedAt": "2026-07-30T10:35:31Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A business bank offering business current accounts, borrowing, savings and money management for SMEs.",
+        "businessCategory": "business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L10",
+      "capturedAt": "2026-09-30T22:11:33Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "A UK business bank offering business current accounts, borrowing, savings, and money management services.",
+        "businessCategory": "business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_allica.bank_202612031010:L11",
+      "capturedAt": "2026-11-30T20:34:33Z",
+      "url": "https://allica.bank",
+      "title": "Allica Bank | Like your business bank again",
+      "facts": {
+        "companyName": "Allica Bank",
+        "businessDescription": "Business banking for SMEs, offering business current accounts, borrowing, savings and money management.",
+        "businessCategory": "sme business banking",
+        "address": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_allica.bank_202612031010:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2023-03-27T01:03:45Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS\" (2020-11-30) to \"4th Floor, 164 Bishopsgate, London EC2M 4LX\" (2023-03-27).",
+      "before": "First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS",
+      "after": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+      "sources": [
+        {
+          "url": "https://allica.bank",
+          "capturedAt": "2020-11-30T14:09:45Z",
+          "quote": "Registered office: First Floor, Eldon House, 2-3 Eldon Street, London EC2M 7LS."
+        },
+        {
+          "url": "https://allica.bank/contact",
+          "capturedAt": "2023-02-02T14:57:10Z",
+          "quote": "Registered office: 4th Floor, 164 Bishopsgate, London EC2M 4LX."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:F1",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-02-07T13:09:16Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"4th Floor, 164 Bishopsgate, London EC2M 4LX\" (2025-03-15) to \"Milton Keynes, London and Manchester\" (2026-02-07).",
+      "before": "4th Floor, 164 Bishopsgate, London EC2M 4LX",
+      "after": "Milton Keynes, London and Manchester",
+      "sources": [
+        {
+          "url": "https://allica.bank/contact",
+          "capturedAt": "2025-02-18T19:44:31Z",
+          "quote": "Registered office: 4th Floor, 164 Bishopsgate, London EC2M 4LX."
+        },
+        {
+          "url": "https://allica.bank",
+          "capturedAt": "2026-02-07T13:09:16Z",
+          "quote": "Allica has offices in Milton Keynes, London and Manchester"
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:F2",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-05-30T06:36:31Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"Milton Keynes, London and Manchester\" (2026-02-07) to \"4th/5th Floor, 15 Worship Street, London EC2A 2DT\" (2026-05-30).",
+      "before": "Milton Keynes, London and Manchester",
+      "after": "4th/5th Floor, 15 Worship Street, London EC2A 2DT",
+      "sources": [
+        {
+          "url": "https://allica.bank",
+          "capturedAt": "2026-02-07T13:09:16Z",
+          "quote": "Allica has offices in Milton Keynes, London and Manchester"
+        },
+        {
+          "url": "https://allica.bank/contact",
+          "capturedAt": "2026-05-17T01:21:34Z",
+          "quote": "Registered office: 4th/5th Floor, 15 Worship Street, London EC2A 2DT."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-19T14:14:35Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman decision on customer complaint about scam loss and refused refund",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5915302.pdf",
+          "publishedAt": "2026-03-19T14:14:35Z",
+          "quote": "G, a limited company, complains that ALLICA BANK LIMITED won’t refund money it lost when it was a victim of a scam."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-02T17:34:27Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaint about losing money to scam and refused reimbursement",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/www.allica.bank",
+          "publishedAt": "2026-03-02T17:34:27Z",
+          "quote": "I was the victim of a sophisticated bank impersonation scam and lost £43,821.59. Despite clear evidence of fraud — including real-time knowledge of my transactions and recovery of £22,441 by a receiving bank — Allica Bank refused reimbursement."
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-05-17T10:46:06Z",
+      "title": "Customer complaints (smartmoneypeople.com)",
+      "detail": "Review-site customer complaint about scam loss and refused reimbursement",
+      "sources": [
+        {
+          "url": "https://smartmoneypeople.com/allica-bank-reviews/products",
+          "quote": "I was the victim of a sophisticated bank impersonation scam and lost £43,821.59. Despite clear...Scammed for £43,821 – Bank Refused to Apply APP Protections"
+        }
+      ]
+    },
+    {
+      "id": "v_allica.bank_202612031010:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-18T02:00:27Z",
+      "title": "Customer complaints (forexq.com)",
+      "detail": "Aggregated customer complaints including account blocks and freezes",
+      "sources": [
+        {
+          "url": "https://forexq.com/en/institution/allica-bank",
+          "quote": "User reports found online are classified by topic. The reports are compiled from records on Trustpilot, WikiFX and Şikayetvar, and one person's records count once. **89** COMPLAINTS · Period reviewed: June 2023 – October 2026 ### COMPLAINT "
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "This memo covers Allica Bank (allica.bank), a UK SME business bank whose site currently lists 4th/5th Floor, 15 Worship Street, London EC2A 2DT. Archived captures show three address changes: from Eldon Street to 164 Bishopsgate on 2023-03-27 [v_allica.bank_202612031010:F0], to a multi-city listing (\"Milton Keynes, London and Manchester\") on 2026-02-07 [v_allica.bank_202612031010:F1], and to the current Worship Street address on 2026-05-30 [v_allica.bank_202612031010:F2]. Four low-severity adverse media items concern customer complaints about scam losses and refused refunds, dated 2026-03-02, 2026-03-19, 2026-05-17 and 2026-10-18 [v_allica.bank_202612031010:F3][v_allica.bank_202612031010:F4][v_allica.bank_202612031010:F5][v_allica.bank_202612031010:F6]. A human should verify the current registered office and any Companies House filings against the Worship Street address, and confirm whether the 2026-02-07 multi-city entry reflects a genuine relocation or a site content change. The officer should also review the ombudsman decision and complaint sources to assess whether they indicate a pattern relevant to the business.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 15283,
+    "verdaCompletionTokens": 3309,
+    "costEur": 0.1648,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2019-10-14T06:01:33Z",
+  "companyName": "Allica Bank",
+  "completedAt": "2026-12-03T10:10:31.174Z",
+  "label": "legitimate"
+}

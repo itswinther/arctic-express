@@ -1,0 +1,275 @@
+{
+  "id": "v_tide.co_202612031011_2",
+  "domain": "tide.co",
+  "requestedAt": "2026-12-03T10:11:11.391Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_tide.co_202612031011_2:L0",
+      "capturedAt": "2017-01-20T05:38:40Z",
+      "url": "https://tide.co",
+      "title": "Tide Banking - the Business Current Account that saves you time & money",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "A banking service designed especially for small businesses.",
+        "businessCategory": "business banking",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 253e1f",
+          "Person 96840b"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L1",
+      "capturedAt": "2017-05-25T12:17:28Z",
+      "url": "https://tide.co",
+      "title": "Tide Banking - the Business Current Account that saves you time & money",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "A banking service designed especially for small businesses.",
+        "businessCategory": "business banking",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 253e1f",
+          "Person 96840b"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L2",
+      "capturedAt": "2020-06-02T17:14:36Z",
+      "url": "https://tide.co",
+      "title": "Tide Business | Get a business account in minutes",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "Tide offers a business current account with account plans that scale with your business, starting from free.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L3",
+      "capturedAt": "2021-06-17T19:45:42Z",
+      "url": "https://tide.co",
+      "title": "Tide Business | Get a business account in minutes",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "Get a business account in minutes",
+        "businessCategory": "business banking",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L4",
+      "capturedAt": "2022-05-18T02:48:03Z",
+      "url": "https://tide.co",
+      "title": "Business banking made better | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "Business banking made better",
+        "businessCategory": "business banking",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L5",
+      "capturedAt": "2024-05-22T13:52:05Z",
+      "url": "https://tide.co",
+      "title": "Business banking and beyond | Tide Business | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "The all-in-one business current account designed to run your business better.",
+        "businessCategory": "business banking platform",
+        "address": "4th Floor The Featherstone Building, 66 City Road, London, EC1Y 2AL",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L6",
+      "capturedAt": "2024-11-10T04:27:37Z",
+      "url": "https://tide.co",
+      "title": "Better business finance | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "An all-in-one business finance platform designed to run your business better, offering a free business account and finance management tools.",
+        "businessCategory": "business finance platform",
+        "country": "United Kingdom",
+        "contactEmail": "hello@tide.co",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L7",
+      "capturedAt": "2025-09-13T11:34:50Z",
+      "url": "https://tide.co",
+      "title": "Better business finance | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "The all-in-one business finance platform designed to run your business better.",
+        "businessCategory": "business finance platform",
+        "address": "4th Floor, The Featherstone Building, 66 City Road, London, EC1Y 2AL",
+        "country": "United Kingdom",
+        "contactEmail": "hello@tide.co",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L8",
+      "capturedAt": "2026-01-14T07:32:47Z",
+      "url": "https://tide.co",
+      "title": "Better business finance | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "The all-in-one business finance platform designed to run your business better, serving over 1.5 million contractors, freelancers and scaling businesses worldwide.",
+        "businessCategory": "business finance platform",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L9",
+      "capturedAt": "2026-04-22T21:16:09Z",
+      "url": "https://tide.co",
+      "title": "Better business finance | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "We’re building an all-in-one finance platform that business owners can rely on.",
+        "businessCategory": "business finance platform",
+        "address": "4th Floor The Featherstone Building, 66 City Road, London, EC1Y 2AL",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L10",
+      "capturedAt": "2026-08-30T14:25:13Z",
+      "url": "https://tide.co",
+      "title": "Better business finance | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "An all-in-one finance platform for business owners, supporting a community of over 2 million small businesses worldwide, with a mission to save small businesses time and money.",
+        "businessCategory": "business finance platform",
+        "address": "Tide Complaints, 4th Floor, The Featherstone Building, 66 City Road, London, EC1Y 2AL",
+        "country": "United Kingdom",
+        "contactEmail": "hello@tide.co",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_tide.co_202612031011_2:L11",
+      "capturedAt": "2026-11-29T17:16:49Z",
+      "url": "https://tide.co",
+      "title": "Better business finance | Tide Business",
+      "facts": {
+        "companyName": "Tide",
+        "businessDescription": "An all-in-one finance platform for business owners, with a mission to save small businesses time and money.",
+        "businessCategory": "business finance platform",
+        "address": "Tide Complaints, 4th Floor, The Featherstone Building, 66 City Road, London, EC1Y 2AL",
+        "country": "United Kingdom",
+        "contactEmail": "hello@tide.co",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_tide.co_202612031011_2:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-04-27T15:59:50Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint about Tide's handling of a scam loss; customer lost money.",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-6296003.pdf",
+          "publishedAt": "2026-04-27T15:59:50Z",
+          "quote": "N, a limited company, has complained about ClearBank Limited (trading as Tide) only refunding half of the money N lost to a scam."
+        }
+      ]
+    },
+    {
+      "id": "v_tide.co_202612031011_2:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2023-04-15T23:01:00Z",
+      "title": "Negative press (thetimes.com)",
+      "detail": "Critical press on complaints and slow fraud response at Tide.",
+      "sources": [
+        {
+          "url": "https://thetimes.com/money/saving-investing/article/tide-the-app-disrupting-banking-but-good-luck-trying-to-call-if-things-go-wrong-jtf72pwg8",
+          "publishedAt": "2023-04-15T23:01:00Z",
+          "quote": "In 2019-20 some 1,523 complaints were filed to the Financial Ombudsman about e-money companies. In 2021-22 there were 4,832 — an increase of 217 per cent. There were 36 complaints about Tide in 2021 and 65 last year. About two thirds of the"
+        }
+      ]
+    },
+    {
+      "id": "v_tide.co_202612031011_2:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-24T22:14:29Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaints about Tide support and restricted funds.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/tide.co?page=5",
+          "publishedAt": "2026-11-24T22:14:29Z",
+          "quote": "some customers also noted frustrating delays when trying to reach support agents, alongside difficulties trying to access temporarily restricted funds."
+        }
+      ]
+    },
+    {
+      "id": "v_tide.co_202612031011_2:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2024-02-22T03:00:49Z",
+      "title": "Negative press (thisismoney.co.uk)",
+      "detail": "Press report of customer losing £100k via Tide, admitted failings.",
+      "sources": [
+        {
+          "url": "https://thisismoney.co.uk/money/beatthescammers/article-13103823/I-lost-100k-safe-account-scam-Tide-admitted-failings-pay-half.html",
+          "publishedAt": "2024-02-22T03:00:49Z",
+          "quote": "Jamie, who has asked for his name to be changed, has been left reeling at what he feels is a lack of checks and balances made by his banking provider Tide and how it subsequently dealt with the scam. weeks after scammers took over £100,000 "
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Tide (tide.co), an all-in-one finance platform for business owners, with archived captures spanning 2017-01-20 to 2026-11-29 and a rule-based risk band of no_findings. Four low-severity adverse media flags are recorded: an Ombudsman complaint about handling of a scam loss dated 2026-04-27 [v_tide.co_202612031011_2:F0], critical press on complaints and slow fraud response dated 2023-04-15 [v_tide.co_202612031011_2:F1], Trustpilot complaints about support and restricted funds dated 2026-11-24 [v_tide.co_202612031011_2:F2], and a press report of a customer losing £100k with admitted failings dated 2024-02-22 [v_tide.co_202612031011_2:F3]. The website lists a registered address at The Featherstone Building, 66 City Road, London, EC1Y 2AL. A human should check the current status and outcome of the Ombudsman decision [v_tide.co_202612031011_2:F0], whether the admitted failings in the £100k case [v_tide.co_202612031011_2:F3] led to remediation or regulatory action, and whether complaint patterns in [v_tide.co_202612031011_2:F1] and [v_tide.co_202612031011_2:F2] persist. Verifying the company's regulatory permissions and registered details against official registers would also be appropriate.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 17374,
+    "verdaCompletionTokens": 3036,
+    "costEur": 0.1651,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2017-01-20T05:38:40Z",
+  "companyName": "Tide",
+  "completedAt": "2026-12-03T10:11:51.091Z",
+  "label": "legitimate"
+}

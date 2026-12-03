@@ -1,0 +1,120 @@
+{
+  "id": "v_congloballimited.com_202612031003",
+  "domain": "congloballimited.com",
+  "requestedAt": "2026-12-03T10:03:56.811Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [],
+  "flags": [
+    {
+      "id": "v_congloballimited.com_202612031003:F0",
+      "kind": "no_history",
+      "severity": "high",
+      "at": "2026-12-03T10:04:02.495Z",
+      "title": "No web history",
+      "detail": "No dated capture of this website was found in the web index.",
+      "sources": []
+    },
+    {
+      "id": "v_congloballimited.com_202612031003:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:04:05.110Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://congloballimited.com/"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031003:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T19:32:04Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert referencing FCA warning on this firm",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan",
+          "quote": "Congloballimited.com / Con Global www.congloballimited.com [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031003:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for this firm",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [Congloballimited.com / Con Global (new)](https://fca.org.uk/news/warnings/congloballimitedcom-con-global) | 27/11/2026 | Fri, 27/11/2026 - 13:45 |"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031003:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-01T08:33:43Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry naming congloballimited.com",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk",
+          "quote": "FCA Warning List· 27 Nov 2026 ### [Congloballimited.com / Con Global](https://www.fraudcenter.co.uk/warnings/congloballimited-com-con-global-20) - New - Website published Website published by the FCA: congloballimited.com [Source: FCA Warni"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031003:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-27T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News item republishing FCA warning for this firm",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/27/Warning_Congloballimitedcom_Con_Global_FCA_Financial_Conduct",
+          "publishedAt": "2026-11-27T00:00:00Z",
+          "quote": "Warning (Congloballimited.com / Con Global) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031003:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-01T04:39:04Z",
+      "title": "Regulator warning reported (regmonitoring.com)",
+      "detail": "Reg monitoring summary of FCA unauthorised warning",
+      "sources": [
+        {
+          "url": "https://regmonitoring.com",
+          "publishedAt": "2026-12-01T04:39:04Z",
+          "quote": "### [ Congloballimited.com / Con Global (new) ](https://regmonitoring.com/updates/fca-congloballimited-com-con-global-new-c73b2b) UnauthorizedThis firm may be providing or promoting financial services or products without our permission. You"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo concerns congloballimited.com, where the company name and address are not shown on the site. The rule-based checks place the case in the escalate band, driven mainly by a HIGH no_history flag [v_congloballimited.com_202612031003:F0] dated 2026-12-03, which records that no dated capture of the website was found in the web index. A MEDIUM policies_missing flag [v_congloballimited.com_202612031003:F1] dated 2026-12-03 notes that no Terms, Privacy Policy, or visible pricing were found. Adverse media flags include an IOSCO I-SCAN alert referencing an FCA warning [v_congloballimited.com_202612031003:F2] dated 2026-12-01 and an FCA warning list entry [v_congloballimited.com_202612031003:F3] dated 2026-11-30, plus further reports of the FCA warning from fraudcenter.co.uk [v_congloballimited.com_202612031003:F4] dated 2026-12-01, article.wn.com [v_congloballimited.com_202612031003:F5] dated 2026-11-27, and regmonitoring.com [v_congloballimited.com_202612031003:F6] dated 2026-12-01. A human should verify the FCA and IOSCO warning entries directly against the official registers, confirm whether the domain and any operating entity are the same, and establish the company's legal identity and address from independent sources.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3121,
+    "verdaCompletionTokens": 1095,
+    "costEur": 0.0655,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "completedAt": "2026-12-03T10:04:10.287Z",
+  "label": "regulator_warning"
+}

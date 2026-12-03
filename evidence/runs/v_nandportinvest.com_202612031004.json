@@ -1,0 +1,179 @@
+{
+  "id": "v_nandportinvest.com_202612031004",
+  "domain": "nandportinvest.com",
+  "requestedAt": "2026-12-03T10:04:31.357Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_nandportinvest.com_202612031004:L0",
+      "capturedAt": "2026-09-16T01:40:02Z",
+      "url": "https://nandportinvest.com",
+      "title": "Welcome | We’re very proud of a variety of services we provide our clients and partners with, which are of the same quality for all, regardless their experience and amount of their investments. - Nandport - Your Number One Provider of Profitable Investment | BTC & Cryptocurrency Investment | Forex |",
+      "facts": {
+        "companyName": "Nandport",
+        "businessDescription": "An investment tracking app that lets you sync your investments in one place, track performance and diversity, and follow assets with live analyst updates.",
+        "businessCategory": "investment tracking app",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_nandportinvest.com_202612031004:F0"
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:L1",
+      "capturedAt": "2026-10-31T06:17:04Z",
+      "url": "https://nandportinvest.com",
+      "title": "Welcome | We’re very proud of a variety of services we provide our clients and partners with, which are of the same quality for all, regardless their experience and amount of their investments. - Nandport - Your Number One Provider of Profitable Investment | BTC & Cryptocurrency Investment | Forex |",
+      "facts": {
+        "companyName": "Nandport",
+        "businessDescription": "A digital investment tracking app that lets users sync their investments in one place, track performance and diversity, and follow assets with live analyst updates.",
+        "businessCategory": "investment tracking app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:L2",
+      "capturedAt": "2026-11-28T04:58:04Z",
+      "url": "https://nandportinvest.com",
+      "title": "Welcome | We’re very proud of a variety of services we provide our clients and partners with, which are of the same quality for all, regardless their experience and amount of their investments. - Nandport - Your Number One Provider of Profitable Investment | BTC & Cryptocurrency Investment | Forex |",
+      "facts": {
+        "companyName": "Nandport",
+        "businessDescription": "A digital investment tracking app that lets users sync their investments in one place, track performance and diversity, and follow assets with live analyst updates.",
+        "businessCategory": "investment tracking app",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_nandportinvest.com_202612031004:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_nandportinvest.com_202612031004:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-09-16T01:40:02Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-09-16, 78 days ago.",
+      "sources": [
+        {
+          "url": "https://nandportinvest.com",
+          "capturedAt": "2026-09-16T01:40:02Z"
+        }
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-11-28T04:58:04Z",
+      "title": "Merchant policies missing",
+      "detail": "No Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://nandportinvest.com",
+          "capturedAt": "2026-11-28T04:58:04Z"
+        }
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for nandportinvest.com.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [nandportinvest.com (new)](https://fca.org.uk/news/warnings/nandportinvestcom) | 26/11/2026 | Thu, 26/11/2026 - 13:40 |"
+        }
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-28T17:28:53Z",
+      "title": "Regulator warning reported (whittakerassistance.com)",
+      "detail": "Review of nandportinvest.com citing FCA unauthorised-firm warning.",
+      "sources": [
+        {
+          "url": "https://www.whittakerassistance.com/nandport-invest-review-powerful-fca-warning-and-investor-protection-questions/",
+          "publishedAt": "2026-11-28T17:28:53Z",
+          "quote": "This **Nandport Invest review** examines nandportinvest.com following a warning published by the Financial Conduct Authority on 26 November 2026. The FCA identifies Nandport Invest as an unauthorised business that may be targeting consumers"
+        }
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T07:02:37Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "Scam-watch site reporting FCA warning on nandportinvest.com.",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams?category=investment-fraud&page=2",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"nandportinvest.com\" to its Warning List, first published on 26 November 2026. The regulator warns that this firm is not authorised by the FCA"
+        }
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News item on FCA warning for nandportinvest.com.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_nandportinvestcom_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (nandportinvest.com) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_nandportinvest.com_202612031004:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-27T20:52:24Z",
+      "title": "Regulator warning reported (kentlocalnews.co.uk)",
+      "detail": "Local news reporting FCA warning including nandportinvest.com.",
+      "sources": [
+        {
+          "url": "https://kentlocalnews.co.uk/fca-issues-38-warnings-about-unauthorised-and-clone-firms-in-seven-days",
+          "publishedAt": "2026-11-27T20:52:24Z",
+          "quote": "# FCA issues 38 warnings about The FCA’s latest warnings page showed entries published or updated on 26 and 27 November 2026, including Westbourne Wealth & Property Ltd and nandportinvest.com. The tweet does not give a precise breakdown of "
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website nandportinvest.com presents itself as a digital investment tracking app but shows no address, and the earliest archived capture is 2026-09-16, making the site roughly 78 days old as of the 2026-12-03 check [v_nandportinvest.com_202612031004:F0]. As of 2026-11-28, no Privacy Policy or visible pricing was found on the site [v_nandportinvest.com_202612031004:F1]. An FCA warning list entry for nandportinvest.com was recorded on 2026-11-30 [v_nandportinvest.com_202612031004:F2], and this warning was reported by several third parties between 2026-11-26 and 2026-11-30, including a review site, a scam-watch site, a news aggregator, and a local news outlet [v_nandportinvest.com_202612031004:F3][v_nandportinvest.com_202612031004:F4][v_nandportinvest.com_202612031004:F5][v_nandportinvest.com_202612031004:F6]. A human should verify the FCA warning directly on the regulator's site and confirm whether the entity named matches this business, then check corporate registration records and any claimed licensing. The reviewer should also look for ownership or contact details and reconcile the site's stated activity against the regulator's description.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 17,
+    "verdaPromptTokens": 7157,
+    "verdaCompletionTokens": 1593,
+    "costEur": 0.0375,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-09-16T01:40:02Z",
+  "companyName": "Nandport",
+  "completedAt": "2026-12-03T10:05:00.845Z",
+  "label": "regulator_warning"
+}

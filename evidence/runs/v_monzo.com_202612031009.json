@@ -1,0 +1,350 @@
+{
+  "id": "v_monzo.com_202612031009",
+  "domain": "monzo.com",
+  "requestedAt": "2026-12-03T10:09:50.333Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_monzo.com_202612031009:L0",
+      "capturedAt": "2016-08-28T13:58:54Z",
+      "url": "https://monzo.com",
+      "title": "It's time for a new kind of bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built for your smartphone that updates your balance instantly, gives intelligent notifications, and is easy to use.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L1",
+      "capturedAt": "2017-10-20T03:55:13Z",
+      "url": "https://monzo.com",
+      "title": "It's time for a new kind of bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built for your smartphone offering a current account with instant spending notifications, budgeting, and fee-free travel abroad.",
+        "businessCategory": "digital bank",
+        "address": "East London",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L2",
+      "capturedAt": "2018-03-24T19:45:59Z",
+      "url": "https://monzo.com",
+      "title": "It's time for a new kind of bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A new kind of bank that lives on your smartphone, offering a full UK bank account with spending targets, instant notifications, and card controls.",
+        "businessCategory": "digital bank",
+        "address": "East London, five minutes walk from Old Street",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L3",
+      "capturedAt": "2019-01-18T07:59:12Z",
+      "url": "https://monzo.com",
+      "title": "The bank of the future",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank that lives on your smartphone, offering a full UK current account you can open from your phone in minutes.",
+        "businessCategory": "digital bank",
+        "address": "East London, near Moorgate, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_monzo.com_202612031009:F0"
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:L4",
+      "capturedAt": "2019-09-15T16:30:46Z",
+      "url": "https://monzo.com",
+      "title": "Banking made easy",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank focused on solving problems rather than selling financial products, with money managed through an app and hot coral cards.",
+        "businessCategory": "digital bank",
+        "address": "London, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L5",
+      "capturedAt": "2020-08-05T19:05:52Z",
+      "url": "https://monzo.com",
+      "title": "Banking made easy",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank that aims to make money work for everyone, offering a mobile app to manage money and spend around the world.",
+        "businessCategory": "digital bank",
+        "address": "London, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L6",
+      "capturedAt": "2021-09-17T09:03:01Z",
+      "url": "https://monzo.com",
+      "title": "Banking made easy",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank offering financial visibility, budgeting, instant spending notifications, fee-free spending abroad, overdrafts and loans.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L7",
+      "capturedAt": "2024-09-10T20:11:09Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Your New Favourite Bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A fully regulated UK current account and banking app that helps you automate bills, organise spending, save, and manage your money.",
+        "businessCategory": "digital bank",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L8",
+      "capturedAt": "2025-07-10T13:20:21Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Your New Favourite Bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built with its community, focused on solving problems, treating customers fairly and being totally transparent to make money work for everyone.",
+        "businessCategory": "digital bank",
+        "address": "London, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_monzo.com_202612031009:L9",
+      "capturedAt": "2026-05-31T18:40:17Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Your New Favourite Bank",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank building a current account with fee-free payments abroad, instant notifications, Pots and automated roundups, aiming to make money work for everyone.",
+        "businessCategory": "digital bank",
+        "address": "London, United Kingdom",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_monzo.com_202612031009:F1"
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:L10",
+      "capturedAt": "2026-08-31T10:00:19Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Open a Free Account",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A bank built to make money work for everyone, offering a free Hot Coral current account with fee-free payments abroad, instant notifications, Pots and automated roundups.",
+        "businessCategory": "digital bank",
+        "address": "Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world.",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_monzo.com_202612031009:F2"
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:L11",
+      "capturedAt": "2026-11-05T01:36:17Z",
+      "url": "https://monzo.com",
+      "title": "Monzo | Open a Free Account",
+      "facts": {
+        "companyName": "Monzo",
+        "businessDescription": "A regulated bank offering a free current account app that helps you manage your money, with Pots, savings and 24/7 support.",
+        "businessCategory": "digital bank",
+        "address": "Monzo, Broadwalk House, 5 Appold St, London EC2A 2AG",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_monzo.com_202612031009:F3"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_monzo.com_202612031009:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2019-01-18T07:59:12Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"East London, five minutes walk from Old Street\" (2018-03-24) to \"East London, near Moorgate, UK\" (2019-01-18).",
+      "before": "East London, five minutes walk from Old Street",
+      "after": "East London, near Moorgate, UK",
+      "sources": [
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2018-03-23T01:19:56Z",
+          "quote": "We’re a growing, fast-paced team based in the heart of East London Five minutes walk from Old Street"
+        },
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2018-10-20T23:47:18Z",
+          "quote": "We’re a growing, fast-paced team based in the heart of East London Five minutes walk from Moorgate"
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:F1",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-05-31T18:40:17Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"London, UK\" (2025-07-10) to \"London, United Kingdom\" (2026-05-31).",
+      "before": "London, UK",
+      "after": "London, United Kingdom",
+      "sources": [
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2025-01-23T07:25:08Z",
+          "quote": "We’re a fast-growing team based in London"
+        },
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2026-05-12T14:08:13Z",
+          "quote": "We’re a fast-growing team based in London Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff"
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:F2",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-08-31T10:00:19Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"London, United Kingdom\" (2026-05-31) to \"Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world.\" (2026-08-31).",
+      "before": "London, United Kingdom",
+      "after": "Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world.",
+      "sources": [
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2026-05-12T14:08:13Z",
+          "quote": "We’re a fast-growing team based in London Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff"
+        },
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2026-08-15T02:47:30Z",
+          "quote": "Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world."
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:F3",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-11-05T01:36:17Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world.\" (2026-08-31) to \"Monzo, Broadwalk House, 5 Appold St, London EC2A 2AG\" (2026-11-05).",
+      "before": "Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world.",
+      "after": "Monzo, Broadwalk House, 5 Appold St, London EC2A 2AG",
+      "sources": [
+        {
+          "url": "https://monzo.com/about",
+          "capturedAt": "2026-08-15T02:47:30Z",
+          "quote": "Home is a 3 minute walk from Liverpool Street station, but we also have offices in Cardiff and lots of people around the world."
+        },
+        {
+          "url": "https://monzo.com/legal",
+          "capturedAt": "2026-09-05T03:16:16Z",
+          "quote": "Monzo, Broadwalk House, 5 Appold St, London EC2A 2AG"
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:F4",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2025-08-07T20:34:28Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA regulatory action/fine against Monzo for financial crime control failings.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/press-releases/fca-fines-monzo-21m-failings-financial-crime-controls",
+          "publishedAt": "2025-08-07T20:34:28Z",
+          "quote": "Monzo failed to design, implement and maintain adequate customer onboarding, customer risk assessment and transaction monitoring systems to mitigate the risk of financial crime. These systemic failings resulted in the FCA requiring a compre"
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-10-09T07:02:21Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint that Monzo refused to refund a scam victim.",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5711545.pdf",
+          "publishedAt": "2025-10-09T07:02:21Z",
+          "quote": "Ms F complains that Monzo Bank Ltd (Monzo) won’t refund the money she lost to a job and investment scam."
+        }
+      ]
+    },
+    {
+      "id": "v_monzo.com_202612031009:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-02-07T11:00:01Z",
+      "title": "Negative press (theguardian.com)",
+      "detail": "Critical press reporting Monzo wrongly rejected fraud/scam refund complaints.",
+      "sources": [
+        {
+          "url": "https://theguardian.com/money/2026/feb/07/monzo-natwest-hsbc-refunds-fraud-scam-fos-ombudsman",
+          "publishedAt": "2026-02-07T11:00:01Z",
+          "quote": "Monzo has wrongly denied refunds to thousands of fraud and scam victims, the Guardian can reveal."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website currently presents Monzo as a regulated bank at Broadwalk House, 5 Appold St, London EC2A 2AG, and archived captures span 2016-08-28 to 2026-11-05. Four address changes are flagged: a shift from \"East London, five minutes walk from Old Street\" to \"East London, near Moorgate, UK\" on 2019-01-18 [v_monzo.com_202612031009:F0], \"London, UK\" to \"London, United Kingdom\" on 2026-05-31 [v_monzo.com_202612031009:F1], a move to a descriptive \"3 minute walk from Liverpool Street station\" wording on 2026-08-31 [v_monzo.com_202612031009:F2], and the full registered address appearing on 2026-11-05 [v_monzo.com_202612031009:F3]. The highest-severity item is an FCA fine of 21m against Monzo for financial crime control failings dated 2025-08-07 [v_monzo.com_202612031009:F4], alongside a Financial Ombudsman complaint about a refused scam refund dated 2025-10-09 [v_monzo.com_202612031009:F5] and Guardian coverage from 2026-02-07 on rejected fraud refund complaints [v_monzo.com_202612031009:F6]. A human should verify the current registered address and company number against Companies House and the FCA register, and review the FCA final notice and Ombudsman decision to assess remediation.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 16282,
+    "verdaCompletionTokens": 3154,
+    "costEur": 0.1649,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-08-28T13:58:54Z",
+  "companyName": "Monzo",
+  "completedAt": "2026-12-03T10:10:17.036Z",
+  "label": "legitimate"
+}

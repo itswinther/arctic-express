@@ -1,0 +1,300 @@
+{
+  "id": "v_starlingbank.com_202612031010",
+  "domain": "starlingbank.com",
+  "requestedAt": "2026-12-03T10:10:02.459Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_starlingbank.com_202612031010:L0",
+      "capturedAt": "2016-07-28T12:22:44Z",
+      "url": "https://starlingbank.com",
+      "title": "Home - Starling",
+      "facts": {
+        "companyName": "Starling",
+        "businessDescription": "A new kind of bank account that helps you see your money clearly, with unique visualisations and smart notifications.",
+        "businessCategory": "digital banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L1",
+      "capturedAt": "2017-06-23T03:16:21Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling Bank - See your money in a new way with our mobile banking app",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "A mobile-only bank built from scratch with a full current account, sort code and account number, and tools to help you manage your money.",
+        "businessCategory": "mobile banking",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L2",
+      "capturedAt": "2018-03-18T17:18:35Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling Bank - The current account built for your mobile | Mobile banking",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "A mobile-only current account built for your mobile, letting you manage your money with real-time notifications and no account fees.",
+        "businessCategory": "mobile banking",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L3",
+      "capturedAt": "2019-03-18T22:25:36Z",
+      "url": "https://starlingbank.com",
+      "title": "Better banking with our mobile bank accounts - Starling Bank",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "A mobile bank offering personal, joint, euro and business banking accounts managed from one app.",
+        "businessCategory": "mobile banking",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L4",
+      "capturedAt": "2019-09-22T01:44:35Z",
+      "url": "https://starlingbank.com",
+      "title": "Better banking with our mobile bank accounts - Starling Bank",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "A mobile bank offering personal, joint, euro and business banking through an app.",
+        "businessCategory": "mobile banking",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L5",
+      "capturedAt": "2020-06-04T04:46:25Z",
+      "url": "https://starlingbank.com",
+      "title": "Changing banking for good - Starling Bank",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "Starling Bank is an award-winning and fully-licensed bank built to give people a fairer, smarter and more human alternative to the banks of the past.",
+        "businessCategory": "mobile banking",
+        "address": "London, United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L6",
+      "capturedAt": "2021-04-15T23:18:06Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling Bank: Award-winning bank accounts",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "An award-winning and fully-licensed bank built to give people a fairer, smarter and more human alternative to the banks of the past.",
+        "businessCategory": "digital bank",
+        "address": "London, UK",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L7",
+      "capturedAt": "2022-05-18T19:40:04Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling Bank: Award-winning bank accounts",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "Starling Bank is an award-winning, fully-licensed and regulated bank built to give people a fairer, smarter and more human alternative to the banks of the past.",
+        "businessCategory": "digital bank",
+        "address": "London, United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": [
+          "Person 453095"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L8",
+      "capturedAt": "2023-09-29T10:37:02Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling Bank: Award-winning bank accounts",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "A fully-regulated UK digital bank offering personal and business bank accounts with no monthly fees and 24/7 UK-based customer support.",
+        "businessCategory": "digital bank",
+        "address": "London, Cardiff and Southampton",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": [
+          "Person 5e820a"
+        ]
+      },
+      "flagIds": [
+        "v_starlingbank.com_202612031010:F0"
+      ]
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L9",
+      "capturedAt": "2024-12-05T09:38:56Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling Bank: Award-winning bank accounts - Starling Bank",
+      "facts": {
+        "companyName": "Starling Bank",
+        "businessDescription": "A fully regulated digital bank built from scratch in the UK, offering personal current accounts, savings and money management tools through its app.",
+        "businessCategory": "digital bank",
+        "address": "London, Cardiff, Southampton and Manchester, UK",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L10",
+      "capturedAt": "2026-04-22T21:16:23Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling | Award-winning bank accounts",
+      "facts": {
+        "companyName": "Starling",
+        "businessDescription": "A digital bank offering personal current accounts, savings accounts and money management features, built as Britain's first digital bank.",
+        "businessCategory": "digital banking",
+        "address": "London, Cardiff, Southampton and Manchester, UK",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:L11",
+      "capturedAt": "2026-11-30T07:25:03Z",
+      "url": "https://starlingbank.com",
+      "title": "Starling | Award-winning bank accounts",
+      "facts": {
+        "companyName": "Starling",
+        "businessDescription": "We built Britain's first digital bank, giving people a new way to spend, save and manage their money.",
+        "businessCategory": "digital bank",
+        "address": "London, Cardiff, Southampton and Manchester, United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "help@starlingbank.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_starlingbank.com_202612031010:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2023-09-29T10:37:02Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"London, United Kingdom\" (2022-05-18) to \"London, Cardiff and Southampton\" (2023-09-29).",
+      "before": "London, United Kingdom",
+      "after": "London, Cardiff and Southampton",
+      "sources": [
+        {
+          "url": "https://starlingbank.com/about",
+          "capturedAt": "2021-11-30T23:52:49Z",
+          "quote": "Headquartered in London, it has offices in Southampton, Cardiff and Dublin."
+        },
+        {
+          "url": "https://starlingbank.com/about",
+          "capturedAt": "2023-09-24T13:23:38Z",
+          "quote": "Three offices in London, Cardiff and Southampton."
+        }
+      ]
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:F1",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2024-09-30T09:30:58Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA final notice and £29m fine against Starling for VREQ breaches",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/publication/final-notices/starling-bank-limited-2024.pdf",
+          "publishedAt": "2024-09-30T09:30:58Z",
+          "quote": "the Authority hereby imposes on Starling Bank Limited (“Starling”) a financial penalty of £28,959,426"
+        }
+      ]
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-02-20T08:01:01Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint against Starling over unrecovered scam loss",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5343847.pdf",
+          "publishedAt": "2025-02-20T08:01:01Z",
+          "quote": "Mr W complains that Starling Bank Limited (‘Starling’) hasn’t refunded the money he lost after he fell victim to an authorised push payment (‘APP’) scam."
+        }
+      ]
+    },
+    {
+      "id": "v_starlingbank.com_202612031010:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-26T10:04:23Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaints about Starling service and held funds",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/starlingbank.com",
+          "publishedAt": "2026-11-26T10:04:23Z",
+          "quote": "Some reviewers were not happy with customer service, mentioning that getting assistance with delayed payments and blocked transactions was frustratingly slow and unhelpful."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website currently describes Starling as \"Britain's first digital bank\" operating from London, Cardiff, Southampton and Manchester, and archived captures span 2016-07-28 to 2026-11-30. A medium address_change flag [v_starlingbank.com_202612031010:F0] records the listed locations shifting from \"London, United Kingdom\" (2022-05-18) to \"London, Cardiff and Southampton\" (2023-09-29), with Manchester appearing only in the current text. The most significant item is a high-severity adverse_media flag [v_starlingbank.com_202612031010:F1] citing an FCA final notice and £29m fine dated 2024-09-30 for VREQ breaches. Lower-severity complaint flags cover a Financial Ombudsman decision on an unrecovered scam loss dated 2025-02-20 [v_starlingbank.com_202612031010:F2] and Trustpilot complaints about service and held funds dated 2026-11-26 [v_starlingbank.com_202612031010:F3]. A human should verify the current registered address and operating entities against Companies House and the FCA register, read the 2024 final notice to confirm the breaches and any remediation, and check whether the ombudsman decision and complaint patterns indicate unresolved issues.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 23757,
+    "verdaCompletionTokens": 3410,
+    "costEur": 0.1675,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-07-28T12:22:44Z",
+  "companyName": "Starling",
+  "completedAt": "2026-12-03T10:10:21.695Z",
+  "label": "legitimate"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "v_n26.com_202612031013",
+  "domain": "n26.com",
+  "requestedAt": "2026-12-03T10:13:15.221Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_n26.com_202612031013:L0",
+      "capturedAt": "2016-07-25T15:49:08Z",
+      "url": "https://n26.com",
+      "title": "N26 - Banking by Design",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "Run your entire financial life from your phone",
+        "businessCategory": "mobile bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L1",
+      "capturedAt": "2016-08-25T18:23:22Z",
+      "url": "https://n26.com",
+      "title": "N26 - Banking by Design",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "Run your entire financial life from your phone with a bank account, MasterCard, and financial hub.",
+        "businessCategory": "mobile bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L2",
+      "capturedAt": "2017-02-20T13:06:03Z",
+      "url": "https://n26.com",
+      "title": "N26 - Banking by Design",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "Run your entire financial life from your phone with a bank account, Mastercard, and financial hub.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L3",
+      "capturedAt": "2017-04-23T11:45:39Z",
+      "url": "https://n26.com",
+      "title": "N26 - The Mobile Bank",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "The mobile bank that lets you run your entire financial life from your phone.",
+        "businessCategory": "mobile banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L4",
+      "capturedAt": "2017-05-23T16:46:38Z",
+      "url": "https://n26.com",
+      "title": "Join N26 - The Mobile Bank",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "The mobile bank: run your entire financial life from your phone with a bank account, Mastercard, and financial hub features.",
+        "businessCategory": "mobile bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L5",
+      "capturedAt": "2026-03-21T16:28:52Z",
+      "url": "https://n26.com",
+      "title": "An Update from N26 US",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L6",
+      "capturedAt": "2026-04-22T21:16:11Z",
+      "url": "https://n26.com",
+      "title": "An Update from N26 US",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L7",
+      "capturedAt": "2026-06-29T13:08:12Z",
+      "url": "https://n26.com",
+      "title": "N26 The Mobile Bank",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "address": "Voltairestr. 8, 10179 Berlin, Germany",
+        "country": "Germany",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L8",
+      "capturedAt": "2026-07-30T19:35:14Z",
+      "url": "https://n26.com",
+      "title": "Love your bank | N26 Bank",
+      "facts": {
+        "companyName": "N26 Bank",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "address": "Voltairestr. 8, 10179 Berlin, Germany",
+        "country": "Germany",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L9",
+      "capturedAt": "2026-08-31T15:49:13Z",
+      "url": "https://n26.com",
+      "title": "Love your bank | N26 Bank",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "address": "Voltairestr. 8, 10179 Berlin, Germany",
+        "country": "Germany",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L10",
+      "capturedAt": "2026-10-31T16:48:12Z",
+      "url": "https://n26.com",
+      "title": "Love your bank | N26 Bank",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "address": "Voltairestr. 8, 10179 Berlin, Germany",
+        "country": "Germany",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_n26.com_202612031013:L11",
+      "capturedAt": "2026-11-30T21:47:10Z",
+      "url": "https://n26.com",
+      "title": "Love your bank | N26 Bank",
+      "facts": {
+        "companyName": "N26",
+        "businessDescription": "N26 is the beautifully simple, 100% mobile bank that's trusted by millions of customers across Europe.",
+        "businessCategory": "mobile bank",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_n26.com_202612031013:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-06-12T16:03:51Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit post about scammers impersonating N26 to defraud users; customer complaint about scam targeting N26 customers",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/n26bank/comments/1u3zi2q/watch_out_for_extremely_good_phone_scam",
+          "publishedAt": "2026-06-12T16:03:51Z",
+          "quote": "to get me to open up a credit line in order to probably scam me. They they spoke very clean English and They were very adamant about that they don't try me to give out PIN numbers and that n26. Never would do something like that and that th"
+        }
+      ]
+    },
+    {
+      "id": "v_n26.com_202612031013:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-01-16T22:44:59Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot review alleging N26 froze funds and closed account without explanation",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/app.n26.com",
+          "publishedAt": "2026-01-16T22:44:59Z",
+          "quote": "ABSOLUTE FRAUD I was using N26 for my investments with Etoro. I sent funds ($220.000) to my N26 account and they got stuck at the account."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers N26 (n26.com), whose current site describes it as a mobile bank trusted by millions across Europe but shows no registered address. The rule-based risk band is no_findings, with two low-severity adverse media flags: a Reddit post dated 2026-06-12 about scammers impersonating N26 to defraud customers [v_n26.com_202612031013:F0], and a Trustpilot review dated 2026-01-16 alleging frozen funds and an account closure without explanation [v_n26.com_202612031013:F1]. History is drawn from 12 archived captures spanning 2016-07-25 to 2026-11-30, which is a long but automated record. A human should verify the legal entity and registered address, confirm licensing with the relevant regulator, and assess whether the two complaints reflect a pattern or isolated reports. Note that no address was available on the site, so address and entity checks were not completed and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 13490,
+    "verdaCompletionTokens": 2512,
+    "costEur": 0.1633,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-07-25T15:49:08Z",
+  "companyName": "N26",
+  "completedAt": "2026-12-03T10:13:37.135Z",
+  "label": "legitimate"
+}

@@ -1,0 +1,247 @@
+{
+  "id": "v_checkout.com_202612031011",
+  "domain": "checkout.com",
+  "requestedAt": "2026-12-03T10:11:44.058Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_checkout.com_202612031011:L0",
+      "capturedAt": "2016-02-14T03:41:20Z",
+      "url": "https://checkout.com",
+      "title": "Checkout.com - Online Payments",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com connects your website or application to all major credit cards as well as an expansive range of local payments, all through one simple interface.",
+        "businessCategory": "online payment processing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L1",
+      "capturedAt": "2017-10-19T12:43:33Z",
+      "url": "https://checkout.com",
+      "title": "Checkout.com - Online Payments",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "We process billions of dollars every year for some of the world's most well-known brands.",
+        "businessCategory": "online payment processing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L2",
+      "capturedAt": "2018-12-10T19:48:41Z",
+      "url": "https://checkout.com",
+      "title": "Global payment solution for websites & apps | Checkout.com",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com delivers increased payment processing speed, greater reliability, and adaptability to the needs of your business with a unified payment solution.",
+        "businessCategory": "payment processing platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L3",
+      "capturedAt": "2019-12-06T23:11:05Z",
+      "url": "https://checkout.com",
+      "title": "Accept Payments Online with Checkout.com - Global Payment Processing",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Our technology streamlines payments into one, seamless integration - improving speed, reliability, conversion and data transparency.",
+        "businessCategory": "payment processing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L4",
+      "capturedAt": "2021-07-25T13:29:09Z",
+      "url": "https://checkout.com",
+      "title": "Accept Payments Online with Checkout.com - Global Payment Processing",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "A payments platform that delivers optimal performance through actionable data, more customization and white-glove service.",
+        "businessCategory": "payment processing platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L5",
+      "capturedAt": "2022-11-28T07:58:58Z",
+      "url": "https://checkout.com",
+      "title": "Accept Payments Online with Checkout.com - Global Payment Processing",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Digital payments for global businesses offering a full stack of payments solutions including gateway, risk engine, processor, and acquirer.",
+        "businessCategory": "payment processing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L6",
+      "capturedAt": "2023-05-28T19:49:19Z",
+      "url": "https://checkout.com",
+      "title": "Payment processing for global digital businesses",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Digital payments for global businesses: gateway, risk engine, processor and acquirer, with a full stack of payments solutions built for speed and scale.",
+        "businessCategory": "digital payments processing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L7",
+      "capturedAt": "2024-02-21T01:22:40Z",
+      "url": "https://checkout.com",
+      "title": "Payment services to power your performance | Checkout.com",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com enables businesses to move, manage, and optimize money by acting as an end-to-end Payment Services Provider.",
+        "businessCategory": "digital payments platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L8",
+      "capturedAt": "2026-01-12T16:35:24Z",
+      "url": "https://checkout.com",
+      "title": "Payment services to power your performance | Checkout.com",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com enables businesses to move, manage, and optimize money by acting as an end-to-end Payment Services Provider.",
+        "businessCategory": "payment service provider",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L9",
+      "capturedAt": "2026-04-22T21:16:20Z",
+      "url": "https://checkout.com",
+      "title": "Payment services to power your performance | Checkout.com",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com enables businesses to move, manage, and optimize money by acting as an end-to-end Payment Services Provider.",
+        "businessCategory": "payment services provider",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L10",
+      "capturedAt": "2026-08-19T12:53:40Z",
+      "url": "https://checkout.com",
+      "title": "Payment services to power your performance | Checkout.com",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com enables businesses to move, manage, and optimize money by acting as an end-to-end Payment Services Provider.",
+        "businessCategory": "payment services provider",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_checkout.com_202612031011:L11",
+      "capturedAt": "2026-11-30T07:25:57Z",
+      "url": "https://checkout.com",
+      "title": "Payment services to power your performance | Checkout.com",
+      "facts": {
+        "companyName": "Checkout.com",
+        "businessDescription": "Checkout.com enables businesses to move, manage, and optimize money by acting as an end-to-end Payment Services Provider.",
+        "businessCategory": "payment services provider",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_checkout.com_202612031011:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-16T20:50:58Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot reviewer calls Checkout.com a scam and alleges refusal to refund; about this company.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/checkout.com",
+          "publishedAt": "2026-09-16T20:50:58Z",
+          "quote": "This company is a scam. Ordered an expensive item. They did not acknowledge the payment and them item never arrived. I disputed the transaction and Checkoutera flatly refuse to refund my payment."
+        }
+      ]
+    },
+    {
+      "id": "v_checkout.com_202612031011:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-14T10:39:27Z",
+      "title": "Customer complaints (consumer-rights.org)",
+      "detail": "Consumer-rights complaint page about financial loss caused by Checkout.com.",
+      "sources": [
+        {
+          "url": "https://consumer-rights.org/complaints/finance/checkout-com/make-a-claim",
+          "quote": "If Checkout.com has caused you a financial loss, you may have grounds to claim compensation."
+        }
+      ]
+    },
+    {
+      "id": "v_checkout.com_202612031011:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-21T01:29:02Z",
+      "title": "Customer complaints (forexq.com)",
+      "detail": "Review site aggregates 31 complaints about Checkout.com, including account freezes.",
+      "sources": [
+        {
+          "url": "https://forexq.com/en/institution/checkout-com",
+          "quote": "With 31 complaints, this institution is around the sector average"
+        }
+      ]
+    },
+    {
+      "id": "v_checkout.com_202612031011:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-14T08:00:18Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user accuses Checkout.com of fraud and poor support; about this company.",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/UncensoredPlutus/comments/1wfx6g1/so_apparently_i_was_wrong",
+          "publishedAt": "2026-09-14T08:00:18Z",
+          "quote": "It's time they feel the reality of committing fraud where their bot directed me to a human customer care representative"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "The website for Checkout.com describes an end-to-end Payment Services Provider and shows no address, while archived captures of the site span 12 snapshots from 2016-02-14 to 2026-11-30. The rule-based risk band is no_findings, but four low-severity adverse-media flags are present: a Trustpilot review dated 2026-09-16 alleging a scam and refusal to refund [v_checkout.com_202612031011:F0], a consumer-rights complaint page dated 2026-08-14 alleging financial loss [v_checkout.com_202612031011:F1], an aggregator reporting 31 complaints including account freezes dated 2026-11-21 [v_checkout.com_202612031011:F2], and a Reddit post dated 2026-09-14 alleging fraud and poor support [v_checkout.com_202612031011:F3]. A human should check whether these complaints relate to the same legal entity and confirm the company's registered address and licensing details, since none appear on the site. It would also be worth reviewing the substance of the complaint sources and any company responses, and checking whether the complaint volume is material relative to the company's size.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 14039,
+    "verdaCompletionTokens": 2787,
+    "costEur": 0.2084,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-02-14T03:41:20Z",
+  "companyName": "Checkout.com",
+  "completedAt": "2026-12-03T10:12:21.020Z",
+  "label": "legitimate"
+}

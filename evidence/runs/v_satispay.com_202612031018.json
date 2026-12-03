@@ -1,0 +1,272 @@
+{
+  "id": "v_satispay.com_202612031018",
+  "domain": "satispay.com",
+  "requestedAt": "2026-12-03T10:18:04.159Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_satispay.com_202612031018:L0",
+      "capturedAt": "2016-02-11T10:30:00Z",
+      "url": "https://satispay.com",
+      "title": "Smart Payments | Satispay",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Satispay is a smart payment system that lets you send or receive payments for free, independent of credit cards, banks, and phone operators.",
+        "businessCategory": "mobile payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L1",
+      "capturedAt": "2017-06-24T01:39:35Z",
+      "url": "https://satispay.com",
+      "title": "Smart Payments | Satispay",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Satispay lets you transfer money to your contacts and pay in shops as simply and immediately as a WhatsApp message, without credit cards.",
+        "businessCategory": "mobile payments app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L2",
+      "capturedAt": "2018-04-23T00:05:54Z",
+      "url": "https://satispay.com",
+      "title": "Smart Payments | Satispay",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Satispay lets you transfer money to your contacts and pay in stores simply and instantly, independently of credit cards, a specific bank, or phone operators.",
+        "businessCategory": "mobile payments app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L3",
+      "capturedAt": "2026-02-28T17:08:38Z",
+      "url": "https://satispay.com",
+      "title": "Satispay: app di pagamento semplice e piattaforma welfare",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "App di pagamento semplice e piattaforma welfare.",
+        "businessCategory": "payment app welfare",
+        "address": "53, Boulevard Royal, L-2449 Lussemburgo",
+        "country": "Lussemburgo",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L4",
+      "capturedAt": "2026-03-21T16:51:39Z",
+      "url": "https://satispay.com",
+      "title": "Satispay: app di pagamento semplice e piattaforma welfare",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "App di pagamento semplice e piattaforma welfare.",
+        "businessCategory": "payment app welfare",
+        "address": "53, Boulevard Royal, L-2449 Lussemburgo",
+        "country": "Lussemburgo",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L5",
+      "capturedAt": "2026-05-30T10:31:17Z",
+      "url": "https://satispay.com",
+      "title": "Satispay: app di pagamento semplice e piattaforma welfare",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "App di pagamento semplice e piattaforma welfare.",
+        "businessCategory": "payment app welfare",
+        "address": "53, Boulevard Royal, L-2449 Lussemburgo",
+        "country": "Lussemburgo",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L6",
+      "capturedAt": "2026-07-30T18:02:16Z",
+      "url": "https://satispay.com",
+      "title": "Satispay – Paga con lo smartphone, invia denaro, risparmia e investi",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Una community che cresce ogni giorno con 6,5M+ utenti attivi in Italia: paga con lo smartphone, invia denaro, risparmia e investi.",
+        "businessCategory": "mobile payments fintech",
+        "country": "Italia",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L7",
+      "capturedAt": "2026-08-01T22:43:16Z",
+      "url": "https://satispay.com",
+      "title": "Satispay – Paga con lo smartphone, invia denaro, risparmia e investi",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Paga con lo smartphone, invia denaro, risparmia e investi",
+        "businessCategory": "mobile payments fintech",
+        "country": "Italia",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L8",
+      "capturedAt": "2026-09-30T19:56:49Z",
+      "url": "https://satispay.com",
+      "title": "Satispay – Paga con lo smartphone, invia denaro, risparmia e investi",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Un'app per pagare con lo smartphone, inviare denaro, risparmiare e investire, con una community di 6.5M di clienti e 450K+ negozi convenzionati.",
+        "businessCategory": "mobile payments app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L9",
+      "capturedAt": "2026-10-30T08:58:50Z",
+      "url": "https://satispay.com",
+      "title": "Satispay – Paga con lo smartphone, invia denaro, risparmia e investi",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Un'app per pagare con lo smartphone, inviare denaro, risparmiare e investire, con una community di 6.5M di clienti e 450K+ negozi convenzionati.",
+        "businessCategory": "mobile payments app",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L10",
+      "capturedAt": "2026-11-29T04:53:49Z",
+      "url": "https://satispay.com",
+      "title": "Satispay – Il conto gratuito per pagare, risparmiare e investire",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Il conto digitale gratuito per pagare, risparmiare e investire direttamente dal tuo smartphone.",
+        "businessCategory": "digital banking payments",
+        "country": "Italia",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_satispay.com_202612031018:L11",
+      "capturedAt": "2026-12-01T05:49:51Z",
+      "url": "https://satispay.com",
+      "title": "Satispay – Il conto gratuito per pagare, risparmiare e investire",
+      "facts": {
+        "companyName": "Satispay",
+        "businessDescription": "Il conto digitale gratuito per pagare, risparmiare e investire direttamente dal tuo smartphone.",
+        "businessCategory": "digital payments fintech",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_satispay.com_202612031018:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-06-09T22:34:13Z",
+      "title": "Customer complaints (asksilver.com)",
+      "detail": "Aggregated customer reviews reporting blocked funds and poor support.",
+      "sources": [
+        {
+          "url": "https://asksilver.com/check/satispay.com",
+          "publishedAt": "2026-06-09T22:34:13Z",
+          "quote": "some users praising the app's simplicity and efficiency while others report significant frustrations regarding blocked funds and unresponsive customer support"
+        }
+      ]
+    },
+    {
+      "id": "v_satispay.com_202612031018:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-07-17T06:48:10Z",
+      "title": "Customer complaints (play.google.com)",
+      "detail": "Individual customer review alleging financial loss and poor support.",
+      "sources": [
+        {
+          "url": "https://play.google.com/store/apps/details?hl=en_CA&id=com.satispay.customer",
+          "quote": "I was charged multiple times for a Trenitalia ticket that was never issued correctly. One refund was processed, but I still suffered real financial damage, including a €90 fine due to the failed transaction."
+        }
+      ]
+    },
+    {
+      "id": "v_satispay.com_202612031018:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-13T17:08:36Z",
+      "title": "Customer complaints (uk.trustpilot.com)",
+      "detail": "Trustpilot reviewer calls the app a scam and complains about service.",
+      "sources": [
+        {
+          "url": "https://uk.trustpilot.com/review/satispay.com",
+          "publishedAt": "2026-11-13T17:08:36Z",
+          "quote": "It's literally a scam. They don't even let you delete your account without jumping through 100 hoops"
+        }
+      ]
+    },
+    {
+      "id": "v_satispay.com_202612031018:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-20T18:33:40Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit users discussing a scam/truffa occurring on Satispay.",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/ItaliaPersonalFinance/comments/1rz4bt7/nuovo_scam_su_satispay_o_errore",
+          "publishedAt": "2026-03-20T18:33:40Z",
+          "quote": "questa è la classica truffa che si fa su PayPal. A quanto pare è ora sbarcata anche su Satispay"
+        }
+      ]
+    },
+    {
+      "id": "v_satispay.com_202612031018:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-21T15:22:25Z",
+      "title": "Negative press (paymentreview.com)",
+      "detail": "Reports regulator proceedings against Satispay over IBAN restrictions.",
+      "sources": [
+        {
+          "url": "https://paymentreview.com/reviews/satispay",
+          "publishedAt": "2026-10-21T15:22:25Z",
+          "quote": "consumer authority (AGCM) opened proceedings on 4 June 2020 against Satispay S.p.A."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "The website currently presents Satispay as a free digital account for payments, savings and investing, with no address shown, and archived captures of the site span 12 snapshots from 2016-02-11 to 2026-12-01. The rule-based risk band returned no_findings, but five low-severity adverse media items are recorded: aggregated customer complaints about blocked funds and poor support [v_satispay.com_202612031018:F0] dated 2026-06-09, an individual Google Play review alleging financial loss [v_satispay.com_202612031018:F1] dated 2026-07-17, a Trustpilot review calling the app a scam [v_satispay.com_202612031018:F2] dated 2026-11-13, Reddit discussion of a scam on the platform [v_satispay.com_202612031018:F3] dated 2026-03-20, and negative press reporting regulator proceedings over IBAN restrictions [v_satispay.com_202612031018:F4] dated 2026-10-21. A human should next verify the company's registered legal name and address, since none appears on the site, and review the regulator proceedings referenced in [v_satispay.com_202612031018:F4] directly with the relevant authority. It would also be worth checking whether the complaint patterns in [v_satispay.com_202612031018:F0] through [v_satispay.com_202612031018:F3] reflect isolated reviews or a recurring issue, and confirming the identity and licensing of the entity behind the site. Note that no ownership, corporate registry, or address checks are recorded as completed here, so none of those should be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 26,
+    "verdaPromptTokens": 14014,
+    "verdaCompletionTokens": 3113,
+    "costEur": 0.1195,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-02-11T10:30:00Z",
+  "companyName": "Satispay",
+  "completedAt": "2026-12-03T10:18:27.545Z",
+  "label": "legitimate"
+}

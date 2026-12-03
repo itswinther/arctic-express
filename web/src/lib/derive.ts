@@ -45,15 +45,24 @@ export const CHECK_KINDS: Record<CheckName, FlagKind[]> = {
   'Store policies': ['policies_missing'],
 }
 
-/** The pipeline step after which a check with no flag can be called passed (server/pipeline.ts order). */
+/** The pipeline step after which a check with no flag can be called passed (server/pipeline.ts order). 'charge' is the FIRST event since 2a0d98f, so it never counts. */
 const DECIDED_AFTER: Record<CheckName, AgentStep[]> = {
-  'Site age': ['adverse_media', 'memo', 'charge', 'done'],
-  'Business line': ['adverse_media', 'memo', 'charge', 'done'],
-  'Company name': ['adverse_media', 'memo', 'charge', 'done'],
-  Address: ['adverse_media', 'memo', 'charge', 'done'],
-  'Team page': ['adverse_media', 'memo', 'charge', 'done'],
-  'Store policies': ['adverse_media', 'memo', 'charge', 'done'],
-  'Adverse media': ['memo', 'charge', 'done'],
+  'Site age': ['adverse_media', 'memo', 'done'],
+  'Business line': ['adverse_media', 'memo', 'done'],
+  'Company name': ['adverse_media', 'memo', 'done'],
+  Address: ['adverse_media', 'memo', 'done'],
+  'Team page': ['adverse_media', 'memo', 'done'],
+  'Store policies': ['adverse_media', 'memo', 'done'],
+  'Adverse media': ['memo', 'done'],
+}
+
+/** Checks an `incomplete` entry without a `check` affects, by the step that failed. */
+const HISTORY_CHECKS: CheckName[] = ['Site age', 'Business line', 'Company name', 'Address', 'Team page']
+const INCOMPLETE_STEP_CHECKS: Partial<Record<AgentStep, CheckName[]>> = {
+  history: HISTORY_CHECKS,
+  extract: HISTORY_CHECKS.slice(1),
+  compare: [...HISTORY_CHECKS, 'Store policies'],
+  adverse_media: ['Adverse media'],
 }
 
 function passedLine(name: CheckName, v: Verification): string {
@@ -92,6 +101,9 @@ export function checkRows(v: Verification, opts?: { running?: boolean; reached?:
       const result: CheckResult = flags.some((f) => f.severity === 'high') ? 'failed' : 'review'
       return { name, result, message: `${top.title}: ${top.detail}`, flags }
     }
+    // Input not read (an API failed after retries): never "Passed" (contract: Verification.incomplete).
+    const gap = (v.incomplete ?? []).find((g) => (g.check ? g.check === name : INCOMPLETE_STEP_CHECKS[g.step]?.includes(name)))
+    if (gap) return { name, result: 'review', message: `Not completed: ${gap.message}`, flags }
     // No flag of this kind. Passed only once the run has got past this check.
     const decided = reached ? DECIDED_AFTER[name].some((s) => reached.includes(s)) : !running && !stopped
     if (!decided) {
@@ -150,28 +162,34 @@ const NOUN_ENDINGS =
   /\b(site|website|shop|store|exchange|platform|broker|brokerage|bank|app|agency|company|firm|marketplace|blog|portal|service|provider|network|consultancy|fund|wallet|casino|forum|directory|magazine|newsletter|studio|school|restaurant|hotel|retailer|manufacturer|lender|processor|startup|business|page|tool|club|community|outlet|reseller|distributor|consultant|advisor|adviser|manager|trader|dealer|aggregator|tracker|exchanger)s?$/i
 
 /** "crypto exchange" → "a crypto exchange"; "furniture retail" → "a furniture retail business". */
+/** Acronyms Verda writes in lower case inside a category label. */
+const ACRONYMS: Record<string, string> = { mba: 'MBA', it: 'IT', ai: 'AI', saas: 'SaaS', fx: 'FX', cfd: 'CFD', nft: 'NFT', seo: 'SEO', vpn: 'VPN', uk: 'UK', eu: 'EU', us: 'US', p2p: 'P2P', b2b: 'B2B' }
+
 export function businessPhrase(category: string): string {
   let c = category.trim().replace(/\.$/, '')
   if (/^[A-Z][a-z]/.test(c)) c = c[0].toLowerCase() + c.slice(1)
+  c = c.replace(/[A-Za-z0-9]+/g, (w) => ACRONYMS[w.toLowerCase()] ?? w)
   if (!NOUN_ENDINGS.test(c)) c = `${c} business`
-  const article = /^(a|e|i|o|u)/i.test(c) && !/^(uni|eu|one|use)/i.test(c) ? 'an' : 'a'
-  return `${article} ${c}`
+  const first = c.split(/\s+/)[0]
+  // an acronym is read letter by letter: "an MBA", "a CFD"; otherwise by its first vowel
+  const an = /^[A-Z0-9]{2,}$/.test(first) ? /^[AEFHILMNORSX8]/.test(first) : /^(a|e|i|o|u)/i.test(c) && !/^(uni|eu|one|use)/i.test(c)
+  return `${an ? 'an' : 'a'} ${c}`
 }
 
-/** Categories either side of a business_change flag, from the layers (or the flag's "from X to Y" detail). */
+/**
+ * The two businesses of the sentence (brief section 4: oldest vs newest capture): A = the business of the oldest capture
+ * that names one, B = the newest. Falls back to the flag's "from X to Y" detail.
+ * PARALLAX-QUESTION: the brief says businessDescription; descriptions are full sentences in the site's own words (often
+ * not English), so the sentence uses businessCategory (a short label) instead.
+ */
 function businessChangeSides(v: Verification, f: Flag): { before?: string; after?: string; beforeAt?: string } {
-  const layers = [...v.layers].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt))
-  const flagged = layers.find((l) => l.flagIds.includes(f.id)) ?? layers.find((l) => l.capturedAt >= f.at)
-  const prior = layers.filter((l) => l.capturedAt < (flagged?.capturedAt ?? f.at))
-  const beforeCat = [...prior].reverse().find((l) => l.facts.businessCategory)?.facts.businessCategory
-  // "was A in <year>": the first capture that already shows business A
-  const firstA = prior.find((l) => l.facts.businessCategory === beforeCat) ?? prior[0]
+  const layers = [...v.layers].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt)).filter((l) => l.facts.businessCategory)
+  const oldest = layers.find((l) => l.capturedAt < f.at)
+  const newest = layers[layers.length - 1]
   const m = /from (.+?) to (.+?)\.?$/.exec(f.detail)
-  return {
-    before: beforeCat ?? m?.[1],
-    after: flagged?.facts.businessCategory ?? m?.[2],
-    beforeAt: firstA?.capturedAt ?? f.sources.find((s) => s.capturedAt)?.capturedAt,
-  }
+  const before = oldest?.facts.businessCategory ?? m?.[1]
+  const after = newest && newest.capturedAt >= f.at ? newest.facts.businessCategory : m?.[2]
+  return { before, after, beforeAt: oldest?.capturedAt ?? f.sources.find((s) => s.capturedAt)?.capturedAt }
 }
 
 function weeksPhrase(days: number): string {
@@ -189,7 +207,7 @@ function supportLine(v: Verification): string {
 function storyFor(v: Verification, f: Flag): OpeningStory | null {
   if (f.kind === 'business_change') {
     const s = businessChangeSides(v, f)
-    if (!s.before || !s.after) return null
+    if (!s.before || !s.after || s.before.toLowerCase() === s.after.toLowerCase()) return null
     const sentence = `${v.domain} was ${businessPhrase(s.before)} in ${fmtYear(s.beforeAt ?? v.firstSeenAt)}. Since ${fmtMonthYear(f.at)} it has been ${businessPhrase(s.after)}.`
     return { caseId: v.id, domain: v.domain, kind: 'business_change', sentence, captureCount: v.layers.length, supportLine: supportLine(v) }
   }
@@ -208,7 +226,8 @@ function storyFor(v: Verification, f: Flag): OpeningStory | null {
 /**
  * Opening case (brief section 4, row 1): among cases labelled regulator_warning, the highest-severity business_change
  * flag; if there is none, the highest-severity young_site flag. Ties: a case with a dated regulator warning first,
- * then the shortest time from first capture to that warning, then the case id (deterministic).
+ * then for business_change the most recent change (the switch into the business the site shows now), for young_site the
+ * shortest time from first capture to that warning, then the case id (deterministic).
  */
 export function openingStory(cases: Verification[]): OpeningStory | null {
   const warned = cases.filter((c) => c.label === 'regulator_warning' && c.status === 'done')
@@ -222,7 +241,7 @@ export function openingStory(cases: Verification[]): OpeningStory | null {
       (a, b) =>
         SEV_RANK[b.f.severity] - SEV_RANK[a.f.severity] ||
         (regulatorWarning(b.v) ? 1 : 0) - (regulatorWarning(a.v) ? 1 : 0) ||
-        (kind === 'young_site' ? lead(a) - lead(b) : 0) ||
+        (kind === 'young_site' ? lead(a) - lead(b) : b.f.at.localeCompare(a.f.at)) ||
         a.v.id.localeCompare(b.v.id),
     )
     for (const c of cands) {

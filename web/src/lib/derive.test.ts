@@ -69,6 +69,15 @@ test('checkRows while running: pending until reached, flags show immediately', (
   assert.ok(checkRows(errored).every((r) => r.result === 'pending'), 'a failed run never shows Passed')
 })
 
+test('checkRows: an incomplete check is Review, never Passed', () => {
+  const v = cases.find((c) => c.domain === 'holvi.com') ?? cases[0]
+  const gap: Verification = { ...v, flags: [], incomplete: [{ step: 'extract', check: 'Address', message: 'Verda 429' }, { step: 'adverse_media', message: 'Keenable 503' }] }
+  const rows = checkRows(gap)
+  assert.equal(rows.find((r) => r.name === 'Address')!.result, 'review')
+  assert.equal(rows.find((r) => r.name === 'Adverse media')!.result, 'review')
+  assert.equal(rows.find((r) => r.name === 'Business line')!.result, 'passed')
+})
+
 test('applyEvent assembles a live verification', () => {
   const v = cases[0]
   let live: Verification = { ...v, layers: [], flags: [], status: 'running' }

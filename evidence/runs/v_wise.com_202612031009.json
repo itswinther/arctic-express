@@ -1,0 +1,282 @@
+{
+  "id": "v_wise.com_202612031009",
+  "domain": "wise.com",
+  "requestedAt": "2026-12-03T10:09:44.232Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_wise.com_202612031009:L0",
+      "capturedAt": "2021-02-26T03:55:12Z",
+      "url": "https://wise.com",
+      "title": "Online Money Transfers | International Banking Features",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The cheap, fast way to send money abroad.",
+        "businessCategory": "money transfer",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L1",
+      "capturedAt": "2021-04-20T17:14:53Z",
+      "url": "https://wise.com",
+      "title": "Wise, Formerly TransferWise: Online Money Transfers",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "Online money transfers: the cheap, fast way to send money abroad using the real exchange rate.",
+        "businessCategory": "money transfer",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L2",
+      "capturedAt": "2021-07-31T16:58:37Z",
+      "url": "https://wise.com",
+      "title": "Wise, Formerly TransferWise: Online Money Transfers",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The cheap, fast way to send money abroad, using the real exchange rate.",
+        "businessCategory": "money transfer",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L3",
+      "capturedAt": "2021-09-24T11:44:38Z",
+      "url": "https://wise.com",
+      "title": "Wise, Formerly TransferWise: Online Money Transfers",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "Send money at the real exchange rate with no hidden fees.",
+        "businessCategory": "international money transfer",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L4",
+      "capturedAt": "2022-01-16T18:19:56Z",
+      "url": "https://wise.com",
+      "title": "Wise, Formerly TransferWise: Online Money Transfers",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "Send money at the real exchange rate with no hidden fees.",
+        "businessCategory": "international money transfers",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L5",
+      "capturedAt": "2024-03-21T20:38:59Z",
+      "url": "https://wise.com",
+      "title": "Wise: the international account | Money without borders",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "Manage money across borders with one simple account",
+        "businessCategory": "international money transfer",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L6",
+      "capturedAt": "2026-02-28T16:58:34Z",
+      "url": "https://wise.com",
+      "title": "Wise: The international account | Money without borders | Wise United Kingdom",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The international account for sending, spending and receiving money worldwide without hidden fees.",
+        "businessCategory": "international money transfer",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L7",
+      "capturedAt": "2026-04-22T21:16:29Z",
+      "url": "https://wise.com",
+      "title": "Wise: The international account | Money without borders | Wise United Kingdom",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The international account for home and abroad, offering international transfers, a multi-currency debit card, and ways to hold and grow money.",
+        "businessCategory": "international money transfer",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L8",
+      "capturedAt": "2026-06-30T23:39:30Z",
+      "url": "https://wise.com",
+      "title": "Wise: The international account | Money without borders | Wise United Kingdom",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The international account for sending, spending, and receiving money internationally with low-cost transfers and money without borders.",
+        "businessCategory": "international money transfer",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 2e4da8",
+          "Person 65784e"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L9",
+      "capturedAt": "2026-08-31T23:54:31Z",
+      "url": "https://wise.com",
+      "title": "Wise: The international account | Money without borders | Wise United Kingdom",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The international account for sending, spending, and receiving money internationally with low fees and the mid-market exchange rate.",
+        "businessCategory": "international money transfer",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 2e4da8",
+          "Person 65784e"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L10",
+      "capturedAt": "2026-10-31T23:35:31Z",
+      "url": "https://wise.com",
+      "title": "Wise: The international account | Money without borders | Wise United Kingdom",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The international account that saves you money. Spend anywhere and send money worldwide, for less.",
+        "businessCategory": "international money transfer",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 2e4da8",
+          "Person 65784e"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wise.com_202612031009:L11",
+      "capturedAt": "2026-12-01T16:39:32Z",
+      "url": "https://wise.com",
+      "title": "Wise: The international account | Money without borders | Wise United Kingdom",
+      "facts": {
+        "companyName": "Wise",
+        "businessDescription": "The international account that saves you money. Spend anywhere and send money worldwide, for less.",
+        "businessCategory": "international money transfer",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 2e4da8",
+          "Person 65784e"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_wise.com_202612031009:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-03-25T20:48:47Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint against Wise Payments Ltd about APP scam losses",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-6246686.pdf",
+          "publishedAt": "2026-03-25T20:48:47Z",
+          "quote": "Mr K has complained Wise Payments Limited failed to sufficiently intervene causing him to fall victim to an authorised push payment (APP) scam or recover his funds after it occurred."
+        }
+      ]
+    },
+    {
+      "id": "v_wise.com_202612031009:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2025-09-29T19:11:44Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user complaint about Wise holding funds",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/travel/comments/1ntr216/beware_of_wise_formerly_transferwise_you_could_be",
+          "publishedAt": "2025-09-29T19:11:44Z",
+          "quote": "But one day, Wise could flag your transfer, hold your money, cancel it, and claim to have refunded it — without actually returning your funds."
+        }
+      ]
+    },
+    {
+      "id": "v_wise.com_202612031009:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-26T09:57:30Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaint about frozen funds",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/reviews/6b07e66ab121ff778e206e6b",
+          "publishedAt": "2026-11-26T09:57:30Z",
+          "quote": "Freezing someone's entire balance and then going quiet is unacceptable. My advice: NEVER keep significant money on Wise."
+        }
+      ]
+    },
+    {
+      "id": "v_wise.com_202612031009:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-11T06:15:46Z",
+      "title": "Customer complaints (consumeraffairs.com)",
+      "detail": "ConsumerAffairs customer complaint about Wise fraud losses",
+      "sources": [
+        {
+          "url": "https://consumeraffairs.com/finance/transferwise.html",
+          "publishedAt": "2026-10-11T06:15:46Z",
+          "quote": "I have been scammed out of over $300, and despite my repeated pleas and evidence, the Wise team has been completely dismissive."
+        }
+      ]
+    },
+    {
+      "id": "v_wise.com_202612031009:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-16T00:16:08Z",
+      "title": "Customer complaints (uk.trustpilot.com)",
+      "detail": "Trustpilot review summary of customer complaints about held funds",
+      "sources": [
+        {
+          "url": "https://uk.trustpilot.com/review/wise.com?stars=1",
+          "publishedAt": "2026-11-16T00:16:08Z",
+          "quote": "some reviewers experienced frustrating delays, noting that funds could occasionally be held unexpectedly during strict security and verification checks"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Wise (wise.com), whose current site describes an international account for spending and sending money worldwide and shows no registered address. Archived captures of the site span 12 snapshots from 2021-02-26 to 2026-12-01, and the rule-based risk band is no_findings. Five low-severity adverse media items are recorded: an ombudsman complaint against Wise Payments Ltd about APP scam losses dated 2026-03-25 [v_wise.com_202612031009:F0], a Reddit complaint about held funds dated 2025-09-29 [v_wise.com_202612031009:F1], a Trustpilot complaint about frozen funds dated 2026-11-26 [v_wise.com_202612031009:F2], a ConsumerAffairs complaint about fraud losses dated 2026-10-11 [v_wise.com_202612031009:F3], and a Trustpilot review summary about held funds dated 2026-11-16 [v_wise.com_202612031009:F4]. A human should check the ombudsman decision [v_wise.com_202612031009:F0] to confirm the legal entity and outcome, and verify the registered address and licensing details directly with the company or a registry, since the site shows none. The reviewer should also assess whether the recurring held-funds complaints [v_wise.com_202612031009:F1] [v_wise.com_202612031009:F2] [v_wise.com_202612031009:F4] form a pattern or are isolated, and confirm which entity the archived captures correspond to.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 17246,
+    "verdaCompletionTokens": 2982,
+    "costEur": 0.1204,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2021-02-26T03:55:12Z",
+  "companyName": "Wise",
+  "completedAt": "2026-12-03T10:10:08.893Z",
+  "label": "legitimate"
+}

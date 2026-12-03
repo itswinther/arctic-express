@@ -1,0 +1,140 @@
+{
+  "id": "v_westbournewealthproperty.com_202612031003",
+  "domain": "westbournewealthproperty.com",
+  "requestedAt": "2026-12-03T10:03:57.073Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:L0",
+      "capturedAt": "2026-12-03T10:03:57.263Z",
+      "url": "https://westbournewealthproperty.com/",
+      "title": "Westbourne Wealth & Property",
+      "facts": {
+        "companyName": "Westbourne",
+        "businessDescription": "We guide families and businesses through every wealth and property decision — with the expertise of decades and the care of a trusted partner.",
+        "businessCategory": "private wealth & property advisory",
+        "address": "1 Westbourne Place, London, W2 4TH",
+        "country": "United Kingdom",
+        "contactEmail": "enquiries@westbournewealth.co.uk",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_westbournewealthproperty.com_202612031003:F0",
+        "v_westbournewealthproperty.com_202612031003:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:57.263Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://westbournewealthproperty.com/",
+          "capturedAt": "2026-12-03T10:03:57.263Z"
+        }
+      ]
+    },
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:57.263Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://westbournewealthproperty.com/",
+          "capturedAt": "2026-12-03T10:03:57.263Z"
+        }
+      ]
+    },
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-27T09:49:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning page for Westbourne Wealth & Property Ltd, matching company name.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/westbourne-wealth-property-ltd",
+          "publishedAt": "2026-11-27T09:49:00Z",
+          "quote": "This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of scams."
+        }
+      ]
+    },
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T06:46:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Aggregator entry of FCA warning naming the firm and its website.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "### [Westbourne Wealth & Property Ltd](https://fraudcenter.co.uk/warnings/westbourne-wealth-property-ltd-26) - New - Website published Website published by the FCA: westbournewealthproperty.com FCA Warning List· 26 Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-27T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "Syndicated FCA warning naming the firm.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/27/Warning_Westbourne_Wealth_Property_Ltd_FCA_Financial_Conduct",
+          "publishedAt": "2026-11-27T00:00:00Z",
+          "quote": "Warning (Westbourne Wealth & Property Ltd) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_westbournewealthproperty.com_202612031003:F5",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-27T20:52:24Z",
+      "title": "Negative press (kentlocalnews.co.uk)",
+      "detail": "News article reporting FCA warning about this firm.",
+      "sources": [
+        {
+          "url": "https://kentlocalnews.co.uk/fca-issues-38-warnings-about-unauthorised-and-clone-firms-in-seven-days",
+          "publishedAt": "2026-11-27T20:52:24Z",
+          "quote": "Warnings published or updated recently include Westbourne Wealth & Property Ltd and nandportinvest.com"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website westbournewealthproperty.com presents itself as a wealth and property advisory firm at 1 Westbourne Place, London, W2 4TH, but no dated history for the domain was found before 2026-12-03, when the only capture was taken [v_westbournewealthproperty.com_202612031003:F0]. The site also lacks Terms, a Privacy Policy, and visible pricing [v_westbournewealthproperty.com_202612031003:F1]. Most significantly, an FCA warning page dated 2026-11-27 names Westbourne Wealth & Property Ltd and matches the company name [v_westbournewealthproperty.com_202612031003:F2], and this warning is echoed by an aggregator entry on 2026-11-30 [v_westbournewealthproperty.com_202612031003:F3], a syndicated article on 2026-11-27 [v_westbournewealthproperty.com_202612031003:F4], and a local news piece on 2026-11-27 [v_westbournewealthproperty.com_202612031003:F5]. A human should verify the exact entity named in the FCA warning against the company's registered details and confirm whether the site operator is the same legal entity. They should also check Companies House records for the company and its directors, and establish whether any authorization or exemption applies. Finally, they should review the FCA warning page directly and confirm whether the domain is listed there.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3399,
+    "verdaCompletionTokens": 985,
+    "costEur": 0.0654,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:03:57.263Z",
+  "companyName": "Westbourne",
+  "completedAt": "2026-12-03T10:04:23.946Z",
+  "label": "regulator_warning"
+}

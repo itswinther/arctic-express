@@ -1,0 +1,77 @@
+{
+  "id": "v_day-trader.net_202612031008_2",
+  "domain": "day-trader.net",
+  "requestedAt": "2026-12-03T10:08:15.903Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [],
+  "flags": [
+    {
+      "id": "v_day-trader.net_202612031008_2:F0",
+      "kind": "no_history",
+      "severity": "high",
+      "at": "2026-12-03T10:08:48.825Z",
+      "title": "No web history",
+      "detail": "No dated capture of this website was found in the web index.",
+      "sources": []
+    },
+    {
+      "id": "v_day-trader.net_202612031008_2:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:09:13.557Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://day-trader.net/"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031008_2:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning listing day-trader.net by name.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [day-trader.net (new)](https://fca.org.uk/news/warnings/day-tradernet) | 26/11/2026 |"
+        }
+      ]
+    },
+    {
+      "id": "v_day-trader.net_202612031008_2:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-02T16:42:34Z",
+      "title": "Fraud allegation (gridinsoft.com)",
+      "detail": "Scam-watch site flags day-trader.net as phishing.",
+      "sources": [
+        {
+          "url": "https://gridinsoft.com/online-virus-scanner/url/day_trader-net",
+          "publishedAt": "2026-11-02T16:42:34Z",
+          "quote": "We flagged **Day-trader.net** as phishing."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo concerns day-trader.net, where the company name and address are unknown and no site content is currently available. Rule-based checks place the case in the escalate band. A HIGH no_history flag [v_day-trader.net_202612031008_2:F0] records that no dated capture of the site was found as of 2026-12-03, and a MEDIUM policies_missing flag [v_day-trader.net_202612031008_2:F1] notes that no Terms, Privacy Policy, or visible pricing were located on the same date. Adverse media includes a HIGH regulator warning [v_day-trader.net_202612031008_2:F2] from the FCA dated 2026-11-30 naming day-trader.net, and a MEDIUM fraud allegation [v_day-trader.net_202612031008_2:F3] from Gridinsoft dated 2026-11-02 describing the site as phishing. A human should verify the FCA warning directly against the regulator's register, confirm the Gridinsoft report, and establish the legal entity and any operating address before any further assessment.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3293,
+    "verdaCompletionTokens": 995,
+    "costEur": 0.0654,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "completedAt": "2026-12-03T10:09:17.635Z",
+  "label": "regulator_warning"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "v_e-tradeservice.ltd_202612031008",
+  "domain": "e-tradeservice.ltd",
+  "requestedAt": "2026-12-03T10:08:52.826Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:L0",
+      "capturedAt": "2026-12-03T10:08:53.021Z",
+      "url": "https://e-tradeservice.ltd/",
+      "title": "WELCOME | E-Tradeservice",
+      "facts": {
+        "companyName": "E-Tradeservice",
+        "businessDescription": "We are an international financial company engaged in investment activities, which are related to trading on financial markets and cryptocurrency exchanges performed by qualified professional traders.",
+        "businessCategory": "financial company",
+        "address": "44 Bellingham Road London SE6 2PT, England",
+        "country": "England",
+        "teamMembers": [
+          "Person 31ef4e"
+        ],
+        "contactEmail": "info@e-tradeservice.ltd",
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_e-tradeservice.ltd_202612031008:F0",
+        "v_e-tradeservice.ltd_202612031008:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:08:53.021Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://e-tradeservice.ltd/",
+          "capturedAt": "2026-12-03T10:08:53.021Z"
+        }
+      ]
+    },
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:08:53.021Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://e-tradeservice.ltd/",
+          "capturedAt": "2026-12-03T10:08:53.021Z"
+        }
+      ]
+    },
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA official warning listing for the firm",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [e-tradeservice.ltd (new)](https://fca.org.uk/news/warnings/e-tradeserviceltd) | 26/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T06:46:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA Warning List entry for e-tradeservice.ltd",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA published and the dates, and we link to the FCA page so you can read the original. ### [e-tradeservice.ltd](https://fraudcenter.co.uk/warnings/e-tradeservice-ltd-14) - New - Phone published Telephone numbers published by the FCA: [phone removed] FCA Warning List· 26 Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T07:02:37Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "Reports FCA unauthorised warning for exact domain",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams?category=investment-fraud&page=2",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"e-tradeservice.ltd\" to its Warning List, first published on 26 November 2026. The regulator warns that this firm is not authorised by the FCA"
+        }
+      ]
+    },
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "FCA warning notice for e-tradeservice.ltd",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_etradeserviceltd_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (e-tradeservice.ltd) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_e-tradeservice.ltd_202612031008:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T09:35:21Z",
+      "title": "Regulator warning reported (anwalt-anlagebetrug.de)",
+      "detail": "Article about FCA warning for e-tradeservice.ltd",
+      "sources": [
+        {
+          "url": "https://anwalt-anlagebetrug.de/wissen/elbmarkt-com-erfahrungen-zahlung-rechtliche-pruefung",
+          "publishedAt": "2026-11-26T09:35:21Z",
+          "quote": "e-tradeservice.ltd steht auf der FCA Warning List. Was das bedeutet, welche Beweise Anleger sichern sollten und welche rechtlichen Schritte möglich sind."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website e-tradeservice.ltd presents itself as an international financial and cryptocurrency trading company at 44 Bellingham Road, London SE6 2PT, but no dated history or archived capture of the domain exists before 2026-12-03 [v_e-tradeservice.ltd_202612031008:F0], and no Terms, Privacy Policy, or visible pricing were found on the site as of that date [v_e-tradeservice.ltd_202612031008:F1]. A HIGH-severity FCA official warning listing for the firm was recorded on 2026-11-30 [v_e-tradeservice.ltd_202612031008:F2], with corroborating regulator-warning reports on the same date from fraudcenter.co.uk [v_e-tradeservice.ltd_202612031008:F3] and scammers.com [v_e-tradeservice.ltd_202612031008:F4], and further reports on 2026-11-26 from article.wn.com [v_e-tradeservice.ltd_202612031008:F5] and anwalt-anlagebetrug.de [v_e-tradeservice.ltd_202612031008:F6]. The rule-based risk band is escalate. A human should next verify the FCA warning directly on the regulator's site, confirm whether the company claims any authorization or registration, and check the London address and corporate identity against official registers.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3588,
+    "verdaCompletionTokens": 1304,
+    "costEur": 0.0659,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:08:53.021Z",
+  "companyName": "E-Tradeservice",
+  "completedAt": "2026-12-03T10:09:06.547Z",
+  "label": "regulator_warning"
+}

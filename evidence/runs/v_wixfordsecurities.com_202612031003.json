@@ -1,0 +1,158 @@
+{
+  "id": "v_wixfordsecurities.com_202612031003",
+  "domain": "wixfordsecurities.com",
+  "requestedAt": "2026-12-03T10:03:30.210Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_wixfordsecurities.com_202612031003:L0",
+      "capturedAt": "2026-12-03T10:03:31.430Z",
+      "url": "https://wixfordsecurities.com/",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Wixford Securities",
+      "facts": {
+        "companyName": "Wixford Securities",
+        "businessDescription": "Wixford Securities has become one of the most reputable brokers in the industry, offering traders CFDs across Forex, Equities, Commodities and Futures.",
+        "businessCategory": "financial brokerage",
+        "address": "NY4 server facility",
+        "country": "US",
+        "contactEmail": "support@wixfordsecurities.com",
+        "teamMembers": [
+          "Person 13a70c",
+          "Person bfc681",
+          "Person 5698a7",
+          "Person 4df18d"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_wixfordsecurities.com_202612031003:F0",
+        "v_wixfordsecurities.com_202612031003:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:31.430Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://wixfordsecurities.com/",
+          "capturedAt": "2026-12-03T10:03:31.430Z"
+        }
+      ]
+    },
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:31.430Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy",
+      "sources": [
+        {
+          "url": "https://wixfordsecurities.com/",
+          "capturedAt": "2026-12-03T10:03:31.430Z"
+        }
+      ]
+    },
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-27T11:52:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning page for Wixford Securities, an unauthorised firm.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/wixford-securities",
+          "publishedAt": "2026-11-27T11:52:00Z",
+          "quote": "If you deal with this firm, you won't have access to the [Financial Ombudsman Service](https://www.financial-ombudsman.org.uk/) if you want to complain. You also won't be protected by the [Financial Services Compensation Scheme (FSCS)](http"
+        }
+      ]
+    },
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T19:32:04Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO alert network listing tied to the FCA warning for this firm.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan",
+          "quote": "Wixford Securities https://www.wixfordsecurities.com support@wixfordsecurities.com [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T06:46:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Aggregator entry reproducing the FCA warning for this firm and website.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Website published by the FCA: wixfordsecurities.com FCA Warning List· 27 Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-27T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News repost of the FCA warning naming the firm.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/27/Warning_Wixford_Securities_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-27T00:00:00Z",
+          "quote": "Warning (Wixford Securities) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_wixfordsecurities.com_202612031003:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-11T08:56:09Z",
+      "title": "Fraud allegation (wikifx.com)",
+      "detail": "Scam-watch site flags Wixford Securities as unlicensed and to avoid.",
+      "sources": [
+        {
+          "url": "https://wikifx.com/en/dealer/2936619432.html",
+          "quote": "No forex trading license found. Please be aware of the risks. Warning: Low score, please stay away!"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "Wixford Securities presents itself as a CFD broker across Forex, Equities, Commodities and Futures, but the domain has no dated history before 2026-12-03, with only a single capture on that date [v_wixfordsecurities.com_202612031003:F0]. No Terms or Privacy Policy were found on the live homepage or the newest capture [v_wixfordsecurities.com_202612031003:F1]. The FCA published a warning on 2026-11-27 naming Wixford Securities as an unauthorised firm [v_wixfordsecurities.com_202612031003:F2], and an IOSCO alert tied to that warning followed on 2026-12-01 [v_wixfordsecurities.com_202612031003:F3]. Aggregator and news reposts of the FCA warning appeared on 2026-11-27 and 2026-11-30 [v_wixfordsecurities.com_202612031003:F4] [v_wixfordsecurities.com_202612031003:F5], and a scam-watch site flagged the firm as unlicensed on 2026-11-11 [v_wixfordsecurities.com_202612031003:F6]. A human should verify the FCA and IOSCO warning entries directly, confirm whether any licence or corporate registration exists, and check the claimed NY4 server facility and ownership details before any further decision.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 2977,
+    "verdaCompletionTokens": 1000,
+    "costEur": 0.0653,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:03:31.430Z",
+  "companyName": "Wixford Securities",
+  "completedAt": "2026-12-03T10:03:48.267Z",
+  "label": "regulator_warning"
+}

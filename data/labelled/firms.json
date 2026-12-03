@@ -1,0 +1,388 @@
+{
+  "selection": {
+    "fetchedAt": "2026-12-03",
+    "regulator_warning": "The 30 newest entries of the FCA warnings listing, sorted newest first (https://www.fca.org.uk/news/search-results?n_search_term=&category=warnings&sort_by=dmetaZ, results 1-30, fetched 2026-12-03), in that order; domain = the first website the warning page lists (all 30 list one, none skipped). Plus the 3 FCA-warned firms already frozen in data/cases/ (rows 31-33).",
+    "legitimate": "30 widely known authorised fintechs fixed before any evaluation run: 15 UK (FCA-authorised e-money/payment institutions and neobanks) and 15 EU (e-money/payment institutions and banks authorised by their national regulator), including holvi.com from data/cases/. labelSource names the register and the legal entity to look it up by; the entries were not re-opened one by one during the hackathon.",
+    "note": "Selection is by these rules only, never by evaluation outcome. The pipeline was not tuned to these labels."
+  },
+  "firms": [
+    {
+      "domain": "gettempcover.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/gettempcover",
+      "name": "GetTempCover"
+    },
+    {
+      "domain": "greytrustsonline.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/grey-trusts-online",
+      "name": "Grey Trusts Online"
+    },
+    {
+      "domain": "niovi-cap.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/niovi-cap-niovi-capcom",
+      "name": "Niovi Cap"
+    },
+    {
+      "domain": "pcp-claims.uk",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/pcp-claimsuk",
+      "name": "PCP-Claims.uk"
+    },
+    {
+      "domain": "ashbrookliving.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/ashbrook-living-wwwashbrooklivingcom",
+      "name": "Ashbrook Living"
+    },
+    {
+      "domain": "ba-prime.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/breakaway",
+      "name": "BREAKAWAY"
+    },
+    {
+      "domain": "goldenbridgelimited.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/goldenbridgelimitedcom",
+      "name": "goldenbridgelimited.com"
+    },
+    {
+      "domain": "netassetlimited.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/netassetlimitedcom",
+      "name": "netassetlimited.com"
+    },
+    {
+      "domain": "aixinvestment.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/aix-investment-group-0",
+      "name": "AIX Investment Group"
+    },
+    {
+      "domain": "karavests.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/karavestscom",
+      "name": "karavests.com"
+    },
+    {
+      "domain": "wixfordsecurities.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/wixford-securities",
+      "name": "Wixford Securities"
+    },
+    {
+      "domain": "globallegacycapitals.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/globallegacycapitalscom",
+      "name": "globallegacycapitals.com"
+    },
+    {
+      "domain": "yieldphase.net",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/yieldphasenet-yieldphase",
+      "name": "Yieldphase"
+    },
+    {
+      "domain": "multisfxhub.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/multisfxhubcom-multifxs-hub",
+      "name": "MultiFxs Hub"
+    },
+    {
+      "domain": "capitalfundstd.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/capitalfundstdcom-capitalfundsltd",
+      "name": "Capitalfundsltd"
+    },
+    {
+      "domain": "congloballimited.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/congloballimitedcom-con-global",
+      "name": "Con Global"
+    },
+    {
+      "domain": "westbournewealthproperty.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/westbourne-wealth-property-ltd",
+      "name": "Westbourne Wealth & Property Ltd"
+    },
+    {
+      "domain": "atexcoin.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/atexcoincom",
+      "name": "atexcoin.com"
+    },
+    {
+      "domain": "shumbazs.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/shumbazscom",
+      "name": "shumbazs.com"
+    },
+    {
+      "domain": "captalassets.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/captalassetscom",
+      "name": "captalassets.com"
+    },
+    {
+      "domain": "nandportinvest.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/nandportinvestcom",
+      "name": "nandportinvest.com"
+    },
+    {
+      "domain": "pytoxnetwork.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/pytox-network",
+      "name": "Pytox Network"
+    },
+    {
+      "domain": "bsfin-info.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/bsfin-infocom",
+      "name": "bsfin-info.com"
+    },
+    {
+      "domain": "westventuregreat.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/westventuregreatcom",
+      "name": "Westventuregreat.com"
+    },
+    {
+      "domain": "day-trader.net",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/day-tradernet",
+      "name": "day-trader.net"
+    },
+    {
+      "domain": "europe-coins.ltd",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/europe-coinsltd",
+      "name": "europe-coins.ltd"
+    },
+    {
+      "domain": "e-tradeservice.ltd",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/e-tradeserviceltd",
+      "name": "e-tradeservice.ltd"
+    },
+    {
+      "domain": "assetoracapital.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital",
+      "name": "Assetoracapital"
+    },
+    {
+      "domain": "reflex-minepro.org",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/reflex-mineproorg-reflex-minepro",
+      "name": "Reflex Minepro"
+    },
+    {
+      "domain": "t-seedgrowth.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/t-seedgrowthcom-trust-seed-growth",
+      "name": "Trust Seed Growth"
+    },
+    {
+      "domain": "interactivecrypto.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/interactive-crypto-interactivecryptonet-interactivecryptocom",
+      "name": "Interactive Crypto"
+    },
+    {
+      "domain": "investprotrading.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/invest-pro-trading-investprotradingcom",
+      "name": "Invest Pro Trading"
+    },
+    {
+      "domain": "cryptobrokerscapital.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.fca.org.uk/news/warnings/cryptobrokerscapitalcom",
+      "name": "Crypto Brokers Capital"
+    },
+    {
+      "domain": "revolut.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Revolut%20Ltd",
+      "name": "Revolut Ltd"
+    },
+    {
+      "domain": "wise.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Wise%20Payments%20Limited",
+      "name": "Wise Payments Limited"
+    },
+    {
+      "domain": "monzo.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Monzo%20Bank%20Limited",
+      "name": "Monzo Bank Limited"
+    },
+    {
+      "domain": "starlingbank.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Starling%20Bank%20Limited",
+      "name": "Starling Bank Limited"
+    },
+    {
+      "domain": "tide.co",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Tide%20Platform%20Limited",
+      "name": "Tide Platform Limited"
+    },
+    {
+      "domain": "allica.bank",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Allica%20Bank%20Limited",
+      "name": "Allica Bank Limited"
+    },
+    {
+      "domain": "zopa.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Zopa%20Bank%20Limited",
+      "name": "Zopa Bank Limited"
+    },
+    {
+      "domain": "clear.bank",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=ClearBank%20Limited",
+      "name": "ClearBank Limited"
+    },
+    {
+      "domain": "modulrfinance.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Modulr%20FS%20Limited",
+      "name": "Modulr FS Limited"
+    },
+    {
+      "domain": "gocardless.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=GoCardless%20Ltd",
+      "name": "GoCardless Ltd"
+    },
+    {
+      "domain": "truelayer.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=TrueLayer%20Limited",
+      "name": "TrueLayer Limited"
+    },
+    {
+      "domain": "checkout.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Checkout%20Ltd",
+      "name": "Checkout Ltd"
+    },
+    {
+      "domain": "ebury.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Ebury%20Partners%20UK%20Ltd",
+      "name": "Ebury Partners UK Ltd"
+    },
+    {
+      "domain": "curve.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Curve%20UK%20Limited",
+      "name": "Curve UK Limited"
+    },
+    {
+      "domain": "kroo.com",
+      "label": "legitimate",
+      "labelSource": "FCA Financial Services Register: https://register.fca.org.uk/s/search?q=Kroo%20Bank%20Ltd",
+      "name": "Kroo Bank Ltd"
+    },
+    {
+      "domain": "holvi.com",
+      "label": "legitimate",
+      "labelSource": "EBA payment institutions register (EUCLID), FIN-FSA (Finland): https://euclid.eba.europa.eu/register/ search \"Holvi Payment Services Oy\"",
+      "name": "Holvi Payment Services Oy"
+    },
+    {
+      "domain": "qonto.com",
+      "label": "legitimate",
+      "labelSource": "REGAFI (ACPR, France): https://www.regafi.fr search \"Olinda\" (payment institution)",
+      "name": "Olinda SAS (Qonto)"
+    },
+    {
+      "domain": "n26.com",
+      "label": "legitimate",
+      "labelSource": "BaFin company database: https://portal.mvp.bafin.de/database/InstInfo/ search \"N26 Bank AG\" (credit institution)",
+      "name": "N26 Bank AG"
+    },
+    {
+      "domain": "bunq.com",
+      "label": "legitimate",
+      "labelSource": "De Nederlandsche Bank public register: https://www.dnb.nl/en/public-register/ search \"bunq B.V.\" (bank)",
+      "name": "bunq B.V."
+    },
+    {
+      "domain": "lunar.app",
+      "label": "legitimate",
+      "labelSource": "Danish FSA (Finanstilsynet) register: https://virksomhedsregister.finanstilsynet.dk/ search \"Lunar Bank A/S\" (bank)",
+      "name": "Lunar Bank A/S"
+    },
+    {
+      "domain": "mollie.com",
+      "label": "legitimate",
+      "labelSource": "De Nederlandsche Bank public register: https://www.dnb.nl/en/public-register/ search \"Mollie B.V.\" (payment institution)",
+      "name": "Mollie B.V."
+    },
+    {
+      "domain": "adyen.com",
+      "label": "legitimate",
+      "labelSource": "De Nederlandsche Bank public register: https://www.dnb.nl/en/public-register/ search \"Adyen N.V.\" (bank)",
+      "name": "Adyen N.V."
+    },
+    {
+      "domain": "klarna.com",
+      "label": "legitimate",
+      "labelSource": "Finansinspektionen company register: https://www.fi.se/en/our-registers/company-register/ search \"Klarna Bank AB\" (bank)",
+      "name": "Klarna Bank AB"
+    },
+    {
+      "domain": "swan.io",
+      "label": "legitimate",
+      "labelSource": "REGAFI (ACPR, France): https://www.regafi.fr search \"Swan\" (e-money institution)",
+      "name": "Swan SAS"
+    },
+    {
+      "domain": "treezor.com",
+      "label": "legitimate",
+      "labelSource": "REGAFI (ACPR, France): https://www.regafi.fr search \"Treezor\" (e-money institution)",
+      "name": "Treezor SAS"
+    },
+    {
+      "domain": "mangopay.com",
+      "label": "legitimate",
+      "labelSource": "CSSF entity search (Luxembourg): https://edesk.apps.cssf.lu/search-entities/ search \"Mangopay\" (e-money institution)",
+      "name": "Mangopay S.A."
+    },
+    {
+      "domain": "paysera.com",
+      "label": "legitimate",
+      "labelSource": "Bank of Lithuania register: https://www.lb.lt/en/sfi-financial-market-participants search \"Paysera LT\" (e-money institution)",
+      "name": "Paysera LT, UAB"
+    },
+    {
+      "domain": "satispay.com",
+      "label": "legitimate",
+      "labelSource": "CSSF entity search (Luxembourg): https://edesk.apps.cssf.lu/search-entities/ search \"Satispay Europe\" (e-money institution)",
+      "name": "Satispay Europe S.A."
+    },
+    {
+      "domain": "trustly.com",
+      "label": "legitimate",
+      "labelSource": "Finansinspektionen company register: https://www.fi.se/en/our-registers/company-register/ search \"Trustly Group AB\" (payment institution)",
+      "name": "Trustly Group AB"
+    },
+    {
+      "domain": "pleo.io",
+      "label": "legitimate",
+      "labelSource": "Danish FSA (Finanstilsynet) register: https://virksomhedsregister.finanstilsynet.dk/ search \"Pleo Financial Services\" (e-money institution)",
+      "name": "Pleo Financial Services A/S"
+    }
+  ]
+}

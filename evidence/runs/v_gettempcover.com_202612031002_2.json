@@ -1,0 +1,207 @@
+{
+  "id": "v_gettempcover.com_202612031002_2",
+  "domain": "gettempcover.com",
+  "requestedAt": "2026-12-03T10:02:53.387Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_gettempcover.com_202612031002_2:L0",
+      "capturedAt": "2026-07-28T00:01:17Z",
+      "url": "https://gettempcover.com",
+      "title": "GetTempCover | Temporary Car Insurance UK",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary car insurance made simple, with flexible short-term cover from 1 day to 28 days.",
+        "businessCategory": "temporary car insurance",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_gettempcover.com_202612031002_2:F0"
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:L1",
+      "capturedAt": "2026-08-11T15:32:17Z",
+      "url": "https://gettempcover.com",
+      "title": "We'll Be Back Soon | GetTempCover",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary vehicle cover when you need it, with documents delivered electronically once arranged.",
+        "businessCategory": "temporary vehicle insurance",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:L2",
+      "capturedAt": "2026-09-22T22:51:16Z",
+      "url": "https://gettempcover.com",
+      "title": "GetTempCover | Temporary Car Insurance UK",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary car insurance in the UK offering flexible short-term cover from 1 day to 28 days.",
+        "businessCategory": "temporary car insurance",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:L3",
+      "capturedAt": "2026-10-25T10:35:17Z",
+      "url": "https://gettempcover.com",
+      "title": "We'll Be Back Soon | GetTempCover",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessCategory": "temporary insurance quotes",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:L4",
+      "capturedAt": "2026-11-27T20:55:17Z",
+      "url": "https://gettempcover.com",
+      "title": "We'll be back | GetTempCover",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary car insurance provider offering new quotes and policies, currently paused due to a temporary service issue.",
+        "businessCategory": "temporary car insurance",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_gettempcover.com_202612031002_2:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_gettempcover.com_202612031002_2:F0",
+      "kind": "young_site",
+      "severity": "medium",
+      "at": "2026-07-28T00:01:17Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-07-28, 128 days ago.",
+      "sources": [
+        {
+          "url": "https://gettempcover.com",
+          "capturedAt": "2026-07-28T00:01:17Z"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-11-27T20:55:17Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://gettempcover.com",
+          "capturedAt": "2026-11-27T20:55:17Z"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-10-21T10:13:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning about clone firm using gotempcover.com; name variant GoTempCover matches company.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/gotempcover-limited-clone-fca-authorised-firm",
+          "publishedAt": "2026-10-21T10:13:00Z",
+          "quote": "the following details to scam people: **Name:** GoTempCover Limited (Clone of FCA authorised firm) **Email:** [[email If you deal with this firm, you won't have access to the [Financial Ombudsman Service](https://www.financial-ombudsman.org"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-23T09:29:01Z",
+      "title": "Regulator warning reported (insuranceage.co.uk)",
+      "detail": "Trade press reporting FCA clone warning naming gotempcover.com.",
+      "sources": [
+        {
+          "url": "https://insuranceage.co.uk/insight/7959049/fca-alerts-of-mga-capacity-backer-clone",
+          "publishedAt": "2026-10-23T09:29:01Z",
+          "quote": "The Financial Conduct Authority has issued a warning of a clone posing as Accelerant Insurance UK. The regulator revealed on 21 October that fraudsters had been using the websites *drivewisely.app* and *gotempcover.com*. Both of the scam si"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-22T06:31:51Z",
+      "title": "Regulator warning reported (ifsa.co)",
+      "detail": "Scam-alert site reporting FCA warning tied to gotempcover.com.",
+      "sources": [
+        {
+          "url": "https://ifsa.co/scam-alerts/fca-warns-gotempcov-er-limited-clone-accelerant-insurance-uk",
+          "publishedAt": "2026-10-22T06:31:51Z",
+          "quote": "The Financial Conduct Authority has warned that GoTempCover Limited is an unauthorised clone firm impersonating FCA-authorised Accelerant Insurance UK Limited."
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-21T17:10:39Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "Reports FCA clone warning naming gotempcover.com.",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams/fca-clone-firm-gotempcover-limited-uses-gotempcover-com-and-1da0eb",
+          "publishedAt": "2026-10-21T17:10:39Z",
+          "quote": "The UK Financial Conduct Authority (FCA) published a clone firm warning on 21 October 2026 about 'GoTempCover Limited'"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031002_2:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-10T00:00:00Z",
+      "title": "Fraud allegation (forensicsourcegroup.com)",
+      "detail": "Review site alleges scam based on FCA clone warning for this domain.",
+      "sources": [
+        {
+          "url": "https://forensicsourcegroup.com/broker-review/gotempcover-review",
+          "publishedAt": "2026-10-10T00:00:00Z",
+          "quote": "gotempcover.com exhibits the core red flags of a withdrawal-block operation."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo concerns gettempcover.com, trading as GetTempCover, a temporary car insurance provider whose site currently states that new quotes and policies are paused due to a temporary service issue and shows no address. The earliest archived capture is 2026-07-28, making the site young [v_gettempcover.com_202612031002_2:F0], and checks of the live homepage, newest capture and archived policy URLs on 2026-11-27 found no Terms, Privacy Policy or visible pricing [v_gettempcover.com_202612031002_2:F1]. On 2026-10-21 the FCA published a clone-firm warning about gotempcover.com, a name variant matching the company [v_gettempcover.com_202612031002_2:F2], and this was reported by trade press on 2026-10-23 [v_gettempcover.com_202612031002_2:F3], by a scam-alert site on 2026-10-22 [v_gettempcover.com_202612031002_2:F4] and by another site on 2026-10-21 [v_gettempcover.com_202612031002_2:F5]. A review site on 2026-10-10 alleged fraud based on that clone warning [v_gettempcover.com_202612031002_2:F6]. A human should check next whether gettempcover.com and gotempcover.com are the same operator or distinct entities, confirm any FCA authorisation or principal firm relationship directly with the FCA register, and establish the operating entity and address before any further assessment.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 19,
+    "verdaPromptTokens": 6171,
+    "verdaCompletionTokens": 1720,
+    "costEur": 0.0448,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-07-28T00:01:17Z",
+  "companyName": "GetTempCover",
+  "completedAt": "2026-12-03T10:03:10.766Z",
+  "label": "regulator_warning"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "v_goldenbridgelimited.com_202612031003",
+  "domain": "goldenbridgelimited.com",
+  "requestedAt": "2026-12-03T10:03:11.655Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:L0",
+      "capturedAt": "2026-09-27T11:26:02Z",
+      "url": "https://goldenbridgelimited.com",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Golden Bridge Limited",
+      "facts": {
+        "companyName": "Golden Bridge Limited",
+        "businessDescription": "Trade CFDs on 1000+ markets with low commissions, tight spreads and fast execution.",
+        "businessCategory": "cfd trading broker",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_goldenbridgelimited.com_202612031003:F0"
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:L1",
+      "capturedAt": "2026-10-29T10:01:05Z",
+      "url": "https://goldenbridgelimited.com",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Golden Bridge Limited",
+      "facts": {
+        "companyName": "Golden Bridge Limited",
+        "businessDescription": "A multi-award winning broker providing a one-stop shop for traders with CFD trading on 1000+ markets, copy trading, and low commissions.",
+        "businessCategory": "cfd trading broker",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:L2",
+      "capturedAt": "2026-11-30T04:20:10Z",
+      "url": "https://goldenbridgelimited.com",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Golden Bridge Limited",
+      "facts": {
+        "companyName": "Golden Bridge Limited",
+        "businessDescription": "A multi-award winning broker offering CFD trading on 1000+ markets including stocks, gold, oil, indices, cryptocurrencies and forex, with copy trading and low commissions.",
+        "businessCategory": "cfd trading broker",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_goldenbridgelimited.com_202612031003:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-09-27T11:26:02Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-09-27, 67 days ago.",
+      "sources": [
+        {
+          "url": "https://goldenbridgelimited.com",
+          "capturedAt": "2026-09-27T11:26:02Z"
+        }
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-11-30T04:20:10Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy",
+      "sources": [
+        {
+          "url": "https://goldenbridgelimited.com",
+          "capturedAt": "2026-11-30T04:20:10Z"
+        }
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-02T09:01:23Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN entry for goldenbridgelimited.com citing FCA warning; regulator warning about this firm.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?id=58397",
+          "quote": "Category: | Unregistered/Unlicensed entity offering financial products or services"
+        }
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for goldenbridgelimited.com.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [goldenbridgelimited.com (new)](https://fca.org.uk/news/warnings/goldenbridgelimitedcom) | 30/11/2026 | Mon, 30/11/2026 - 13:51 |"
+        }
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-01-23T00:00:00Z",
+      "title": "Fraud allegation (scametric.com)",
+      "detail": "Scam-watch site flags goldenbridgelimited.com as high risk and cites Bank of Russia warning.",
+      "sources": [
+        {
+          "url": "https://scametric.com/reviews/goldenbridgelimited-com",
+          "publishedAt": "2025-01-23T00:00:00Z",
+          "quote": "is lost Do not send more money to release funds. Keep records and report the site. A first tiny payout is advertising for the next deposit. **Short answer:** treat [goldenbridgelimited.com](https://goldenbridgelimited.com/) as **high risk**"
+        }
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T06:21:10Z",
+      "title": "Regulator warning reported (forexrev.com)",
+      "detail": "Regulator warning coverage naming goldenbridgelimited.com.",
+      "sources": [
+        {
+          "url": "https://forexrev.com/regulator-warnings-afm-cnmv-asic-december-2-2026",
+          "publishedAt": "2026-12-02T06:21:10Z",
+          "quote": "The UK FCA stated that goldenbridgelimited.com has been offering CFDs, forex and crypto assets without authorization"
+        }
+      ]
+    },
+    {
+      "id": "v_goldenbridgelimited.com_202612031003:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "FCA warning about goldenbridgelimited.com.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/30/Warning_goldenbridgelimitedcom_FCA_Financial_Conduct_Authori",
+          "publishedAt": "2026-11-30T00:00:00Z",
+          "quote": "[ Headlines ](https://upge.wn.com/?template=worldnews/news_source_search.txt&source=2959) ) This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website goldenbridgelimited.com presents itself as a multi-award winning CFD broker covering 1000+ markets, but shows no address, and the earliest archived capture is 2026-09-27, making the site roughly 67 days old at review [v_goldenbridgelimited.com_202612031003:F0]. No Terms or Privacy Policy were found in archived policy URLs, the live homepage, or the newest capture as of 2026-11-30 [v_goldenbridgelimited.com_202612031003:F1]. An IOSCO I-SCAN entry dated 2026-12-02 cites an FCA warning about this firm [v_goldenbridgelimited.com_202612031003:F2], and the FCA warning list itself carries an entry for the domain as of 2026-11-30 [v_goldenbridgelimited.com_202612031003:F3]. A scam-watch site flagged the domain as high risk on 2025-01-23, citing a Bank of Russia warning [v_goldenbridgelimited.com_202612031003:F4], and further regulator-warning coverage naming the domain appeared on 2026-11-30 and 2026-12-02 [v_goldenbridgelimited.com_202612031003:F5][v_goldenbridgelimited.com_202612031003:F6]. A human should verify the FCA and IOSCO entries directly, confirm whether the firm claims any license or corporate registration and where, and check corporate registries and the Bank of Russia warning before deciding next steps.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 15,
+    "verdaPromptTokens": 8350,
+    "verdaCompletionTokens": 1527,
+    "costEur": 0.049,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-09-27T11:26:02Z",
+  "companyName": "Golden Bridge Limited",
+  "completedAt": "2026-12-03T10:03:31.888Z",
+  "label": "regulator_warning"
+}

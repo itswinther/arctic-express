@@ -1,0 +1,101 @@
+{
+  "id": "v_greytrustsonline.com_202612031002_2",
+  "domain": "greytrustsonline.com",
+  "requestedAt": "2026-12-03T10:02:53.341Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_greytrustsonline.com_202612031002_2:L0",
+      "capturedAt": "2026-12-03T10:02:53.579Z",
+      "url": "https://www.hostseo.uk/",
+      "title": "Managed Cloud Hosting • Best Reseller Hosting",
+      "facts": {
+        "companyName": "Hostseo",
+        "businessDescription": "Hostseo servers delivers the hardware, specs and customization you need to power your mission-critical applications.",
+        "businessCategory": "web hosting",
+        "address": "Europe",
+        "country": "Europe",
+        "teamMembers": [
+          "Person 704085",
+          "Person 7337e9",
+          "Person ae6fdd",
+          "Person 36b67a",
+          "Person c718a4"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_greytrustsonline.com_202612031002_2:F0",
+        "v_greytrustsonline.com_202612031002_2:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_greytrustsonline.com_202612031002_2:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:02:53.579Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://www.hostseo.uk/",
+          "capturedAt": "2026-12-03T10:02:53.579Z"
+        }
+      ]
+    },
+    {
+      "id": "v_greytrustsonline.com_202612031002_2:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:02:53.579Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy",
+      "sources": [
+        {
+          "url": "https://www.hostseo.uk/",
+          "capturedAt": "2026-12-03T10:02:53.579Z"
+        }
+      ]
+    },
+    {
+      "id": "v_greytrustsonline.com_202612031002_2:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-02-12T10:05:13Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning naming Grey Trusts Online and greytrustsonline.com",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/grey-trusts-online",
+          "publishedAt": "2026-02-12T10:05:13Z",
+          "quote": "with this firm and beware of scams. Almost all firms and individuals must be authorised or registered by us to carry out or promote financial services in the UK. **This firm is not authorised by us** and may be targeting people in the UK. #"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo concerns the website greytrustsonline.com, which presents itself as \"Hostseo\" offering server hardware and customization in Europe. The rule-based checks place the case in the escalate band. A HIGH adverse-media flag [v_greytrustsonline.com_202612031002_2:F2] records an FCA warning dated 2026-02-12 that names Grey Trusts Online and greytrustsonline.com. Two MEDIUM flags were raised on 2026-12-03: no dated history before that day [v_greytrustsonline.com_202612031002_2:F0] and missing Terms and Privacy Policy [v_greytrustsonline.com_202612031002_2:F1]. A human should verify the FCA warning directly and confirm whether the entity behind the site is the same one named, check the claimed UK link (hostseo.uk) against the stated Europe operations, and establish the legal entity, ownership and registration details before any further decision.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3326,
+    "verdaCompletionTokens": 1080,
+    "costEur": 0.0655,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:02:53.579Z",
+  "companyName": "Hostseo",
+  "completedAt": "2026-12-03T10:03:10.153Z",
+  "label": "regulator_warning"
+}

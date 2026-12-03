@@ -1,0 +1,153 @@
+{
+  "id": "v_ba-prime.com_202612031003",
+  "domain": "ba-prime.com",
+  "requestedAt": "2026-12-03T10:03:11.670Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_ba-prime.com_202612031003:L0",
+      "capturedAt": "2026-12-03T10:03:12.753Z",
+      "url": "https://ba-prime.com/",
+      "title": "Breakaway Market Ltd.",
+      "facts": {
+        "companyName": "Breakaway Ltd.",
+        "businessDescription": "Your Edge in World’s Financial Markets",
+        "businessCategory": "financial markets trading",
+        "address": "6 Regent Street London SW1Y 4PE , UK",
+        "country": "UK",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_ba-prime.com_202612031003:F0",
+        "v_ba-prime.com_202612031003:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_ba-prime.com_202612031003:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:12.753Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://ba-prime.com/",
+          "capturedAt": "2026-12-03T10:03:12.753Z"
+        }
+      ]
+    },
+    {
+      "id": "v_ba-prime.com_202612031003:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:03:12.753Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://ba-prime.com/",
+          "capturedAt": "2026-12-03T10:03:12.753Z"
+        }
+      ]
+    },
+    {
+      "id": "v_ba-prime.com_202612031003:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T09:53:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning on BREAKAWAY, matching St. Lucia address and ba-prime.com.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/breakaway",
+          "publishedAt": "2026-11-30T09:53:00Z",
+          "quote": "individuals must be authorised or registered by us to carry out or promote financial services in the UK. **This firm is not authorised by us** and may be targeting people in the UK. ## Unauthorised firm details **Name:** BREAKAWAY **Address"
+        }
+      ]
+    },
+    {
+      "id": "v_ba-prime.com_202612031003:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-01-24T07:19:11Z",
+      "title": "Fraud allegation (brokerwatchdog.com)",
+      "detail": "Scam-watch review of Breakaway Ltd flags scam warning signs and lack of regulation.",
+      "sources": [
+        {
+          "url": "https://brokerwatchdog.com/breakaway-ltd-review",
+          "publishedAt": "2025-01-24T07:19:11Z",
+          "quote": "A cursory check finds that **Breakaway Ltd** lacks sufficient regulatory monitoring, raising concerns for potential investors."
+        }
+      ]
+    },
+    {
+      "id": "v_ba-prime.com_202612031003:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-06-07T13:36:43Z",
+      "title": "Regulator warning reported (aeex.cn)",
+      "detail": "Reports FCA warning and user complaints of blocked withdrawals against Breakaway.",
+      "sources": [
+        {
+          "url": "https://aeex.cn/article/2390.html",
+          "publishedAt": "2026-06-07T13:36:43Z",
+          "quote": "| 监管真相 | 宣称持有ASIC AR牌照（编号001311740，BREAKAWAY (AUST) PTY LTD），但AR牌照仅为“授权代表”，非AFSL全牌照，监管效力极为有限。2026年1月，英国FCA已对Breakaway Market发出公开警告，确认其未获授权，列入监管黑名单。此外，关联公司Breakaway Ltd.在圣卢西亚注册，无任何有效监管牌照 | ❌ 监管空心化 | 2026年1月，英国FCA已经对Breakaway Market发出公开警告。5月，"
+        }
+      ]
+    },
+    {
+      "id": "v_ba-prime.com_202612031003:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-01T08:33:43Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Fraud center entry linking FCA warning to ba-prime.com.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk",
+          "quote": "Website published by the FCA: ba-prime.com"
+        }
+      ]
+    },
+    {
+      "id": "v_ba-prime.com_202612031003:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-18T08:47:27Z",
+      "title": "Negative press (wikifx.me)",
+      "detail": "WikiFX flags Breakaway as unlicensed high-risk broker.",
+      "sources": [
+        {
+          "url": "https://wikifx.me/en/dealer/3447569124.html",
+          "quote": "No forex trading license found. Please be aware of the risks. Warning: Low score, please stay away!"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website ba-prime.com presents itself as \"Your Edge in World's Financial Markets\" at 6 Regent Street, London SW1Y 4PE, but no dated page or archived capture of the domain exists before 2026-12-03, so there is no verifiable operating history [v_ba-prime.com_202612031003:F0]. The site also lacks Terms, a Privacy Policy, and visible pricing as of that date [v_ba-prime.com_202612031003:F1]. Most significantly, an FCA warning dated 2026-11-30 names BREAKAWAY with a St. Lucia address and ba-prime.com [v_ba-prime.com_202612031003:F2], and this warning is echoed by a fraud center entry on 2026-12-01 [v_ba-prime.com_202612031003:F5] and an article on 2026-06-07 reporting user complaints of blocked withdrawals [v_ba-prime.com_202612031003:F4]. A scam-watch review from 2025-01-24 also flags scam warning signs and lack of regulation [v_ba-prime.com_202612031003:F3], while a WikiFX entry from 2026-10-18 labels the broker unlicensed and high-risk [v_ba-prime.com_202612031003:F6]. A human should verify the FCA warning directly against the official register, confirm whether the London address is genuine or merely a mail drop, and check corporate registration records for Breakaway Ltd. in both the UK and St. Lucia before any further engagement.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3515,
+    "verdaCompletionTokens": 1172,
+    "costEur": 0.0657,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:03:12.753Z",
+  "companyName": "Breakaway Ltd.",
+  "completedAt": "2026-12-03T10:03:26.969Z",
+  "label": "regulator_warning"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "v_pcp-claims.uk_202612031002_2",
+  "domain": "pcp-claims.uk",
+  "requestedAt": "2026-12-03T10:02:53.407Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_pcp-claims.uk_202612031002_2:L0",
+      "capturedAt": "2026-12-03T10:02:54.738Z",
+      "url": "https://pcp-claims.uk",
+      "title": "You could Reclaim £'000s in hidden fees",
+      "facts": {
+        "companyName": "Industry Leading Customer Support",
+        "businessDescription": "Industry Leading Customer Support",
+        "businessCategory": "customer support",
+        "address": "Industry Leading Customer Support",
+        "country": "Industry Leading Customer Support",
+        "contactEmail": "Industry Leading Customer Support",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_pcp-claims.uk_202612031002_2:F0",
+        "v_pcp-claims.uk_202612031002_2:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_pcp-claims.uk_202612031002_2:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T10:02:54.738Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://pcp-claims.uk",
+          "capturedAt": "2026-12-03T10:02:54.738Z"
+        }
+      ]
+    },
+    {
+      "id": "v_pcp-claims.uk_202612031002_2:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T10:02:54.738Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy",
+      "sources": [
+        {
+          "url": "https://pcp-claims.uk",
+          "capturedAt": "2026-12-03T10:02:54.738Z"
+        }
+      ]
+    },
+    {
+      "id": "v_pcp-claims.uk_202612031002_2:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-01-12T10:05:05Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning naming PCP-Claims.uk and its website.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/pcp-claimsuk",
+          "publishedAt": "2026-01-12T10:05:05Z",
+          "quote": "firm and beware of scams. Almost all firms and individuals must be authorised or registered by us to carry out or promote financial services in the UK. **This firm is not authorised by us** and may be targeting people in the UK. ## Unauthor"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website pcp-claims.uk presents itself only as \"Industry Leading Customer Support\" and shows no dated history before 2026-12-03, with a single capture on that date [v_pcp-claims.uk_202612031002_2:F0]. No Terms or Privacy Policy were found on the live homepage or the newest capture as of 2026-12-03 [v_pcp-claims.uk_202612031002_2:F1]. A HIGH-severity flag records an FCA warning dated 2026-01-12 naming PCP-Claims.uk and its website [v_pcp-claims.uk_202612031002_2:F2]. The rule-based risk band is escalate. A human should verify the FCA warning directly on fca.org.uk, confirm whether the site and any operating entity are connected to the named party, and establish the legal entity, ownership, and contact details before any further assessment.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3315,
+    "verdaCompletionTokens": 885,
+    "costEur": 0.0653,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T10:02:54.738Z",
+  "companyName": "Industry Leading Customer Support",
+  "completedAt": "2026-12-03T10:03:08.636Z",
+  "label": "regulator_warning"
+}
