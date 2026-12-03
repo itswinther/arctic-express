@@ -77,6 +77,7 @@ The company as a 3D tree whose growth rings are its web history; scars mark chan
 Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
 
 ## Built and verified
+- 11:50 parallax brief written: `docs/parallax/brief.md`, agents in `.claude/agents/`, orchestrator prompt `docs/parallax/orchestrator-prompt.md`. Screens and Wow lanes handed to the parallax build (Wow stays in the teammate's session; no lead workers on those lanes to stop). Fonts: Inter Tight 800–900 + Inter + JetBrains Mono (owner).
 - 11:30 Wow lane SPIKE: `/wow` renders the fixture company as a tree + ring cross-section (one ring per capture, flagged rings glow) at 120 fps headed (Apple M6, 1440x900); first motion 1.8 s. Gate 10/11: the only FAIL is a console 404 for `/favicon.ico` (not Wow lane, see Requests).
 - 11:15 `bash tools/smoke.sh`: **PASS, 6 of 6**. Time Machine enabled on our org: holvi.com has 100+ captures; `collapse=month` gives 23 back to 2019-06-16 (kill test passed).
 - 11:05 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
@@ -85,7 +86,7 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 ## Next
 2. Core lane: first slice `POST /api/verify` end to end (Keenable history → extract → compare → Verda memo → CREEM credits), plus frozen cases in `data/cases/` (M).
 3. Wow lane (teammate): spike = one tree with rings from the fixture at 60 fps on the demo laptop, due 13:15 (M).
-4. Lead: `parallax-domain` research, references and checkpoint; brief by 12:45 (M).
+4. Start the parallax orchestrator in a fresh session: `Read docs/parallax/orchestrator-prompt.md and follow it.` (screens: parallax-ui, logic + evaluation: parallax-logic; wow stays in the teammate's session) (S).
 5. Evidence: FCA warning list vs legitimate fintechs (M).
 6. Real name (owner + team), then README at the end.
 
