@@ -88,6 +88,9 @@ export interface Verification {
   model: string // Verda model id used for the memo
   economics: UnitEconomics
   creditsCharged: number
+  /** Parts of the check that could not be completed (an API failed after retries). Never shown as "Passed":
+   *  a check whose input is incomplete reads "Review" with this message. Empty or absent = complete. */
+  incomplete?: { step: AgentStep; check?: CheckName; message: string }[]
   /** Ground-truth label when this domain is part of the evaluation set (evidence/). */
   label?: 'regulator_warning' | 'legitimate'
 }
