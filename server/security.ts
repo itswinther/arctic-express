@@ -6,6 +6,7 @@
 import type { Context, MiddlewareHandler } from 'hono'
 import { PublicRateLimiter, type RateDecision } from './public.ts'
 import { viaTunnel } from './monitors.ts'
+import { envFileFirst } from './env.ts'
 
 // ---------- text fields (server limits; the website <input> in web/src/screens/NewCheck.tsx uses the same number) ----------
 /** The website box: a domain name is at most 253 characters (RFC 1035); a pasted URL longer than that is refused. */
@@ -81,7 +82,15 @@ export function _resetRouteLimits(now: () => number = Date.now): void {
 export const clientIp = (c: Context): string => (c.req.header('cf-connecting-ip') ?? 'unknown').trim().slice(0, 64)
 
 /** The per-route limit for a tunnel request (HEAD counts as GET; other methods are refused earlier by tunnelBlocked). */
+/** Teammates' addresses (TRUSTED_IPS in .env, comma-separated, read fresh): they skip the per-IP limits. Global caps,
+ *  the shared free wallet and every access rule still apply. Find an address at https://tervas.app/cdn-cgi/trace (ip=). */
+export function trustedIp(ip: string, list: string | undefined = envFileFirst('TRUSTED_IPS')): boolean {
+  if (!ip || ip === 'unknown' || !list) return false
+  return list.split(',').map((x) => x.trim()).filter(Boolean).includes(ip.trim())
+}
+
 export function takeRouteLimit(method: string, path: string, ip: string): RateDecision & { route?: string } {
+  if (trustedIp(ip)) return { ok: true }
   const m = method.toUpperCase() === 'HEAD' ? 'GET' : method.toUpperCase()
   const r = routeLimits.find((x) => x.method === m && x.path.test(path))
   if (!r) return { ok: true }

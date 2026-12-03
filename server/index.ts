@@ -31,7 +31,7 @@ import { envOptional, loadEnv } from './env.ts'
 import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, tunnelView, unwatch, viaTunnel } from './monitors.ts'
 import { customerForVerification, handleGetCredits, recordCreemEvent, RECORDED_CREEM_EVENTS } from './billing.ts'
 import { buyerCookie, buyerFromCookie, checkoutBoundToBrowser, checkoutCookie, newCheckoutNonce } from './session.ts'
-import { bodyLimits, clientIp, ID_MAX, safeError, securityHeaders, takeRouteLimit, tooMany, upstreamMessage, validDomainParam, WEBSITE_MAX } from './security.ts'
+import { bodyLimits, clientIp, ID_MAX, safeError, securityHeaders, takeRouteLimit, tooMany, upstreamMessage, validDomainParam, WEBSITE_MAX, trustedIp } from './security.ts'
 import { loadVerification, saveVerification } from './persist.ts'
 import { loadDecision, recordDecision } from './decisions.ts'
 import { PublicRateLimiter, publicCustomerAllowed, publicCustomerFor, publicSiteOn } from './public.ts'
@@ -90,11 +90,11 @@ app.use('*', async (c, next) => {
     const body = (await c.req.raw.clone().json().catch(() => ({}))) as Record<string, unknown> | null
     if (!publicCustomerAllowed(body?.customerId, cookieBuyer(c))) return c.json({ error: 'unknown customer' }, 403)
     if (c.req.path.startsWith('/api/monitors')) {
-      const r = publicMonitorLimiter.take(clientIp(c))
+      const r = trustedIp(clientIp(c)) ? { ok: true as const } : publicMonitorLimiter.take(clientIp(c))
       if (!r.ok) return tooMany(c, r.retryAfterS)
     }
     if (c.req.path === '/api/verify') {
-      const r = publicVerifyLimiter.take(clientIp(c))
+      const r = trustedIp(clientIp(c)) ? { ok: true as const } : publicVerifyLimiter.take(clientIp(c))
       if (!r.ok) return tooMany(c, r.retryAfterS)
     }
   }

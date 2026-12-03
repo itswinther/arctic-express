@@ -244,5 +244,15 @@ const req = (path: string, headers: Record<string, string>, init: { method?: str
   ok('checkout binding: only the browser holding the signed nonce gets the buyer cookie')
 }
 
+{
+  const { trustedIp } = await import('./security.ts')
+  const eq = (a: unknown, b: unknown) => { if (a !== b) throw new Error(`trustedIp: expected ${b}, got ${a}`) }
+  eq(trustedIp('203.0.113.5', '198.51.100.1, 203.0.113.5'), true)
+  eq(trustedIp('203.0.113.6', '198.51.100.1, 203.0.113.5'), false)
+  eq(trustedIp('unknown', 'unknown'), false)
+  eq(trustedIp('203.0.113.5', undefined), false)
+  console.log('ok    trusted IPs skip per-IP limits only when listed')
+}
+
 console.log(`${n} security checks passed`)
 process.exit(0)
