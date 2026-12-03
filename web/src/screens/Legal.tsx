@@ -18,13 +18,7 @@ function Page({ title, screen, children }: { title: ReactNode; screen: string; c
   }, [screen])
   return (
     <main className="legal">
-      <TopBar
-        left={
-          <Link to="/" className="bar-link">
-            Back to start
-          </Link>
-        }
-      >
+      <TopBar>
         <nav className="legal-nav" aria-label="Pricing and policies">
           {(['pricing', 'terms', 'privacy'] as const).map((p) => (
             <Link key={p} to={`/${p}`} className={`bar-link${screen.toLowerCase() === p ? ' is-here' : ''}`} aria-current={screen.toLowerCase() === p ? 'page' : undefined}>

@@ -98,6 +98,13 @@
 .bar .newcheck {
   position: relative;
 }
+/* The top bar also carries the site nav, so its search box is a little narrower than the page one. */
+.bar .newcheck-input {
+  width: calc(170 * var(--k));
+}
+.bar-left {
+  margin-right: var(--s3);
+}
 .bar .newcheck-error {
   position: absolute;
   right: 0;

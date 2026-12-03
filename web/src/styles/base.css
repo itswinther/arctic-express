@@ -211,6 +211,19 @@ input {
 .bar-link:hover {
   color: var(--text);
 }
+.site-nav .bar-link {
+  white-space: nowrap;
+}
+.site-nav {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--s3);
+  margin-left: var(--s3);
+}
+.site-nav .is-here {
+  color: var(--text);
+}
 
 /* ---------- the quiet footer line (Pricing · Terms · Privacy) ---------- */
 .site-foot {
