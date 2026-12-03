@@ -128,7 +128,10 @@ async function runOnce(f: Firm): Promise<{ row: Row; seconds: number; lost?: boo
     if (v.status === 'error') row.error = v.error ?? 'run failed' // recorded as a failure, never as "no findings"
     else row.riskBand = v.riskBand
     // parts that failed after retries: the row is counted as incomplete, never as a finding or as clean
-    if (v.incomplete?.length) row.incomplete = v.incomplete
+    // The register lookup is informational (never changes the band), so its failure does not make the scored row
+    // incomplete; it stays in the full run record in evidence/runs/.
+    const scored = v.incomplete?.filter((g) => g.step !== 'register')
+    if (scored?.length) row.incomplete = scored
     return { row, seconds: (Date.now() - t0) / 1000 }
   } catch (e) {
     return { row: { ...base, verificationId: id, error: (e as Error).message }, seconds: (Date.now() - t0) / 1000, lost: e instanceof RunLost || (e as Error).message === 'fetch failed' }

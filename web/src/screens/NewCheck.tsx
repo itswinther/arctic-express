@@ -27,6 +27,12 @@ export function CreditsLine({ balance }: { balance: number | null }) {
   )
 }
 
+/** 429 from POST /api/verify on the public site: one line where the run would start. */
+export function rateLimitedLine(retryAfterS?: number): string {
+  const min = Math.max(1, Math.ceil((retryAfterS ?? 60) / 60))
+  return `Too many new checks from this connection. Try again in ${min} min.`
+}
+
 export async function buyPack(setError: (s: string | null) => void) {
   const r = await startCheckout()
   if (r.ok) window.location.assign(r.data.checkoutUrl)
@@ -64,6 +70,8 @@ export function NewCheckForm({
       navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true, url: target.trim() } })
     } else if (r.error.kind === 'insufficient_credits') {
       setError('No checks left on this account.')
+    } else if (r.error.kind === 'rate_limited') {
+      setError(rateLimitedLine(r.error.retryAfterS))
     } else {
       setError(r.error.kind === 'bad_request' ? 'That is not a website address.' : `The check did not start: ${r.error.message}`)
     }

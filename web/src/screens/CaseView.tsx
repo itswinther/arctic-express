@@ -8,8 +8,8 @@ import { getCase, startVerify, useRun } from '../lib/api'
 import { checkRows, riskBandLabel } from '../lib/derive'
 import { fmtCount, fmtDate } from '../lib/format'
 import { HERO_DOMAIN } from '../lib/demo'
-import { AboutData, VerificationAbout, useAbout } from './AboutData'
-import { CreditsLine, NewCheckForm, useCredits } from './NewCheck'
+import { AboutData, VerificationAbout, registerLine, useAbout } from './AboutData'
+import { CreditsLine, NewCheckForm, rateLimitedLine, useCredits } from './NewCheck'
 import { TopBar } from './TopBar'
 import { usePresenter } from '../app/presenter'
 import { useMonitor, type MonitorState } from './monitor'
@@ -272,6 +272,35 @@ function WatchLine({ mon }: { mon: MonitorState }) {
   )
 }
 
+/** The agent's regulator-register lookup: one quiet line under the case facts, never a scored check row. While the run
+ *  is on that step it shows the step's own line; a case frozen before the lookup existed shows nothing. */
+function RegisterLine({ v, events }: { v: Verification; events: AgentEvent[] | null }) {
+  const { open } = useAbout()
+  if (v.register) {
+    return (
+      <button type="button" className="case-register" onClick={() => open('register')} data-register aria-label={`Register: ${registerLine(v.register)}. Sources`}>
+        <span>
+          Register · <span className="case-register-v">{registerLine(v.register)}</span>
+        </span>
+        <svg viewBox="0 0 20 20" aria-hidden>
+          <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <rect x="9.25" y="8.5" width="1.5" height="6" rx="0.75" fill="currentColor" />
+          <circle cx="10" cy="6" r="1" fill="currentColor" />
+        </svg>
+      </button>
+    )
+  }
+  const step = events ? [...events].reverse().find((e) => e.step === 'register') : undefined
+  if (!step) return null
+  return (
+    <p className="case-register" data-register aria-live="polite">
+      <span>
+        Register · <span className="case-register-v">{step.message}</span>
+      </span>
+    </p>
+  )
+}
+
 /** Swallows a failure of the 3D tree: the working view never breaks because of it. */
 class TreeBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -311,6 +340,7 @@ function CaseBody({
   error,
   rows,
   onRetry,
+  retryNote,
   mon,
   events,
 }: {
@@ -319,6 +349,7 @@ function CaseBody({
   error?: string | null
   rows: Row[]
   onRetry?: () => void
+  retryNote?: string | null
   mon: MonitorState
   events: AgentEvent[] | null
 }) {
@@ -347,6 +378,7 @@ function CaseBody({
               </dd>
             </div>
           </dl>
+          <RegisterLine v={v} events={events} />
           {mon.monitor && !running && <WatchLine mon={mon} />}
         </div>
         {/* A stopped run has no final band: never show its interim "No findings" as a result. */}
@@ -364,7 +396,9 @@ function CaseBody({
               Run again
             </button>
           )}
-          <span className="case-error-note">Results so far are kept below.</span>
+          <span className="case-error-note" role={retryNote ? 'status' : undefined}>
+            {retryNote ?? 'Results so far are kept below.'}
+          </span>
         </div>
       )}
 
@@ -454,10 +488,13 @@ export default function CaseView() {
     return () => window.removeEventListener('keydown', onKey)
   }, [presenter.active, watched, checkNow, replay])
 
+  const [retryNote, setRetryNote] = useState<string | null>(null)
+  useEffect(() => setRetryNote(null), [id])
   const retry = async () => {
     if (!v) return
     const r = await startVerify(v.domain)
     if (r.ok) navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true } })
+    else setRetryNote(r.error.kind === 'rate_limited' ? rateLimitedLine(r.error.retryAfterS) : `The check did not start: ${r.error.message}`)
   }
 
   useEffect(() => {
@@ -502,6 +539,7 @@ export default function CaseView() {
           error={liveId ? run.error : frozen?.error}
           rows={rows}
           onRetry={retry}
+          retryNote={retryNote}
           mon={mon}
           events={liveId ? run.events : null}
         />

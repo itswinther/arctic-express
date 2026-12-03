@@ -298,3 +298,8 @@
   color: var(--review);
   font-weight: 500;
 }
+
+/* Register lookup and monitoring usage (14:15) */
+.about-gap {
+  margin-top: var(--s2);
+}

@@ -20,6 +20,7 @@ export type ApiErrorKind =
   | 'not_found' // 404
   | 'upstream' // 5xx / 502: CREEM, Keenable or Verda failed
   | 'network' // the API did not answer at all
+  | 'rate_limited' // 429 on the public site: too many new checks from this connection; `retryAfterS` says when
 
 export interface ApiError {
   kind: ApiErrorKind
@@ -27,11 +28,14 @@ export interface ApiError {
   message: string
   /** Credits left, when the error is about credits. */
   balance?: number
+  /** Seconds until a new check may start, when kind is 'rate_limited'. */
+  retryAfterS?: number
 }
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: ApiError }
 
 function kindFor(status: number, code?: string): ApiErrorKind {
+  if (status === 429 || code === 'rate_limited') return 'rate_limited'
   if (status === 402 || code === 'insufficient_credits') return 'insufficient_credits'
   if (code === 'credits_unavailable') return 'credits_unavailable'
   if (status === 409) return 'checkout_pending'
@@ -66,6 +70,7 @@ async function call<T>(path: string, init?: { method?: 'GET' | 'POST'; body?: un
         status: res.status,
         message: code ?? `HTTP ${res.status}`,
         balance: typeof json?.balance === 'number' ? json.balance : undefined,
+        retryAfterS: typeof json?.retryAfterS === 'number' ? json.retryAfterS : Number(res.headers.get('retry-after')) || undefined,
       },
     }
   }

@@ -53,7 +53,7 @@ const DECIDED_AFTER: Record<CheckName, AgentStep[]> = {
   Address: ['adverse_media', 'memo', 'done'],
   'Team page': ['adverse_media', 'memo', 'done'],
   'Store policies': ['adverse_media', 'memo', 'done'],
-  'Adverse media': ['memo', 'done'],
+  'Adverse media': ['register', 'memo', 'done'],
 }
 
 /** Checks an `incomplete` entry without a `check` affects, by the step that failed. */

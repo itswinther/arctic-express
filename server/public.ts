@@ -1,5 +1,23 @@
 // Public site (tervas.app through the Cloudflare tunnel): customer check and the per-IP rate limit for POST /api/verify.
 // The host/path guard is tunnelBlocked in server/monitors.ts.
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { parseEnv } from 'node:util'
+
+/** The owner's switch for the public site: PUBLIC_SITE=on in .env (read fresh, so flipping it needs no restart).
+ *  Off (the default): through the tunnel only signed webhooks on hooks.* get in; tervas.app answers 503 "not public yet". */
+let cached: { at: number; on: boolean } | null = null
+export function publicSiteOn(now: number = Date.now()): boolean {
+  if (cached && now - cached.at < 2000) return cached.on
+  let v = process.env.PUBLIC_SITE
+  if (v === undefined) {
+    const f = join(process.cwd(), '.env')
+    if (existsSync(f)) v = parseEnv(readFileSync(f, 'utf8')).PUBLIC_SITE
+  }
+  const on = (v ?? '').trim().toLowerCase() === 'on'
+  cached = { at: now, on }
+  return on
+}
 
 /** Through the tunnel a request may name only the local demo customer or a CREEM customer (cust_...); absent = local-demo. */
 export function publicCustomerAllowed(customerId: unknown): boolean {

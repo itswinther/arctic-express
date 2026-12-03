@@ -28,7 +28,7 @@ import { envOptional, loadEnv } from './env.ts'
 import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, unwatch, viaTunnel } from './monitors.ts'
 import { handleGetCredits, recordCreemEvent, RECORDED_CREEM_EVENTS } from './billing.ts'
 import { loadVerification, saveVerification } from './persist.ts'
-import { PublicRateLimiter, publicCustomerAllowed } from './public.ts'
+import { PublicRateLimiter, publicCustomerAllowed, publicSiteOn } from './public.ts'
 import { loadVerdaPrices, verdaPrice } from './clients/usage.ts'
 import { verdaModel } from './clients/verda.ts'
 import { makeId, normalizeDomain, verify } from './pipeline.ts'
@@ -42,14 +42,29 @@ const port = Number(process.env.PORT ?? 8787)
 // the host-aware guard (server/monitors.ts tunnelBlocked), may name only local-demo or a CREEM customer, and POST
 // /api/verify is rate limited per IP. Localhost requests (no Cloudflare headers) behave as before.
 const publicVerifyLimiter = new PublicRateLimiter()
+// Monitors cost Keenable monitor slots (100 per org): stricter than checks.
+const publicMonitorLimiter = new PublicRateLimiter(2, 10 * 60_000, 10, 60 * 60_000)
 app.use('*', async (c, next) => {
   const header = (n: string) => c.req.header(n)
   if (!viaTunnel(header)) return next()
   if (tunnelBlocked(c.req.method, c.req.path, header)) return c.json({ error: 'not available through the tunnel' }, 403)
+  // The owner decides when the site is public (PUBLIC_SITE=on in .env). Until then only signed webhooks get through.
+  if (!c.req.path.startsWith('/api/webhooks/') && !publicSiteOn()) {
+    return c.req.path.startsWith('/api/')
+      ? c.json({ error: 'not public yet' }, 503)
+      : c.html('<!doctype html><meta charset="utf-8"><title>Tervas</title><body style="background:#0b0d10;color:#ece8e1;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0"><p>Tervas is not public yet.</p>', 503)
+  }
   if (!publicCustomerAllowed(c.req.query('customerId'))) return c.json({ error: 'unknown customer' }, 403)
   if (c.req.method === 'POST' && c.req.path.startsWith('/api/') && !c.req.path.startsWith('/api/webhooks/')) {
     const body = (await c.req.raw.clone().json().catch(() => ({}))) as Record<string, unknown> | null
     if (!publicCustomerAllowed(body?.customerId)) return c.json({ error: 'unknown customer' }, 403)
+    if (c.req.path.startsWith('/api/monitors')) {
+      const r = publicMonitorLimiter.take(c.req.header('cf-connecting-ip') ?? 'unknown')
+      if (!r.ok) {
+        c.header('Retry-After', String(r.retryAfterS))
+        return c.json({ error: 'rate_limited', retryAfterS: r.retryAfterS }, 429)
+      }
+    }
     if (c.req.path === '/api/verify') {
       const r = publicVerifyLimiter.take(c.req.header('cf-connecting-ip') ?? 'unknown')
       if (!r.ok) {

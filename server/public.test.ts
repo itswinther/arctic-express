@@ -5,7 +5,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { tunnelBlocked, viaTunnel } from './monitors.ts'
-import { PublicRateLimiter, publicCustomerAllowed } from './public.ts'
+import { PublicRateLimiter, publicCustomerAllowed, publicSiteOn } from './public.ts'
 import { loadVerification, saveVerification, validRunId } from './persist.ts'
 import { _setVerdaPrices, modelIdFromName, parsePricingPage, Usage, verdaPrice } from './clients/usage.ts'
 import type { Verification } from '../shared/contract.ts'
@@ -132,4 +132,19 @@ const cf = (host: string) => h({ 'cf-ray': 'abc', 'cf-connecting-ip': '203.0.113
   ok('Verda price: parsed from the public price list; the constant is labelled assumed')
 }
 
-console.log(`${n}/7 PASS`)
+{
+  // 8) the owner's switch: off unless PUBLIC_SITE=on (env wins over .env; cached ~2 s)
+  const keep = process.env.PUBLIC_SITE
+  process.env.PUBLIC_SITE = 'off'
+  assert.equal(publicSiteOn(1e12), false)
+  process.env.PUBLIC_SITE = 'on'
+  assert.equal(publicSiteOn(1e12 + 5000), true)
+  process.env.PUBLIC_SITE = 'yes'
+  assert.equal(publicSiteOn(1e12 + 10000), false, 'only the exact word on opens the site')
+  if (keep === undefined) delete process.env.PUBLIC_SITE
+  else process.env.PUBLIC_SITE = keep
+  n++
+  console.log('ok  public site switch: closed unless PUBLIC_SITE=on')
+}
+
+console.log(`${n}/8 PASS`)

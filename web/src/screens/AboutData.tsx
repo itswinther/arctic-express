@@ -2,7 +2,16 @@
 // sources, method, model, call counts and cost vs price live inside it and nowhere else on the screen.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import { CREDIT_PACK, CREDITS_PER_VERIFICATION, type AgentStep, type MerchantMonitor, type Verification } from '../../../shared/contract'
+import {
+  CREDIT_PACK,
+  CREDITS_PER_VERIFICATION,
+  type AgentStep,
+  type MerchantMonitor,
+  type MonitoringUsage,
+  type RegisterCheck,
+  type Verification,
+} from '../../../shared/contract'
+import { getCredits } from '../lib/api'
 import { fmtCount, fmtDate, fmtEur } from '../lib/format'
 import '../styles/about.css'
 
@@ -167,6 +176,14 @@ function MonitorAbout({ m }: { m: MerchantMonitor }) {
         <dd>{m.webhook ? 'On: Keenable sends signed change events' : 'Off: results are read when a check runs'}</dd>
         <dt>For case</dt>
         <dd className="mono about-wrap">{m.verificationId}</dd>
+        {m.billing && (
+          <>
+            <dt>Billing</dt>
+            <dd>
+              {m.billing.meter === 'creem' ? 'Billed through CREEM meter' : 'Recorded on the local meter'}, <span className="mono">{fmtDate(m.billing.at)}</span>
+            </dd>
+          </>
+        )}
       </dl>
       <ol className="about-checks">
         {m.checks.length === 0 && <li className="about-text">No check has run yet.</li>}
@@ -215,6 +232,99 @@ function MonitorAbout({ m }: { m: MerchantMonitor }) {
   )
 }
 
+/** Short register name for the case line: the first acronym ("FCA", "FIN-FSA", "EBA"), else the register's full name. */
+export function registerShort(r: RegisterCheck): string {
+  const acr = r.register.split(/[\s/(),]+/).find((t) => /^[A-Z][A-Z-]{2,}$/.test(t))
+  return acr ?? r.register
+}
+
+/** One quiet line for the case facts: "FCA: no entry", "FIN-FSA: authorised (FRN 123456)", "not needed (…)". */
+export function registerLine(r: RegisterCheck): string {
+  const reg = registerShort(r)
+  switch (r.status) {
+    case 'authorised':
+      return `${reg}: authorised${r.referenceNumber ? ` (${reg === 'FCA' ? 'FRN' : 'ref.'} ${r.referenceNumber})` : ''}`
+    case 'warning':
+      return `${reg}: on the warning list`
+    case 'not_found':
+      return `${reg}: no entry`
+    case 'not_applicable':
+      return 'not needed (not a regulated business)'
+    default:
+      return 'not checked (no register reachable)'
+  }
+}
+
+const REGISTER_WORD: Record<RegisterCheck['status'], string> = {
+  authorised: 'Authorised',
+  warning: 'Warning list entry',
+  not_found: 'No entry',
+  not_applicable: 'Not needed: not a regulated business',
+  not_checked: 'Not checked: no register reachable',
+}
+
+/** The agent's own register lookup. Informational: it never changes the risk band. */
+function RegisterAbout({ r }: { r: RegisterCheck }) {
+  return (
+    <AboutSection title="Regulator register (the agent's follow-up)" id="register">
+      <p className="about-text">{r.summary}</p>
+      <dl className="about-dl is-wide about-gap">
+        <dt>Register</dt>
+        <dd>{r.register}</dd>
+        <dt>Jurisdiction</dt>
+        <dd className="mono">{r.jurisdiction}</dd>
+        <dt>Result</dt>
+        <dd>{REGISTER_WORD[r.status]}</dd>
+        {r.entityName && (
+          <>
+            <dt>Name on the register</dt>
+            <dd>{r.entityName}</dd>
+          </>
+        )}
+        {r.referenceNumber && (
+          <>
+            <dt>Reference number</dt>
+            <dd className="mono">{r.referenceNumber}</dd>
+          </>
+        )}
+        <dt>Looked up</dt>
+        <dd className="mono">{fmtStamp(r.checkedAt)}</dd>
+      </dl>
+      {r.sources.length > 0 && (
+        <ul className="about-sources">
+          {r.sources.map((s, i) => (
+            <SourceLink key={i} url={s.url} date={s.capturedAt ?? s.publishedAt} />
+          ))}
+        </ul>
+      )}
+      <p className="about-text about-gap">Informational: the register lookup does not change the risk band.</p>
+    </AboutSection>
+  )
+}
+
+// 'verda-api' is the server's newer source (server/clients/usage.ts); the contract may not list it yet.
+const VERDA_PRICE_WORD: Record<string, string> = { 'verda-api': 'from the Verda API', 'list-price': 'list price', assumed: 'assumed' }
+
+/** Monitoring usage this month from GET /api/credits (CREEM usage meter); null until it answers or when absent. */
+function useMonitoringUsage(): MonitoringUsage | null {
+  const [u, setU] = useState<MonitoringUsage | null>(null)
+  useEffect(() => {
+    let alive = true
+    getCredits().then((r) => alive && r.ok && setU(r.data.monitoring ?? null))
+    return () => void (alive = false)
+  }, [])
+  return u
+}
+
+function monitoringLine(u: MonitoringUsage): string {
+  const meter = u.meter === 'creem' ? `CREEM usage meter${u.meterId ? ` ${u.meterId}` : ''}` : 'local usage meter'
+  const parts = [`${fmtCount(u.merchants, 'merchant')} this month`, `${fmtEur(u.priceEurPerMerchantMonth)} per merchant per month`, meter]
+  if (u.pending) parts.push(`${fmtCount(u.pending, 'event')} pending`)
+  if (u.invoicedOn === 'metered_only') parts.push('metered; invoiced on the Platform plan')
+  else if (u.invoicedOn === 'platform_plan') parts.push('invoiced on the Platform plan')
+  return parts.join(' · ')
+}
+
 /** Everything behind the ⓘ for one verification: findings with their sources, captures, method, model, calls, cost vs price. */
 export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: MerchantMonitor | null }) {
   const e = v.economics
@@ -222,6 +332,7 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
   const price = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
   const margin = price > 0 ? Math.round(((price - e.costEur) / price) * 100) : null
   const findings = [...v.flags].sort((a, b) => a.at.localeCompare(b.at))
+  const usage = useMonitoringUsage()
   return (
     <>
       <AboutSection title="Sources per finding">
@@ -249,6 +360,8 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
           ))}
         </ol>
       </AboutSection>
+
+      {v.register && <RegisterAbout r={v.register} />}
 
       {!!v.incomplete?.length && (
         <AboutSection title="Not fully checked" id="incomplete">
@@ -314,6 +427,12 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
         <dl className="about-dl">
           <dt>Our cost for this check</dt>
           <dd className="num">{fmtEur(e.costEur)}</dd>
+          {e.verdaPriceSource && (
+            <>
+              <dt>Verda price</dt>
+              <dd>{VERDA_PRICE_WORD[e.verdaPriceSource as string] ?? e.verdaPriceSource}</dd>
+            </>
+          )}
           <dt>Price (1 CREEM credit)</dt>
           <dd className="num">{fmtEur(price)}</dd>
           {margin !== null && (
@@ -323,6 +442,11 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
             </>
           )}
         </dl>
+        {usage && (
+          <p className="about-text about-gap" data-monitoring-usage>
+            Monitoring: {monitoringLine(usage)}
+          </p>
+        )}
       </AboutSection>
     </>
   )

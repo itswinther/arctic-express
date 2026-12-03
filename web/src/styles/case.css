@@ -566,3 +566,39 @@
   position: absolute !important;
   inset: 0;
 }
+
+/* The agent's register lookup: one quiet fact line, informational (never scored). It opens the ⓘ panel at its sources. */
+.case-register {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--k));
+  min-height: calc(44 * var(--k));
+  margin: calc(4 * var(--k)) 0 calc(-8 * var(--k));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: calc(14 * var(--k));
+  line-height: calc(20 * var(--k));
+  color: var(--muted);
+  text-align: left;
+}
+button.case-register {
+  cursor: pointer;
+}
+.case-register-v {
+  color: var(--text);
+}
+button.case-register:hover .case-register-v {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.case-register svg {
+  flex: none;
+  width: calc(16 * var(--k));
+  height: calc(16 * var(--k));
+}
+.case-register + .case-watch {
+  margin-top: calc(4 * var(--k));
+}

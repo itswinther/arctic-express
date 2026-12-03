@@ -72,7 +72,7 @@ export interface UnitEconomics {
   costEur: number // our cost for this verification
   priceEur: number // what the customer paid in credits, converted at the pack price
   /** Where the Verda per-token price came from: Verda's public price list read at startup, or the labelled fallback constant. */
-  verdaPriceSource?: 'list-price' | 'assumed'
+  verdaPriceSource?: 'verda-api' | 'list-price' | 'assumed'
 }
 
 export interface Verification {
