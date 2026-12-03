@@ -37,6 +37,7 @@ export type FlagKind =
   | 'team_removed' // team names disappeared
   | 'adverse_media' // negative press or regulator warning found by search
   | 'policies_missing' // newest capture lacks Terms, Privacy Policy or visible pricing
+  | 'site_changed' // after approval: Keenable Monitors saw the merchant homepage change
 
 export type Severity = 'high' | 'medium' | 'low'
 
@@ -134,6 +135,13 @@ export interface Api {
   'POST /api/credits/confirm': { req: { checkoutId: string }; res: CreditBalance }
   /** Dev only: restore the local demo ledger (customerId default 'local-demo'; any 'local-*' id). Never touches CREEM. */
   'POST /api/credits/reset': { req: { customerId?: string }; res: CreditBalance }
+  /** Keenable Monitors (after Approve). One monitor per domain. */
+  'POST /api/monitors': { req: { verificationId: string }; res: MerchantMonitor }
+  'GET /api/monitors/:domain': MerchantMonitor // 404 when the domain is not watched
+  /** Run the monitor now (Keenable trigger), wait for the run (<= ~20 s), apply any change; same code path as the webhook. */
+  'POST /api/monitors/:domain/check': { req: {}; res: MerchantMonitor }
+  /** Dev only: feed a recorded monitor.page.changed event through the webhook handler (fallback for the stage). */
+  'POST /api/monitors/:domain/replay': { req: {}; res: MerchantMonitor }
   'POST /api/webhooks/creem': unknown
   'POST /api/webhooks/keenable': unknown
 }
@@ -206,4 +214,27 @@ export interface Derivations {
   checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[] }): CheckRow[]
   proofSummary(evals: EvalFile | null, cases: Verification[]): ProofSummary
   riskBandLabel(b: RiskBand): 'No findings' | 'Review' | 'Escalate'
+}
+
+// ---------- Keenable Monitors (after approval) ----------
+export interface MonitorCheck {
+  at: string // ISO, when Keenable ran the check
+  changed: boolean
+  via: 'webhook' | 'check_now' | 'replay' // how the result reached us
+  summary?: string
+  added?: string[]
+  removed?: string[]
+}
+
+export interface MerchantMonitor {
+  domain: string
+  verificationId: string // the case that was approved
+  monitorId: string // Keenable mon_...
+  url: string // watched homepage
+  since: string // ISO, when the monitor was created ("Watching since <date>")
+  status: 'active' | 'paused' | 'disabled'
+  webhook: boolean // true when Keenable delivers signed webhooks to us (public URL configured)
+  checks: MonitorCheck[] // newest first
+  /** Findings raised after approval, kind 'site_changed', title "Site changed after approval". */
+  findings: Flag[]
 }
