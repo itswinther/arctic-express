@@ -1,4 +1,4 @@
-# Brief: STRATA (working name, placeholder)
+# Brief: Tervas
 
 Written 2026-12-03 by parallax-domain · Research: docs/parallax/domain-research.md · Checkpoint: docs/parallax/checkpoint.md
 
@@ -84,7 +84,7 @@ Written 2026-12-03 by parallax-domain · Research: docs/parallax/domain-research
   Status colours always come with their word. On the tree, colour never means "trusted" (the agent gives no verdict).
 - **Type scale and spacing:** display `clamp(64px, 7.5vw, 148px)` · heading 32/36 · body 16/24 · small 13/18 · spacing step 8 px; margins 64 px at 1440.
 - **Motion:** opening: sentence 0.7 s ease-out, support line +0.3 s, button +0.5 s; proof: the pair counts up once (1.2 s), discs fade in by row; working view: checks flip Pending → result as events arrive (0.3 s); nothing loops; `prefers-reduced-motion` cuts movement.
-- **Brand mark:** none yet (name is a placeholder); use the text "STRATA" only in `web/src/app/brand.ts` so the rename is one line.
+- **Brand mark:** the name "Tervas" (owner 14:05), set only in `web/src/app/brand.ts`.
 - **Never:** everything in `docs/parallax/ban-list.md`, plus: source / fetched-at / method lines under sections (owner 11:18, library: general); colour on the tree meaning trust or verdict; the words "AI-powered" or a verdict like "fraud" for a named real company (say "regulator warning" with the regulator's page as source).
 
 ## 7. Demo script and wow screen

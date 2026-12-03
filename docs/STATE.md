@@ -3,7 +3,7 @@
 If this file and another document disagree, this file wins. Update it in the same commit as the code.
 
 ## Decision
-**Idea: CHOSEN 10:58 by the owner.** Working name **STRATA is a placeholder**; the team picks the real name later. Use "STRATA" in code identifiers only where a name is unavoidable, so it is one rename.
+**Idea: CHOSEN 10:58 by the owner.** **Name: Tervas** (domain tervas.app, owner 14:05; the placeholder STRATA is retired). The name lives in `web/src/app/brand.ts` only.
 
 **What it is:** a business-verification (KYB) agent. Before a payment provider, merchant-of-record, neobank or marketplace onboards a business, the agent reads that company's **web history** (Keenable Time Machine), flags what shell companies cannot hide (site appeared weeks ago, business line changed, address moved, team page wiped, adverse media), and writes a dated, sourced risk memo (Verda Inference). Each verification is paid with **CREEM credits** (EUR 1.50/check); approved merchants are watched afterwards by **Keenable Monitors** (bait-and-switch after approval). A human decides; the agent never gives a verdict alone.
 
@@ -77,6 +77,7 @@ The company as a 3D tree whose growth rings are its web history; scars mark chan
 Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
 
 ## Built and verified
+- 14:05 Renamed to **Tervas** (tervas.app): wordmark and page titles from `web/src/app/brand.ts`; docs and agent files updated. Webhooks will arrive at https://hooks.tervas.app/api/webhooks/keenable once the tunnel's public hostname exists.
 - 13:30 Orchestrator resumed in a new session: pipeline fixes committed, proof leads with Escalate (32/33 vs 5/30, run 1), run 2 retrying 12 rows lost to the 13:04 shutdown. Pricing branch `pricing/1-50-per-check` conflicts with main (not merged). Details: `docs/parallax/build-log.md` → State.
 - 12:58 Handoff point (owner switching Claude accounts): full state in `docs/parallax/build-log.md` → State. Pricing: change only `CREDIT_PACK` in `shared/contract.ts` (€1.50/check = `{ credits: 10, priceEur: 15 }`); UI, ⓘ, pipeline and the CREEM product derive from it (product now keyed by price). Cloudflare demo merchant Worker live: https://strata-demo-merchant.pwfwnrw5ws.workers.dev/ (key in local .env).
 - 12:50 Wow lane RUNG 3 + new look (teammate's call): the tree is now a triangulated **wireframe** with a point-cloud crown; only the cut log is solid. Depth of field removed (it blurred the scene), MSAA on, z-fighting on the etched ruler fixed. Scars by severity: high = accent, medium = amber, low = quiet grey line (no glow). Press `C`: the cleanest real case (holvi.com, nothing above low) grows beside the story; scroll cuts both logs side by side with a caption under each. `liveEvents`: tree regrows smoothly as captures arrive (built, not yet run against a live SSE stream). Gate with 33 steps: **PASS**, first motion 1.4 s, 120 fps, no console errors. Rollback to the solid tree: tag `wow-solid-tree`.

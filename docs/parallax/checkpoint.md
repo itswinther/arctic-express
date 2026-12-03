@@ -1,6 +1,6 @@
 # Checkpoint (2026-12-03 11:25 EET)
 
-Working name "STRATA" is a placeholder. Research: `docs/parallax/domain-research.md`. References: `docs/parallax/references/`.
+Product name: Tervas (tervas.app), chosen 14:05; was the placeholder "STRATA". Research: `docs/parallax/domain-research.md`. References: `docs/parallax/references/`.
 
 ## 1. Judge path (three minutes, alone)
 

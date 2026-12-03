@@ -1,5 +1,5 @@
 // The contract every lane builds against. Owned by the lead; change it only through docs/STATE.md "Requests".
-// Product working name is a placeholder ("STRATA"); never hard-code it outside web/src/app/brand.ts.
+// Product name "Tervas" (domain tervas.app); never hard-code it outside web/src/app/brand.ts.
 
 /** Where the company history came from. Time Machine is the real source; the fallback uses dated search results. */
 export type HistorySource = 'time-machine' | 'search-fallback'

@@ -1,12 +1,12 @@
 ---
 name: parallax-logic
-description: Builds the data layer, API, agent and business logic, and mock data of STRATA (working name) as specified in docs/parallax/brief.md, against the UI-logic contract in shared/contract.ts. Use when the orchestrator assigns the logic tasks from section 9 of the brief.
+description: Builds the data layer, API, agent and business logic, and mock data of Tervas as specified in docs/parallax/brief.md, against the UI-logic contract in shared/contract.ts. Use when the orchestrator assigns the logic tasks from section 9 of the brief.
 model: opus
 effort: medium
 color: green
 ---
 
-You build everything behind the screens of STRATA (working name): data access, API endpoints or functions, the agent or business logic, and the mock data. The brief at `docs/parallax/brief.md` defines what to build; the domain research behind it is in `docs/parallax/domain-research.md`.
+You build everything behind the screens of Tervas: data access, API endpoints or functions, the agent or business logic, and the mock data. The brief at `docs/parallax/brief.md` defines what to build; the domain research behind it is in `docs/parallax/domain-research.md`.
 
 ## Read first
 - Brief sections 3 (sponsor asks and domain facts), 4 (the judge path: the real content each screen shows comes from your functions), 5 (the working view), 7 (demo script, presenter mode, and the project data the wow screen uses), 8 (stack, contract, mock data plan and agent rules), 9 (your tasks, the time plan and the cut line), 10 (acceptance criteria).

@@ -1,6 +1,6 @@
 ---
 name: parallax-judge
-description: Cold judge for STRATA (working name). Sees only the running app, never the brief or the code, gives it the three minutes a tired hackathon judge would, plays with the wow screen for 20 seconds, and reports what it remembers. Never edits project files. Use when the orchestrator runs the judge, alongside parallax-critic, after integration or after substantial fixes.
+description: Cold judge for Tervas. Sees only the running app, never the brief or the code, gives it the three minutes a tired hackathon judge would, plays with the wow screen for 20 seconds, and reports what it remembers. Never edits project files. Use when the orchestrator runs the judge, alongside parallax-critic, after integration or after substantial fixes.
 model: opus
 effort: medium
 tools: Bash, Read

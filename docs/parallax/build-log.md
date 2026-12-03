@@ -1,4 +1,4 @@
-# Build log: STRATA (working name)
+# Build log: Tervas
 
 Orchestrator: `docs/parallax/orchestrator-prompt.md`. Unattended: no (owner present).
 
@@ -105,3 +105,4 @@ _Updated 13:50 EET by the resumed orchestrator (new account, same laptop). Older
 - 13:30 Teammate pricing branch checked: conflicts in server/credits.ts and web/src/lib/api.ts; not merged (owner said merge only if clean).
 - 13:40 Owner: "the price fixes can be merged if safe". Merged in a separate worktree (builders' uncommitted edits untouched): credits.ts keeps main's product key (credit-pack-<credits>-<cents>c covers both); frozen cases keep the priceEur they were charged; Wow fixture not edited (lane rule). verify.sh PASS. A follow-up `pull --rebase` replayed the branch commit and stopped on conflicts; aborted cleanly (autostash restored, a stray unpushed commit with conflict markers discarded), then pushed by fast-forward.
 - 13:45 Run 2 complete after the retry: Escalate 33/33 vs 4/30; any finding 33/33 vs 12/30. Disclosed: Escalate without adverse media is 17/33 vs 2/30 (the regulator's own warning page drives many Escalates); history-only any-finding 31/33 vs 6/30.
+- 14:05 Owner: the product is **Tervas**, domain **tervas.app** (owner bought it on the Cloudflare account). Renamed: `web/src/app/brand.ts` (wordmark, page titles), `web/index.html` title, brief, checkpoint, STATE, CONTRACT, agent files, orchestrator prompt. Wow lane has no brand text (no request needed). README and PITCH are still templates and will be written as Tervas. Webhook base `PUBLIC_WEBHOOK_BASE=https://hooks.tervas.app` (in .env); the tunnel `strata-webhooks` runs over `--protocol http2` (QUIC/UDP blocked on this network) but has no public hostname yet; old `strata-hooks.tangentfall.app` record to be deleted by the owner.

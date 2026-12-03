@@ -1,6 +1,6 @@
 # Contract: lanes, folders, interfaces
 
-Read `docs/STATE.md` first. Types live in `shared/contract.ts`. Working name "STRATA" is a placeholder.
+Read `docs/STATE.md` first. Types live in `shared/contract.ts`. Product name: Tervas (tervas.app), chosen 14:05; was the placeholder "STRATA".
 
 Run: `npm install`, then `npm run dev` → web http://localhost:5173 (API on :8787, proxied under `/api`). Check: `bash verify.sh`.
 

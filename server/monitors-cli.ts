@@ -34,7 +34,7 @@ if (cmd === 'list') {
   console.log(JSON.stringify({ run: r.id, triggeredAt: new Date().toISOString() }))
 } else if (cmd === 'tunnel-check') {
   const base = publicWebhookBase()
-  if (!base) throw new Error('set PUBLIC_WEBHOOK_BASE=https://<name>.trycloudflare.com (env or .env)')
+  if (!base) throw new Error('set PUBLIC_WEBHOOK_BASE=https://hooks.tervas.app (env or .env)')
   const hook = await fetch(`${base}/api/webhooks/keenable`, { method: 'POST', body: '{"data":{"monitor_id":"mon_none"}}', headers: { 'content-type': 'application/json' } })
   const other = await fetch(`${base}/api/cases`)
   const okHook = hook.status === 401
