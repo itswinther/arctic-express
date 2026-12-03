@@ -1,8 +1,11 @@
 // Thin typed client for Keenable: search, fetch (with JSON schema), Time Machine versions + fetch.
 import { env } from '../env.ts'
+import { RateLimiter, retryAfterMs, retryStats, sleep } from './ratelimit.ts'
 import { Usage } from './usage.ts'
 
 export class KeenableError extends Error {
+  /** For a 429: how long the server asked us to wait. */
+  retryAfterMs?: number
   constructor(
     public status: number,
     public code: string | undefined,
@@ -67,18 +70,74 @@ export interface TmFetchResult {
 
 const TIMEOUT_MS = 45_000
 
+// Org limit is 10/s for search + fetch + Time Machine together: keep every start under 8 in any second.
+// Time Machine's own limit (20/s) sits inside it; Monitors have their own 120/min (we stay under 90/min).
+const ORG = new RateLimiter('keenable', 8, 1000)
+const TIME_MACHINE = new RateLimiter('keenable time-machine', 8, 1000)
+const MONITORS = new RateLimiter('keenable monitors', 90, 60_000)
+
+function limitersFor(path: string): RateLimiter[] {
+  if (path.startsWith('/monitors')) return [MONITORS]
+  if (path.startsWith('/time-machine')) return [TIME_MACHINE, ORG]
+  return [ORG] // /search, /fetch
+}
+
+const MAX_429_RETRIES = 5
+const MAX_ERROR_RETRIES = 3
+const MAX_TOTAL_WAIT_MS = 30_000
+
+/**
+ * One Keenable call: waits for a rate-limit slot, retries 429 at the time the server names (plus jitter) up to
+ * 5 times, and 5xx, timeouts and network errors with exponential backoff up to 3 times, all within ~30 s of
+ * waiting. Anything still failing is thrown: callers must record it, never read it as an empty answer.
+ */
 async function post<T>(path: string, body: unknown, usage?: Usage): Promise<T> {
-  // Retry rate limits, server errors and timeouts (up to 2 retries with backoff).
-  for (let attempt = 0; ; attempt++) {
+  const limiters = limitersFor(path)
+  let waited = 0
+  let n429 = 0
+  let nErr = 0
+  for (;;) {
+    for (const l of limiters) await l.acquire()
     try {
       return await postOnce<T>(path, body, usage)
     } catch (e) {
-      const retryable =
-        (e instanceof KeenableError && (e.status === 429 || e.status >= 500)) || (e as Error).name === 'TimeoutError' || (e as Error).name === 'TypeError'
-      if (!retryable || attempt >= 2) throw e
-      await new Promise((r) => setTimeout(r, 600 * (attempt + 1) + Math.random() * 400))
+      const err = e as Error
+      const is429 = e instanceof KeenableError && e.status === 429
+      const transient = (e instanceof KeenableError && e.status >= 500) || err.name === 'TimeoutError' || err.name === 'TypeError' || err.name === 'AbortError'
+      if (!is429 && !transient) throw e
+      let wait: number
+      if (is429) {
+        if (n429 >= MAX_429_RETRIES) break429(path, e, waited)
+        n429++
+        wait = ((e as KeenableError).retryAfterMs ?? 1000 * 2 ** (n429 - 1)) + 100 + Math.random() * 300
+        // everyone else in this process holds too, so the queue does not walk into the same wall
+        for (const l of limiters) l.pauseUntil(Date.now() + wait)
+        retryStats.keenable429++
+      } else {
+        if (nErr >= MAX_ERROR_RETRIES) {
+          retryStats.keenableGaveUp++
+          throw e
+        }
+        nErr++
+        wait = 500 * 2 ** (nErr - 1) + Math.random() * 300
+        retryStats.keenableOther++
+      }
+      if (waited + wait > MAX_TOTAL_WAIT_MS) {
+        retryStats.keenableGaveUp++
+        throw new KeenableError((e as KeenableError).status ?? 0, (e as KeenableError).code, `${err.message} (gave up after ${(waited / 1000).toFixed(1)} s of retries)`)
+      }
+      waited += wait
+      if (usage) usage.keenableRetries++
+      console.warn(`keenable ${path}: ${is429 ? '429 rate limited' : err.message.slice(0, 80)}; retry ${is429 ? n429 : nErr}/${is429 ? MAX_429_RETRIES : MAX_ERROR_RETRIES} in ${(wait / 1000).toFixed(1)} s`)
+      await sleep(wait)
     }
   }
+}
+
+function break429(path: string, e: unknown, waited: number): never {
+  retryStats.keenableGaveUp++
+  const err = e as KeenableError
+  throw new KeenableError(429, err.code, `Keenable ${path} still rate limited after ${MAX_429_RETRIES} retries (${(waited / 1000).toFixed(1)} s)`)
 }
 
 async function postOnce<T>(path: string, body: unknown, usage?: Usage): Promise<T> {
@@ -104,7 +163,10 @@ async function postOnce<T>(path: string, body: unknown, usage?: Usage): Promise<
     }
   }
   if (!res.ok) {
-    throw new KeenableError(res.status, data?.code, `Keenable ${path} ${res.status}: ${data?.message ?? data?.error ?? 'error'}`)
+    const message = String(data?.message ?? data?.error ?? 'error')
+    const err = new KeenableError(res.status, data?.code, `Keenable ${path} ${res.status}: ${message}`)
+    if (res.status === 429) err.retryAfterMs = retryAfterMs(message, data, res.headers.get('retry-after'))
+    throw err
   }
   return data as T
 }
@@ -174,21 +236,30 @@ export async function tmFetch(urls: string[], asOf: string, maxChars: number, us
 
 let detected: 'time-machine' | 'search-fallback' | undefined
 
-/** Checks once whether Time Machine is enabled on this key. */
-export async function detectHistorySource(force = false): Promise<'time-machine' | 'search-fallback'> {
-  if (detected && !force) return detected
+/**
+ * Checks whether Time Machine is enabled on this key. Only a definite answer (versions came back, or 403) is
+ * cached; a rate limit or outage gives `error` and is asked again next time, so one 429 at startup cannot switch
+ * the process to the search fallback for good.
+ */
+export async function detectHistorySourceDetailed(force = false): Promise<{ source: 'time-machine' | 'search-fallback'; error?: string }> {
+  if (detected && !force) return { source: detected }
   try {
     const r = await tmVersions('https://holvi.com/', { collapse: 'year' })
     detected = r.versions.length > 0 ? 'time-machine' : 'search-fallback'
+    return { source: detected }
   } catch (e) {
-    detected = 'search-fallback'
     if (e instanceof KeenableError && e.status === 403) {
+      detected = 'search-fallback'
       console.warn(`Time Machine not enabled on this key (${e.code ?? '403'}); using search fallback`)
-    } else {
-      console.warn(`Time Machine check failed (${(e as Error).message}); using search fallback`)
+      return { source: detected }
     }
+    console.warn(`Time Machine check failed (${(e as Error).message}); search fallback for now, will ask again`)
+    return { source: 'search-fallback', error: (e as Error).message }
   }
-  return detected
+}
+
+export async function detectHistorySource(force = false): Promise<'time-machine' | 'search-fallback'> {
+  return (await detectHistorySourceDetailed(force)).source
 }
 
 export function historySourceCached(): 'time-machine' | 'search-fallback' | undefined {

@@ -16,18 +16,28 @@ const GT = String.raw`(?:>|&(?:amp;)*(?:gt|#0*62|#x0*3e);?)`
 /** Any opening or closing delimiter tag, case-insensitive, with whitespace or attributes inside the brackets, raw or escaped. */
 const DELIMITER_TAG = new RegExp(String.raw`${LT}\s*(?:\/|&#0*47;?|&#x0*2f;?)?\s*(?:site_content|case_data)\b[^<>]*?${GT}`, 'gi')
 
+/**
+ * The delimiter names themselves, anywhere, whatever surrounds them: with the names gone, no look-alike bracket
+ * (‹ › 〈 〉 « » ⟨ ⟩ ...) can rebuild a tag the model might read as ours. The underscore may be HTML-escaped.
+ */
+const US = String.raw`(?:_|&(?:amp;)*(?:#0*95|#x0*5f|lowbar);?)`
+const DELIMITER_TOKEN = new RegExp(String.raw`site${US}content|case${US}data`, 'gi')
+
 /** NFKC (fullwidth ＜ becomes <) and drop invisible characters, so a tag cannot hide from the match. */
 export function normalizeUntrusted(s: string): string {
   return s.normalize('NFKC').replace(INVISIBLE, '')
 }
 
-/** Remove every delimiter tag. Repeats until stable, so "</site_</site_content>content>" cannot reassemble one. */
+/**
+ * Remove every delimiter tag, then every remaining delimiter name. Repeats until stable, so
+ * "</site_</site_content>content>" or "site_site_contentcontent" cannot reassemble one.
+ */
 export function sanitizeUntrusted(s: string): string {
   let prev: string
   let cur = normalizeUntrusted(s)
   do {
     prev = cur
-    cur = cur.replace(DELIMITER_TAG, '')
+    cur = cur.replace(DELIMITER_TAG, '').replace(DELIMITER_TOKEN, '')
   } while (cur !== prev)
   return cur
 }

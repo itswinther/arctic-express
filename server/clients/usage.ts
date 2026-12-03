@@ -18,6 +18,7 @@ export class Usage {
   keenableUnits = 0 // billable units (versions are free)
   keenableUsdReported = 0 // what Keenable itself reported in `usage`, when present
   keenableUsdReportedCalls = 0
+  keenableRetries = 0 // rate-limit and transient-error retries (not billed twice: a 429 is not a request)
   verdaCalls = 0
   verdaPromptTokens = 0
   verdaCompletionTokens = 0
@@ -36,6 +37,6 @@ export class Usage {
   }
 
   summary(): string {
-    return `${this.keenableCalls} Keenable + ${this.timeMachineCalls} Time Machine calls (${this.keenableUnits} billable), ${this.verdaCalls} Verda calls (${this.verdaPromptTokens}+${this.verdaCompletionTokens} tokens)`
+    return `${this.keenableCalls} Keenable + ${this.timeMachineCalls} Time Machine calls (${this.keenableUnits} billable, ${this.keenableRetries} retries), ${this.verdaCalls} Verda calls (${this.verdaPromptTokens}+${this.verdaCompletionTokens} tokens)`
   }
 }
