@@ -118,9 +118,12 @@ export function Chapter({ model }: { model: TreeModel }) {
 /** The capture-date readout: counts outward ring by ring (oldest → newest) as you scroll. */
 export function Readout({ model }: { model: TreeModel }) {
   const scroll = useWow((s) => s.scroll)
+  // While a scar's evidence card is open it already shows the ring's date and number: no second copy.
+  const selected = useWow((s) => s.selected)
   const scrub = scrubOf(scroll, model.rings.length)
   const ring = scrub >= 0 ? model.rings[scrub] : undefined
   const last = model.rings[model.rings.length - 1]
+  if (selected) return null
   return (
     <dl className="wow-readout wow-mono">
       <div>
