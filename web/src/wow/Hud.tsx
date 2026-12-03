@@ -164,8 +164,11 @@ export function Rail({ model }: { model: TreeModel }) {
         <p className="wow-rail-calm">No findings in {model.rings.length} captures.</p>
       ) : (
         <ol>
-          {flagged.flatMap((r) =>
-            r.flags.map((f) => (
+          {flagged
+            .flatMap((r) => r.flags.map((f) => ({ r, f })))
+            // oldest first, by the finding's own date (a ring can hold findings dated out of order)
+            .sort((a, b) => a.f.at.localeCompare(b.f.at) || a.r.index - b.r.index)
+            .map(({ r, f }) => (
               <li key={f.id} className={scrub >= r.index ? 'is-lit' : undefined}>
                 <button type="button" data-flag={f.kind} onClick={() => select({ modelId: model.id, ring: r.index })}>
                   <span className="wow-mono">{f.at.slice(0, 10)}</span>
@@ -173,8 +176,7 @@ export function Rail({ model }: { model: TreeModel }) {
                   <Sev s={f.severity} />
                 </button>
               </li>
-            )),
-          )}
+            ))}
         </ol>
       )}
     </aside>
