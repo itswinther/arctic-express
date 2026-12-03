@@ -26,7 +26,8 @@ readme_filled() {
   ! sed -e '/<!--/,/-->/d' README.md | grep -oE '<[^<>]+>' |
     grep -vE '^</?(p|img|b|br|sub|sup|td|tr|th|table|picture|source|a|div|hr|details|summary|em|strong|code|kbd)( |/|>)'
 }
-step "README placeholders filled" readme_filled
+# README is filled in at the end: run `FINAL=1 ./verify.sh` for the submission checks.
+[ "${FINAL:-0}" = 1 ] && step "README placeholders filled" readme_filled
 
 # The architecture SVGs match their JSON spec.
 diagram_current() {
@@ -35,7 +36,10 @@ diagram_current() {
     cmp -s "$tmp/architecture.svg" docs/media/architecture.svg &&
     cmp -s "$tmp/architecture-dark.svg" docs/media/architecture-dark.svg
 }
-step "architecture diagram up to date" diagram_current
+[ "${FINAL:-0}" = 1 ] && step "architecture diagram up to date" diagram_current
+
+# Every sponsor API the product depends on answers with real data (needs .env).
+step "sponsor APIs (tools/smoke.sh)" bash tools/smoke.sh
 
 # step "tests"            <test command>
 # step "build"            <build command>

@@ -3,7 +3,29 @@
 If this file and another document disagree, this file wins. Update it in the same commit as the code.
 
 ## Decision
-**Idea: not chosen yet. The owner (winther) is choosing it.** Rulings so far, in the owner's words:
+**Idea: CHOSEN 11:05 by the owner.** Working name **STRATA is a placeholder**; the team picks the real name later. Use "STRATA" in code identifiers only where a name is unavoidable, so it is one rename.
+
+**What it is:** a business-verification (KYB) agent. Before a payment provider, merchant-of-record, neobank or marketplace onboards a business, the agent reads that company's **web history** (Keenable Time Machine), flags what shell companies cannot hide (site appeared weeks ago, business line changed, address moved, team page wiped, adverse media), and writes a dated, sourced risk memo (Verda Inference). Each verification is paid with **CREEM credits** (~EUR 3/check); approved merchants are watched afterwards by **Keenable Monitors** (bait-and-switch after approval). A human decides; the agent never gives a verdict alone.
+
+**3D wow screen:** each company is a rock **core sample**; every web capture is a layer, a change (business, address, team) is a coloured seam with its date and source. Owners sit beside it with their own smaller cores.
+
+**Buyers, in order:** (1) payment providers and merchant-of-record platforms (CREEM, Paddle, Lemon Squeezy, Stripe, Adyen) for merchant onboarding and ongoing website monitoring; (2) neobanks with business accounts (Holvi, Qonto, Revolut Business); (3) marketplaces verifying traders; (4) B2B lenders, factoring, supplier onboarding. Incumbents (Sayari ~$61k/yr median, Orbis, LegitScript, G2 Risk Solutions) price out small fintechs.
+
+**Pricing:** CREEM credit packs, ~EUR 3 per verification; ~EUR 0.20 per company per month for monitoring. Cost per check ~EUR 0.20 (about 30 Time Machine captures at $4/1k, ~10 searches, Verda tokens): ~90 % margin, shown on screen.
+
+**Success test:** a risk analyst enters a company website and within ~60 s sees its web-history core with dated, sourced flags, paid for with CREEM credits; on a labelled set the flags separate regulator-warned firms from legitimate ones.
+
+**Kill criteria:**
+- Time Machine returns < 5 dated captures for typical company sites → switch history source to search with `published_before/after` + Monitors, pitch as "Time Machine-ready".
+- Time Machine not enabled for any team key by 12:00 → same fallback.
+- On 20 UK FCA warning-list firms vs 20 legitimate fintechs, flags do not separate them (e.g. < 2x more flags on warned firms) → narrow the claim to "shows the history" (no detection claim), keep the product.
+- One verification takes > 90 s → cap captures per site and cache.
+
+**First slice:** CLI/API `verify <url>` → Time Machine captures → Verda summary of changes → JSON report with dated sources → CREEM credit debit (or checkout for a credit pack). `verify.sh` runs it on one known site.
+
+**Proof plan:** UK FCA warning list (public, with websites) vs legitimate fintechs; result to `evidence/`.
+
+Rulings so far, in the owner's words:
 - Build with **Verda, CREEM and Keenable in one solution** (main track requires CREEM + Keenable; Verda also enters the Verda bounty).
 - "The solution should be very unique and **3D has to be a part of it**."
 - "The challenge doesn't necessarily have to be an agent for CREEM, it's a very open one."
@@ -25,13 +47,14 @@ Research: `docs/RESEARCH.md` (Keenable, CREEM, Verda and 3D facts with sources).
 ### Proof per criterion
 | Criterion or requirement | What the judge must see | Proof (screen, test or file) | Status |
 | --- | --- | --- | --- |
-| CREEM central | A real CREEM checkout or credit debit inside the core flow | tbd once the idea is chosen | |
-| Keenable central | Live Keenable results driving what is shown | tbd | |
-| Verda runs it | A Verda service on the critical path (Inference API at minimum) | tbd | |
-| 3D | The wow screen | tbd | |
+| CREEM central | Credit pack bought via CREEM checkout; credits debited per verification | checkout + credits ledger in the core flow | smoke: product + checkout OK |
+| Keenable central | Time Machine history drives every flag; Search for adverse media; Monitors after approval | the core sample and the memo | smoke: search + fetch OK, Time Machine 403 |
+| Verda runs it | Verda Inference writes the risk memo from the captures | agent step on the critical path | smoke: OK |
+| Business logic | Price per check, cost per check, margin on screen | working view | |
+| 3D | The core-sample wow screen | wow screen | |
 
 ### Wow screen
-3D, required by the owner. Chosen with the idea.
+The company as a 3D rock core: one layer per web capture, seams for changes, each with date and source; owners beside it. Memory sentence: "the fraud check that reads a company's web history like rock layers". Recipe, spike and rungs come from the parallax brief.
 
 ## Clock (EET, dev started 09:30, T = 8.5 h)
 | Phase | Until |
@@ -49,13 +72,15 @@ Research: `docs/RESEARCH.md` (Keenable, CREEM, Verda and 3D facts with sources).
 | **Deadline** | 18:00 |
 
 ## Built and verified
-- Nothing yet.
+- `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
 
 ## Next
-1. Owner picks the idea; write it here with the success test and kill criteria (S).
-2. Redeem keys into `.env` (not committed): `KEENABLE_API_KEY` (promo [promo code removed]), CREEM test key or a keyless sandbox store (promo [promo code removed]), Verda inference key (promo [promo code removed]) (S).
-3. Ask Keenable (the Keenable team or at the 11:30 workshop) to enable Time Machine if the idea needs it (S).
-4. Split lanes per person in `CONTRACT.md` (S).
+1. Put the teammate's Time Machine-enabled Keenable key in `.env`, rerun `bash tools/smoke.sh` (kill test: >= 5 captures) (S).
+2. Pick the stack and split lanes per person in `CONTRACT.md` (S).
+3. First slice: `verify <url>` end to end (M).
+4. Run `parallax-domain` for the screens and the 3D core-sample brief (M).
+5. Evidence: FCA warning list vs legitimate fintechs (M).
+6. Real name (owner + team), then README at the end.
 
 ## Known issues
 - Keenable Time Machine: NOT enabled for our org (checked 10:45, "Feature not enabled"). Email support@keenable.ai / ask George. Workaround: `/v1/search` with `published_before/after` works today.
