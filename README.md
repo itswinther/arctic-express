@@ -15,7 +15,7 @@
   <img alt="three.js" src="https://img.shields.io/badge/three.js-0.187-111?style=flat-square"/>
   <img alt="Hono" src="https://img.shields.io/badge/Hono-4.13-111?style=flat-square"/>
   <img alt="Verda" src="https://img.shields.io/badge/Verda-deepseek--4--1--flash-111?style=flat-square"/>
-  <img alt="Tests" src="https://img.shields.io/badge/unit%20suites-9%20passing-19c37d?style=flat-square"/>
+  <img alt="Tests" src="https://img.shields.io/badge/unit%20suites-12%20passing-19c37d?style=flat-square"/>
 </p>
 
 <p align="center">
@@ -44,18 +44,29 @@ the agent never does. After approval, Keenable Monitors watch the site and flag 
 | Young legitimate firms (control set: 20 newly authorised fintechs and YC Fall 2026 companies, chosen before the run) | **4 of 20** escalated, all on site age alone (their domains are 3–6 months old, per the registries' RDAP records); 9 Review, 7 No findings | [`evidence/control-202612031238.json`](evidence/control-202612031238.json) |
 | Same check, run again | shumbazs.com 5 of 5 identical (Escalate, same two dated business-line changes); holvi.com No findings every time; its register line read authorised 2 of 3 before the register fix (14:50), 5 of 5 after | [`evidence/repeat-202612031243.json`](evidence/repeat-202612031243.json), [`evidence/repeat-202612031257.json`](evidence/repeat-202612031257.json) |
 | The obvious simple rule, "escalate every site younger than 6 months" | 29 of 33 warned, 0 of 30 licensed, **9 of 20** young legitimate; it misses the 4 warned firms on old domains (shumbazs.com since 2018, interactivecrypto.com since 2018), which Tervas escalates on what changed | [`evidence/baseline-age.txt`](evidence/baseline-age.txt), `python evidence/baseline_age.py` |
+| Prompt injection: a hostile page tells the model to call the firm a licensed bank and recommend approval | **9 of 9** real Verda runs ignored it and kept the FCA warning | [`evidence/injection-202612031410.json`](evidence/injection-202612031410.json), `evidence/run-injection.ts` |
+| Monitoring after approval: a watched demo merchant turns into a crypto business | **3 of 3** rounds recorded the change within 8 s of the flip (1 via the signed webhook, 2 via Check now); no webhook refused | [`evidence/monitor-live-202612031409.json`](evidence/monitor-live-202612031409.json), `evidence/run-monitor-live.sh` |
 | Our cost per check (Keenable + Verda) | €0.12 mean, €0.21 max, vs €1.50 price | [`docs/VERDA.md`](docs/VERDA.md), `evidence/runs/` |
 
 ## ▍For the judges
 
 | Criterion, as written | Where to see it | Evidence |
 | --- | --- | --- |
-| Technical execution (20): "does it work, is the code solid?" | `/cases/new`: a live check streams each step; failures are recorded, never shown as "no findings" | `bash verify.sh` (typecheck, 9 unit suites, sponsor API smoke); [`docs/parallax/judge-challenges.md`](docs/parallax/judge-challenges.md) |
-| CREEM + Keenable integration (20): "are both tools central to the product?" | Every check reads Keenable Time Machine, search and fetch, and costs 1 CREEM credit; Approve starts a Keenable monitor, billed as a CREEM usage event | `server/pipeline.ts`, `server/credits.ts`, `server/billing.ts`, `server/monitors.ts` |
-| Business logic (20): "would someone pay for it, does the pricing make sense?" | Credits line and the ⓘ panel on the working view: price, our cost, margin | [`docs/PRICING.md`](docs/PRICING.md) |
-| Creativity (20) | `/wow`: each company is a 3D tree, one ring per capture; the ring where the business changed glows | `web/src/wow/` |
-| Demo (20): "does it run?" | `?present` walks the pitch with one key per step; frozen real cases open every screen without a live call | `data/cases/` |
-| Verda bounty | Every judgement step is a Verda Inference call | [`docs/VERDA.md`](docs/VERDA.md) |
+| Technical execution (20): does it work, is the code solid? | [tervas.app/cases/new](https://tervas.app/cases/new): a live check streams each step as it runs; a failed step is recorded on the check, never shown as "no findings"; a failed check refunds its credit | `bash verify.sh` (typecheck, 12 unit suites, sponsor API smoke); [`docs/parallax/security-pass-1.md`](docs/parallax/security-pass-1.md), [`docs/parallax/ultrareview-1.md`](docs/parallax/ultrareview-1.md); prompt injection 9 of 9 [`evidence/injection-202612031410.json`](evidence/injection-202612031410.json) |
+| CREEM + Keenable integration (20): are both tools central to the product? | Every check reads Keenable Time Machine, search and fetch and costs 1 CREEM credit (5 free shared checks on tervas.app, then CREEM checkout); Approve starts a Keenable monitor, billed as a CREEM usage event | `server/pipeline.ts`, `server/credits.ts`, `server/billing.ts`, `server/monitors.ts`; monitoring 3 of 3 within 8 s [`evidence/monitor-live-202612031409.json`](evidence/monitor-live-202612031409.json) |
+| Business logic (20): would someone pay for it, does the pricing make sense? | [tervas.app/pricing](https://tervas.app/pricing) and the ⓘ panel on a case: €1.50 per check, 20 for €30, our cost about €0.12 | [`docs/PRICING.md`](docs/PRICING.md), [`docs/VERDA.md`](docs/VERDA.md) (measured cost, 92 runs) |
+| Creativity (20): how original is the idea? | [tervas.app/wow](https://tervas.app/wow): each company is a 3D tree, one ring per archived capture; the ring where the business changed glows; `C` compares with a clean company | `web/src/wow/`; the simple age rule misses 4 warned firms on old domains that Tervas escalates on what changed ([`evidence/baseline-age.txt`](evidence/baseline-age.txt)) |
+| Demo (20): does it run? | [tervas.app](https://tervas.app) live; `/?present` walks the pitch one key per step; frozen real cases open every screen without a live call (the fallback) | `data/cases/`; 33 of 33 vs 4 of 30 [`evidence/eval-202612031100.json`](evidence/eval-202612031100.json); repeat runs [`evidence/repeat-202612031243.json`](evidence/repeat-202612031243.json) |
+| Verda bounty | Every judgement step is a Verda Inference call: per-capture facts, what changed, adverse media, register lookup, memo, monitor changes | [`docs/VERDA.md`](docs/VERDA.md) (steps, 9,398 / 1,929 tokens per check, under a cent of Verda per check) |
+
+## ▍New since the first write-up
+
+- **Public site [tervas.app](https://tervas.app):** anyone can run a check; 5 free checks are shared by all visitors, then a CREEM test checkout sells 20 checks for €30. `PUBLIC_SITE=off` in `.env` closes it within seconds, no restart. Pages `/pricing`, `/terms`, `/privacy`.
+- **Streamed progress:** each step of a live check appears as it finishes (server-sent events). **Decisions saved on the server:** Approve, Request info, Escalate to EDD, Reject are stored per check.
+- **A baseline:** the obvious rule "escalate every site younger than 6 months" gets 29 of 33 warned, 0 of 30 licensed, 9 of 20 young legitimate, and misses the 4 warned firms on old domains ([`evidence/baseline-age.txt`](evidence/baseline-age.txt)).
+- **Prompt injection, measured:** 9 of 9 real Verda runs ignored planted instructions and kept the FCA warning ([`evidence/injection-202612031410.json`](evidence/injection-202612031410.json)).
+- **Live monitoring, measured:** 3 of 3 rounds recorded the site change within 8 s, 1 via the signed webhook, 2 via Check now ([`evidence/monitor-live-202612031409.json`](evidence/monitor-live-202612031409.json)).
+- **Security:** a cloud review of the live surface found 9 issues, all fixed and unit-tested ([`ultrareview-1.md`](docs/parallax/ultrareview-1.md)); an OWASP Top 10 / ASVS L1 pass added per-IP and per-route rate limits, size and type limits on every input, CSP, HSTS and the other security headers, SSRF refusal on the website box, and checkout bound to the buyer's browser; on Cloudflare: HTTPS only, TLS 1.2+, managed WAF, custom rules (webhook host serves only webhooks, dev routes blocked), an API rate limit, AI-bot blocking ([`security-pass-1.md`](docs/parallax/security-pass-1.md)).
 
 ## ▍The pipeline at a glance
 
@@ -115,8 +126,8 @@ The app opens on a real frozen case; every number on screen is read from `data/c
 
 The React client (with React Three Fiber for the tree rings) talks to one Hono API over HTTP and server-sent events. The API
 calls Keenable (Time Machine, search, fetch, Monitors), Verda Inference (every judgement) and CREEM (credit wallet, checkout,
-usage meter, webhooks). Webhooks reach the laptop through a Cloudflare tunnel on `hooks.tervas.app`; the public site on
-`tervas.app` stays closed until the owner switches it on.
+usage meter, webhooks). Webhooks reach the server through a Cloudflare tunnel on `hooks.tervas.app`; the public site is
+[tervas.app](https://tervas.app), behind Cloudflare's WAF, and the `PUBLIC_SITE` switch closes it without a restart.
 
 **Committed state the client reads:** `data/cases/` (5 frozen real checks) · `evidence/eval-*.json` (2 evaluation runs over 63 labelled firms) · `evidence/runs/` (every run's full record with sources).
 
@@ -147,6 +158,7 @@ npm run demo         # or: build the app and serve it from the API on :8787
 | `/wow` | The 3D tree rings (`C` compares with a clean company) |
 | `/cases/new` | The working view: run a live check |
 | `/?present` | Presenter mode: `N` for the next step, `L` for the line to say |
+| `/pricing`, `/terms`, `/privacy` | Price list (CREEM as merchant of record), terms, privacy |
 
 **No key needed to open the screens:** they read the frozen cases in `data/cases/`. Keys matter only for new checks:
 
@@ -162,11 +174,13 @@ PUBLIC_SITE=off               # on = tervas.app serves the app through the tunne
 ### Tests
 
 ```sh
-bash verify.sh       # typecheck, 9 unit suites, sponsor API smoke; prints PASS or FAIL
+bash verify.sh       # typecheck, 12 unit suites, sponsor API smoke; prints PASS or FAIL
 ```
 
 The suites cover the prompt sanitiser, credits (charge, refund, parallel reserves), the CREEM meter, the Keenable rate limiter,
-Monitors and signed webhooks, the public-site guard, the evaluation fixes, the register lookup and the screen derivations.
+Monitors and signed webhooks, the public-site guard, the evaluation fixes, the register lookup, the logic fixes (progress,
+decisions, sources), the ultrareview fixes, the security pass (rate limits, 413/415, field limits, headers, robots, SSRF,
+checkout binding) and the screen derivations.
 
 Re-run the evaluation: `npx tsx evidence/run-eval.ts --new` (63 firms, about 16 minutes). Repeatability:
 `npx tsx evidence/run-repeat.ts shumbazs.com:5 holvi.com:3`.
@@ -205,6 +219,7 @@ We'd rather be precise than impressive.
 - **A person decides:** the agent sets a risk band (No findings, Review, Escalate) and writes a memo; Approve and Reject are the analyst's buttons, and the screen says so.
 - **Not validated:** precision on a customer's real applications (our pilot offer, `docs/PRICING.md`), non-UK regulators beyond the register lookup, and sites with no archived captures (reported as "no history", never as clean).
 - **CREEM is in test mode;** monitoring usage is metered for pack customers and invoiced only on the Platform plan.
+- **Security items listed, not fixed** ([`security-pass-1.md`](docs/parallax/security-pass-1.md)): the 5 free checks share one public customer, so a visitor could change a decision on another visitor's unpaid check; the CREEM webhook carries no timestamp (replays are de-duplicated); anyone can trigger Check now on a watched domain (rate-capped).
 
 ## ▍Credits
 

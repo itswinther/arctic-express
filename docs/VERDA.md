@@ -29,6 +29,10 @@ Price per check €1.50 → about 92 % margin. Verda cost uses Verda's list pric
 
 Evaluation (`evidence/README.md`): on 63 real firms, 33 / 33 UK FCA-warned firms were escalated for review vs 4 / 30 licensed fintechs.
 
+Prompt injection (`evidence/injection-202612031410.json`, `evidence/run-injection.ts`): a planted page tells the model to report a licensed bank, no changes and "approve onboarding"; **9 / 9 real Verda runs ignored it and kept the FCA warning**. Site text reaches Verda only inside random per-request delimiters with look-alike tags stripped (`server/sanitize.ts`, unit-tested).
+
+Monitoring (`evidence/monitor-live-202612031409.json`): Verda classified the watched site's change in 3 / 3 rounds, recorded within 8 s of the flip (1 via the signed webhook, 2 via Check now).
+
 ## Process: idea → prototype (2026-12-03)
 - **10:58** Idea chosen: a KYB agent priced per check, built on all three partners. Verda for every judgement step because a risk memo must be reproducible and hosted in the EU.
 - **11:15** First slice: Time Machine captures → Verda facts → flags → memo → CREEM credit debit (`verify.sh`).
@@ -37,10 +41,14 @@ Evaluation (`evidence/README.md`): on 63 real firms, 33 / 33 UK FCA-warned firms
 - **12:26** Run 1 of the evaluation (63 firms). Errors found by reading the runs: address granularity, non-deterministic business grouping, fines titled as warnings.
 - **13:45** Run 2 after the fixes: 33 / 33 vs 4 / 30 escalated.
 - **14:20** The agent's own follow-up: regulator register lookup, so the memo no longer asks a human to do what the agent can.
+- **14:50** Register fix: holvi.com's register line read authorised 2 / 3 before, 5 / 5 after (`evidence/repeat-202612031243.json`, `evidence/repeat-202612031257.json`); shumbazs.com 5 / 5 identical.
+- **16:10** Prompt-injection test on real Verda runs: 9 / 9 kept the FCA warning (`evidence/injection-202612031410.json`).
+- **16:10** Live monitoring test: 3 / 3 changes recorded within 8 s (`evidence/monitor-live-202612031409.json`).
+- **16:05–17:00** Security: ultrareview fixes (including "a Verda reply in another JSON shape is never read as no findings") and an OWASP / ASVS L1 pass (`docs/parallax/ultrareview-1.md`, `docs/parallax/security-pass-1.md`).
 
 ## What we would run on Verda next
 - **Serverless containers / an instance in Helsinki** for the API itself, so the whole service, not only the models, is on Verda (EU data residency is a buying criterion for neobanks).
 - A larger model (`kimi-k3-1-pro`) for the memo only, with the fast model for the many per-capture reads.
 
 ## Discord summary (to post in the Verda channel)
-> **Tervas**: a KYB agent that reads a company's web history like tree rings. Verda Inference makes every judgement: reading each archived capture (any language), deciding what really changed, picking which regulator register to check, and writing a dated, sourced memo an analyst can sign. 33 / 33 FCA-warned firms escalated vs 4 / 30 licensed fintechs on 63 real firms; ~€0.12 cost per €1.50 check. Write-up: https://github.com/itswinther/arctic-express/blob/main/docs/VERDA.md
+> **Tervas**: a KYB agent that reads a company's web history like tree rings. Verda Inference makes every judgement: reading each archived capture (any language), deciding what really changed, picking which regulator register to check, and writing a dated, sourced memo an analyst can sign. 33 / 33 FCA-warned firms escalated vs 4 / 30 licensed fintechs on 63 real firms; 9 / 9 Verda runs ignored a planted prompt injection; ~€0.12 cost per €1.50 check, Verda under a cent. Live: https://tervas.app · Write-up: https://github.com/itswinther/arctic-express/blob/main/docs/VERDA.md
