@@ -69,6 +69,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
   if (method === 'GET' && p === '/monitors/mon_test1/runs' && baselineOnly) return json(200, { data: [{ id: 'mrun_base', monitor_id: 'mon_test1', status: 'running', created_at: 'x' }] })
   if (method === 'GET' && p === '/monitors/mon_test1/runs/mrun_base') return json(200, { id: 'mrun_base', monitor_id: 'mon_test1', status: 'running', created_at: 'x' })
   if (method === 'GET' && p === '/monitors/mon_test1/runs') return json(200, { data: [{ id: 'mrun_1', monitor_id: 'mon_test1', status: triggerConflict ? 'running' : 'completed', created_at: 'x', changes: null }] })
+  if (method === 'DELETE' && p === '/monitors/mon_test1') return new Response(null, { status: 204 })
   return json(404, { message: `fake: no route ${method} ${p}` })
 }) as typeof fetch
 
@@ -271,4 +272,17 @@ const signed = (e: object, secret = SECRET, ts = now()) => {
   ok('tunnel guard: only POST /api/webhooks/* through the tunnel')
 }
 
-console.log(`${passed}/8 PASS`)
+// 9) unwatch (DELETE /api/monitors/:domain and the CLI): deletes at Keenable and locally; no-op when not watched
+{
+  assert.ok(M.getMonitor('merchant.example'))
+  const n = calls.length
+  await M.unwatch('Merchant.Example')
+  assert.equal(M.getMonitor('merchant.example'), undefined)
+  assert.ok(calls.slice(n).some((c) => c.method === 'DELETE' && c.url.endsWith('/monitors/mon_test1')))
+  const n2 = calls.length
+  await M.unwatch('merchant.example')
+  assert.equal(calls.length, n2)
+  ok('unwatch: deletes the Keenable monitor and the stored one; second call is a no-op')
+}
+
+console.log(`${passed}/9 PASS`)

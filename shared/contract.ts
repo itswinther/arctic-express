@@ -55,7 +55,7 @@ export interface Flag {
   at: string // ISO date the change was first seen
   title: string // short, in the analyst's words, e.g. "Business line changed"
   detail: string // one sentence: "from furniture retail to crypto exchange"
-  /** before/after are always in English (a site in another language is glossed: "医疗器械 (medical devices)"), short analyst words. */
+  /** before/after are always in English (a site in another language is glossed, English first: "medical devices (医疗器械)"; a long original is dropped), short analyst words. */
   before?: string
   after?: string
   sources: Source[]

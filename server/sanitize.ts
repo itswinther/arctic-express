@@ -96,9 +96,33 @@ export function isHttpUrl(u: unknown): boolean {
   }
 }
 
-/** Drop sources without an http(s) URL. Mutates and returns the flag. */
+/** Brief rule: we never call a named company a fraud or a scam ourselves; the source's claim is an allegation. */
+const ACCUSING = /\b(fraud\w*|scam\w*|ponzi|swindl\w*|con artists?)\b/i
+export function adverseDetail(kind: string, reasonText: string): string {
+  const text = reasonText.slice(0, 240)
+  if (text && !ACCUSING.test(text)) return text
+  if (kind === 'regulator_warning' || kind === 'reported_warning') return 'A regulator warning about this firm is listed or reported; see the source.'
+  if (kind === 'regulator_action' || kind === 'reported_action') return 'A regulator enforcement action against this firm is listed or reported; see the source.'
+  if (kind === 'fraud_allegation') return 'A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.'
+  if (kind === 'customer_complaint') return 'Customer reviews make a misconduct allegation about this firm; see the source.'
+  return 'Coverage reports a misconduct allegation about this firm; see the source.'
+}
+
+const TITLE_KIND: [RegExp, string][] = [
+  [/^Regulator warning/, 'regulator_warning'],
+  [/^Regulator action/, 'regulator_action'],
+  [/^(Fraud allegation|Scam-watch mention)/, 'fraud_allegation'],
+  [/^Customer complaints/, 'customer_complaint'],
+]
+
+/** Drop sources without an http(s) URL; adverse-media wording per the brief rule (also for older frozen cases). Mutates and returns the flag. */
 export function scrubFlag(f: Flag): Flag {
   f.sources = (f.sources ?? []).filter((s: Source) => isHttpUrl(s.url))
+  if (f.kind === 'adverse_media') {
+    f.title = f.title.replace(/^Fraud allegation/, 'Scam-watch mention')
+    const kind = TITLE_KIND.find(([re]) => re.test(f.title))?.[1] ?? 'negative_press'
+    f.detail = adverseDetail(kind, f.detail ?? '')
+  }
   return f
 }
 

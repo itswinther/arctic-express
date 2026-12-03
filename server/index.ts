@@ -25,7 +25,7 @@ import {
   requestCustomerAllowed,
 } from './credits.ts'
 import { envOptional, loadEnv } from './env.ts'
-import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked } from './monitors.ts'
+import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, unwatch } from './monitors.ts'
 import { makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
 
@@ -281,7 +281,7 @@ app.post('/api/monitors', async (c) => {
 
 app.get('/api/monitors/:domain', (c) => {
   const m = getMonitor(c.req.param('domain'))
-  return m ? c.json(m) : c.json({ error: 'not watched' }, 404)
+  return c.json(m ?? null) // 200 with null when not watched (contract)
 })
 
 app.post('/api/monitors/:domain/check', async (c) => {
@@ -297,6 +297,17 @@ app.post('/api/monitors/:domain/replay', async (c) => {
   if (process.env.NODE_ENV === 'production') return c.json({ error: 'not available' }, 404)
   try {
     return c.json(await replay(c.req.param('domain'), port))
+  } catch (e) {
+    return monitorError(c, e)
+  }
+})
+
+// Dev only: stop watching (deletes the Keenable monitor and the stored one), so a rehearsal starts unwatched. 204 also when not watched.
+app.delete('/api/monitors/:domain', async (c) => {
+  if (process.env.NODE_ENV === 'production') return c.json({ error: 'not available' }, 404)
+  try {
+    await unwatch(c.req.param('domain'))
+    return c.body(null, 204)
   } catch (e) {
     return monitorError(c, e)
   }
