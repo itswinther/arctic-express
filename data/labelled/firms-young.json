@@ -1,0 +1,150 @@
+{
+  "selection": {
+    "fetchedAt": "2026-12-03",
+    "legitimate": "Half A: 10 regulated firms newly authorised, licensed or registered in 2025-2026 by the UK FCA or an EU national regulator (MFSA Malta, Central Bank of Ireland), each with its own domain, taken from regulator records and trade-press authorisation announcements (FF News, The Paypers, Finextra, Open Banking Expo, FinTech Futures, fintech.global, tech.eu, Dealroom) and preferring firms whose company or product started 2022-2026. Half B: the first 10 companies, in alphabetical order, from Y Combinator's newest batch (Fall 2026, list from roundfunded.com/en/yc-startups/fall-2026, each checked on its ycombinator.com/companies page) whose product is software sold online (SaaS/API/cloud), excluding hardware, robotics, drones/aerospace and regulated financial or insurance products.",
+    "note": "Chosen by rule before any run; never by outcome.",
+    "relaxed": "Stated by the selecting agent before any run: in half A the 'started 2024-2026' preference was not met by all (Atoa, nsave, ArmadilloPay ~2022, Finmo 2021, Fast Shift part of an older group); Quartz is FCA-registered (AISP), not authorised; most half-A sources are press announcements because the FCA register could not be searched. Half B are B2B AI startups from YC's newest batch rather than indie sellers; Ascii's domain is boat.dev as YC lists it."
+  },
+  "firms": [
+    {
+      "domain": "incard.com",
+      "label": "legitimate",
+      "labelSource": "https://thepaypers.com/fintech/news/incard-secures-emi-licence-from-uks-fca",
+      "name": "Incard",
+      "why": "FCA-authorised EMI, announced 2026-02; platform launched 2024"
+    },
+    {
+      "domain": "nogginmobile.com",
+      "label": "legitimate",
+      "labelSource": "https://ffnews.com/news/noggin-hq-secures-23m-seed-funding-to-disrupt-uk-credit-referencing-with-fca-license",
+      "name": "Noggin HQ",
+      "why": "FCA-authorised credit reference agency, announced 2026-08; seed-stage Newcastle startup"
+    },
+    {
+      "domain": "katanox.com",
+      "label": "legitimate",
+      "labelSource": "https://ffnews.com/news/katanox-fca-authorisation",
+      "name": "Katanox",
+      "why": "FCA authorisation for payment services, announced 2025-07; already PSD2-licensed in EEA"
+    },
+    {
+      "domain": "atoa.me",
+      "label": "legitimate",
+      "labelSource": "https://openbankingexpo.com/news/uk-open-banking-payment-provider-atoa-approved-as-authorised-payment-institution",
+      "name": "Atoa",
+      "why": "FCA Authorised Payment Institution, announced 2025-03; company started 2022"
+    },
+    {
+      "domain": "nsave.com",
+      "label": "legitimate",
+      "labelSource": "https://www.nsave.com/news/nsave-fca-authorisation-emi",
+      "name": "nsave",
+      "why": "FCA-authorised EMI (FRN 1047531), announced 2026-09; founded 2022"
+    },
+    {
+      "domain": "myquartz.ai",
+      "label": "legitimate",
+      "labelSource": "https://tech.eu/2026/09/16/quartz-launches-with-ps275m-to-build-a-personal-banker-for-everyone/",
+      "name": "Quartz",
+      "why": "FCA-registered Account Information Service Provider; founded 2025, launched 2026-09"
+    },
+    {
+      "domain": "wealthvector.com",
+      "label": "legitimate",
+      "labelSource": "https://www.fintechfutures.com/fintech-start-ups/wealthvector-launches-custody-platform",
+      "name": "WealthVector",
+      "why": "FCA-authorised custody platform, approved 2026-07-03 (applied 2025-11); seed-stage"
+    },
+    {
+      "domain": "fastshift.co.uk",
+      "label": "legitimate",
+      "labelSource": "https://fintech.global/2026/08/03/fast-shift-wins-malta-emi-licence-to-open-eea-gateway/",
+      "name": "Fast Shift Limited",
+      "why": "MFSA (Malta) EMI licence, announced 2026-08"
+    },
+    {
+      "domain": "finmo.net",
+      "label": "legitimate",
+      "labelSource": "https://www.finextra.com/pressarticle/106242/finmo-secures-uk-emi-licence",
+      "name": "Finmo",
+      "why": "FCA-authorised EMI, announced 2025-07; founded 2021"
+    },
+    {
+      "domain": "armadillopay.com",
+      "label": "legitimate",
+      "labelSource": "https://dealroom.co/news/161849-ireland-s-armadillopay-lands-e-money-licence-2m-seed-round/",
+      "name": "ArmadilloPay",
+      "why": "Central Bank of Ireland e-money licence, announced 2026-10; seed-stage, founded ~2022"
+    },
+    {
+      "domain": "asakana.co",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/asakana",
+      "name": "Asakana",
+      "why": "YC Fall 2026; founded 2025; back-office automation SaaS for food distributors"
+    },
+    {
+      "domain": "boat.dev",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/ascii",
+      "name": "Ascii",
+      "why": "YC Fall 2026; founded 2024; cloud computer clusters for AI agents (YC lists boat.dev)"
+    },
+    {
+      "domain": "capveon.ai",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/capveon",
+      "name": "Capveon",
+      "why": "YC Fall 2026; AI SaaS for government contracts and grants"
+    },
+    {
+      "domain": "usecollarai.com",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/collar",
+      "name": "Collar",
+      "why": "YC Fall 2026; founded 2026; AI investor-relations platform"
+    },
+    {
+      "domain": "covera-agents.com",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/covera",
+      "name": "Covera",
+      "why": "YC Fall 2026; founded 2026; AI quoting software for insurance brokers"
+    },
+    {
+      "domain": "dreamscalelabs.com",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/dreamscale-labs",
+      "name": "Dreamscale Labs",
+      "why": "YC Fall 2026; founded 2026; cloud inference service for robotics models"
+    },
+    {
+      "domain": "godhands.ai",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/godhands",
+      "name": "GodHands",
+      "why": "YC Fall 2026; founded 2026; agents automating financial operations"
+    },
+    {
+      "domain": "halmoslabs.com",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/halmos-labs",
+      "name": "Halmos Labs",
+      "why": "YC Fall 2026; founded 2026; API for AI-designed physical experiments"
+    },
+    {
+      "domain": "herdr.dev",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/herdr",
+      "name": "herdr",
+      "why": "YC Fall 2026; founded 2026; open-source agent runtime"
+    },
+    {
+      "domain": "gethesperai.com",
+      "label": "legitimate",
+      "labelSource": "https://www.ycombinator.com/companies/hesper-ai",
+      "name": "Hesper AI",
+      "why": "YC Fall 2026; founded 2026; AI claims-investigation software for insurers"
+    }
+  ]
+}
