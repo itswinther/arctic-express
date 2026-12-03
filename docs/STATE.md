@@ -71,14 +71,18 @@ The company as a 3D rock core: one layer per web capture, seams for changes, eac
 | Video recorded, uploaded to YouTube, submitted | 17:30 |
 | **Deadline** | 18:00 |
 
+## Stack (decided 11:25 by the lead)
+Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
+
 ## Built and verified
+- 11:25 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
 - `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
 
 ## Next
-1. Put the teammate's Time Machine-enabled Keenable key in `.env`, rerun `bash tools/smoke.sh` (kill test: >= 5 captures) (S).
-2. Pick the stack and split lanes per person in `CONTRACT.md` (S).
-3. First slice: `verify <url>` end to end (M).
-4. Run `parallax-domain` for the screens and the 3D core-sample brief (M).
+1. Put a Time Machine-enabled Keenable key in `.env`, rerun `bash tools/smoke.sh` (kill test: >= 5 captures) (S).
+2. Core lane: first slice `POST /api/verify` end to end (Keenable history → extract → compare → Verda memo → CREEM credits), plus frozen cases in `data/cases/` (M).
+3. Wow lane (teammate): spike = the core sample from the fixture at 60 fps on the demo laptop, due 13:15 (M).
+4. Lead: `parallax-domain` research, references and checkpoint; brief by 12:45 (M).
 5. Evidence: FCA warning list vs legitimate fintechs (M).
 6. Real name (owner + team), then README at the end.
 
