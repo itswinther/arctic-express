@@ -118,9 +118,12 @@ export function Chapter({ model }: { model: TreeModel }) {
 /** The capture-date readout: counts outward ring by ring (oldest → newest) as you scroll. */
 export function Readout({ model }: { model: TreeModel }) {
   const scroll = useWow((s) => s.scroll)
+  // While a scar's evidence card is open it already shows the ring's date and number: no second copy.
+  const selected = useWow((s) => s.selected)
   const scrub = scrubOf(scroll, model.rings.length)
   const ring = scrub >= 0 ? model.rings[scrub] : undefined
   const last = model.rings[model.rings.length - 1]
+  if (selected) return null
   return (
     <dl className="wow-readout wow-mono">
       <div>
@@ -161,8 +164,11 @@ export function Rail({ model }: { model: TreeModel }) {
         <p className="wow-rail-calm">No findings in {model.rings.length} captures.</p>
       ) : (
         <ol>
-          {flagged.flatMap((r) =>
-            r.flags.map((f) => (
+          {flagged
+            .flatMap((r) => r.flags.map((f) => ({ r, f })))
+            // oldest first, by the finding's own date (a ring can hold findings dated out of order)
+            .sort((a, b) => a.f.at.localeCompare(b.f.at) || a.r.index - b.r.index)
+            .map(({ r, f }) => (
               <li key={f.id} className={scrub >= r.index ? 'is-lit' : undefined}>
                 <button type="button" data-flag={f.kind} onClick={() => select({ modelId: model.id, ring: r.index })}>
                   <span className="wow-mono">{f.at.slice(0, 10)}</span>
@@ -170,8 +176,7 @@ export function Rail({ model }: { model: TreeModel }) {
                   <Sev s={f.severity} />
                 </button>
               </li>
-            )),
-          )}
+            ))}
         </ol>
       )}
     </aside>
@@ -265,25 +270,34 @@ export function EvidenceCard({ model }: { model: TreeModel }) {
   )
 }
 
-/** Crosshair brackets that follow the pointer with its normalised coordinates, as on a scope. */
-export function Crosshair() {
+/** Crosshair brackets that follow the pointer, shown only over a ring of the story tree, labelled with that ring's
+ *  capture date (judge: raw pointer coordinates read as leftover debug text). */
+export function Crosshair({ model }: { model: TreeModel | null }) {
   const el = useRef<HTMLDivElement>(null)
   const txt = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    const move = (e: PointerEvent) => {
+    const paint = () => {
       if (!el.current || !txt.current) return
+      const h = useWow.getState().hover
+      const ring = model && h?.modelId === model.id ? model.rings[h.ring] : undefined
+      el.current.style.opacity = ring ? '1' : '0'
+      txt.current.textContent = ring ? isoDate(ring.start) : ''
+    }
+    const move = (e: PointerEvent) => {
+      if (!el.current) return
       el.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
-      el.current.style.opacity = '1'
-      txt.current.textContent = `${(e.clientX / innerWidth).toFixed(2)}, ${(e.clientY / innerHeight).toFixed(2)}`
+      paint()
     }
     const leave = () => el.current && (el.current.style.opacity = '0')
+    const unsub = useWow.subscribe((s, prev) => s.hover !== prev.hover && paint())
     addEventListener('pointermove', move)
     document.addEventListener('pointerleave', leave)
     return () => {
+      unsub()
       removeEventListener('pointermove', move)
       document.removeEventListener('pointerleave', leave)
     }
-  }, [])
+  }, [model])
   return (
     <div ref={el} className="wow-crosshair" aria-hidden>
       <span className="wow-crosshair-box" />

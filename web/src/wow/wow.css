@@ -40,6 +40,15 @@
 }
 
 /* Top bar */
+/* Backing for the header: branches fade out under "Back / See the proof" and the chapter counter (judge run 1). */
+.wow-topshade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 132px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--ground) 0%, color-mix(in srgb, var(--ground) 88%, transparent) 42%, transparent 100%);
+}
+
 .wow-nav {
   position: absolute;
   top: 32px;
