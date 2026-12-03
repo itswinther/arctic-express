@@ -55,6 +55,7 @@ export interface Flag {
   at: string // ISO date the change was first seen
   title: string // short, in the analyst's words, e.g. "Business line changed"
   detail: string // one sentence: "from furniture retail to crypto exchange"
+  /** before/after are always in English (a site in another language is glossed: "医疗器械 (medical devices)"), short analyst words. */
   before?: string
   after?: string
   sources: Source[]
@@ -142,6 +143,8 @@ export interface Api {
   'POST /api/monitors/:domain/check': { req: {}; res: MerchantMonitor }
   /** Dev only: feed a recorded monitor.page.changed event through the webhook handler (fallback for the stage). */
   'POST /api/monitors/:domain/replay': { req: {}; res: MerchantMonitor }
+  /** Dev only (404 when NODE_ENV=production): stop watching the domain (deletes the Keenable monitor), so a rehearsal starts unwatched. 204, also when not watched. */
+  'DELETE /api/monitors/:domain': { req: {}; res: null }
   'POST /api/webhooks/creem': unknown
   'POST /api/webhooks/keenable': unknown
 }
