@@ -38,6 +38,17 @@ diagram_current() {
 }
 [ "${FINAL:-0}" = 1 ] && step "architecture diagram up to date" diagram_current
 
+# Nothing stray at the repo root: tracked or about-to-be-committed root files must be on this list.
+root_clean() {
+  allowed=" .claude .env.example .gitattributes .gitignore CONTRACT.md README.md STARTER.md LICENSE data docs evidence package-lock.json package.json server shared tools tsconfig.json verify.sh vite.config.ts web "
+  bad=0
+  for f in $( { git ls-files; git diff --cached --name-only; } | cut -d/ -f1 | sort -u ); do
+    case "$allowed" in *" $f "*) ;; *) echo "stray at repo root: $f"; bad=1 ;; esac
+  done
+  return $bad
+}
+step "repo root clean" root_clean
+
 step "typecheck" npx tsc --noEmit -p .
 
 # Every sponsor API the product depends on answers with real data (needs .env).

@@ -23,3 +23,8 @@ Thumbs.db
 
 # Local run state (credits ledger, runs)
 data/runtime/
+
+# Scratch scripts and one-off outputs never belong in the repo (write them to your system temp dir)
+/scratch*
+/*.log
+*.tmp
