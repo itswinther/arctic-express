@@ -77,3 +77,22 @@ GPU instances, serverless containers and open 3D models: see "3D" below.
 
 Technical execution 20 · CREEM + Keenable integration 20 · Business logic 20 · Creativity 20 · Demo 20.
 Submit by **18:00 EET**: 2-min YouTube video, short description, public GitHub repo. Round 1 at 18:15: 1:30 pitch+demo, 1:30 Q&A. Finals 20:00: 2:30.
+
+## B2B problems by industry (researched 11:00; sources are mostly vendor, regulator and trade pages, not practitioner forums; prices marked ~ are unverified)
+
+| Industry · role | Problem | Evidence | Incumbents, price | 3D fit |
+| --- | --- | --- | --- | --- |
+| Finance · KYC/KYB analyst | Tracing ultimate beneficial owners through registries and offshore filings takes hours per entity; UK register has no search-by-owner API | sayari.com/enterprise/kyc-beneficial-ownership (vendor), openownership.org blog | Sayari median ~$61k/yr (vendr.com), Orbis ~$20–100k/yr | Ownership graph, jurisdiction layers |
+| Finance · private credit monitoring | Covenant breaches surface 45–60 days after quarter end, when the certificate arrives | kore1.com (paraphrase), covenant-monitoring job posts | S&P CreditCompanion, KBRA, CRISIL (prices n/a) | Portfolio constellation by risk |
+| Finance · commodity analyst | Port, border, supply disruption news is scattered | capterra (SupplyMaven) | SupplyMaven $299–499/mo, SVEye ~$19.8k/yr | Globe with route arcs |
+| AI labs · compute lead | Same H100 ranges ~$2–12/GPU-h by region, commitment, egress, minimums; free trackers cover list price, not all-in cost, availability or deal alerts | intuitionlabs.ai (search summary), silicondata.com | SkyPilot GPU Compass and GetDeploying (free), Shadeform, Silicon Data index (Bloomberg SDH100RT); CME compute futures | Globe of datacentres, price columns, time axis |
+| AI labs · platform owner | Model retirements and breaking changes land in scattered changelogs (xAI gave 9 days' notice once) | dev.to/modeldeprecation | Model Radar (free), DriftWatch (paid) | Dependency graph + timeline |
+| AI labs · data lead | >70 % of 1,800 audited datasets omit licences, >50 % mislabel them | arXiv 2310.16787 | Data Provenance Explorer (free) | Lineage graph |
+| Electronics · component engineer/buyer | PCN/EOL notices arrive late or never; one EOL part stops a line; small firms have no PCN process | resources.altium.com (PCN playbook), resources.pcb.cadence.com | Z2Data, SiliconExpert, Octopart/Altium 365 (~$5–50k/yr) | Board with at-risk parts lit, replacement footprint |
+| RF/EMC · hardware lead | A failed formal EMC test costs a re-spin and a rebooked lab (~$3–8k test, $450/h chamber) | resources.altium.com, iemsl.engr.tamu.edu/fees | Labs (Element, TÜV, Intertek), Ansys/Cadence | Board/enclosure near-field hotspot |
+| RF · module integrator | A module's certification depends on its tested antenna; layout changes can void it; other countries need own tests | tuvsud.com knowledge hub | CST/HFSS (HFSS $3k+ min, forum) | Radiation pattern around board |
+| RF · compliance engineer | FCC, RED cyber (from 2025-08-01), CRA (2027-12) rules shift; sources scattered | govinfo.gov FR 2025-21001, digital.gob.es EN 18031 guide | Consultancies per project | Weak (world map) |
+| Energy · siting analyst | Load/interconnection queues spread over ISO and utility pages; 3–4 year waits; speculative filings | carbon-direct.com PJM/ERCOT report | LandGate, Enverus, S&P (~$10–100k/yr) | Terrain, substations, queue heat |
+| Construction · estimator | Checks a dozen bid portals daily; ~5 h/week manual search | rapidcanvas.ai, buildingradar.com (vendor) | Building Radar, ConstructConnect (~$3–15k/yr) | City with tender sites |
+| Defence · capture manager | SAM.gov, DIBBS, agency portals checked separately; amendments missed | samsearch.co, highergov.com | GovWin (~$10–30k/yr), HigherGov | Globe of bases |
+| Shipping · forwarder ops | Hours a day on carrier sites; anchorage delays show 36 h late | gofreight.com, kpler.com | Kpler, project44, ShipsGo | Globe, port queues |
