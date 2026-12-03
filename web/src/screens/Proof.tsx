@@ -1,0 +1,134 @@
+// Proof `/proof`: "<a> of <n> regulator-warned firms raised a finding. <b> of <n> legitimate fintechs did." (brief section 4, row 3).
+// The pair is the one thing at display size; one row of ring discs per side shows each firm.
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { EvalRow, Verification } from '../../../shared/contract'
+import { pageTitle } from '../app/brand'
+import { getCases } from '../lib/api'
+import { latestEval, openingStory, proofSummary } from '../lib/derive'
+import { fmtCount } from '../lib/format'
+import { AboutData, AboutSection, safeHref } from './AboutData'
+import { TopBar } from './TopBar'
+import { useCountUp } from './useCountUp'
+import '../styles/proof.css'
+
+/** One firm as a disc: one ring per capture (up to 14), the outer ring in the finding colour when it raised a finding. */
+function Disc({ row, index }: { row: EvalRow; index: number }) {
+  const raised = !row.error && !!row.riskBand && row.riskBand !== 'no_findings'
+  const rings = Math.max(1, Math.min(row.captures, 14))
+  const R = 26
+  const radii = Array.from({ length: rings }, (_, i) => 3 + ((R - 3) * (i + 1)) / rings)
+  const label = `${row.domain}: ${fmtCount(row.captures, 'capture')}, ${row.error ? 'run failed' : raised ? 'raised a finding' : 'no findings'}`
+  return (
+    <li className={`disc${raised ? ' is-raised' : ''}${row.error ? ' is-error' : ''}`} style={{ '--i': index } as React.CSSProperties} title={label}>
+      <svg viewBox="-28 -28 56 56" role="img" aria-label={label}>
+        {radii.map((r, i) => (
+          <circle key={i} r={r} className={i === rings - 1 ? 'disc-outer' : 'disc-ring'} />
+        ))}
+      </svg>
+    </li>
+  )
+}
+
+/** Few firms: large discs; a full evaluation (20 a side): smaller, so a side stays within two rows. */
+const discSize = (n: number) => (n <= 8 ? 'clamp(64px, 5vw, 96px)' : n <= 14 ? 'clamp(48px, 3.6vw, 68px)' : 'clamp(36px, 2.6vw, 50px)')
+
+function Side({ value, caption, rows, row }: { value: number; caption: string; rows: EvalRow[]; row: number }) {
+  const shown = useCountUp(value, 1200)
+  return (
+    <div className="proof-side">
+      <div className="proof-num num" aria-hidden>
+        {shown}
+      </div>
+      <p className="proof-caption" aria-hidden>
+        {caption}
+      </p>
+      <ul className="discs" style={{ '--row': row, '--disc': discSize(rows.length) } as React.CSSProperties} aria-label={caption}>
+        {rows.map((r, i) => (
+          <Disc key={r.domain} row={r} index={i} />
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** "3 of 3 regulator-warned firms raised a finding" → "of 3 regulator-warned firms raised a finding" (the number is set large). */
+const captionOf = (half: string) => half.replace(/^\d+\s+/, '').replace(/\.$/, '')
+
+export default function Proof() {
+  const [cases, setCases] = useState<Verification[] | null>(null)
+  useEffect(() => {
+    document.title = pageTitle('Proof')
+    getCases().then((r) => setCases(r.ok ? r.data : []))
+  }, [])
+  const evals = useMemo(() => latestEval(), [])
+  const summary = useMemo(() => (cases ? proofSummary(evals, cases) : null), [evals, cases])
+  const story = useMemo(() => (cases ? openingStory(cases) : null), [cases])
+
+  if (!summary) return <main className="proof" />
+  const [warnHalf, legitHalf] = summary.sentence.split(/(?<=\.)\s+/)
+  const warnedRows = summary.rows.filter((r) => r.label === 'regulator_warning')
+  const legitRows = summary.rows.filter((r) => r.label === 'legitimate')
+
+  return (
+    <main className="proof">
+      <TopBar>
+        <AboutData entry={fmtCount(summary.rows.length, 'firm')}>
+          <AboutSection title="What is counted">
+            <p className="about-text">
+              A firm raised a finding when its check ended Review or Escalate. Each disc is one firm, with one ring per capture of
+              its website; the outer ring is orange when the firm raised a finding.
+              {summary.errors > 0 && ` ${fmtCount(summary.errors, 'run')} that failed are left out of both counts.`}
+            </p>
+          </AboutSection>
+          <AboutSection title="Source">
+            <p className="about-text">
+              {summary.source === 'evaluation' ? (
+                <>
+                  Evaluation file <span className="mono">{summary.file}</span>
+                  {evals?.finishedAt ? '.' : ', still running.'}
+                </>
+              ) : (
+                <>The frozen checks in data/cases. The evaluation has not written its file yet, so only these firms are counted.</>
+              )}
+            </p>
+          </AboutSection>
+          <AboutSection title="Firms and where each label comes from">
+            <ul className="about-sources">
+              {summary.rows.map((r) => {
+                const href = safeHref(r.labelSource)
+                return (
+                  <li key={r.domain} className="about-source proof-label-row">
+                    <span>{r.domain}</span>
+                    <span className="about-date">{r.label === 'regulator_warning' ? 'regulator warning' : 'legitimate'}</span>
+                    {href ? (
+                      <a href={href} target="_blank" rel="noreferrer noopener">
+                        label source
+                      </a>
+                    ) : (
+                      <span className="about-date">{r.labelSource}</span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </AboutSection>
+        </AboutData>
+      </TopBar>
+
+      <h1 className="sr-only">{summary.sentence}</h1>
+      <div className="proof-pair">
+        <Side value={summary.warned.raised} caption={captionOf(warnHalf)} rows={warnedRows} row={0} />
+        <Side value={summary.legitimate.raised} caption={captionOf(legitHalf ?? '')} rows={legitRows} row={1} />
+      </div>
+
+      {story && (
+        <div className="proof-next arrive" style={{ '--delay': '1.1s' } as React.CSSProperties}>
+          <Link className="cta" to={`/cases/${encodeURIComponent(story.caseId)}`} data-next>
+            Run a check <span className="arrow" aria-hidden>→</span>
+          </Link>
+        </div>
+      )}
+    </main>
+  )
+}

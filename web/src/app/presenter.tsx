@@ -1,0 +1,148 @@
+// Presenter mode (brief section 7): open any URL with ?present. `N` advances, `Esc` leaves.
+// The line to say goes to the console; `L` toggles a small presenter overlay. With the overlay off,
+// presenter mode leaves no trace on the screens.
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { getCases, resetCredits } from '../lib/api'
+import { latestEval, openingStory, proofSummary } from '../lib/derive'
+import '../styles/presenter.css'
+
+const KEY = 'presenter-step'
+
+type Step = { screen: string; go: (ctx: Ctx) => { to: string; state?: unknown }; line: (ctx: Ctx) => string }
+type Ctx = { caseId: string | null; proofLine: string | null }
+
+export const STEPS: Step[] = [
+  { screen: 'Opening, sentence on screen', go: () => ({ to: '/' }), line: () => "This company's website looks fine today. Its history doesn't." },
+  {
+    screen: 'Working view, live check running',
+    go: () => ({ to: '/cases/new', state: { autoRun: true } }),
+    line: () => 'Every check is paid in CREEM credits and reads Keenable Time Machine.',
+  },
+  {
+    screen: "Wow, the same company's tree",
+    go: (c) => ({ to: c.caseId ? `/wow?case=${encodeURIComponent(c.caseId)}` : '/wow' }),
+    line: () => 'Each ring is a capture. The glowing scar is where it changed business.',
+  },
+  {
+    screen: 'Proof, the number pair',
+    go: () => ({ to: '/proof' }),
+    line: (c) => c.proofLine?.replace(/fintechs did\.$/, 'ones did.') ?? 'The number pair on the proof screen.',
+  },
+]
+
+type PresenterState = { active: boolean; step: number }
+const PresenterCtx = createContext<PresenterState>({ active: false, step: -1 })
+export const usePresenter = () => useContext(PresenterCtx)
+
+function readStep(): number {
+  try {
+    const v = sessionStorage.getItem(KEY)
+    return v === null ? -1 : Number(v)
+  } catch {
+    return -1
+  }
+}
+function writeStep(n: number) {
+  try {
+    if (n < 0) sessionStorage.removeItem(KEY)
+    else sessionStorage.setItem(KEY, String(n))
+  } catch {
+    /* private mode: presenter mode still works for this page */
+  }
+}
+
+export function PresenterProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [step, setStep] = useState<number>(() => (new URLSearchParams(location.search).has('present') ? 0 : readStep()))
+  const [overlay, setOverlay] = useState(false)
+  const ctx = useRef<Ctx>({ caseId: null, proofLine: null })
+  const entered = useRef(false)
+  const active = step >= 0
+
+  const say = useCallback((n: number) => {
+    const s = STEPS[n]
+    if (!s) return
+    // eslint-disable-next-line no-console
+    console.info(`%cPresenter ${n + 1}/${STEPS.length} · ${s.screen}\n%c“${s.line(ctx.current)}”`, 'color:#8a8f98', 'font-size:14px;color:#ff5a36')
+  }, [])
+
+  const goTo = useCallback(
+    (n: number) => {
+      const s = STEPS[n]
+      if (!s) return
+      writeStep(n)
+      setStep(n)
+      const { to, state } = s.go(ctx.current)
+      navigate(to, { state })
+      say(n)
+    },
+    [navigate, say],
+  )
+
+  // Entering with ?present: fresh demo (dev credit reset), step 1, and the data each step's line needs.
+  useEffect(() => {
+    if (entered.current || !new URLSearchParams(location.search).has('present')) return
+    entered.current = true
+    const ready = getCases().then((r) => {
+      if (!r.ok) return
+      const story = openingStory(r.data)
+      ctx.current = { caseId: story?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
+    })
+    const reset = import.meta.env.DEV ? resetCredits() : Promise.resolve()
+    Promise.all([ready, reset]).finally(() => goTo(0))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // A reload mid-presentation keeps the step but needs the case id again.
+  useEffect(() => {
+    if (!active || ctx.current.caseId) return
+    getCases().then((r) => {
+      if (!r.ok) return
+      ctx.current = { caseId: openingStory(r.data)?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
+    })
+  }, [active])
+
+  useEffect(() => {
+    if (!active) return
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) {
+        if (e.key === 'Escape') t.blur()
+        return
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault()
+        if (step + 1 < STEPS.length) goTo(step + 1)
+      } else if (e.key === 'Escape') {
+        writeStep(-1)
+        setStep(-1)
+        setOverlay(false)
+        // eslint-disable-next-line no-console
+        console.info('Presenter mode off')
+      } else if (e.key === 'l' || e.key === 'L') {
+        setOverlay((o) => !o)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active, step, goTo])
+
+  const value = useMemo(() => ({ active, step }), [active, step])
+  return (
+    <PresenterCtx.Provider value={value}>
+      {children}
+      {active && overlay && STEPS[step] && (
+        <div className="presenter" role="note" aria-label="Presenter notes">
+          <span className="presenter-step num">
+            {step + 1}/{STEPS.length}
+          </span>
+          <span className="presenter-line">{STEPS[step].line(ctx.current)}</span>
+          <span className="presenter-keys">N next · Esc leave · L hide</span>
+        </div>
+      )}
+    </PresenterCtx.Provider>
+  )
+}

@@ -1,0 +1,106 @@
+/* Proof: the number pair at display size, small mono captions, one row of ring discs per side. */
+.proof {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: var(--s12) var(--margin) var(--s8);
+}
+
+.proof-pair {
+  align-self: center;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, auto);
+  justify-content: start;
+  column-gap: clamp(96px, 13vw, 280px);
+}
+
+.proof-num {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(120px, 12vw, 240px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-left: -0.05em;
+}
+
+.proof-caption {
+  margin: var(--s3) 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+  max-width: 30em;
+}
+
+.discs {
+  list-style: none;
+  margin: var(--s5) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: min(620px, 36vw);
+}
+.disc {
+  width: var(--disc, clamp(40px, 3.3vw, 60px));
+  aspect-ratio: 1;
+  opacity: 0;
+}
+.fonts-ready .disc {
+  animation: disc-in 0.5s var(--ease-out) forwards;
+  animation-delay: calc(0.6s + var(--row) * 0.35s + var(--i) * 0.04s);
+}
+@keyframes disc-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.disc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.disc circle {
+  fill: none;
+  stroke-width: 0.8;
+}
+.disc-ring {
+  stroke: rgba(236, 232, 225, 0.32);
+}
+.disc-outer {
+  stroke: rgba(236, 232, 225, 0.7);
+  stroke-width: 1.4;
+}
+.disc.is-raised .disc-outer {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+.disc.is-error {
+  opacity: 0.35;
+}
+
+.proof-next {
+  align-self: end;
+}
+
+.proof-label-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .fonts-ready .disc {
+    opacity: 1;
+    animation: none;
+  }
+}

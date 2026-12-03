@@ -1,0 +1,33 @@
+// App shell: routes (fixed by the contract and the brief), the ⓘ panel state, presenter mode.
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Opening from '../screens/Opening'
+import Proof from '../screens/Proof'
+import CaseView from '../screens/CaseView'
+import CreditsReturn from '../screens/CreditsReturn'
+import { AboutDataProvider } from '../screens/AboutData'
+import { PresenterProvider } from './presenter'
+
+const Wow = lazy(() => import('../wow/index.tsx'))
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <PresenterProvider>
+        <AboutDataProvider>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<Opening />} />
+              <Route path="/proof" element={<Proof />} />
+              <Route path="/wow" element={<Wow />} />
+              <Route path="/cases/new" element={<CaseView />} />
+              <Route path="/cases/:id" element={<CaseView />} />
+              <Route path="/credits/return" element={<CreditsReturn />} />
+              <Route path="*" element={<Opening />} />
+            </Routes>
+          </Suspense>
+        </AboutDataProvider>
+      </PresenterProvider>
+    </BrowserRouter>
+  )
+}

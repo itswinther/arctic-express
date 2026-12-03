@@ -1,0 +1,27 @@
+/* Presenter overlay: only when presenter mode is on AND toggled with L. */
+.presenter {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: min(720px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: rgba(11, 13, 16, 0.92);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text);
+}
+.presenter-step,
+.presenter-keys {
+  font-family: var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.presenter-line {
+  flex: 1;
+}

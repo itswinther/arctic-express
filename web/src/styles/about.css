@@ -1,0 +1,223 @@
+/* The ⓘ "About this data" entry and drawer. */
+.about-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 var(--s2) 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.about-entry:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.about-glyph {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.about-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out);
+  z-index: 40;
+}
+.about-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.about-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(520px, 100vw);
+  background: var(--raise);
+  border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease-out), visibility 0s 0.4s;
+  visibility: hidden;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.about-panel.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.about-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.about-head h2 {
+  margin: 0;
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 17px;
+}
+.about-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+  margin-right: -12px;
+}
+.about-close:hover {
+  color: var(--text);
+}
+.about-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-body {
+  overflow-y: auto;
+  padding: 0 var(--s4) var(--s6);
+}
+
+.about-section {
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.about-section:last-child {
+  border-bottom: 0;
+}
+.about-section h3 {
+  margin: 0 0 var(--s2);
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+.about-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.about-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.about-finding {
+  padding: 12px;
+  margin: 0 -12px;
+  border-radius: 8px;
+  transition: background-color 0.6s;
+}
+.about-finding.is-focus,
+.about-section.is-focus {
+  background: rgba(255, 90, 54, 0.1);
+}
+.about-finding-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.about-finding-title {
+  flex: 1;
+  font-weight: 500;
+}
+.about-id {
+  color: var(--muted);
+  font-size: 12px;
+}
+.about-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.about-sources {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.about-source {
+  display: flex;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 18px;
+  min-width: 0;
+}
+.about-source a,
+.about-source > span:last-child {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.about-source a:hover {
+  text-decoration-color: var(--text);
+}
+
+.about-quote {
+  margin: var(--s1) 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.about-quote-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.about-dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px var(--s3);
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.about-dl dt {
+  color: var(--muted);
+}
+.about-dl dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.about-dl dd.mono {
+  font-size: 13px;
+}

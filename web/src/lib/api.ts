@@ -1,0 +1,270 @@
+// Typed client for the API in shared/contract.ts (`Api`), plus the live-run hook.
+// Every call returns a Result: a failure comes back as { ok: false, error }, never as a normal-looking answer.
+import { useEffect, useRef, useState } from 'react'
+import {
+  CREDITS_PER_VERIFICATION,
+  type AgentEvent,
+  type AgentStep,
+  type CreditBalance,
+  type HistorySource,
+  type Verification,
+} from '../../../shared/contract.ts'
+
+// ---------- results and errors ----------
+
+export type ApiErrorKind =
+  | 'insufficient_credits' // 402: show "Buy 10 checks · €30"
+  | 'credits_unavailable' // 503: the credit ledger (CREEM) could not be read; the run was not started
+  | 'checkout_pending' // 409: CREEM says the checkout is not completed yet
+  | 'bad_request' // 400: e.g. "not a valid website"
+  | 'not_found' // 404
+  | 'upstream' // 5xx / 502: CREEM, Keenable or Verda failed
+  | 'network' // the API did not answer at all
+
+export interface ApiError {
+  kind: ApiErrorKind
+  status?: number
+  message: string
+  /** Credits left, when the error is about credits. */
+  balance?: number
+}
+
+export type Result<T> = { ok: true; data: T } | { ok: false; error: ApiError }
+
+function kindFor(status: number, code?: string): ApiErrorKind {
+  if (status === 402 || code === 'insufficient_credits') return 'insufficient_credits'
+  if (code === 'credits_unavailable') return 'credits_unavailable'
+  if (status === 409) return 'checkout_pending'
+  if (status === 404) return 'not_found'
+  if (status >= 400 && status < 500) return 'bad_request'
+  return 'upstream'
+}
+
+async function call<T>(path: string, init?: { method?: 'GET' | 'POST'; body?: unknown }): Promise<Result<T>> {
+  let res: Response
+  try {
+    res = await fetch(path, {
+      method: init?.method ?? 'GET',
+      headers: init?.body !== undefined ? { 'content-type': 'application/json' } : undefined,
+      body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
+    })
+  } catch (e) {
+    return { ok: false, error: { kind: 'network', message: `The API did not answer (${(e as Error).message})` } }
+  }
+  let json: any = undefined
+  try {
+    json = await res.json()
+  } catch {
+    // non-JSON body (e.g. a proxy error page)
+  }
+  if (!res.ok) {
+    const code = typeof json?.error === 'string' ? json.error : undefined
+    return {
+      ok: false,
+      error: {
+        kind: kindFor(res.status, code),
+        status: res.status,
+        message: code ?? `HTTP ${res.status}`,
+        balance: typeof json?.balance === 'number' ? json.balance : undefined,
+      },
+    }
+  }
+  if (json === undefined) return { ok: false, error: { kind: 'upstream', status: res.status, message: 'The API returned no JSON' } }
+  return { ok: true, data: json as T }
+}
+
+// ---------- endpoints ----------
+
+export const getHealth = () => call<{ ok: true; historySource: HistorySource }>('/api/health')
+
+/** Frozen, committed verifications (data/cases/*.json). */
+export const getCases = () => call<Verification[]>('/api/cases')
+
+/** A frozen case by id. Falls back to a live run of that id (GET /api/verify/:id). */
+export async function getCase(id: string): Promise<Result<Verification>> {
+  const r = await call<Verification>(`/api/cases/${encodeURIComponent(id)}`)
+  if (r.ok || r.error.kind !== 'not_found') return r
+  return call<Verification>(`/api/verify/${encodeURIComponent(id)}`)
+}
+
+export const getVerification = (id: string) => call<Verification>(`/api/verify/${encodeURIComponent(id)}`)
+
+export const getCredits = (customerId?: string) =>
+  call<CreditBalance>(`/api/credits${customerId ? `?customerId=${encodeURIComponent(customerId)}` : ''}`)
+
+/**
+ * Start a live check (1 credit). Without customerId the server's demo customer pays.
+ * Out of credits → { ok: false, error: { kind: 'insufficient_credits', balance } } (server 402; local-demo is blocked at 0 too).
+ */
+export function startVerify(url: string, customerId?: string): Promise<Result<{ id: string }>> {
+  return call<{ id: string }>('/api/verify', { method: 'POST', body: customerId ? { url, customerId } : { url } })
+}
+
+/** Credits needed for one check (for the "Run check (1 credit)" label). */
+export const CHECK_COST = CREDITS_PER_VERIFICATION
+
+/** Create a CREEM checkout for one credit pack; the caller redirects to `checkoutUrl` (window.location.assign). */
+export const startCheckout = (customerId?: string) =>
+  call<{ checkoutUrl: string }>('/api/credits/checkout', { method: 'POST', body: customerId ? { customerId } : {} })
+
+/** After CREEM redirects back to /credits/return?checkout_id=…: verify with CREEM and grant the pack. */
+export const confirmCheckout = (checkoutId: string) => call<CreditBalance>('/api/credits/confirm', { method: 'POST', body: { checkoutId } })
+
+/** Dev only: restore the local demo ledger (default 'local-demo'). Never touches CREEM. */
+export const resetCredits = (customerId?: string) =>
+  call<CreditBalance>('/api/credits/reset', { method: 'POST', body: customerId ? { customerId } : {} })
+
+/** Reads the checkout id CREEM appends to the success URL (checkout_id, or checkoutId). */
+export function checkoutIdFromUrl(search: string = typeof window !== 'undefined' ? window.location.search : ''): string | null {
+  const p = new URLSearchParams(search)
+  return p.get('checkout_id') ?? p.get('checkoutId')
+}
+
+// ---------- live run ----------
+
+export type RunStatus = 'idle' | 'running' | 'done' | 'error'
+
+export interface RunState {
+  /** Assembled from the events while running (layers and flags appear as they arrive); the final record when done. */
+  verification: Verification | null
+  events: AgentEvent[]
+  status: RunStatus
+  /** Why the run failed; partial results stay in `verification`. */
+  error: string | null
+  /** Steps the run has reached, in order (feed to checkRows(v, { running, reached })). */
+  reached: AgentStep[]
+}
+
+const IDLE: RunState = { verification: null, events: [], status: 'idle', error: null, reached: [] }
+
+/** Apply one event to the live verification (pure; exported for tests). */
+export function applyEvent(v: Verification, e: AgentEvent): Verification {
+  let next = v
+  if (e.layer && !v.layers.some((l) => l.id === e.layer!.id)) {
+    const layers = [...v.layers, e.layer].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt))
+    next = { ...next, layers, firstSeenAt: layers[0]?.capturedAt }
+  }
+  if (e.flag && !v.flags.some((f) => f.id === e.flag!.id)) {
+    const flag = e.flag
+    next = {
+      ...next,
+      flags: [...next.flags, flag],
+      layers: next.layers.map((l) => (flag.sources.some((s) => s.capturedAt === l.capturedAt) || l.capturedAt === flag.at) && !l.flagIds.includes(flag.id) ? { ...l, flagIds: [...l.flagIds, flag.id] } : l),
+    }
+  }
+  return next
+}
+
+function blankRun(id: string, at: string): Verification {
+  return {
+    id,
+    domain: id.replace(/^v_/, '').replace(/_\d{12}(_\d+)?$/, ''),
+    requestedAt: at,
+    status: 'running',
+    historySource: 'time-machine',
+    layers: [],
+    flags: [],
+    riskBand: 'no_findings',
+    memo: '',
+    model: '',
+    economics: { keenableCalls: 0, timeMachineCalls: 0, verdaPromptTokens: 0, verdaCompletionTokens: 0, costEur: 0, priceEur: 0 },
+    creditsCharged: 0,
+  }
+}
+
+/**
+ * Streams a live run's AgentEvents over SSE (/api/verify/:id/events, end event `end`), then fetches the final record.
+ * Also works for a frozen case id: the stream 404s and the hook falls back to GET /api/verify/:id.
+ */
+export function useRun(id: string | null | undefined): RunState {
+  const [state, setState] = useState<RunState>(IDLE)
+  const gen = useRef(0)
+
+  useEffect(() => {
+    if (!id) {
+      setState(IDLE)
+      return
+    }
+    const my = ++gen.current
+    const alive = () => gen.current === my
+    let es: EventSource | null = null
+    let retries = 0
+    let finished = false
+
+    setState({ ...IDLE, status: 'running' })
+
+    // Seed with what the server has so far (a reload mid-run keeps its layers).
+    getVerification(id).then((r) => {
+      if (!alive() || finished || !r.ok) return
+      setState((s) => {
+        if (s.status !== 'running') return s
+        let v = { ...r.data, layers: [...r.data.layers], flags: [...r.data.flags] }
+        for (const e of s.events) v = applyEvent(v, e)
+        return { ...s, verification: v }
+      })
+    })
+
+    const finish = async () => {
+      if (finished) return
+      finished = true
+      es?.close()
+      const r = await getVerification(id)
+      if (!alive()) return
+      setState((s) => {
+        if (!r.ok) {
+          return { ...s, status: 'error', error: r.error.kind === 'not_found' ? 'This check is no longer on the server' : r.error.message }
+        }
+        const v = r.data
+        if (v.status === 'running') {
+          // the stream ended but the run did not (server restarted mid-run): keep what we have
+          return { ...s, verification: v, status: 'error', error: 'The check stopped before it finished' }
+        }
+        const reached = v.status === 'done' ? addStep(s.reached, 'done') : addStep(s.reached, 'error')
+        return { ...s, verification: v, status: v.status === 'done' ? 'done' : 'error', error: v.status === 'error' ? (v.error ?? 'The check failed') : null, reached }
+      })
+    }
+
+    const open = () => {
+      es = new EventSource(`/api/verify/${encodeURIComponent(id)}/events`)
+      es.onmessage = (m) => {
+        if (!alive()) return
+        retries = 0
+        let e: AgentEvent
+        try {
+          e = JSON.parse(m.data) as AgentEvent
+        } catch {
+          return
+        }
+        setState((s) => {
+          if (s.events.some((x) => x.seq === e.seq)) return s
+          const base = s.verification ?? blankRun(id, e.at)
+          return { ...s, events: [...s.events, e], verification: applyEvent(base, e), reached: addStep(s.reached, e.step) }
+        })
+      }
+      es.addEventListener('end', () => void finish())
+      es.onerror = () => {
+        if (!alive() || finished) return
+        es?.close()
+        // 404 (frozen case or unknown id) or a dropped connection: ask the server what it has.
+        getVerification(id).then((r) => {
+          if (!alive() || finished) return
+          if (r.ok && r.data.status === 'running' && retries++ < 5) setTimeout(() => alive() && !finished && open(), 1000)
+          else void finish()
+        })
+      }
+    }
+    open()
+
+    return () => {
+      finished = true
+      gen.current++
+      es?.close()
+    }
+  }, [id])
+
+  return state
+}
+
+function addStep(reached: AgentStep[], step: AgentStep): AgentStep[] {
+  return reached.includes(step) ? reached : [...reached, step]
+}
