@@ -1,0 +1,56 @@
+[
+  {
+    "round": 1,
+    "verificationId": "v_strata-demo-merchant.pwfwnrw5ws.workers.dev_202612031409",
+    "status": "done",
+    "riskBand": "review",
+    "checkNowSeconds": 6,
+    "webhookArrived": false,
+    "secondsFlipToWebhookOrGiveUp": 145,
+    "checks": [
+      {
+        "at": "2026-12-03T14:09:54.279Z",
+        "changed": true,
+        "via": "check_now",
+        "summary": "The business rebranded from Kuusela Oak Works to Kuusela Capital, switching from furniture manufacturing in Finland to crypto investment trading in Dubai."
+      }
+    ],
+    "monitorId": "mon_619b716ee6e64f61b7b25b25"
+  },
+  {
+    "round": 2,
+    "verificationId": "v_strata-demo-merchant.pwfwnrw5ws.workers.dev_202612031412",
+    "status": "done",
+    "riskBand": "review",
+    "checkNowSeconds": 4,
+    "webhookArrived": false,
+    "secondsFlipToWebhookOrGiveUp": 143,
+    "checks": [
+      {
+        "at": "2026-12-03T14:12:38.986Z",
+        "changed": true,
+        "via": "check_now",
+        "summary": "The business rebranded from an oak furniture workshop to a crypto investment platform, completely changing its name, services, and address."
+      }
+    ],
+    "monitorId": "mon_da7e799cea3c45d5b93c101a"
+  },
+  {
+    "round": 3,
+    "verificationId": "v_strata-demo-merchant.pwfwnrw5ws.workers.dev_202612031415",
+    "status": "done",
+    "riskBand": "review",
+    "checkNowSeconds": 4,
+    "webhookArrived": true,
+    "secondsFlipToWebhookOrGiveUp": 8,
+    "checks": [
+      {
+        "at": "2026-12-03T14:15:33.476Z",
+        "changed": true,
+        "via": "webhook",
+        "summary": "The site changed entirely from a handmade oak furniture maker to a crypto investment platform with a new name, location, and offerings."
+      }
+    ],
+    "monitorId": "mon_ecd6619ac2d64838be05e0d0"
+  }
+]

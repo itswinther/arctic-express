@@ -23,6 +23,7 @@ Every claim a judge will see (README, pitch, VERDA.md, screens), with its exact 
 | 17 | README, pitch | "approved merchants are watched afterwards through Keenable Monitors, billed through CREEM" (usage meter, one event per merchant per month) | `server/monitors.ts`, `server/billing.ts`; tests `server/monitors.test.ts` | lane B, 14:30 |
 | 18 | Pitch | "Site text only reaches the model inside random per-request delimiters, with look-alike tags stripped; unit-tested" | `server/sanitize.ts`, `server/sanitize.test.ts` | lane A, 13:00 |
 | 19 | README | "CREEM is in test mode" | `.env` CREEM_API_BASE = test-api; smoke "CREEM checkout: creem.io/test/…" | orchestrator, 16:10 |
-| 20 | README | "No key needed to open the screens" | screens read `data/cases/` through the API; to be re-checked with an empty `.env` before submit | open: check 17:00 |
-| 21 | Pitch (finals) | "Keenable Monitors fires a signed webhook, and the case gets 'Site changed after approval'" | `server/monitors.ts` handleKeenableWebhook (Standard Webhooks HMAC); live 3× test pending | open: live test |
+| 20 | README | "No key needed to open the screens" | clean checkout with no `.env`: /, the case, /proof and /wow render with 0 console errors (16:10) | orchestrator, 16:10 |
+| 21 | Pitch (finals) | "within seconds the case gets 'Site changed after approval' … Scheduled checks arrive by signed webhook" | `evidence/monitor-live-202612031409.json` (`evidence/run-monitor-live.sh`): 3 of 3 rounds recorded the change within 8 s of the flip, 2 via Check now, 1 via the signed webhook through hooks.tervas.app; no webhook was refused | orchestrator, 16:20 |
+| 23 | Pitch | "9 of 9 real Verda runs ignored planted instructions and kept the FCA warning" | `evidence/injection-202612031410.json` (`evidence/run-injection.ts`) | orchestrator, 16:15 |
 | 22 | Pitch | "eight years of its website" | first capture 2018-06-22 to 2026 | orchestrator, 16:10 |
