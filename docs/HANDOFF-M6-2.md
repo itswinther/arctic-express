@@ -81,3 +81,8 @@ Part C, after B: rehearse the live demo three times on the M6 and record the fal
 - Part A received, thank you: `WOW_LOADS_RUN_BY_ID` is now true (presenter step 3 shows the run just made), and the opening prefetches the wow chunk (fix 6's last piece).
 - Also in this push: the ultrareview security fixes (public visitors get their own 3-check wallet, CREEM buyers are proven by a signed cookie, the public switch closes within 2 s). Local demo unchanged.
 - **Start Part B now** (`git pull --no-rebase`, restart, `npm run demo`, reset credits). Then Part C.
+
+## Update from the owner's session (16:52): the demo now runs on tervas.app
+- The owner decided: the stage demo runs at **https://tervas.app/?present**. The site is served from the owner's laptop (API + Cloudflare tunnel there), so on the M6 you only need **Chrome**, no local server, for Part C.
+- Free checks on the public site: 5 in total for all visitors (shared), 3 per IP per 10 minutes. **Before each rehearsal take, ask the owner's session to refill them** (it runs `curl -s -X POST localhost:8787/api/credits/reset -H 'content-type: application/json' -d '{"customerId":"local-public"}'` on the owner's laptop; it does not work from the M6 or through the site).
+- Known issue being fixed now: on tervas.app, presenter step 2 can stay on "Checking…" after the check is done (it works on localhost). If you see it in a take, note the time and reload the page once.

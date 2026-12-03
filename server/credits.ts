@@ -11,7 +11,7 @@ export const LOCAL_CUSTOMER_ID = 'local-demo'
 /** The customer of every public request (through the tunnel) that names no customer and holds no buyer cookie (S1). */
 export const PUBLIC_CUSTOMER_ID = 'local-public'
 /** Checks the public demo customer starts with (and gets back on a reset). */
-export const PUBLIC_ALLOWANCE_CHECKS = 3
+export const PUBLIC_ALLOWANCE_CHECKS = 5
 /** Customers on the local ledger (no CREEM account): the demo customer and e.g. `local-eval` for the evaluation run. */
 export const isLocalCustomer = (id: string): boolean => id.startsWith('local-')
 export const CREDIT_PACK_EXTERNAL_ID = `credit-pack-${CREDIT_PACK.credits}`
