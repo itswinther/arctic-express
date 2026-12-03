@@ -139,9 +139,10 @@
   grid-template-columns: 92px 1fr auto;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  width: calc(100% + 16px);
   padding: 8px 8px;
   margin: 0 -8px;
+  box-sizing: border-box;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -152,6 +153,7 @@
   transition: color 0.3s ease, background 0.2s ease;
 }
 .wow-rail button .wow-mono { font-size: 12px; }
+.wow-rail button > span { min-width: 0; overflow-wrap: anywhere; }
 .wow-rail li.is-lit button { color: var(--text); }
 .wow-rail button:hover,
 .wow-rail button:focus-visible { background: rgba(236, 232, 225, 0.06); color: var(--text); outline: none; }

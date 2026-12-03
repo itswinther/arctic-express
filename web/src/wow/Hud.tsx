@@ -150,7 +150,7 @@ export function Rail({ model }: { model: TreeModel }) {
               <li key={f.id} className={scrub >= r.index ? 'is-lit' : undefined}>
                 <button type="button" data-flag={f.kind} onClick={() => select({ modelId: model.id, ring: r.index })}>
                   <span className="wow-mono">{f.at.slice(0, 10)}</span>
-                  <span>{f.title}</span>
+                  <span>{flagTitle(f)}</span>
                   <Sev s={f.severity} />
                 </button>
               </li>
@@ -162,15 +162,20 @@ export function Rail({ model }: { model: TreeModel }) {
   )
 }
 
+/** Brief rule: never call a named company "fraud". Core's adverse-media titles can; show neutral words here. */
+export function flagTitle(f: Flag): string {
+  return f.title.replace(/fraud allegations?/gi, 'Scam-watch mention').replace(/\bfraud\b/gi, 'misconduct claim')
+}
+
 function Evidence({ flag }: { flag: Flag }) {
   const [info, setInfo] = useState(false)
   return (
     <article className="wow-flag">
       <header>
         <Sev s={flag.severity} />
-        <h3>{flag.title}</h3>
+        <h3>{flagTitle(flag)}</h3>
       </header>
-      <p>{flag.detail}</p>
+      <p>{flag.detail.replace(/\bfraud\b/gi, "misconduct")}</p>
       {(flag.before || flag.after) && (
         <div className="wow-diff">
           {flag.before && (

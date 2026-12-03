@@ -33,10 +33,11 @@ function useCases(): Verification[] | null {
   return cases
 }
 
-/** The case with the most findings is the story; ?case=<id> picks one explicitly. */
+/** The story is the case with the longest history and the most findings; ?case=<id or domain> picks one. */
 function pickStory(cases: Verification[]): Verification {
   const id = new URLSearchParams(location.search).get('case')
-  return cases.find((c) => c.id === id) ?? [...cases].sort((a, b) => b.flags.length - a.flags.length)[0]
+  const score = (c: Verification) => c.layers.length + c.flags.filter((f) => f.severity !== 'low').length
+  return cases.find((c) => c.id === id || c.domain === id) ?? [...cases].sort((a, b) => score(b) - score(a))[0]
 }
 
 function Loading({ ready }: { ready: boolean }) {

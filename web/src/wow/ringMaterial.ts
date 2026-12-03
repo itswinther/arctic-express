@@ -90,7 +90,9 @@ if (rr > BARK) {
     float s = uScar[idx];
     if (s > 0.0 && grown) {
       float n = vnoise(dir * 3.5 + vec2(uTime * 0.15, r * 10.0));
-      float band = smoothstep(0.3, 0.5, f) * smoothstep(0.7, 0.5, f);
+      // A fixed-width glow in the middle of the ring, so wide rings (few captures) do not turn into broad bands.
+      float d = abs(r - 0.5 * (inner + outer));
+      float band = (1.0 - smoothstep(0.0, min(0.022, 0.32 * (outer - inner)), d));
       float pick = uSelect < 0.0 ? 1.0 : (abs(fi - uSelect) < 0.5 ? 1.7 : 0.45);
       ringEmit = uAccent * s * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6));
     }

@@ -72,13 +72,14 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
     const flags = layer.flagIds.map((id) => flagById.get(id)).filter((f): f is Flag => !!f)
     return { index: i, layer, start, end, inner: i === 0 ? 0 : toR(start), outer: Math.max(toR(end), toR(start) + 0.012), flags, severity: worst(flags) }
   })
-  // Flags not tied to a layer (for example adverse media dated after the last capture) go on the outermost ring.
+  // Flags not tied to a layer (adverse media, for example) go on the ring whose dates hold the flag's own date.
   const placed = new Set(rings.flatMap((r) => r.flags.map((f) => f.id)))
-  const loose = v.flags.filter((f) => !placed.has(f.id) && layers === v.layers)
-  if (loose.length && rings.length) {
-    const last = rings[rings.length - 1]
-    last.flags = [...last.flags, ...loose]
-    last.severity = worst(last.flags)
+  for (const f of v.flags) {
+    if (placed.has(f.id) || !rings.length) continue
+    const at = f.at ? Date.parse(f.at) : t1
+    const ring = rings.find((r) => at >= r.start && at < r.end) ?? (at < rings[0].start ? rings[0] : rings[rings.length - 1])
+    ring.flags = [...ring.flags, f]
+    ring.severity = worst(ring.flags)
   }
 
   const years: YearMark[] = []
