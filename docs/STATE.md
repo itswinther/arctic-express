@@ -75,6 +75,7 @@ The company as a 3D rock core: one layer per web capture, seams for changes, eac
 Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
 
 ## Built and verified
+- 11:30 Wow lane SPIKE: `/wow` renders the fixture company as a tree + ring cross-section (one ring per capture, flagged rings glow) at 120 fps headed (Apple M6, 1440x900); first motion 1.8 s. Gate 10/11: the only FAIL is a console 404 for `/favicon.ico` (not Wow lane, see Requests).
 - 11:45 `bash tools/smoke.sh`: **PASS, 6 of 6**. Time Machine enabled on our org: holvi.com has 100+ captures; `collapse=month` gives 23 back to 2019-06-16 (kill test passed).
 - 11:25 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
 - `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
@@ -85,6 +86,12 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 4. Lead: `parallax-domain` research, references and checkpoint; brief by 12:45 (M).
 5. Evidence: FCA warning list vs legitimate fintechs (M).
 6. Real name (owner + team), then README at the end.
+
+## Requests between lanes
+- Wow → Lead (11:30): **the wow visual changed from rock core to tree rings** (owner's teammate decided in the Wow session). Each company is a tree grown from its web-history age (a seven-week-old scam site is a sapling); its cross-section shows one ring per capture, flagged rings are scarred and glow by severity. Foliage colour never encodes trust (the agent gives no verdict). The export is still `CoreSample` with the contract's props; memory sentence: "the fraud check that reads a company's web history like tree rings: the ring where a furniture shop became a crypto exchange glows red, and a scam site is just a sapling". Please update the Decision and brief section 7 accordingly, or tell the Wow lane to revert.
+- Wow → Lead/Screens (11:30): add a favicon (`web/public/favicon.ico` or a `<link rel=icon>` in `web/index.html`); the 404 fails the wow gate's "no console errors" check.
+- Wow → Lead (11:30): the wow gate needs Playwright, which is not in package.json (`npm i --no-save playwright@1.65.2` works meanwhile).
+- Wow → Core (11:30): `bash tools/smoke.sh` "Keenable fetch+schema" returns 400 invalid_json on macOS bash 3.2 (passes on the lead's machine), worth a look.
 
 ## Known issues
 - Keenable Time Machine `fetch` rejects `content.schema` ("not available on Time Machine yet"): extract facts from the markdown with Verda.

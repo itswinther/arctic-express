@@ -1,0 +1,104 @@
+// Turns a Verification into tree rings: one ring per capture of the company's website, pith = first capture.
+// Pure data, no three.js, so it can be tested and reused by the Screens lane.
+import type { Flag, Layer, Severity, Verification } from '../../../shared/contract'
+
+export const MAX_RINGS = 96
+
+export interface Ring {
+  index: number
+  layer: Layer
+  start: number // ms, this capture
+  end: number // ms, next capture (or the verification time for the outermost ring)
+  inner: number // 0..1 radius on the cross-section
+  outer: number
+  flags: Flag[]
+  severity?: Severity // worst flag on this ring
+}
+
+export interface YearMark {
+  year: number
+  radius: number // 0..1
+}
+
+export interface TreeModel {
+  id: string
+  name: string
+  domain: string
+  ageYears: number // first capture → verification time
+  rings: Ring[]
+  years: YearMark[]
+  flagCount: number
+  seed: number
+}
+
+const SEVERITY_RANK: Record<Severity, number> = { low: 1, medium: 2, high: 3 }
+
+export const SEVERITY_COLOR: Record<Severity, string> = {
+  high: '#ff4a2e',
+  medium: '#ffae2b',
+  low: '#ffe08a',
+}
+
+export function worst(flags: Flag[]): Severity | undefined {
+  let best: Severity | undefined
+  for (const f of flags) if (!best || SEVERITY_RANK[f.severity] > SEVERITY_RANK[best]) best = f.severity
+  return best
+}
+
+function hash(s: string): number {
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
+  return h >>> 0
+}
+
+const YEAR_MS = 365.25 * 24 * 3600 * 1000
+
+/** `layers` lets a live run pass only the layers seen so far. */
+export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeModel {
+  const sorted = [...layers].sort((a, b) => Date.parse(a.capturedAt) - Date.parse(b.capturedAt)).slice(-MAX_RINGS)
+  const flagById = new Map(v.flags.map((f) => [f.id, f]))
+  const endOfAll = Date.parse(v.completedAt ?? v.requestedAt)
+  const t0 = sorted.length ? Date.parse(sorted[0].capturedAt) : endOfAll
+  const t1 = Math.max(endOfAll, sorted.length ? Date.parse(sorted[sorted.length - 1].capturedAt) : endOfAll)
+  const span = Math.max(t1 - t0, 1)
+  // A thin pith so the first ring is visible even on a one-capture site.
+  const PITH = 0.04
+  const toR = (t: number) => PITH + (1 - PITH) * ((t - t0) / span)
+
+  const rings: Ring[] = sorted.map((layer, i) => {
+    const start = Date.parse(layer.capturedAt)
+    const end = i + 1 < sorted.length ? Date.parse(sorted[i + 1].capturedAt) : t1
+    const flags = layer.flagIds.map((id) => flagById.get(id)).filter((f): f is Flag => !!f)
+    return { index: i, layer, start, end, inner: i === 0 ? 0 : toR(start), outer: Math.max(toR(end), toR(start) + 0.012), flags, severity: worst(flags) }
+  })
+  // Flags not tied to a layer (for example adverse media dated after the last capture) go on the outermost ring.
+  const placed = new Set(rings.flatMap((r) => r.flags.map((f) => f.id)))
+  const loose = v.flags.filter((f) => !placed.has(f.id) && layers === v.layers)
+  if (loose.length && rings.length) {
+    const last = rings[rings.length - 1]
+    last.flags = [...last.flags, ...loose]
+    last.severity = worst(last.flags)
+  }
+
+  const years: YearMark[] = []
+  const y0 = new Date(t0).getUTCFullYear() + 1
+  const y1 = new Date(t1).getUTCFullYear()
+  for (let y = y0; y <= y1; y++) years.push({ year: y, radius: toR(Date.UTC(y, 0, 1)) })
+
+  return {
+    id: v.id,
+    name: v.companyName ?? sorted[sorted.length - 1]?.facts.companyName ?? v.domain,
+    domain: v.domain,
+    ageYears: sorted.length ? (t1 - t0) / YEAR_MS : 0,
+    rings,
+    years,
+    flagCount: rings.reduce((n, r) => n + r.flags.length, 0),
+    seed: hash(v.domain),
+  }
+}
+
+/** Ring under a normalised radius (0 centre, 1 bark), or -1. */
+export function ringAt(model: TreeModel, r: number): number {
+  for (const ring of model.rings) if (r >= ring.inner && r <= ring.outer) return ring.index
+  return -1
+}

@@ -1,0 +1,104 @@
+/* Wow screen overlays. System fonts only until the brief (section 6) names the families. */
+.wow-root {
+  --wow-bg: #0d0e12;
+  --wow-ink: #f1ece4;
+  --wow-muted: #a59e93;
+  --wow-panel: rgba(20, 18, 16, 0.78);
+  --wow-line: rgba(241, 236, 228, 0.14);
+  --wow-high: #ff4a2e;
+  --wow-medium: #ffae2b;
+  position: fixed;
+  inset: 0;
+  background: var(--wow-bg);
+  color: var(--wow-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.wow-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 8px 14px;
+  border: 1px solid var(--wow-line);
+  border-radius: 8px;
+  background: var(--wow-panel);
+  color: var(--wow-ink);
+  font-size: 14px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+.wow-back:hover { border-color: rgba(241, 236, 228, 0.35); }
+
+.wow-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--wow-muted);
+}
+.wow-hint span {
+  padding: 6px 12px;
+  border: 1px solid var(--wow-line);
+  border-radius: 999px;
+  background: var(--wow-panel);
+  backdrop-filter: blur(8px);
+}
+
+/* Labels in the scene */
+.wow-year {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2a1a0e;
+  background: rgba(244, 226, 196, 0.86);
+  padding: 1px 6px;
+  border-radius: 4px;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+}
+.wow-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+.wow-tag strong { font-size: 17px; font-weight: 650; }
+.wow-tag span { font-size: 12.5px; color: var(--wow-muted); }
+
+/* Loading: concentric rings drawn in CSS, growing from the pith */
+.wow-loading,
+.wow-still {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--wow-bg);
+  transition: opacity 0.3s ease;
+  font-size: 15px;
+  color: var(--wow-muted);
+}
+.wow-loading.is-done { opacity: 0; pointer-events: none; }
+.wow-loading-rings {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, #c99a63 0 5px, #7a5232 5px 7px);
+  box-shadow: 0 0 0 6px #3b281a;
+  animation: wow-grow 1.6s ease-in-out infinite alternate;
+}
+.wow-loading-rings.is-still { animation: none; }
+@keyframes wow-grow {
+  from { transform: scale(0.55); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wow-loading-rings { animation: none; }
+}
