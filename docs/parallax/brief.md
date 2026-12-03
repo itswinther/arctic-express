@@ -24,9 +24,9 @@ Written 2026-12-03 by parallax-domain · Research: docs/parallax/domain-research
 ## 3. Sponsor asks and domain facts
 | # | Ask, in their words | Where they said it | Met by (screen) |
 | --- | --- | --- | --- |
-| 1 | Build with "both CREEM and Keenable"; judged on "are both tools central to the product?" | Hackathon brief, criteria | Working view: every check reads Keenable Time Machine captures; each check costs 1 CREEM credit (balance + "Buy 10 checks · €30" CREEM checkout). Opening support line names Time Machine |
+| 1 | Build with "both CREEM and Keenable"; judged on "are both tools central to the product?" | Hackathon brief, criteria | Working view: every check reads Keenable Time Machine captures; each check costs 1 CREEM credit (balance + "Buy 20 checks · €30" CREEM checkout). Opening support line names Time Machine |
 | 2 | CREEM's merchant review asks for "a custom domain you own", visible Privacy Policy and Terms, clear pricing | docs.creem.io, account reviews | Working view: "Store policies" check from the newest capture |
-| 3 | "would someone pay for it, does the pricing make sense?" | Criteria | Working view credits line "€3 per check"; cost vs price in its ⓘ panel |
+| 3 | "would someone pay for it, does the pricing make sense?" | Criteria | Working view credits line "€1.50 per check"; cost vs price in its ⓘ panel |
 | 4 | Agents that let founders grow "without growing headcount" | CREEM CEO, tech.eu 2026-09-17 | Declined as a screen: a pitch line (one analyst clears more merchants) |
 
 - **Facts that shape the screens:** today's website checks are point-in-time, "Website was Online when the business record was ordered" ([Middesk](https://docs.middesk.com/online-presence/web-presence/review-tasks)); case pages show a checks list with pass / warning / fail and a one-line message ([Middesk](https://docs.middesk.com/online-presence/web-presence/review-tasks), [Persona](https://help.withpersona.com/articles/5EEk0Q3RxWAc5QyVmhJD72/)); decisions are Approve / Reject / Request resubmission by a reviewer ([Ballerine](https://github.com/ballerine-io/ballerine), [Sumsub](https://docs.sumsub.com/docs/applicant-statuses)); CREEM's own outcomes are Approved / Changes requested / Rejected ([CREEM](https://docs.creem.io/merchant-of-record/account-reviews/account-reviews)); transaction laundering = a front site, then a different business ([LegitScript](https://www.legitscript.com/?p=25018)); card schemes fine acquirers for bad merchants ([LegitScript](https://www.legitscript.com/bram-virp/)).
@@ -58,10 +58,10 @@ Written 2026-12-03 by parallax-domain · Research: docs/parallax/domain-research
   | Captures read | `layers.length` + `historySource` | "23 captures" | |
   | Checks: Site age · Business line · Company name · Address · Team page · Adverse media · Store policies | derived from `flags[].kind` (young_site/no_history, business_change, name_change, address_change, team_removed, adverse_media, policies_missing); none of that kind → Passed; severity high → Failed, medium/low → Review | Passed / Review / Failed + one line (`flag.title`: `flag.detail`) | |
   | Memo | `Verification.memo` | Inter 400, 4–6 sentences | |
-  | Credits | `GET /api/credits` `balance` | "9 checks left · €3 per check" | |
+  | Credits | `GET /api/credits` `balance` | "19 checks left · €1.50 per check" | |
   | Decision | local state only | Approve · Request info · Escalate to EDD · Reject | |
 - **When a row doesn't fit:** the check message truncates with an ellipsis at one line; full text in the check's expand.
-- **States the demo can reach:** cold open (frozen case) · running (checks Pending, rings/captures counting in, from SSE `AgentEvent`) · done · error ("Keenable did not answer: retry", keeps partial results) · out of credits (button becomes "Buy 10 checks · €30" → CREEM checkout → `/credits/return` → balance updates).
+- **States the demo can reach:** cold open (frozen case) · running (checks Pending, rings/captures counting in, from SSE `AgentEvent`) · done · error ("Keenable did not answer: retry", keeps partial results) · out of credits (button becomes "Buy 20 checks · €30" → CREEM checkout → `/credits/return` → balance updates).
 - **Interactions:** "New check" field + "Run check (1 credit)"; click a check → expands its evidence (before → after, capture date) with the source link inside the ⓘ panel; decision buttons record a decision with timestamp in the case's audit line.
 
 ## 6. Look
@@ -171,7 +171,7 @@ Written 2026-12-03 by parallax-domain · Research: docs/parallax/domain-research
 - [ ] **Cold open.** Every screen opens from its URL showing its point.
 - [ ] **Viewports.** At every viewport in section 2 nothing is cut off, overlapped or wider than the window.
 - [ ] **Clean.** No screen has source, method or fetched-at lines outside its single ⓘ panel.
-- [ ] **CREEM is real.** "Buy 10 checks" opens a real CREEM test checkout, and after paying with 4111 1111 1111 1111 the balance rises by 10.
+- [ ] **CREEM is real.** "Buy 10 checks" opens a real CREEM test checkout, and after paying with 4111 1111 1111 1111 the balance rises by 20.
 - [ ] **Keenable is real.** A live check on a new domain shows a capture count read from Time Machine in that run.
 
 ## 11. Judge and critic brief

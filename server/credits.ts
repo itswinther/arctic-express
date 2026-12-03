@@ -10,7 +10,7 @@ const stateFile = join(runtimeDir, 'credits.json')
 export const LOCAL_CUSTOMER_ID = 'local-demo'
 /** Customers on the local ledger (no CREEM account): the demo customer and e.g. `local-eval` for the evaluation run. */
 export const isLocalCustomer = (id: string): boolean => id.startsWith('local-')
-export const CREDIT_PACK_EXTERNAL_ID = 'credit-pack-10'
+export const CREDIT_PACK_EXTERNAL_ID = `credit-pack-${CREDIT_PACK.credits}`
 const ACCOUNT_NAME = 'verifications'
 
 interface LedgerEntry {

@@ -33,30 +33,32 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
   return new Response('{}', { status: 404 })
 }) as typeof fetch
 
+const { CREDIT_PACK } = await import('../shared/contract.ts')
+const N = CREDIT_PACK.credits // starting allowance of a local customer = one pack
 const { reserveVerification, refundVerification, getBalance, resetLocalCredits, InsufficientCreditsError, runIdUsed, requestCustomerAllowed } = await import('./credits.ts')
 const bal = async (id: string) => (await getBalance(id)).balance
 const settle = (ps: Promise<unknown>[]) => Promise.allSettled(ps)
 
 try {
-  // local-demo: 10 -> 9 at the start, idempotent on the run id
-  assert.equal(await bal('local-demo'), 10)
+  // local-demo: N -> N-1 at the start, idempotent on the run id
+  assert.equal(await bal('local-demo'), N)
   const c1 = await reserveVerification('run_a', 1, 'local-demo')
-  assert.equal(c1.balance, 9)
-  assert.match(c1.message, /10 → 9/)
+  assert.equal(c1.balance, N - 1)
+  assert.match(c1.message, new RegExp(`${N} → ${N - 1}`))
   await reserveVerification('run_a', 1, 'local-demo')
-  assert.equal(await bal('local-demo'), 9, 'second reserve on the same run id does not charge again')
+  assert.equal(await bal('local-demo'), N - 1, 'second reserve on the same run id does not charge again')
   assert.ok(runIdUsed('run_a'))
   console.log(`ok  charge at start: ${c1.message}`)
 
   // refund on error, idempotent; refund of an uncharged run is null
   const r1 = await refundVerification('run_a', 'local-demo')
   await refundVerification('run_a', 'local-demo')
-  assert.equal(await bal('local-demo'), 10, 'refund gives back exactly one credit')
+  assert.equal(await bal('local-demo'), N, 'refund gives back exactly one credit')
   assert.equal(await refundVerification('never_charged', 'local-demo'), null)
   console.log(`ok  refund idempotent: ${r1?.message}`)
 
   // parallel reservations with 1 credit left: exactly one passes
-  for (let i = 0; i < 9; i++) await reserveVerification(`spend_${i}`, 1, 'local-demo')
+  for (let i = 0; i < N - 1; i++) await reserveVerification(`spend_${i}`, 1, 'local-demo')
   assert.equal(await bal('local-demo'), 1)
   const par = await settle(Array.from({ length: 5 }, (_, i) => reserveVerification(`par_${i}`, 1, 'local-demo')))
   assert.equal(par.filter((p) => p.status === 'fulfilled').length, 1, 'one of five parallel reserves wins')
@@ -65,25 +67,25 @@ try {
   await assert.rejects(reserveVerification('run_z', 1, 'local-demo'), InsufficientCreditsError, 'local-demo is blocked at 0')
   console.log('ok  local-demo: 5 parallel reserves at balance 1 -> 1 run, 4 insufficient; blocked at 0')
 
-  // reset puts the demo back to 10
-  assert.equal(resetLocalCredits('local-demo').balance, 10)
-  console.log('ok  reset -> 10')
+  // reset puts the demo back to N
+  assert.equal(resetLocalCredits('local-demo').balance, N)
+  console.log(`ok  reset -> ${N}`)
 
   // Without the explicit opt-in, local-eval is blocked like anyone else, and HTTP may not name it
   delete process.env.ALLOW_EVAL_OVERDRAFT
   assert.equal(requestCustomerAllowed('local-eval'), false)
   assert.equal(requestCustomerAllowed('local-x'), false)
   assert.equal(requestCustomerAllowed('local-demo'), true)
-  for (let i = 0; i < 10; i++) await reserveVerification(`noflag_${i}`, 1, 'local-eval')
-  await assert.rejects(reserveVerification('noflag_10', 1, 'local-eval'), InsufficientCreditsError)
+  for (let i = 0; i < N; i++) await reserveVerification(`noflag_${i}`, 1, 'local-eval')
+  await assert.rejects(reserveVerification(`noflag_${N}`, 1, 'local-eval'), InsufficientCreditsError)
   resetLocalCredits('local-eval')
   console.log('ok  local-eval without ALLOW_EVAL_OVERDRAFT: blocked at 0, not nameable over HTTP')
   // With ALLOW_EVAL_OVERDRAFT=1 (dev .env) local-eval is never blocked (debits still recorded)
   process.env.ALLOW_EVAL_OVERDRAFT = '1'
   assert.equal(requestCustomerAllowed('local-eval'), true)
-  for (let i = 0; i < 12; i++) await reserveVerification(`eval_${i}`, 1, 'local-eval')
+  for (let i = 0; i < N + 2; i++) await reserveVerification(`eval_${i}`, 1, 'local-eval')
   assert.equal(await bal('local-eval'), -2)
-  console.log('ok  local-eval: 12 runs on a 10 allowance, never blocked (balance -2)')
+  console.log(`ok  local-eval: ${N + 2} runs on a ${N} allowance, never blocked (balance -2)`)
 
   // CREEM customer: parallel reserves at balance 1 -> one debit; refund via a credit, idempotent
   const cp = await settle(Array.from({ length: 4 }, (_, i) => reserveVerification(`creem_${i}`, 1, 'cust_1')))

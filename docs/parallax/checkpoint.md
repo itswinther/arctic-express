@@ -11,14 +11,14 @@ Working name "STRATA" is a placeholder. Research: `docs/parallax/domain-research
 | 3 | Proof | `/proof` | "<n> of 20 regulator-warned firms raised a finding; <m> of 20 legitimate fintechs did." | That one number pair | Evaluation run in `evidence/` (FCA warning list vs legitimate fintechs) | "Run a check →" to `/cases/<id>` |
 | 4 | Working view | `/cases/:id` | A KYB case page where the hero moment happens: a live check drills the history while you watch | Risk band and the failing checks | Live run, or the frozen case on cold open | Back to opening |
 
-**One click away (behind one ⓘ "About this data" panel per page, owner rule 11:18):** sources per check (capture URL and date), method, cost per check (~€0.20) vs price (€3), Time Machine call counts, model used, limits. Never as lines under sections.
+**One click away (behind one ⓘ "About this data" panel per page, owner rule 11:18):** sources per check (capture URL and date), method, cost per check (~€0.20) vs price (€1.50), Time Machine call counts, model used, limits. Never as lines under sections.
 
 **Sponsor asks**
 | # | Ask, in their words | Where | Met by |
 | --- | --- | --- | --- |
-| 1 | "build with both CREEM and Keenable", judged on "are both tools central to the product?" | Hackathon brief, criteria | Working view: every check reads Keenable Time Machine; each check is paid with CREEM credits (balance and "Buy 10 checks, €30" via CREEM checkout). Opening support line names the source |
+| 1 | "build with both CREEM and Keenable", judged on "are both tools central to the product?" | Hackathon brief, criteria | Working view: every check reads Keenable Time Machine; each check is paid with CREEM credits (balance and "Buy 20 checks, €30" via CREEM checkout). Opening support line names the source |
 | 2 | CREEM reviews merchants for "a custom domain you own", visible Privacy Policy and Terms, clear pricing | docs.creem.io account reviews | Working view: a "Store policies" check from the newest capture (needs contract field, lead adds) |
-| 3 | "would someone pay for it, does the pricing make sense?" | Criteria | Working view credits line "€3 per check"; margin in ⓘ; pitch |
+| 3 | "would someone pay for it, does the pricing make sense?" | Criteria | Working view credits line "€1.50 per check"; margin in ⓘ; pitch |
 | 4 | Agents that let founders grow "without growing headcount" (CREEM CEO) | tech.eu 2026-09-17 | Declined as a screen: pitch line (one analyst clears more merchants) |
 
 ## 2. Wow screen

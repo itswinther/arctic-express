@@ -1,5 +1,5 @@
-// Credits line + "New check" field (brief section 5): "9 checks left · €3 per check", "Run check (1 credit)",
-// and when the balance is empty the button becomes "Buy 10 checks · €30" (CREEM checkout).
+// Credits line + "New check" field (brief section 5): "19 checks left · €1.50 per check", "Run check (1 credit)",
+// and when the balance is empty the button becomes "Buy 20 checks · €30" (CREEM checkout).
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
