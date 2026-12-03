@@ -5,6 +5,20 @@ it reads the company's web history (Keenable Time Machine), flags what changed, 
 and writes a dated, sourced risk memo. Each check is paid in CREEM credits. **Every judgement in that chain is made by a model
 on Verda Inference**; Keenable supplies the evidence and CREEM the billing.
 
+**Built during Arctic Express (2026-12-03).** The repo's first commit is 09:08 that morning; every line of code, every
+evaluation run and every number below was made on the day (`git log --reverse`, `evidence/`).
+
+## Why these Verda products
+- **Verda Inference (serverless), not a GPU instance or container:** a check is a burst of short model calls, so paying per
+  token with no GPU to start, size or keep warm fits a one-day build and a per-check price. The endpoint is
+  OpenAI-compatible with JSON mode, so every step returns structured output the code can check (`docs/RESEARCH.md`).
+- **EU hosting:** KYB data is about real companies and their staff; the buyers (payment providers, neobanks) ask where it
+  is processed. Verda runs in Helsinki.
+- **`deepseek-4-1-flash-1017`, of the three listed models** (`kimi-k3-1-pro`, `deepseek-4-1-flash-1017`, `glm-5-4`): one
+  check makes many per-capture reads, so we took the fast, cheap model with JSON mode; measured Verda cost is under a cent
+  per check (below). The larger model is our next step for the memo only.
+- **Next:** serverless containers or an instance in Helsinki for the API itself (see the end of this page).
+
 ## What Verda runs (on the critical path of every check)
 | Step | What the model does | Call | Why on Verda |
 | --- | --- | --- | --- |
