@@ -13,6 +13,8 @@ Cloudflare dashboard → **Zero Trust → Networks → Tunnels → `strata-webho
 | 3 | `www` | `tervas.app` | *(empty)* | `http://localhost:8787` |
 
 The catch-all (anything else → `http_status:404`) is added by the dashboard automatically. Cloudflare creates the DNS records itself.
+**Type must be HTTP, not HTTPS** (the app speaks plain HTTP on the laptop; HTTPS there gives 502 "first record does not look like a TLS handshake"). Visitors still get HTTPS from Cloudflare.
+
 Save. The running tunnel on the laptop picks the rules up without a restart.
 
 Check (orchestrator runs it): `npx tsx server/monitors-cli.ts tunnel-check` → webhook 401 (reached, unsigned refused), other paths refused.
@@ -32,3 +34,6 @@ Post the summary at the end of `docs/VERDA.md` in Verda's Discord channel (after
 - Zero Trust is not needed for anything else. No Access policy on `tervas.app`: judges must open it without logging in. The app itself
   blocks dev endpoints from outside and rate-limits new checks per visitor.
 - Verda Cloud API token (Verda console) in `.env` as `VERDA_CLOUD_TOKEN` only if you want the API hosted on Verda (decision pending).
+
+## Going live (owner decides)
+The tunnel can be running while the site stays closed: until `PUBLIC_SITE=on` is in `.env` on the machine that serves it, tervas.app answers "Tervas is not public yet" and only signed webhooks get through. To go live: `npm run build`, set `PUBLIC_SITE=on` (no restart needed). To close it again: `PUBLIC_SITE=off`.
