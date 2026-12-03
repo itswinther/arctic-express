@@ -323,8 +323,9 @@ export function Specimen({
               e.stopPropagation()
               const d = downAt.current
               downAt.current = null
-              // A drag to turn the scene is not a click on a ring.
-              if (!d || Math.hypot(e.nativeEvent.clientX - d[0], e.nativeEvent.clientY - d[1]) > 6) return
+              // A drag to turn the scene is not a click on a ring: both the press must have landed on this face and
+              // the pointer must not have travelled (r3f's own delta covers presses that started elsewhere).
+              if (!d || e.delta > 6 || Math.hypot(e.nativeEvent.clientX - d[0], e.nativeEvent.clientY - d[1]) > 6) return
               const i = pick(e)
               if (primary) select(i >= 0 && model.rings[i]?.flags.length ? { modelId: model.id, ring: i } : null)
             }}

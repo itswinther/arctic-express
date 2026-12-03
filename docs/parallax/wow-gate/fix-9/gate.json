@@ -5,7 +5,7 @@
   "fps": 120,
   "capFps": 121,
   "headed": true,
-  "firstMotionMs": 1460,
+  "firstMotionMs": 1426,
   "scene": {
     "drawCalls": 1,
     "triangles": 1,
@@ -17,7 +17,11 @@
     "docs/parallax/wow-gate/fix-9/01-grown.png",
     "docs/parallax/wow-gate/fix-9/02-turned.png",
     "docs/parallax/wow-gate/fix-9/03-cut.png",
-    "docs/parallax/wow-gate/fix-9/04-readout-at-scar.png"
+    "docs/parallax/wow-gate/fix-9/04-readout-at-scar.png",
+    "docs/parallax/wow-gate/fix-9/05-evidence.png",
+    "docs/parallax/wow-gate/fix-9/06-back.png",
+    "docs/parallax/wow-gate/fix-9/07-compare.png",
+    "docs/parallax/wow-gate/fix-9/08-compare-cut.png"
   ],
   "video": "docs/parallax/wow-gate/fix-9/run.webm",
   "steps": "docs/parallax/wow-steps.json",
@@ -39,7 +43,7 @@
     {
       "name": "scene moves within 3000 ms",
       "pass": true,
-      "value": 1460,
+      "value": 1426,
       "note": "overlays are hidden and only frames after the loader is down count",
       "alwaysNote": false
     },
@@ -94,9 +98,9 @@
     },
     {
       "name": "20-second path runs",
-      "pass": false,
+      "pass": true,
       "value": "33 steps",
-      "note": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.wow-rail li:first-child button').first()\n",
+      "note": "docs/parallax/wow-steps.json",
       "alwaysNote": true
     },
     {
@@ -107,5 +111,5 @@
       "alwaysNote": false
     }
   ],
-  "result": "FAIL"
+  "result": "PASS"
 }
