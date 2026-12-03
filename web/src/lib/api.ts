@@ -114,6 +114,20 @@ export const confirmCheckout = (checkoutId: string) => call<CreditBalance>('/api
 export const resetCredits = (customerId?: string) =>
   call<CreditBalance>('/api/credits/reset', { method: 'POST', body: customerId ? { customerId } : {} })
 
+/**
+ * Dev only: stop watching a domain (DELETE /api/monitors/:domain → 204, also when not watched), so a rehearsal starts
+ * unwatched. 404 (endpoint missing or production) also counts as done; any other failure is reported, never thrown.
+ */
+export async function unwatchMonitor(domain: string): Promise<Result<null>> {
+  try {
+    const res = await fetch(`/api/monitors/${encodeURIComponent(domain)}`, { method: 'DELETE' })
+    if (res.ok || res.status === 404) return { ok: true, data: null }
+    return { ok: false, error: { kind: kindFor(res.status), status: res.status, message: `HTTP ${res.status}` } }
+  } catch (e) {
+    return { ok: false, error: { kind: 'network', message: `The API did not answer (${(e as Error).message})` } }
+  }
+}
+
 /** Reads the checkout id CREEM appends to the success URL (checkout_id, or checkoutId). */
 export function checkoutIdFromUrl(search: string = typeof window !== 'undefined' ? window.location.search : ''): string | null {
   const p = new URLSearchParams(search)
@@ -212,7 +226,10 @@ export function useRun(id: string | null | undefined): RunState {
       if (!alive()) return
       setState((s) => {
         if (!r.ok) {
-          return { ...s, status: 'error', error: r.error.kind === 'not_found' ? 'This check is no longer on the server' : r.error.message }
+          // Unknown to the server (an API restart drops in-flight runs): keep what we have, or a blank record so the
+          // case shows its error state with "Run again" instead of waiting forever.
+          const verification = s.verification ?? { ...blankRun(id, new Date().toISOString()), status: 'error' as const }
+          return { ...s, verification, status: 'error', error: r.error.kind === 'not_found' ? 'the server no longer has it' : r.error.message }
         }
         const v = r.data
         if (v.status === 'running') {
@@ -255,9 +272,20 @@ export function useRun(id: string | null | undefined): RunState {
     }
     open()
 
+    // Backstop to SSE: poll the record every 3 s while running, so a missed `end` or an API restart (run gone, 404)
+    // never leaves the case on "Checking…". A network error (API down) keeps polling until it answers.
+    const poll = setInterval(() => {
+      if (!alive() || finished) return
+      getVerification(id).then((r) => {
+        if (!alive() || finished) return
+        if (r.ok ? r.data.status !== 'running' : r.error.kind === 'not_found') void finish()
+      })
+    }, 3000)
+
     return () => {
       finished = true
       gen.current++
+      clearInterval(poll)
       es?.close()
     }
   }, [id])

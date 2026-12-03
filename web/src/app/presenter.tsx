@@ -3,7 +3,8 @@
 // presenter mode leaves no trace on the screens.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { getCases, resetCredits } from '../lib/api'
+import { getCases, resetCredits, unwatchMonitor } from '../lib/api'
+import { HERO_DOMAIN } from '../lib/demo'
 import { latestEval, openingStory, proofSummary } from '../lib/derive'
 import '../styles/presenter.css'
 
@@ -90,8 +91,16 @@ export function PresenterProvider({ children }: { children: ReactNode }) {
       const story = openingStory(r.data)
       ctx.current = { caseId: story?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
     })
+    // Dev only: full credits and the hero domain unwatched, so step 2's run ends without a "Watching since" line.
+    // Neither blocks the presenter: a failure (or 404 before the endpoint exists) only goes to the console.
     const reset = import.meta.env.DEV ? resetCredits() : Promise.resolve()
-    Promise.all([ready, reset]).finally(() => goTo(0))
+    const unwatch = import.meta.env.DEV
+      ? unwatchMonitor(HERO_DOMAIN).then((r) => {
+          // eslint-disable-next-line no-console
+          if (!r.ok) console.warn(`Presenter: could not unwatch ${HERO_DOMAIN} (${r.error.message})`)
+        })
+      : Promise.resolve()
+    Promise.all([ready, reset, unwatch]).finally(() => goTo(0))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

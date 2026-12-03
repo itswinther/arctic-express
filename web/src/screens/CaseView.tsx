@@ -349,9 +349,10 @@ function CaseBody({
           </dl>
           {mon.monitor && !running && <WatchLine mon={mon} />}
         </div>
-        <div className={`band ${running ? 'is-pending' : `is-${v.riskBand}`}`} data-band>
+        {/* A stopped run has no final band: never show its interim "No findings" as a result. */}
+        <div className={`band ${running || status === 'error' ? 'is-pending' : `is-${v.riskBand}`}`} data-band>
           <span className="band-k">Risk band</span>
-          <span className="band-v">{running ? 'Pending' : band}</span>
+          <span className="band-v">{running ? 'Pending' : status === 'error' ? 'Not set' : band}</span>
         </div>
       </header>
 
@@ -360,7 +361,7 @@ function CaseBody({
           <span>{errorLine(error)}</span>
           {onRetry && (
             <button type="button" className="retry" onClick={onRetry}>
-              Retry
+              Run again
             </button>
           )}
           <span className="case-error-note">Results so far are kept below.</span>
