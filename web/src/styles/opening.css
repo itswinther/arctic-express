@@ -50,16 +50,65 @@
   margin-top: clamp(32px, 2.8vw, 56px);
 }
 
-/* Any website, from the main screen */
-.opening-check {
-  margin-top: clamp(28px, 2.6vw, 48px);
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--s2) var(--s3);
+/* The normal home page: a product headline, the search box, one example. */
+.home {
+  width: 100%;
+  max-width: 880px;
 }
-.opening-check-label {
+.home-h {
   margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(40px, 4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.home-sub {
+  margin: var(--s3) 0 0;
+  max-width: 40em;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.home-check .newcheck.is-large {
+  margin-top: var(--s4);
+}
+.home-example {
+  margin-top: clamp(40px, 4.5vw, 72px);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  max-width: 44em;
+}
+.home-example-label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: calc(12 * var(--k));
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.home-example-text {
+  margin: var(--s1) 0 0;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.45;
+  color: var(--text);
+}
+.home-example-meta {
+  margin: var(--s1) 0 0;
   font-size: calc(14 * var(--k));
   color: var(--muted);
+}
+.home-example-link {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: var(--s2);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.home-example-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
