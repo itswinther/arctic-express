@@ -2,7 +2,7 @@
 // sources, method, model, call counts and cost vs price live inside it and nowhere else on the screen.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import type { AgentStep, MerchantMonitor, Verification } from '../../../shared/contract'
+import { CREDIT_PACK, CREDITS_PER_VERIFICATION, type AgentStep, type MerchantMonitor, type Verification } from '../../../shared/contract'
 import { fmtCount, fmtDate, fmtEur } from '../lib/format'
 import '../styles/about.css'
 
@@ -217,7 +217,9 @@ function MonitorAbout({ m }: { m: MerchantMonitor }) {
 /** Everything behind the ⓘ for one verification: findings with their sources, captures, method, model, calls, cost vs price. */
 export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: MerchantMonitor | null }) {
   const e = v.economics
-  const margin = e.priceEur > 0 ? Math.round(((e.priceEur - e.costEur) / e.priceEur) * 100) : null
+  // Price shown is today's price per check from CREDIT_PACK (frozen cases stored the price of their day).
+  const price = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
+  const margin = price > 0 ? Math.round(((price - e.costEur) / price) * 100) : null
   const findings = [...v.flags].sort((a, b) => a.at.localeCompare(b.at))
   return (
     <>
@@ -312,7 +314,7 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
           <dt>Our cost for this check</dt>
           <dd className="num">{fmtEur(e.costEur)}</dd>
           <dt>Price (1 CREEM credit)</dt>
-          <dd className="num">{fmtEur(e.priceEur)}</dd>
+          <dd className="num">{fmtEur(price)}</dd>
           {margin !== null && (
             <>
               <dt>Margin</dt>

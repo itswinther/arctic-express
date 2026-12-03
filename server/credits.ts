@@ -23,6 +23,7 @@ interface LedgerEntry {
 
 interface RuntimeState {
   productId?: string
+  productKey?: string // `${CREDIT_PACK_EXTERNAL_ID}-<price in cents>c` the cached productId belongs to
   defaultCustomerId?: string // the last customer who bought a pack through CREEM
   accounts: Record<string, string> // customerId -> CREEM credit account id
   grantedCheckouts: Record<string, { customerId: string; at: string }>
@@ -221,18 +222,22 @@ export function refundVerification(runId: string, customerId?: string): Promise<
 }
 
 export async function ensureCreditPackProduct(): Promise<string> {
+  // The CREEM product is keyed by pack size AND price, so changing CREDIT_PACK in shared/contract.ts
+  // creates (or reuses) the matching product instead of charging the old price from a cached id.
+  const key = `${CREDIT_PACK_EXTERNAL_ID}-${Math.round(CREDIT_PACK.priceEur * 100)}c`
   const s = load()
-  if (s.productId) return s.productId
+  if (s.productId && s.productKey === key) return s.productId
   const p = await creem.upsertProduct({
-    external_id: CREDIT_PACK_EXTERNAL_ID,
+    external_id: key,
     name: `Business verification credits (${CREDIT_PACK.credits})`,
     description: `${CREDIT_PACK.credits} business verifications: web history, change flags, adverse media and an analyst memo`,
-    price: CREDIT_PACK.priceEur * 100,
+    price: Math.round(CREDIT_PACK.priceEur * 100),
     currency: 'EUR',
     billing_type: 'onetime',
   })
   const s2 = load()
   s2.productId = p.id
+  s2.productKey = key
   save(s2)
   return p.id
 }
