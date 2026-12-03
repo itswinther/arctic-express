@@ -10,10 +10,8 @@ import '../styles/presenter.css'
 
 const KEY = 'presenter-step'
 
-/** PARALLAX-QUESTION: the wow screen (web/src/wow/index.tsx, teammate's lane) finds `?case=` only among the frozen cases
- *  in GET /api/cases, so a live run id opens a different company there. Step 3 keeps the frozen opening case until the
- *  wow lane also loads a missing id from GET /api/cases/:id (which serves persisted runs); then set this to true. */
-const WOW_LOADS_RUN_BY_ID = false
+/** The wow screen loads a live run by id (GET /api/cases/:id, wow fix 9), so step 3 shows the run started in step 2. */
+const WOW_LOADS_RUN_BY_ID = true
 
 type Step = { screen: string; go: (ctx: Ctx) => { to: string; state?: unknown }; line: (ctx: Ctx) => string }
 /** caseId: the frozen opening case. runId: the live run step 2 started; runDone: the same id once it has finished. */

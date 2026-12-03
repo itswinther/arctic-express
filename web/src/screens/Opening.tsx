@@ -14,6 +14,11 @@ import '../styles/opening.css'
 export default function Opening() {
   const [cases, setCases] = useState<Verification[] | null>(null)
   useEffect(() => {
+    // Start loading the wow screen's code now, so the click into it does not wait for the download (wow fix 6).
+    const t = setTimeout(() => void import('../wow/index.tsx'), 800)
+    return () => clearTimeout(t)
+  }, [])
+  useEffect(() => {
     document.title = pageTitle()
     getCases().then((r) => setCases(r.ok ? r.data : []))
   }, [])

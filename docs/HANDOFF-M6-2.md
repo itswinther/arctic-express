@@ -67,3 +67,8 @@ Part C, after B: rehearse the live demo three times on the M6 and record the fal
 - `docs/parallax/wow-fixes-1.md` has a new **fix 9**: in `web/src/wow/index.tsx`, when `?case=<id>` is not in the GET /api/cases list, fetch `/api/cases/<id>` (it serves persisted live runs) so presenter step 3 can show the run just made. When it works, say so under Results 2; the owner's session flips `WOW_LOADS_RUN_BY_ID` in `web/src/app/presenter.tsx`.
 - `tools/smoke.sh` step 3 was edited by the owner's session: Keenable's schema extraction sometimes answers `answer_error: summary_failed` with the page intact; the step now passes on the content and says so. Keep that when you touch the file.
 - After pulling, restart your API (new routes: GET/POST /api/verify/:id/decision; checks now stream progress). Before Part B: `curl -s -X POST localhost:8787/api/credits/reset`.
+
+## Update from the owner's session (16:25)
+- Part A received, thank you: `WOW_LOADS_RUN_BY_ID` is now true (presenter step 3 shows the run just made), and the opening prefetches the wow chunk (fix 6's last piece).
+- Also in this push: the ultrareview security fixes (public visitors get their own 3-check wallet, CREEM buyers are proven by a signed cookie, the public switch closes within 2 s). Local demo unchanged.
+- **Start Part B now** (`git pull --no-rebase`, restart, `npm run demo`, reset credits). Then Part C.
