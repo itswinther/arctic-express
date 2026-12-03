@@ -9,6 +9,7 @@ import { Bloom, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@reac
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import { cutOf, useWow } from './store'
 import { Dust, WireGround } from './Instrument'
+import { Aurora } from './Aurora'
 import { HOME_AZ, type View } from './Specimen'
 import { C } from './theme'
 
@@ -178,15 +179,13 @@ export function Stage({
     >
       <color attach="background" args={[C.ground]} />
       <fog attach="fog" args={[C.ground, 10, 30]} />
+      {high && <Aurora reducedMotion={reducedMotion} />}
 
       <spotLight position={[-3.5, 7, 4.5]} angle={0.55} penumbra={1} intensity={120} color="#f4f1ec" decay={2} />
       <directionalLight position={[3, 3.5, -5]} intensity={1.1} color="#e6e9f0" />
       <ambientLight intensity={0.06} />
 
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
-        <circleGeometry args={[40, 64]} />
-        <meshStandardMaterial name="studio-floor" color={C.ground} roughness={1} />
-      </mesh>
+      {/* No solid floor: the ground is the background colour, and a floor would cut a hard horizon through the aurora. */}
       <WireGround radius={4.4} seed={7} />
       <ContactShadows position={[0, 0.01, 0]} scale={12} resolution={high ? 1024 : 256} blur={2.4} far={6} opacity={0.8} color="#000000" frames={high ? Infinity : 1} />
       {!reducedMotion && <Dust />}

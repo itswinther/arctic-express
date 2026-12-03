@@ -9,6 +9,8 @@ export interface Ring {
   layer: Layer
   start: number // ms, this capture
   end: number // ms, next capture (or the verification time for the outermost ring)
+  /** Radius (0..1) of this capture's own date: where its line and any scar are drawn, matching the ruler. */
+  at: number
   inner: number // 0..1 radius on the cross-section
   outer: number
   flags: Flag[]
@@ -28,6 +30,8 @@ export interface TreeModel {
   rings: Ring[]
   years: YearMark[]
   flagCount: number
+  /** Every finding at the radius of its own date (`flag.at`), with the capture ring it belongs to. */
+  scars: { radius: number; severity: Severity; ring: number }[]
   seed: number
 }
 
@@ -73,7 +77,7 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
     const start = Date.parse(layer.capturedAt)
     const end = i + 1 < sorted.length ? Date.parse(sorted[i + 1].capturedAt) : t1
     const flags = layer.flagIds.map((id) => flagById.get(id)).filter((f): f is Flag => !!f)
-    return { index: i, layer, start, end, inner: i === 0 ? 0 : toR(start), outer: Math.max(toR(end), toR(start) + 0.012), flags, severity: worst(flags) }
+    return { index: i, layer, start, end, at: toR(start), inner: i === 0 ? 0 : toR(start), outer: Math.max(toR(end), toR(start) + 0.012), flags, severity: worst(flags) }
   })
   // Flags not tied to a layer (adverse media, for example) go on the ring whose dates hold the flag's own date.
   const placed = new Set(rings.flatMap((r) => r.flags.map((f) => f.id)))
@@ -99,12 +103,27 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
     rings,
     years,
     flagCount: rings.reduce((n, r) => n + r.flags.length, 0),
+    scars: rings.flatMap((r) =>
+      r.flags.map((f) => ({
+        // A finding's own date, kept inside its capture's span so it never lands on another ring.
+        radius: Math.min(Math.max(toR(f.at ? Date.parse(f.at) : r.start), r.at), Math.max(r.outer, r.at)),
+        severity: f.severity,
+        ring: r.index,
+      })),
+    ),
     seed: hash(v.domain),
   }
 }
 
 /** Ring under a normalised radius (0 centre, 1 bark), or -1. */
+/** The capture nearest to radius r (each capture is drawn as a line at its own date). */
 export function ringAt(model: TreeModel, r: number): number {
-  for (const ring of model.rings) if (r >= ring.inner && r <= ring.outer) return ring.index
-  return -1
+  if (!model.rings.length || r < 0 || r > 1) return -1
+  // A click on a glowing scar opens that finding's ring, even when another capture line is closer.
+  let scar: TreeModel['scars'][number] | null = null
+  for (const sc of model.scars) if (Math.abs(sc.radius - r) < 0.025 && (!scar || Math.abs(sc.radius - r) < Math.abs(scar.radius - r))) scar = sc
+  if (scar) return scar.ring
+  let best = model.rings[0]
+  for (const ring of model.rings) if (Math.abs(ring.at - r) < Math.abs(best.at - r)) best = ring
+  return best.index
 }
