@@ -95,9 +95,30 @@ export interface Verification {
   incomplete?: { step: AgentStep; check?: CheckName; message: string }[]
   /** Ground-truth label when this domain is part of the evaluation set (evidence/). */
   label?: 'regulator_warning' | 'legitimate'
+  /** The agent's own follow-up: the company looked up on the financial regulator's public register(s) for the
+   *  jurisdiction the site claims. Informational: it does NOT change riskBand (the evaluation numbers stay as frozen);
+   *  the memo cites it. Absent on cases frozen before 14:15. */
+  register?: RegisterCheck
 }
 
-export type AgentStep = 'history' | 'extract' | 'compare' | 'adverse_media' | 'memo' | 'charge' | 'done' | 'error'
+/** One regulator register lookup, done by the agent (Keenable search/fetch on the register's own site). */
+export interface RegisterCheck {
+  /** e.g. "UK FCA Financial Services Register", "EBA Payment Institutions Register", "Bank of Lithuania". */
+  register: string
+  jurisdiction: string // ISO country code or "EU", from the site's own claims or address; "unknown" when it says nothing
+  /** authorised: an authorisation entry for this firm/domain; warning: a warning or unauthorised-firm entry;
+   *  not_found: searched the register, no entry for this name or domain; not_applicable: the business needs no licence
+   *  (e.g. a furniture shop); not_checked: no register reachable for the jurisdiction. */
+  status: 'authorised' | 'warning' | 'not_found' | 'not_applicable' | 'not_checked'
+  /** One sentence in analyst words: "No entry for Shumba Capital Ltd on the FCA register; the FCA warning list names shumbazs.com (2026-11-26)." */
+  summary: string
+  checkedAt: string // ISO
+  sources: Source[] // the register pages read
+  entityName?: string // the name as the register writes it
+  referenceNumber?: string // e.g. FCA FRN, when authorised
+}
+
+export type AgentStep = 'history' | 'extract' | 'compare' | 'adverse_media' | 'register' | 'memo' | 'charge' | 'done' | 'error'
 
 /** Streamed over SSE while a verification runs; the 3D scene and the working view animate from these. */
 export interface AgentEvent {
@@ -113,7 +134,19 @@ export interface AgentEvent {
 export interface CreditBalance {
   customerId: string
   balance: number // credits; 1 verification = CREDITS_PER_VERIFICATION
+  /** Monitoring is billed through a CREEM usage meter (docs/PRICING.md): one event per monitored merchant per month. */
+  monitoring?: MonitoringUsage
 }
+
+export interface MonitoringUsage {
+  merchants: number // merchants watched this billing month
+  priceEurPerMerchantMonth: number // MONITORING_PRICE_EUR
+  meter: 'creem' | 'local' // 'creem' when events reach a CREEM meter; 'local' for local-* customers
+  meterId?: string // CREEM meter id
+  lastEventAt?: string
+}
+
+export const MONITORING_PRICE_EUR = 0.5 // per monitored merchant per month (docs/PRICING.md)
 
 export const CREDITS_PER_VERIFICATION = 1
 export const CREDIT_PACK = { credits: 20, priceEur: 30 } // EUR 1.50 per verification (Starter pack; other packs and plans: docs/PRICING.md)
@@ -243,6 +276,8 @@ export interface MerchantMonitor {
   baselineAt?: string
   status: 'active' | 'paused' | 'disabled'
   webhook: boolean // true when Keenable delivers signed webhooks to us (public URL configured)
+  /** The CREEM usage event that bills this merchant's monitoring month (idempotent per domain and month). */
+  billing?: { meter: 'creem' | 'local'; eventId: string; at: string; priceEur: number }
   checks: MonitorCheck[] // newest first
   /** Findings raised after approval, kind 'site_changed', title "Site changed after approval". */
   findings: Flag[]

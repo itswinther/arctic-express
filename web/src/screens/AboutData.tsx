@@ -127,6 +127,7 @@ const STEP_WORD: Record<AgentStep, string> = {
   extract: 'Reading each capture',
   compare: 'Comparing captures',
   adverse_media: 'Adverse media search',
+  register: 'Regulator register lookup',
   memo: 'Writing the memo',
   charge: 'Charging the credit',
   done: 'Finishing',
