@@ -54,6 +54,7 @@ step "unit: sanitizer" npx tsx server/sanitize.test.ts
 step "unit: credits" npx tsx server/credits.test.ts
 step "unit: keenable limiter" npx tsx server/keenable.test.ts
 step "unit: monitors" npx tsx server/monitors.test.ts
+step "unit: eval fixes (address, grouping, fines, Verda limiter)" npx tsx server/evalfixes.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
 
 # Every sponsor API the product depends on answers with real data (needs .env).

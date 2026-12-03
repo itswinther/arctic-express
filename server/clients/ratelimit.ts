@@ -21,6 +21,8 @@ export class RateLimiter {
     readonly max: number,
     readonly windowMs: number,
     private now: () => number = Date.now,
+    /** Minimum time between two starts; default windowMs/max (evenly spaced). Smaller allows bursts within the window. */
+    private gapMs?: number,
   ) {}
 
   /** Resolves when a request may start. */
@@ -47,7 +49,7 @@ export class RateLimiter {
       if (!this.queue.length) return
       const t = this.now()
       this.starts = this.starts.filter((s) => s > t - this.windowMs)
-      const gap = this.windowMs / this.max
+      const gap = this.gapMs ?? this.windowMs / this.max
       const last = this.starts[this.starts.length - 1]
       let wait = 0
       if (t < this.pausedUntil) wait = this.pausedUntil - t

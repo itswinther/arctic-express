@@ -3,6 +3,8 @@
 //   npx tsx evidence/run-eval.ts --new           always start a new file
 //   npx tsx evidence/run-eval.ts --retry-errors  also re-run rows that failed (otherwise a failed row stays recorded)
 //   npx tsx evidence/run-eval.ts --only a.com,b.com   restrict to these domains
+//   npx tsx evidence/run-eval.ts --new --api http://localhost:8788   run against a separate API instance (no watch
+//                                                    restarts); API_URL=... works too. Default http://localhost:8787
 // Charges the separate local ledger `local-eval`, never the demo customer. Concurrency 4.
 // Every finished firm is written to the file immediately, so a crash loses at most the runs in flight.
 // Full verification records are kept in evidence/runs/<id>.json (sources for every flag).
@@ -10,13 +12,15 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { join } from 'node:path'
 import type { EvalFile, EvalRow, Verification } from '../shared/contract.ts'
 
-const API = process.env.API_URL ?? 'http://localhost:8787'
 const CUSTOMER = 'local-eval'
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 4)
 const RUN_TIMEOUT_MS = 240_000
 const root = process.cwd()
 const evidenceDir = join(root, 'evidence')
 const runsDir = join(evidenceDir, 'runs')
+
+/** EvalRow plus the run's incomplete parts (not in the contract's EvalRow yet; extra JSON field, readers ignore it). */
+type Row = EvalRow & { incomplete?: Verification['incomplete'] }
 
 interface Firm {
   domain: string
@@ -31,6 +35,7 @@ const opt = (n: string) => {
   const i = args.indexOf(`--${n}`)
   return i >= 0 ? args[i + 1] : undefined
 }
+const API = (opt('api') ?? process.env.API_URL ?? 'http://localhost:8787').replace(/\/$/, '')
 
 function stamp(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0')
@@ -73,7 +78,7 @@ async function waitForApi(maxMs = 120_000): Promise<void> {
 
 class RunLost extends Error {}
 
-async function runFirm(f: Firm): Promise<{ row: EvalRow; seconds: number }> {
+async function runFirm(f: Firm): Promise<{ row: Row; seconds: number }> {
   // A run lost to an API restart (its in-memory run is gone) is started again, at most twice; then it is recorded as an error.
   for (let attempt = 1; ; attempt++) {
     const r = await runOnce(f)
@@ -82,7 +87,7 @@ async function runFirm(f: Firm): Promise<{ row: EvalRow; seconds: number }> {
   }
 }
 
-async function runOnce(f: Firm): Promise<{ row: EvalRow; seconds: number; lost?: boolean }> {
+async function runOnce(f: Firm): Promise<{ row: Row; seconds: number; lost?: boolean }> {
   const base: EvalRow = { domain: f.domain, label: f.label, labelSource: f.labelSource, flags: [], captures: 0 }
   const t0 = Date.now()
   let id: string | undefined
@@ -109,7 +114,7 @@ async function runOnce(f: Firm): Promise<{ row: EvalRow; seconds: number; lost?:
     if (!v || v.status === 'running') throw new Error(`timed out after ${RUN_TIMEOUT_MS / 1000} s`)
     mkdirSync(runsDir, { recursive: true })
     writeFileSync(join(runsDir, `${v.id}.json`), JSON.stringify({ ...v, label: f.label }, null, 2) + '\n')
-    const row: EvalRow = {
+    const row: Row = {
       ...base,
       verificationId: v.id,
       flags: v.flags.map((x) => ({ kind: x.kind, severity: x.severity, at: x.at })),
@@ -118,6 +123,8 @@ async function runOnce(f: Firm): Promise<{ row: EvalRow; seconds: number; lost?:
     }
     if (v.status === 'error') row.error = v.error ?? 'run failed' // recorded as a failure, never as "no findings"
     else row.riskBand = v.riskBand
+    // parts that failed after retries: the row is counted as incomplete, never as a finding or as clean
+    if (v.incomplete?.length) row.incomplete = v.incomplete
     return { row, seconds: (Date.now() - t0) / 1000 }
   } catch (e) {
     return { row: { ...base, verificationId: id, error: (e as Error).message }, seconds: (Date.now() - t0) / 1000, lost: e instanceof RunLost || (e as Error).message === 'fetch failed' }
@@ -151,7 +158,7 @@ async function main() {
       save(path, data)
       const kinds = [...new Set(row.flags.map((x) => `${x.kind}:${x.severity[0]}`))].join(' ')
       console.log(
-        `${String(data.rows.length).padStart(3)} ${row.label === 'legitimate' ? 'LEGIT ' : 'WARNED'} ${f.domain.padEnd(32)} ${(row.error ? `ERROR ${row.error}` : row.riskBand!).padEnd(12)} ${seconds.toFixed(1).padStart(6)} s  ${row.captures} caps  ${kinds}`,
+        `${String(data.rows.length).padStart(3)} ${row.label === 'legitimate' ? 'LEGIT ' : 'WARNED'} ${f.domain.padEnd(32)} ${(row.error ? `ERROR ${row.error}` : `${row.riskBand}${row.incomplete?.length ? ' INCOMPLETE' : ''}`).padEnd(12)} ${seconds.toFixed(1).padStart(6)} s  ${row.captures} caps  ${kinds}`,
       )
     }
   }
@@ -165,8 +172,10 @@ async function main() {
 
   const side = (label: EvalRow['label']) => {
     const rs = data.rows.filter((r) => r.label === label)
-    const ok = rs.filter((r) => !r.error && r.riskBand)
-    return `${ok.filter((r) => r.riskBand !== 'no_findings').length} / ${ok.length} raised a finding (${rs.length - ok.length} errors)`
+    const errors = rs.filter((r) => r.error || !r.riskBand).length
+    const inc = rs.filter((r) => !r.error && r.riskBand && (r as Row).incomplete?.length).length
+    const ok = rs.filter((r) => !r.error && r.riskBand && !(r as Row).incomplete?.length)
+    return `${ok.filter((r) => r.riskBand !== 'no_findings').length} / ${ok.length} raised a finding (${inc} incomplete, ${errors} errors)`
   }
   console.log(`\nwarned:     ${side('regulator_warning')}\nlegitimate: ${side('legitimate')}\nfile: ${path}`)
 }

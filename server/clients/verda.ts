@@ -1,6 +1,6 @@
 // Thin client for Verda Inference (OpenAI-compatible chat completions).
 import { env } from '../env.ts'
-import { retryAfterMs, retryStats, sleep } from './ratelimit.ts'
+import { RateLimiter, retryAfterMs, retryStats, sleep } from './ratelimit.ts'
 import { Usage } from './usage.ts'
 
 export interface ChatMessage {
@@ -15,6 +15,37 @@ export interface ChatOptions {
 }
 
 const TIMEOUT_MS = 60_000
+
+// Verda Inference answers every call with x-ratelimit-limit-requests: 100, x-ratelimit-remaining-requests and
+// x-ratelimit-reset-requests (e.g. "27s"; observed 2026-12-03, window <= 30 s). One process-wide limiter: at most
+// 90 starts per 30 s (bursts allowed, 50 ms apart), and when the server says fewer than RESERVE requests remain,
+// every queued call waits for its reset. Other processes on the same key are not counted: their 429s are retried.
+const VERDA_MAX = 90
+const VERDA_WINDOW_MS = 30_000
+const RESERVE = 8
+export const verdaLimiter = new RateLimiter('verda', VERDA_MAX, VERDA_WINDOW_MS, Date.now, 50)
+
+/** "27s", "1m30s", "500ms", "2.5s" -> ms. */
+export function parseResetMs(v: string | null | undefined): number | undefined {
+  if (!v) return undefined
+  const n = Number(v)
+  if (Number.isFinite(n)) return n * 1000
+  let ms = 0
+  let any = false
+  for (const m of v.matchAll(/(\d+(?:\.\d+)?)(ms|h|m|s)/g)) {
+    any = true
+    ms += Number(m[1]) * { ms: 1, s: 1000, m: 60_000, h: 3_600_000 }[m[2] as 'ms' | 's' | 'm' | 'h']
+  }
+  return any ? ms : undefined
+}
+
+/** Read the rate-limit headers of any response; pause the limiter when the window is nearly spent. */
+export function observeRateHeaders(h: { get(name: string): string | null }, limiter = verdaLimiter, now = Date.now()): void {
+  const remaining = Number(h.get('x-ratelimit-remaining-requests'))
+  const reset = parseResetMs(h.get('x-ratelimit-reset-requests'))
+  if (h.get('x-ratelimit-remaining-requests') !== null && Number.isFinite(remaining) && remaining < RESERVE && reset !== undefined)
+    limiter.pauseUntil(now + reset + 250)
+}
 
 export function verdaModel(): string {
   return env('VERDA_MODEL', 'deepseek-4-1-flash-1017')
@@ -31,13 +62,14 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
   if (opts.json) body.response_format = { type: 'json_object' }
 
   // 429: wait as long as Retry-After says (plus jitter); 5xx, timeouts and network errors: exponential backoff.
-  // Up to 4 retries within ~30 s of waiting; anything else (4xx) fails at once.
+  // Up to 6 retries within ~75 s of waiting (a full rate-limit window and more); anything else (4xx) fails at once.
   let waited = 0
   for (let attempt = 0; ; attempt++) {
     let err: Error
     let wait: number | undefined
     let is429 = false
     try {
+      await verdaLimiter.acquire()
       if (usage) usage.verdaCalls++
       const res = await fetch(`${base}/chat/completions`, {
         method: 'POST',
@@ -46,6 +78,7 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       const text = await res.text()
+      observeRateHeaders(res.headers)
       if (res.ok) {
         const d = JSON.parse(text)
         if (usage) {
@@ -62,20 +95,24 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
         try {
           parsed = JSON.parse(text)
         } catch {}
-        wait = retryAfterMs(parsed?.message ?? parsed?.error?.message, parsed, res.headers.get('retry-after'))
+        wait =
+          retryAfterMs(parsed?.message ?? parsed?.error?.message, parsed, res.headers.get('retry-after')) ??
+          parseResetMs(res.headers.get('x-ratelimit-reset-requests'))
+        if (wait !== undefined) verdaLimiter.pauseUntil(Date.now() + wait)
+        console.warn(`verda 429: ${text.slice(0, 160)} (reset ${res.headers.get('x-ratelimit-reset-requests') ?? '?'})`)
       }
     } catch (e) {
       const name = (e as Error).name
       if (name !== 'TimeoutError' && name !== 'TypeError' && name !== 'AbortError') throw e
       err = e as Error
     }
-    if (attempt >= 4) throw err
+    if (attempt >= 6) throw err
     const delay = (wait ?? 1000 * 2 ** attempt) + 100 + Math.random() * 300
-    if (waited + delay > 30_000) throw new Error(`${err.message} (gave up after ${(waited / 1000).toFixed(1)} s of retries)`)
+    if (waited + delay > 75_000) throw new Error(`${err.message} (gave up after ${(waited / 1000).toFixed(1)} s of retries)`)
     waited += delay
     if (is429) retryStats.verda429++
     else retryStats.verdaOther++
-    console.warn(`verda: ${is429 ? '429 rate limited' : err.message.slice(0, 80)}; retry ${attempt + 1}/4 in ${(delay / 1000).toFixed(1)} s`)
+    console.warn(`verda: ${is429 ? '429 rate limited' : err.message.slice(0, 80)}; retry ${attempt + 1}/6 in ${(delay / 1000).toFixed(1)} s`)
     await sleep(delay)
   }
 }

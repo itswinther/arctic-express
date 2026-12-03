@@ -2,9 +2,19 @@
 // only inside a delimiter block. A site must not be able to close or open that block itself, so every
 // delimiter tag is stripped from the text before it is wrapped. Also: site-derived names going into search
 // queries, and URLs going into a Verification (screens render them as links).
+import { randomBytes } from 'node:crypto'
 import type { Flag, Layer, Source, Verification } from '../shared/contract.ts'
 
 export type Delimiter = 'site_content' | 'case_data'
+
+/**
+ * A delimiter tag name for ONE prompt: the base name plus a random nonce, e.g. "site_content_7f3a9c2e41b0".
+ * The system prompt names this exact tag, so text that guesses or imitates a closing tag (fixed name, other
+ * nonce, look-alike brackets) never matches the block the model was told about. Stripping stays as a second layer.
+ */
+export function delimiterTag(base: Delimiter): string {
+  return `${base}_${randomBytes(6).toString('hex')}`
+}
 
 /** Zero-width and invisible format characters a site could hide inside a tag name. */
 const INVISIBLE = /[­᠎​-‏‪-‮⁠-⁤⁦-⁩﻿]/g
@@ -42,9 +52,20 @@ export function sanitizeUntrusted(s: string): string {
   return cur
 }
 
-/** Wrap untrusted text in exactly one delimiter block. */
-export function delimit(tag: Delimiter, body: string): string {
-  return `<${tag}>\n${sanitizeUntrusted(body)}\n</${tag}>`
+/**
+ * Wrap untrusted text in exactly one delimiter block named `tag` (from delimiterTag(), so it carries this
+ * prompt's nonce). The body is sanitized first (every delimiter name removed), then the nonce itself is
+ * removed, so the body contains neither the tag nor its parts.
+ */
+export function delimit(tag: string, body: string): string {
+  if (!/^(site_content|case_data)_[0-9a-f]{12}$/.test(tag)) throw new Error('delimit() needs a nonce tag from delimiterTag()')
+  const nonce = tag.slice(tag.lastIndexOf('_') + 1)
+  let clean = sanitizeUntrusted(body)
+  for (let prev = ''; prev !== clean; ) {
+    prev = clean
+    clean = clean.split(nonce).join('')
+  }
+  return `<${tag}>\n${clean}\n</${tag}>`
 }
 
 /**
