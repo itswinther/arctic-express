@@ -1,0 +1,128 @@
+{
+  "startedAt": "2026-12-03T12:43:18.872Z",
+  "api": "http://localhost:8788",
+  "runs": [
+    {
+      "run": 1,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031243",
+      "seconds": 18.1,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    },
+    {
+      "run": 2,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031243_2",
+      "seconds": 14,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    },
+    {
+      "run": 3,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031243_3",
+      "seconds": 14,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    },
+    {
+      "run": 4,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031244",
+      "seconds": 14,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    },
+    {
+      "run": 5,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031244_2",
+      "seconds": 14,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    },
+    {
+      "run": 1,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031244",
+      "seconds": 16,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 2,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031244_2",
+      "seconds": 10,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 3,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031244_3",
+      "seconds": 10,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "not_found (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    }
+  ]
+}
