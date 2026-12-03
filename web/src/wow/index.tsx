@@ -121,35 +121,45 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-/** At rest the story shows its scar (critic run 1): once the tree has grown, the slice cuts itself out (1.5 s) and the
- *  readout stops on the first glowing scar ring. Any scroll, key or touch takes over and the auto cut stops. */
-function useAutoCut(model: TreeModel | null, reducedMotion: boolean) {
-  const readyAt = useWow((s) => s.readyAt)
-  useEffect(() => {
-    if (!model || !readyAt) return
-    const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
-    if (scar < 0) return
-    const target = CUT_PX + scar * RING_PX + 1
-    const GROWN_MS = 3200
-    const DURATION_MS = reducedMotion ? 0 : 1500
-    let raf = 0
-    let last = useWow.getState().scroll
-    if (last !== 0) return
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-    const step = () => {
-      const st = useWow.getState()
-      if (st.scroll !== last || st.compare || st.selected) return // the viewer took over
-      const t = DURATION_MS ? Math.min((performance.now() - readyAt - GROWN_MS) / DURATION_MS, 1) : 1
-      if (t >= 0) {
-        last = target * ease(t)
-        useWow.setState({ scroll: last })
-        if (t >= 1) return
-      }
-      raf = requestAnimationFrame(step)
+/** Eases the shared scroll to `target`, starting `delayMs` after `from`; stops as soon as the viewer scrolls, clicks a
+ *  scar or toggles compare (the scroll then differs from what this wrote). Returns a cancel function. */
+function easeScrollTo(target: number, from: number, delayMs: number, durationMs: number): () => void {
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+  const startCompare = useWow.getState().compare
+  let last = useWow.getState().scroll
+  const start = last
+  let raf = 0
+  const step = () => {
+    const st = useWow.getState()
+    if (st.scroll !== last || st.compare !== startCompare || st.selected) return // the viewer took over
+    const t = durationMs ? Math.min((performance.now() - from - delayMs) / durationMs, 1) : 1
+    if (t >= 0) {
+      last = start + (target - start) * ease(t)
+      useWow.setState({ scroll: last })
+      if (t >= 1) return
     }
     raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [model, readyAt, reducedMotion])
+  }
+  raf = requestAnimationFrame(step)
+  return () => cancelAnimationFrame(raf)
+}
+
+/** At rest the story shows its scar (critic run 1): once the tree has grown, the slice cuts itself out (1.5 s) and the
+ *  readout stops on the first glowing scar ring. On compare (C), once the clean tree has grown, both slices cut out with
+ *  every ring shown: the story's scars glow beside the clean company's calm grey rings (critic: compare made no
+ *  contrast). Any scroll, key, touch or scar click takes over. */
+function useAutoCut(model: TreeModel | null, reducedMotion: boolean) {
+  const readyAt = useWow((s) => s.readyAt)
+  const compare = useWow((s) => s.compare)
+  useEffect(() => {
+    if (!model || !readyAt || useWow.getState().scroll !== 0) return
+    const GROWN_MS = 3200
+    const DURATION_MS = reducedMotion ? 0 : 1500
+    if (compare) return easeScrollTo(CUT_PX + model.rings.length * RING_PX, performance.now(), reducedMotion ? 0 : GROWN_MS, DURATION_MS)
+    const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
+    if (scar < 0) return
+    return easeScrollTo(CUT_PX + scar * RING_PX + 1, readyAt, GROWN_MS, DURATION_MS)
+  }, [model, readyAt, reducedMotion, compare])
 }
 
 export default function Wow() {
