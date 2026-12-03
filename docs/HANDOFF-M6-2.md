@@ -1,0 +1,50 @@
+# Handoff 2 to the M6 (15:10): the heavy fixes and checks
+
+The owner moved the CPU- and GPU-heavy work to the M6. The orchestrator's laptop keeps the server and screen fixes
+(two agents are editing `server/**` and `web/src/**` outside `wow/` right now), the tunnel, and the README/pitch.
+
+## Before you start (the person, 2 minutes)
+1. In the repo on the M6: `git pull` (it must say "Fast-forward" or "Already up to date"; if it says "CONFLICT", stop and message the owner).
+2. Stop any old API or Vite you still have running (Ctrl+C in their terminals).
+3. Open Claude Code in the repo and paste the prompt below.
+
+## Prompt to paste into Claude Code on the M6
+
+```
+You are working on Tervas on the M6. Read CLAUDE.md first and follow it (bash verify.sh must PASS before any commit; commit
+locally with explicit paths; never commit .env; never rebase a merge commit). Push to origin/main after each part with
+`git pull --no-rebase && git push` (a merge is fine, a rebase is not). Only edit the files named in each part.
+If anything is unclear or a step fails twice, stop and write what happened under "## Results 2" in docs/HANDOFF-M6-2.md.
+
+Part A, now until 15:30 (wow freeze), then the bug window to 16:30: the wow screen fixes.
+Read docs/parallax/wow-fixes-1.md and do its 8 fixes in its order, only in web/src/wow/**, one commit each. After each
+fix: run the app (`npm run api` in one terminal, `npx vite` in another, open http://localhost:5173/wow?case=v_shumbazs.com_202612031019
+at 1440x900), look at it, and run the wow gate:
+`node docs/parallax/wow-gate.mjs --url "http://localhost:5173/wow?case=v_shumbazs.com_202612031019" --out docs/parallax/wow-gate/fix-<n> --steps docs/parallax/wow-steps.json --viewport 1440x900 --channel chrome --headed`. The gate must PASS (it must also report "scene moves within 3000 ms"). Keep the glowing scar ring on the cut,
+the scar click with dated before/after, and the 20-second path. Fixes 1-5 and 8 are small; 6 (loader) and 7 (compare)
+are larger: if one is not done by 16:15, leave it and note it.
+
+Part B, when the owner says the fixes from the owner's laptop are pushed (about 16:00): re-run the judge and the critic on the M6.
+1. `git pull --no-rebase`, then `npm run demo` (builds and serves everything on http://localhost:8787, no auto-restart).
+2. Reset the demo credits so the runs start at 20: `curl -s -X POST localhost:8787/api/credits/reset`.
+3. Start the parallax-judge agent (it is in .claude/agents/): "Run 2, cold. URL http://localhost:8787. Chrome channel,
+   1440x900, motion on. Save screenshots to docs/parallax/judge-screens/run2-*." Wait for it, then save its report
+   unchanged as docs/parallax/judge-report-2.md.
+4. Reset the credits again, then start the parallax-critic agent: "Run 2. URL http://localhost:8787. Read
+   docs/parallax/findings-report-1.md first and check every finding marked fixed. Screens to
+   docs/parallax/critic-screens/run2-*. You may spend one live credit through presenter step 2." Save its report
+   unchanged as docs/parallax/critic-report-2.md.
+5. Do NOT fix what they find (the owner decides). Commit the two reports and the screenshots, push.
+
+Part C, after B: rehearse the live demo three times on the M6 and record the fallback video.
+1. Reset credits. Open http://localhost:8787/?present in Chrome, full screen (1440x900 or the M6 screen).
+2. Walk it with N exactly as docs/PITCH.md says (opening → live check on shumbazs.com → /wow → /proof), three times,
+   resetting credits between takes. Note for each take: seconds until "Escalate" shows, seconds until /wow moves, any
+   error or blank screen.
+3. Record the best take with the macOS screen recorder (Cmd+Shift+5, record selected portion, the browser window) and
+   save it as docs/media/demo-take.mov. If it is over 50 MB, keep it outside git and say where it is.
+4. Write the three takes' timings under "## Results 2" in this file, commit (not the .mov if over 50 MB), push.
+```
+
+## Results 2
+(the M6 session writes here)
