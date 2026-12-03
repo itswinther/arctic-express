@@ -49,6 +49,19 @@ Part C, after B: rehearse the live demo three times on the M6 and record the fal
 ## Results 2
 (the M6 session writes here)
 
+**M6, Part A (wow fixes), 15:55 EET.** One commit each, each gate headed (chrome, 1440x900) PASS, `verify.sh` PASS; gate verdicts in `docs/parallax/wow-gate/fix-<n>/gate.json` (screenshots kept off git, ~13 MB per run).
+- Fix 8 `179cd7a`: cold `/wow` opens shumbazs.com.
+- Fix 1 `ff1c815`: no pointer coordinates; the crosshair shows only over a ring, labelled with its capture date.
+- Fix 2 `9878b23`: capture / ring / "Site said" block hides while a scar's card is open.
+- Fix 4 `9ac4c15`: findings rail sorted by date, oldest first.
+- Fix 3 `1494371`: dark band behind the header; branches fade out under it.
+- Fix 5 `870ac3a`: at rest the slice cuts itself out (1.5 s after growth) and stops on the first glowing scar ring; any input takes over.
+- **Fix 9 works**: when `?case=<id>` is not in GET /api/cases, `/wow` fetches `/api/cases/<id>` and shows it (tested with the live run `v_gethesperai.com_202612031242`, not in the frozen list: opens Hesper AI, 7 rings). **Owner's session: flip `WOW_LOADS_RUN_BY_ID` to true.**
+- Also (teammate): rings and scars fade with the readout instead of snapping (`b328acc`, earlier). An aurora was tried and removed (`ee293cb`); the scene is as before it.
+- Fix 7 `6ce8a09`: on C, once the clean tree has grown, both slices cut out with every ring shown: the scars glow beside the clean company's calm grey rings. Not done as suggested ("scam tree visibly younger"): shumbazs.com was first captured in 2018, so drawing it younger would contradict its data.
+- Fix 6 `21107c3` (partial): the first frame no longer waits for the bark textures; integrated/software GPUs (Intel, SwiftShader, llvmpipe, Mali, Adreno) get the low profile (no post-processing, dpr 1, one-shot contact shadow). Headless software GPU (worst case): 4 -> 20 fps, first motion 4.2 s (before: none within the test), still over 3 s there. M6: unchanged (1.4 s, 120 fps). **Not done, outside `web/src/wow`: prefetch the wow chunk from the opening screen** (e.g. `import('../wow/index.tsx')` in Opening's mount effect); owner's lane.
+- `3bfdd55`: a ring click now also requires no pointer travel (r3f delta). The gate failed 2 of ~25 runs today because a scar was already open before its rail click; not reproduced in 8 traced runs (every selection came from the gate's own rail click). If the judge sees a card open by itself, that is this.
+
 ## Update from the owner's session (15:50) — read this after `git pull --no-rebase`
 - The owner's server and screen fixes are pushed (findings-report-1.md "Status 15:50"). **Part B can start now**, after Part A's wow fixes 5–7 or at 16:15, whichever is first.
 - `docs/parallax/wow-fixes-1.md` has a new **fix 9**: in `web/src/wow/index.tsx`, when `?case=<id>` is not in the GET /api/cases list, fetch `/api/cases/<id>` (it serves persisted live runs) so presenter step 3 can show the run just made. When it works, say so under Results 2; the owner's session flips `WOW_LOADS_RUN_BY_ID` in `web/src/app/presenter.tsx`.

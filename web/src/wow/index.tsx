@@ -10,12 +10,13 @@ import '@fontsource/jetbrains-mono/500.css'
 import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
-import { toTreeModel } from './rings'
+import { toTreeModel, type TreeModel } from './rings'
 import * as THREE from 'three'
 import { HOME_AZ, Specimen, specimenLayout, type Layout } from './Specimen'
 import { Stage, pickQuality } from './Stage'
 import { useReducedMotion } from './useReducedMotion'
 import { useWow } from './store'
+import { CUT_PX, RING_PX } from './theme'
 import { Chapter, Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import './wow.css'
 
@@ -25,10 +26,23 @@ function useCases(): Verification[] | null {
   const [cases, setCases] = useState<Verification[] | null>(null)
   useEffect(() => {
     let alive = true
+    const want = new URLSearchParams(location.search).get('case')
+    // A live run made a moment ago (presenter step 2) is not in the frozen list: fetch it by id and add it.
+    const byId = (id: string): Promise<Verification | null> =>
+      fetch(`/api/cases/${encodeURIComponent(id)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
     fetch('/api/cases')
       .then((r) => (r.ok ? r.json() : []))
       .catch(() => [])
-      .then((list: Verification[]) => alive && setCases(Array.isArray(list) && list.length ? list : fixtureCases))
+      .then(async (list: Verification[]) => {
+        let all = Array.isArray(list) ? list : []
+        if (want && !all.some((c) => c.id === want || c.domain === want)) {
+          const run = await byId(want)
+          if (run && Array.isArray(run.layers)) all = [...all, run]
+        }
+        if (alive) setCases(all.length ? all : fixtureCases)
+      })
     return () => void (alive = false)
   }, [])
   return cases
@@ -107,6 +121,47 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
+/** Eases the shared scroll to `target`, starting `delayMs` after `from`; stops as soon as the viewer scrolls, clicks a
+ *  scar or toggles compare (the scroll then differs from what this wrote). Returns a cancel function. */
+function easeScrollTo(target: number, from: number, delayMs: number, durationMs: number): () => void {
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+  const startCompare = useWow.getState().compare
+  let last = useWow.getState().scroll
+  const start = last
+  let raf = 0
+  const step = () => {
+    const st = useWow.getState()
+    if (st.scroll !== last || st.compare !== startCompare || st.selected) return // the viewer took over
+    const t = durationMs ? Math.min((performance.now() - from - delayMs) / durationMs, 1) : 1
+    if (t >= 0) {
+      last = start + (target - start) * ease(t)
+      useWow.setState({ scroll: last })
+      if (t >= 1) return
+    }
+    raf = requestAnimationFrame(step)
+  }
+  raf = requestAnimationFrame(step)
+  return () => cancelAnimationFrame(raf)
+}
+
+/** At rest the story shows its scar (critic run 1): once the tree has grown, the slice cuts itself out (1.5 s) and the
+ *  readout stops on the first glowing scar ring. On compare (C), once the clean tree has grown, both slices cut out with
+ *  every ring shown: the story's scars glow beside the clean company's calm grey rings (critic: compare made no
+ *  contrast). Any scroll, key, touch or scar click takes over. */
+function useAutoCut(model: TreeModel | null, reducedMotion: boolean) {
+  const readyAt = useWow((s) => s.readyAt)
+  const compare = useWow((s) => s.compare)
+  useEffect(() => {
+    if (!model || !readyAt || useWow.getState().scroll !== 0) return
+    const GROWN_MS = 3200
+    const DURATION_MS = reducedMotion ? 0 : 1500
+    if (compare) return easeScrollTo(CUT_PX + model.rings.length * RING_PX, performance.now(), reducedMotion ? 0 : GROWN_MS, DURATION_MS)
+    const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
+    if (scar < 0) return
+    return easeScrollTo(CUT_PX + scar * RING_PX + 1, readyAt, GROWN_MS, DURATION_MS)
+  }, [model, readyAt, reducedMotion, compare])
+}
+
 export default function Wow() {
   const cases = useCases()
   const ready = useWow((s) => !!s.readyAt)
@@ -124,6 +179,7 @@ export default function Wow() {
   )
   const views = useMemo(() => (layout ? { ...layout, compare: pair?.views } : null), [layout, pair])
   useWowInput(model)
+  useAutoCut(model, reducedMotion)
 
   return (
     <div className="wow-root">
