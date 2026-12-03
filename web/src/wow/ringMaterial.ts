@@ -4,8 +4,15 @@ import * as THREE from 'three'
 import { C } from './theme'
 import { MAX_RINGS, type TreeModel } from './rings'
 
+const MAX_SCARS = 32
+
 export type RingUniforms = {
   uBounds: { value: number[] }
+  uAt: { value: number[] } // radius of each capture's date (its line)
+  uScarR: { value: number[] } // radius of each finding's own date
+  uScarS: { value: number[] } // its severity: 1 low, 2 medium, 3 high
+  uScarRing: { value: number[] } // the capture ring it belongs to
+  uScarCount: { value: number }
   uScar: { value: number[] } // worst severity per ring: 0 none, 1 low, 2 medium, 3 high
   uCount: { value: number }
   uHover: { value: number }
@@ -21,6 +28,11 @@ export type RingUniforms = {
 export function makeRingMaterial(): { material: THREE.MeshStandardMaterial; uniforms: RingUniforms } {
   const uniforms: RingUniforms = {
     uBounds: { value: new Array(MAX_RINGS).fill(1) },
+    uAt: { value: new Array(MAX_RINGS).fill(1) },
+    uScarR: { value: new Array(MAX_SCARS).fill(2) },
+    uScarS: { value: new Array(MAX_SCARS).fill(0) },
+    uScarRing: { value: new Array(MAX_SCARS).fill(-1) },
+    uScarCount: { value: 0 },
     uScar: { value: new Array(MAX_RINGS).fill(0) },
     uCount: { value: 0 },
     uHover: { value: -1 },
@@ -41,6 +53,11 @@ export function makeRingMaterial(): { material: THREE.MeshStandardMaterial; unif
         '#include <common>',
         /* glsl */ `#include <common>
 uniform float uBounds[${MAX_RINGS}];
+uniform float uAt[${MAX_RINGS}];
+uniform float uScarR[${MAX_SCARS}];
+uniform float uScarS[${MAX_SCARS}];
+uniform float uScarRing[${MAX_SCARS}];
+uniform int uScarCount;
 uniform float uScar[${MAX_RINGS}];
 uniform int uCount;
 uniform float uHover;
@@ -82,26 +99,38 @@ if (rr > BARK) {
   col = mix(vec3(0.0075, 0.008, 0.009), vec3(0.022, 0.023, 0.026), grain * 0.7 + 0.3 * smoothstep(0.0, 0.08, r));
   if (idx >= 0) {
     float fi = float(idx);
-    // 0..1: fractional, so a ring (and its scar) fades in as the readout reaches it instead of popping.
-    float grown = uUntil < 0.0 ? 1.0 : clamp(uUntil - fi, 0.0, 1.0);
-    // One crisp light line at the outer edge of each ring (one capture).
-    float w = fwidth(r) * 1.3;
-    float line = 1.0 - smoothstep(0.0, w, abs(r - outer));
-    col = mix(col, uLine * 0.55, line * mix(0.12, 0.85, grown));
-    float f = clamp((r - inner) / max(outer - inner, 1e-4), 0.0, 1.0);
     if (abs(fi - uHover) < 0.5) col += vec3(0.012);
     if (abs(fi - uSelect) < 0.5) col += vec3(0.03);
-    float s = uScar[idx];
-    if (s > 0.0 && grown > 0.001) {
-      float n = vnoise(dir * 3.5 + vec2(uTime * 0.15, r * 10.0));
-      // A fixed-width glow in the middle of the ring, so wide rings (few captures) do not turn into broad bands.
-      float d = abs(r - 0.5 * (inner + outer));
-      float band = (1.0 - smoothstep(0.0, min(0.022, 0.32 * (outer - inner)), d));
-      float pick = uSelect < 0.0 ? 1.0 : (abs(fi - uSelect) < 0.5 ? 1.7 : 0.45);
-      // High: the warm accent; medium: amber; low: a quiet light line, no glow (it never reads as a red flag).
-      vec3 tint = s > 2.5 ? uAccent * 1.7 : s > 1.5 ? uReview * 1.05 : uLine * 0.16;
-      ringEmit = tint * grown * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6));
+    float w = fwidth(r) * 1.3;
+    // Each capture is drawn at its own date (uAt), so lines and scars sit exactly on the ruler's years.
+    // A point in this ring's span can be near its own capture (inner side) or the next one (outer side).
+    for (int k = 0; k < 2; k++) {
+      int j = idx + k;
+      if (j >= uCount) break;
+      float fj = float(j);
+      float at = uAt[j];
+      // 0..1: fractional, so a capture (and its scar) fades in as the readout reaches it instead of popping.
+      float grown = uUntil < 0.0 ? 1.0 : clamp(uUntil - fj, 0.0, 1.0);
+      float d = abs(r - at);
+      float line = 1.0 - smoothstep(0.0, w, d);
+      col = mix(col, uLine * 0.55, line * mix(0.12, 0.85, grown));
     }
+  }
+  // Scars: each finding glows at its own date, in the ring of the capture where it was seen.
+  float n = vnoise(dir * 3.5 + vec2(uTime * 0.15, r * 10.0));
+  for (int k = 0; k < ${MAX_SCARS}; k++) {
+    if (k >= uScarCount) break;
+    float fj = uScarRing[k];
+    float grown = uUntil < 0.0 ? 1.0 : clamp(uUntil - fj, 0.0, 1.0);
+    if (grown <= 0.001) continue;
+    float d = abs(r - uScarR[k]);
+    float band = 1.0 - smoothstep(0.0, 0.02, d);
+    if (band <= 0.0) continue;
+    float s = uScarS[k];
+    float pick = uSelect < 0.0 ? 1.0 : (abs(fj - uSelect) < 0.5 ? 1.7 : 0.45);
+    // High: the warm accent; medium: amber; low: a quiet light line, no glow (it never reads as a red flag).
+    vec3 tint = s > 2.5 ? uAccent * 1.7 : s > 1.5 ? uReview * 1.05 : uLine * 0.16;
+    ringEmit = max(ringEmit, tint * grown * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6)));
   }
 }
 diffuseColor.rgb = col;`,
@@ -117,9 +146,17 @@ export function writeRings(u: RingUniforms, model: TreeModel) {
   const n = Math.min(model.rings.length, MAX_RINGS)
   u.uCount.value = n
   u.uSeed.value = (model.seed % 1000) / 100
+  const scars = model.scars.slice(0, MAX_SCARS)
+  u.uScarCount.value = scars.length
+  for (let k = 0; k < MAX_SCARS; k++) {
+    u.uScarR.value[k] = scars[k]?.radius ?? 2
+    u.uScarS.value[k] = scars[k] ? SCAR[scars[k].severity] : 0
+    u.uScarRing.value[k] = scars[k]?.ring ?? -1
+  }
   for (let i = 0; i < MAX_RINGS; i++) {
     const ring = model.rings[i]
     u.uBounds.value[i] = ring ? ring.outer : 1
+    u.uAt.value[i] = ring ? ring.at : 1
     u.uScar.value[i] = ring?.severity ? SCAR[ring.severity] : 0
   }
 }

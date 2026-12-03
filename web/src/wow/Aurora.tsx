@@ -1,116 +1,119 @@
-// Northern lights after the Arctic Express poster: teal-to-blue curtains of fine vertical rays with soft, wispy
-// folds, far behind the scene. Fixed in the world (not on the camera), beyond the floor and the fog, depth-tested
-// and never writing depth, so the tree, the log and the ground always draw in front of it.
-import { useMemo } from 'react'
+// Northern lights as a sky, not as drawn shapes: a dome that travels with the camera (so it reads as infinitely
+// far away) and, per pixel, a short raymarch through a thin layer of flowing noise above the horizon. Each sample
+// is averaged into the next, so the light is one soft volume with natural folds and fine vertical streaks, and it
+// never stacks on itself. Depth-tested and never writing depth: the tree, the log and the ground always draw over
+// it. Technique after nimitz's "Auroras" (Shadertoy, 2017); colours tuned to the Arctic Express poster, kept faint.
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { HOME_AZ } from './Specimen'
 
 const vertex = /* glsl */ `
-uniform float uTime;
-uniform float uSeed;
-varying vec2 vUv;
+varying vec3 vDir;
 void main() {
-  vUv = uv;
-  vec3 p = position;
-  float x = uv.x;
-  // Folds: the curtain's foot waves up and down along the arc, slowly drifting.
-  p.y += (sin(x * 9.0 + uSeed + uTime * 0.05) * 1.1 + sin(x * 23.0 - uSeed * 1.7 - uTime * 0.08) * 0.45) * (0.4 + uv.y);
-  // A little depth wobble so neighbouring folds overlap like real curtains.
-  float r = 1.0 + 0.04 * sin(x * 13.0 + uSeed * 2.3 + uTime * 0.04);
-  p.xz *= r;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vDir = world.xyz - cameraPosition;
+  gl_Position = projectionMatrix * viewMatrix * world;
 }`
 
 const fragment = /* glsl */ `
 uniform float uTime;
-uniform float uSeed;
 uniform float uStrength;
-uniform vec3 uLow;
-uniform vec3 uHigh;
-varying vec2 vUv;
-float hash(float n) { return fract(sin(n) * 43758.5453); }
-float noise(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash(i), hash(i + 1.0), f); }
-float fbm(float x) { float v = 0.0, a = 0.5; for (int k = 0; k < 4; k++) { v += a * noise(x); x *= 2.03; a *= 0.5; } return v; }
-void main() {
-  float x = vUv.x, y = vUv.y;
-  float t = uTime;
-  vec3 sum = vec3(0.0);
-  // Two ribbons that swing up and down across the sky in big S-curves (the poster's swirls).
-  for (int k = 0; k < 2; k++) {
-    float fk = float(k);
-    float sd = uSeed + fk * 3.7;
-    float c = 0.22 + fk * 0.2 + 0.16 * sin(x * 6.0 + sd + t * 0.03) + 0.07 * sin(x * 15.0 - sd * 1.3 - t * 0.05);
-    float d = y - c;
-    // Sharp bright foot, long soft rays upwards, nothing below the foot.
-    float len = 0.18 + 0.22 * noise(x * 24.0 + sd * 5.0);
-    float prof = smoothstep(-0.012, 0.01, d) * exp(-max(d, 0.0) / len);
-    // Fine vertical rays, slightly slanted, drifting sideways.
-    float rx = x * 520.0 + d * 30.0 + sd * 10.0 + t * 0.5;
-    float rays = 0.3 + 0.7 * pow(noise(rx), 2.2);
-    rays *= 0.55 + 0.45 * noise(x * 110.0 - t * 0.2 + sd);
-    // Breaks along the ribbon so it reads as wisps, not one even band.
-    float wisps = smoothstep(0.3, 0.7, fbm(x * 4.0 + sd + t * 0.015));
-    vec3 col = mix(uLow, uHigh, smoothstep(0.0, 0.35, d));
-    col += vec3(0.35, 0.45, 0.4) * smoothstep(0.03, 0.0, abs(d)) * 0.5; // pale, almost white foot
-    sum += col * prof * rays * wisps * (k == 0 ? 1.0 : 0.7);
+uniform float uHorizon; // elevation (rad) where the sky starts: the camera looks slightly down, so it sits low
+uniform float uYaw;     // turns the brightest part of the sky to sit behind the tree
+varying vec3 vDir;
+
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+float tri(float x) { return clamp(abs(fract(x) - 0.5), 0.01, 0.49); }
+vec2 tri2(vec2 p) { return vec2(tri(p.x) + tri(p.y), tri(p.y + tri(p.x))); }
+float hash21(vec2 n) { return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453); }
+
+// Flowing triangle noise: smooth bands that bend and drift, the shape of auroral curtains seen from below.
+float triNoise2d(vec2 p, float spd) {
+  float z = 1.8, z2 = 2.5, rz = 0.0;
+  p *= rot(p.x * 0.06);
+  vec2 bp = p;
+  for (int i = 0; i < 5; i++) {
+    vec2 dg = tri2(bp * 1.85) * 0.75;
+    dg *= rot(uTime * spd);
+    p -= dg / z2;
+    bp *= 1.3; z2 *= 0.45; z *= 0.42;
+    p *= 1.21 + (rz - 1.0) * 0.02;
+    rz += tri(p.x + tri(p.y)) * z;
+    p *= -mat2(0.95534, 0.29552, -0.29552, 0.95534);
   }
-  float ends = smoothstep(0.0, 0.16, x) * smoothstep(1.0, 0.84, x);
-  float fadeTop = 1.0 - smoothstep(0.75, 1.0, y);
-  gl_FragColor = vec4(sum * ends * fadeTop * uStrength, 1.0);
+  return clamp(1.0 / pow(rz * 29.0, 1.3), 0.0, 0.55);
+}
+
+vec3 aurora(vec3 rd) {
+  vec3 ro = vec3(0.0, 0.0, -6.7);
+  vec4 col = vec4(0.0);
+  vec4 avg = vec4(0.0);
+  float dither = 0.006 * hash21(gl_FragCoord.xy);
+  for (int i = 0; i < 36; i++) {
+    float fi = float(i);
+    float of = dither * smoothstep(0.0, 15.0, fi);
+    // Height of this slice of the layer: lower slices are the bright feet, higher ones the faint streaks.
+    float pt = ((0.8 + pow(fi, 1.4) * 0.002) - ro.y) / (rd.y * 2.0 + 0.4);
+    pt -= of;
+    vec3 bpos = ro + pt * rd;
+    float rzt = triNoise2d(bpos.zx, 0.06);
+    // Teal at the foot, blue higher up (poster palette).
+    vec3 tint = mix(vec3(0.16, 0.95, 0.72), vec3(0.22, 0.42, 1.0), smoothstep(4.0, 34.0, fi));
+    vec4 c2 = vec4(tint * rzt, rzt);
+    avg = mix(avg, c2, 0.5);
+    col += avg * exp2(-fi * 0.065 - 2.5) * smoothstep(0.0, 5.0, fi);
+  }
+  return col.rgb * 1.8;
+}
+
+void main() {
+  vec3 d = normalize(vDir);
+  // Re-map elevations so the band just above uHorizon becomes the sky (there is no visible horizon line: the
+  // ground is the background colour).
+  float el = asin(clamp(d.y, -1.0, 1.0));
+  float skyEl = (el - uHorizon) / (1.5707963 - uHorizon) * 1.5707963;
+  if (skyEl <= 0.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
+  vec2 h = normalize(d.xz + 1e-5) * rot(uYaw);
+  vec3 rd = vec3(h.x * cos(skyEl), sin(skyEl), h.y * cos(skyEl));
+  vec3 a = aurora(rd);
+  // Soft rise from the horizon, soft fade overhead: no edges anywhere.
+  float fade = smoothstep(0.0, 0.35, rd.y) * (1.0 - smoothstep(0.75, 1.0, rd.y));
+  gl_FragColor = vec4(a * fade * uStrength, 1.0);
 }`
 
-function Curtain({ radius, base, height, arc, seed, strength, reducedMotion }: {
-  radius: number
-  base: number
-  height: number
-  arc: number
-  seed: number
-  strength: number
-  reducedMotion: boolean
-}) {
-  const geometry = useMemo(() => {
-    // Centred behind the tree as seen from the camera's home direction.
-    const behind = HOME_AZ + Math.PI
-    const g = new THREE.CylinderGeometry(radius, radius, height, 384, 24, true, behind - arc / 2, arc)
-    g.translate(0, base + height / 2, 0)
-    return g
-  }, [radius, base, height, arc])
+export function Aurora({ reducedMotion = false, strength = 0.09 }: { reducedMotion?: boolean; strength?: number }) {
+  const mesh = useRef<THREE.Mesh>(null)
   const material = useMemo(
     () =>
       new THREE.ShaderMaterial({
-        name: 'aurora',
+        name: 'aurora-sky',
         vertexShader: vertex,
         fragmentShader: fragment,
         uniforms: {
           uTime: { value: 0 },
-          uSeed: { value: seed },
           uStrength: { value: strength },
-          uLow: { value: new THREE.Color('#2fe3b8') },
-          uHigh: { value: new THREE.Color('#2a5fd6') },
+          uHorizon: { value: -0.24 },
+          // Brightest region behind the tree as seen from the home camera.
+          uYaw: { value: -(HOME_AZ + Math.PI) },
         },
+        side: THREE.BackSide,
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         depthTest: true,
-        side: THREE.DoubleSide,
         fog: false,
         toneMapped: false,
       }),
-    [seed, strength],
+    [strength],
   )
   useFrame((state) => {
-    if (!reducedMotion) material.uniforms.uTime.value = state.clock.elapsedTime
+    if (!reducedMotion) material.uniforms.uTime.value = state.clock.elapsedTime * 0.6
+    mesh.current?.position.copy(state.camera.position)
   })
-  return <mesh geometry={geometry} material={material} renderOrder={-10} frustumCulled={false} />
-}
-
-/** Two curtains at different depths and heights, far behind everything else. */
-export function Aurora({ reducedMotion = false }: { reducedMotion?: boolean }) {
   return (
-    <group>
-      <Curtain radius={58} base={-16} height={34} arc={2.4} seed={1.3} strength={0.1} reducedMotion={reducedMotion} />
-      <Curtain radius={66} base={-14} height={40} arc={2.0} seed={5.9} strength={0.06} reducedMotion={reducedMotion} />
-    </group>
+    <mesh ref={mesh} material={material} renderOrder={-10} frustumCulled={false}>
+      <sphereGeometry args={[70, 48, 24]} />
+    </mesh>
   )
 }

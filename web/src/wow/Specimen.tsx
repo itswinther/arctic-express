@@ -262,7 +262,7 @@ export function Specimen({
     // The readout marker travels outwards to the scrubbed ring.
     if (marker.current) {
       const ring = scrub >= 0 ? model.rings[scrub] : undefined
-      const wantR = ring ? ring.outer * R * BARK_FRAC : 0
+      const wantR = ring ? ring.at * R * BARK_FRAC : 0
       markerR.current = reducedMotion ? wantR : THREE.MathUtils.damp(markerR.current, wantR, 8, dt)
       marker.current.visible = !!ring
       marker.current.position.x = markerR.current
