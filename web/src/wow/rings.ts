@@ -60,7 +60,10 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
   const flagById = new Map(v.flags.map((f) => [f.id, f]))
   const endOfAll = Date.parse(v.completedAt ?? v.requestedAt)
   const t0 = sorted.length ? Date.parse(sorted[0].capturedAt) : endOfAll
-  const t1 = Math.max(endOfAll, sorted.length ? Date.parse(sorted[sorted.length - 1].capturedAt) : endOfAll)
+  const live = layers !== v.layers
+  const last = sorted.length ? Date.parse(sorted[sorted.length - 1].capturedAt) : endOfAll
+  // A live run only knows the captures read so far: the tree is as old as they are, plus a sliver for the newest ring.
+  const t1 = live ? last + Math.max((last - t0) * 0.04, 7 * 24 * 3600 * 1000) : Math.max(endOfAll, last)
   const span = Math.max(t1 - t0, 1)
   // A thin pith so the first ring is visible even on a one-capture site.
   const PITH = 0.04
@@ -77,6 +80,7 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
   for (const f of v.flags) {
     if (placed.has(f.id) || !rings.length) continue
     const at = f.at ? Date.parse(f.at) : t1
+    if (live && at > t1) continue
     const ring = rings.find((r) => at >= r.start && at < r.end) ?? (at < rings[0].start ? rings[0] : rings[rings.length - 1])
     ring.flags = [...ring.flags, f]
     ring.severity = worst(ring.flags)

@@ -133,8 +133,9 @@ export function Rail({ model }: { model: TreeModel }) {
   const scroll = useWow((s) => s.scroll)
   const selected = useWow((s) => s.selected)
   const select = useWow((s) => s.select)
+  const compare = useWow((s) => s.compare)
   const scrub = scrubOf(scroll, model.rings.length)
-  if (cutOf(scroll) < 1 || selected) return null
+  if (cutOf(scroll) < 1 || selected || compare) return null
   const flagged = model.rings.filter((r) => r.flags.length)
   return (
     <aside className="wow-rail" aria-label="Findings by date">
@@ -160,6 +161,15 @@ export function Rail({ model }: { model: TreeModel }) {
       )}
     </aside>
   )
+}
+
+/** Only http(s) links are clickable: a `javascript:` URL in a flag source must never run. */
+function safeUrl(u: string): boolean {
+  try {
+    return ['http:', 'https:'].includes(new URL(u).protocol)
+  } catch {
+    return false
+  }
 }
 
 /** Brief rule: never call a named company "fraud". Core's adverse-media titles can; show neutral words here. */
@@ -202,9 +212,13 @@ function Evidence({ flag }: { flag: Flag }) {
         <ol className="wow-sources wow-mono">
           {flag.sources.map((s, i) => (
             <li key={i}>
-              <a href={s.url} target="_blank" rel="noreferrer">
-                {s.url.replace(/^https?:\/\//, '')}
-              </a>
+              {safeUrl(s.url) ? (
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.url.replace(/^https?:\/\//, '')}
+                </a>
+              ) : (
+                <span>{s.url}</span>
+              )}
               <span>{s.capturedAt ? `captured ${isoDate(s.capturedAt)}` : s.publishedAt ? `published ${isoDate(s.publishedAt)}` : ''}</span>
               {s.quote && <q>{s.quote}</q>}
             </li>

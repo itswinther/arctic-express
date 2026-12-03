@@ -9,9 +9,10 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
-import { fixtureCases } from './fixture'
+import { cleanCase, fixtureCases } from './fixture'
 import { toTreeModel } from './rings'
-import { Specimen, specimenLayout } from './Specimen'
+import * as THREE from 'three'
+import { HOME_AZ, Specimen, specimenLayout, type Layout } from './Specimen'
 import { Stage, pickQuality } from './Stage'
 import { useReducedMotion } from './useReducedMotion'
 import { useWow } from './store'
@@ -38,6 +39,36 @@ function pickStory(cases: Verification[]): Verification {
   const id = new URLSearchParams(location.search).get('case')
   const score = (c: Verification) => c.layers.length + c.flags.filter((f) => f.severity !== 'low').length
   return cases.find((c) => c.id === id || c.domain === id) ?? [...cases].sort((a, b) => score(b) - score(a))[0]
+}
+
+/** The legitimate company shown beside the story on `C`: the longest history with nothing above low. */
+function pickClean(cases: Verification[], story: Verification): Verification {
+  const calm = cases.filter((c) => c.id !== story.id && !c.flags.some((f) => f.severity !== 'low'))
+  return [...calm].sort((a, b) => b.layers.length - a.layers.length)[0] ?? cleanCase
+}
+
+/** Two trees side by side: the clean one to the left of the story, as seen from the home camera. */
+function compareLayout(story: Layout, clean: Layout) {
+  const right = new THREE.Vector3(Math.cos(HOME_AZ), 0, -Math.sin(HOME_AZ))
+  const gap = 0.55 * (Math.max(story.shape.height, 1.4) + Math.max(clean.shape.height, 1.4)) + 0.8
+  const offset = right.clone().multiplyScalar(-gap)
+  const H = Math.max(story.shape.height, clean.shape.height, 1.4)
+  const cleanOutside = clean.outside.clone().add(offset)
+  return {
+    offset: [offset.x, offset.y, offset.z] as [number, number, number],
+    views: {
+      overview: { focus: offset.clone().multiplyScalar(0.5).setY(H * 0.46), distance: Math.max(story.overview.distance, clean.overview.distance) + gap * 1.5 },
+      cut: {
+        focus: new THREE.Vector3().lerpVectors(story.outside, cleanOutside, 0.5),
+        distance: Math.max(story.cut.distance, clean.cut.distance) + cleanOutside.distanceTo(story.outside) * 1.05,
+      },
+    },
+  }
+}
+
+const tagOf = (m: { domain: string; rings: unknown[]; flagCount: number }, flags: { severity: string }[]) => {
+  const serious = flags.filter((f) => f.severity !== 'low').length
+  return `${m.domain} · ${m.rings.length} rings · ${serious ? `${serious} findings` : 'nothing above low'}`
 }
 
 function Loading({ ready }: { ready: boolean }) {
@@ -80,14 +111,25 @@ export default function Wow() {
   const story = useMemo(() => (cases ? pickStory(cases) : null), [cases])
   const model = useMemo(() => (story ? toTreeModel(story) : null), [story])
   const layout = useMemo(() => (model ? specimenLayout(model) : null), [model])
+  const compare = useWow((s) => s.compare)
+  const clean = useMemo(() => (cases && story ? pickClean(cases, story) : null), [cases, story])
+  const cleanModel = useMemo(() => (clean ? toTreeModel(clean) : null), [clean])
+  const pair = useMemo(
+    () => (layout && cleanModel ? compareLayout(layout, specimenLayout(cleanModel)) : null),
+    [layout, cleanModel],
+  )
+  const views = useMemo(() => (layout ? { ...layout, compare: pair?.views } : null), [layout, pair])
   useWowInput(model)
 
   return (
     <div className="wow-root">
       <SceneBoundary>
-        {model && layout && (
-          <Stage views={layout} quality={quality} reducedMotion={reducedMotion}>
-            <Specimen model={model} reducedMotion={reducedMotion} />
+        {model && views && story && (
+          <Stage views={views} quality={quality} reducedMotion={reducedMotion}>
+            <Specimen model={model} reducedMotion={reducedMotion} tag={compare ? tagOf(model, story.flags) : undefined} />
+            {compare && cleanModel && clean && pair && (
+              <Specimen key={cleanModel.id} model={cleanModel} position={pair.offset} primary={false} reducedMotion={reducedMotion} tag={tagOf(cleanModel, clean.flags)} />
+            )}
           </Stage>
         )}
       </SceneBoundary>
@@ -114,6 +156,9 @@ export default function Wow() {
         <span>Scroll to cut</span>
         <span>Drag to turn</span>
         <span>Click a scar</span>
+        <span>
+          <kbd className="wow-mono">C</kbd> {compare ? 'Hide comparison' : 'Compare with a clean company'}
+        </span>
       </div>
 
       <Crosshair />

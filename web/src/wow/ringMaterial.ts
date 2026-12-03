@@ -6,7 +6,7 @@ import { MAX_RINGS, type TreeModel } from './rings'
 
 export type RingUniforms = {
   uBounds: { value: number[] }
-  uScar: { value: number[] } // scar intensity per ring, 0 = no finding
+  uScar: { value: number[] } // worst severity per ring: 0 none, 1 low, 2 medium, 3 high
   uCount: { value: number }
   uHover: { value: number }
   uSelect: { value: number }
@@ -14,6 +14,7 @@ export type RingUniforms = {
   uTime: { value: number }
   uSeed: { value: number }
   uAccent: { value: THREE.Color }
+  uReview: { value: THREE.Color }
   uLine: { value: THREE.Color }
 }
 
@@ -28,6 +29,7 @@ export function makeRingMaterial(): { material: THREE.MeshStandardMaterial; unif
     uTime: { value: 0 },
     uSeed: { value: 0 },
     uAccent: { value: new THREE.Color(C.accent) },
+    uReview: { value: new THREE.Color(C.review) },
     uLine: { value: new THREE.Color(C.text) },
   }
   const material = new THREE.MeshStandardMaterial({ name: 'cross-section-scan', roughness: 0.55, metalness: 0.05 })
@@ -47,6 +49,7 @@ uniform float uUntil;
 uniform float uTime;
 uniform float uSeed;
 uniform vec3 uAccent;
+uniform vec3 uReview;
 uniform vec3 uLine;
 float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -63,7 +66,7 @@ vec3 ringEmit = vec3(0.0);
 vec3 col;
 const float BARK = 0.94;
 if (rr > BARK) {
-  float n = vnoise(dir * 26.0 + vec2(uSeed, rr * 50.0));
+  float n = vnoise(dir * 12.0 + vec2(uSeed, rr * 20.0));
   col = mix(vec3(0.010, 0.010, 0.012), vec3(0.040, 0.040, 0.044), n);
 } else {
   float r = rr / BARK;
@@ -75,7 +78,7 @@ if (rr > BARK) {
     inner = uBounds[i];
   }
   // Graphite wood with a faint grain (linear colour).
-  float grain = vnoise(dir * 40.0 + vec2(r * 70.0, 0.0));
+  float grain = vnoise(dir * 14.0 + vec2(r * 26.0, 0.0));
   col = mix(vec3(0.0075, 0.008, 0.009), vec3(0.022, 0.023, 0.026), grain * 0.7 + 0.3 * smoothstep(0.0, 0.08, r));
   if (idx >= 0) {
     float fi = float(idx);
@@ -94,7 +97,9 @@ if (rr > BARK) {
       float d = abs(r - 0.5 * (inner + outer));
       float band = (1.0 - smoothstep(0.0, min(0.022, 0.32 * (outer - inner)), d));
       float pick = uSelect < 0.0 ? 1.0 : (abs(fi - uSelect) < 0.5 ? 1.7 : 0.45);
-      ringEmit = uAccent * s * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6));
+      // High: the warm accent; medium: amber; low: a quiet light line, no glow (it never reads as a red flag).
+      vec3 tint = s > 2.5 ? uAccent * 1.7 : s > 1.5 ? uReview * 1.05 : uLine * 0.16;
+      ringEmit = tint * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6));
     }
   }
 }
@@ -105,7 +110,7 @@ diffuseColor.rgb = col;`,
   return { material, uniforms }
 }
 
-const SCAR = { high: 1.7, medium: 1.05, low: 0.7 } as const
+const SCAR = { high: 3, medium: 2, low: 1 } as const
 
 export function writeRings(u: RingUniforms, model: TreeModel) {
   const n = Math.min(model.rings.length, MAX_RINGS)

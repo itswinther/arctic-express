@@ -35,7 +35,7 @@ export const useWow = create<WowState>((set) => ({
   resetScroll: () => set({ scroll: 0, selected: null }),
   setRingCount: (ringCount) => set({ ringCount }),
   setReady: () => set((s) => (s.readyAt ? s : { readyAt: performance.now() })),
-  toggleCompare: () => set((s) => ({ compare: !s.compare, selected: null })),
+  toggleCompare: () => set((s) => ({ compare: !s.compare, selected: null, scroll: 0 })),
 }))
 
 /** 0..1, how far the disc has been cut out of the trunk. */

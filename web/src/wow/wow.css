@@ -121,6 +121,12 @@
   top: 50%;
   right: var(--m);
   width: 330px;
+  padding: 16px 20px 12px;
+  margin-right: -20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
   transform: translateY(-58%);
   animation: wow-in 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
@@ -308,4 +314,26 @@
 @media (max-width: 900px) {
   .wow-hint { display: none; }
   .wow-rail, .wow-card { top: auto; bottom: 150px; transform: none; }
+}
+
+/* Floating caption above each tree when two stand side by side */
+.wow-tag {
+  margin: 0;
+  padding: 4px 10px;
+  border-left: 1px solid var(--text);
+  font-size: 11.5px;
+  color: #ece8e1;
+  white-space: nowrap;
+  background: rgba(11, 13, 16, 0.6);
+}
+.wow-hint kbd {
+  display: inline-block;
+  min-width: 18px;
+  margin-right: 4px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--text);
 }

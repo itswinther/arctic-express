@@ -5,7 +5,7 @@ import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
-import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { Bloom, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import { cutOf, useWow } from './store'
 import { Dust, WireGround } from './Instrument'
@@ -43,6 +43,8 @@ const ease = (x: number) => {
 export interface Views {
   overview: View
   cut: View
+  /** Both trees side by side (press C), whole and cut. */
+  compare?: { overview: View; cut: View }
 }
 
 /**
@@ -83,8 +85,9 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
     const p = ease(cutP.current)
     const intro = reducedMotion ? 1 : ease(t / 4)
 
-    const focus = new THREE.Vector3().lerpVectors(views.overview.focus, views.cut.focus, p)
-    let distance = THREE.MathUtils.lerp(views.overview.distance, views.cut.distance, p)
+    const v = st.compare && views.compare ? views.compare : views
+    const focus = new THREE.Vector3().lerpVectors(v.overview.focus, v.cut.focus, p)
+    let distance = THREE.MathUtils.lerp(v.overview.distance, v.cut.distance, p)
     if (st.selected) distance *= 0.92
     // Intro: start lower and closer, rise with the tree.
     focus.y *= 0.55 + 0.45 * intro
@@ -120,24 +123,14 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
   return null
 }
 
-function Post({ focusPoint }: { focusPoint: THREE.Vector3 }) {
-  // DepthOfField copies its target once; keep it pointed at what the camera looks at.
-  // Bokeh fades out as the disc comes forward, so the etched ruler and ring lines stay sharp.
-  const dof = useRef<{ target: THREE.Vector3 | null; bokehScale: number } | null>(null)
-  const p = useRef(0)
-  useFrame((_, dt) => {
-    if (!dof.current) return
-    dof.current.target = focusPoint
-    p.current = THREE.MathUtils.damp(p.current, cutOf(useWow.getState().scroll), 3, dt)
-    dof.current.bokehScale = 2 * (1 - Math.min(1, p.current * 1.6))
-  })
+function Post() {
+  // No depth of field: the scene stays sharp. MSAA keeps wire lines and ring lines clean in motion.
   return (
-    <EffectComposer multisampling={0} enableNormalPass={false}>
-      <N8AO aoRadius={0.5} intensity={2} distanceFalloff={0.6} quality="medium" />
-      <DepthOfField ref={dof as never} target={focusPoint} focalLength={0.06} bokehScale={2} />
+    <EffectComposer multisampling={4} enableNormalPass={false}>
+      <N8AO aoRadius={0.5} intensity={1.6} distanceFalloff={0.6} quality="medium" />
       <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.12} intensity={0.5} radius={0.45} />
-      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.14} />
-      <Vignette offset={0.2} darkness={0.85} />
+      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.1} />
+      <Vignette offset={0.2} darkness={0.8} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
   )
@@ -210,7 +203,7 @@ export function Stage({
         maxAzimuthAngle={HOME_AZ + 1.1}
       />
       <CameraRig views={views} reducedMotion={reducedMotion} lookAt={lookAt} />
-      {high && <Post focusPoint={lookAt} />}
+      {high && <Post />}
     </Canvas>
   )
 }

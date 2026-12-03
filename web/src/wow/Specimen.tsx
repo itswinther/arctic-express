@@ -4,8 +4,8 @@
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame, useLoader, type ThreeEvent } from '@react-three/fiber'
-import { Text } from '@react-three/drei'
-import { growTree, leafTexture, rng, type TreeShape } from './treeGeometry'
+import { Html, Text } from '@react-three/drei'
+import { crownPoints, growTree, woodWire, type TreeShape } from './treeGeometry'
 import { makeRingMaterial, writeRings } from './ringMaterial'
 import { ringAt, type TreeModel } from './rings'
 import { cutOf, scrubOf, useWow } from './store'
@@ -92,59 +92,89 @@ function useBark() {
   }, [map, normalMap, roughnessMap])
 }
 
+function dotTexture() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 32
+  const g = c.getContext('2d')!
+  const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16)
+  grad.addColorStop(0, 'rgba(255,255,255,1)')
+  grad.addColorStop(0.5, 'rgba(255,255,255,0.55)')
+  grad.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = grad
+  g.fillRect(0, 0, 32, 32)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+let shared: { wireMat: THREE.LineBasicMaterial; fillMat: THREE.MeshBasicMaterial; crownMat: THREE.PointsMaterial } | null = null
+function treeMaterials() {
+  if (shared) return shared
+  const wireMat = new THREE.LineBasicMaterial({ name: 'tree-wire', color: C.text, transparent: true, opacity: 0.2, depthWrite: false })
+  const fillMat = new THREE.MeshBasicMaterial({
+    name: 'tree-fill',
+    color: '#0d0f12',
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  })
+  const crownMat = new THREE.PointsMaterial({
+    name: 'tree-crown',
+    color: '#d9d6d0',
+    size: 0.045,
+    map: dotTexture(),
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+    sizeAttenuation: true,
+  })
+  // Per-point brightness so the crown has depth without colour.
+  crownMat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float shade;\nvarying float vShade;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShade = shade;')
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vShade;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vShade;')
+  }
+  return (shared = { wireMat, fillMat, crownMat })
+}
+
 export function Specimen({
   model,
   position = [0, 0, 0],
   startAt = 0,
   reducedMotion = false,
   primary = true,
+  tag,
 }: {
   model: TreeModel
   position?: [number, number, number]
   /** Seconds after the scene is ready before this tree starts growing. */
   startAt?: number
   reducedMotion?: boolean
-  /** Only the primary tree is cut by scroll; a comparison tree stays whole. */
+  /** The primary tree drives the date readout and opens evidence; a comparison tree is cut too but stays all-grown. */
   primary?: boolean
+  /** A small mono caption floating above the crown (used when two trees stand side by side). */
+  tag?: string
 }) {
   const bark = useBark()
   const layout = useMemo(() => specimenLayout(model), [model])
   const { shape, R, thickness } = layout
-  const leafMat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        name: 'leaf-mono',
-        map: leafTexture(),
-        alphaTest: 0.5,
-        side: THREE.DoubleSide,
-        roughness: 0.85,
-      }),
-    [],
-  )
+  // The tree is drawn as an instrument would: a triangulated wireframe over a dark fill (hides the back lines)
+  // and a crown of fine points. Only the cut log is solid.
+  const wire = useMemo(() => woodWire(shape), [shape])
+  const crown = useMemo(() => crownPoints(shape, model.seed), [shape, model.seed])
+  const { wireMat, fillMat, crownMat } = useMemo(treeMaterials, [])
   const { material: ringMat, uniforms } = useMemo(makeRingMaterial, [])
   useEffect(() => writeRings(uniforms, model), [uniforms, model])
-
-  const leaves = useRef<THREE.InstancedMesh>(null)
-  useEffect(() => {
-    const m = leaves.current
-    if (!m) return
-    const rand = rng(model.seed + 7)
-    const c = new THREE.Color()
-    shape.leaves.forEach((mat, i) => {
-      m.setMatrixAt(i, mat)
-      // Grey-white foliage like the reference; it never encodes trust.
-      c.setHSL(0.1, 0.02, 0.34 + rand() * 0.26)
-      m.setColorAt(i, c)
-    })
-    m.instanceMatrix.needsUpdate = true
-    if (m.instanceColor) m.instanceColor.needsUpdate = true
-  }, [shape, model.seed])
 
   const tree = useRef<THREE.Group>(null)
   const disc = useRef<THREE.Group>(null)
   const face = useRef<THREE.Group>(null)
   const marker = useRef<THREE.Mesh>(null)
   const ruler = useRef<THREE.Group>(null)
+  const tagAnchor = useRef<THREE.Group>(null)
   const cutP = useRef(0)
   const markerR = useRef(0)
   const downAt = useRef<[number, number] | null>(null)
@@ -160,14 +190,28 @@ export function Specimen({
     return !next || next.radius - y.radius > 0.09
   })
 
+  const mountedAt = useRef(performance.now())
+  // Live runs: when new captures make the tree older, it grows from its previous height instead of popping.
+  const reshape = useRef<{ at: number; from: number } | null>(null)
+  const lastHeight = useRef(shape.height)
+  useEffect(() => {
+    if (lastHeight.current !== shape.height) {
+      reshape.current = { at: performance.now(), from: lastHeight.current / shape.height }
+      lastHeight.current = shape.height
+    }
+  }, [shape])
+
   useFrame((state, dt) => {
     const st = useWow.getState()
     if (!st.readyAt) return
-    const t = (performance.now() - st.readyAt) / 1000 - startAt
-    const grow = reducedMotion ? 1 : easeOut(t / 3)
+    const born = primary ? st.readyAt : Math.max(st.readyAt, mountedAt.current)
+    const t = (performance.now() - born) / 1000 - startAt
+    let grow = reducedMotion ? 1 : easeOut(t / 3)
+    const rs = reshape.current
+    if (rs && !reducedMotion) grow *= THREE.MathUtils.lerp(rs.from, 1, easeOut((performance.now() - rs.at) / 1400))
     if (tree.current) tree.current.scale.setScalar(Math.max(grow, 0.0001))
 
-    const target = primary ? cutOf(st.scroll) : 0
+    const target = cutOf(st.scroll)
     cutP.current = reducedMotion ? target : THREE.MathUtils.damp(cutP.current, target, 4, dt)
     const p = easeInOut(cutP.current)
     const scrub = primary ? scrubOf(st.scroll, model.rings.length) : -1
@@ -191,6 +235,11 @@ export function Specimen({
       if (face.current) face.current.rotation.x = 1.22 * p
       const s = THREE.MathUtils.lerp((shape.trunkRadius * 1.04) / R, 1, p)
       g.scale.set(s, 1, s)
+    }
+    // The caption sits above the crown, then under the disc once it is cut out.
+    if (tagAnchor.current) {
+      const above = Math.max(shape.height, 1.4) + 0.35
+      tagAnchor.current.position.set(layout.outside.x * p, THREE.MathUtils.lerp(above, layout.outside.y - R - 0.22, p), layout.outside.z * p)
     }
     // The etched ruler and year labels fade in once the slice is out.
     if (ruler.current) {
@@ -218,9 +267,9 @@ export function Specimen({
     return ringAt(model, rr / BARK_FRAC)
   }
 
-  const top = thickness / 2 + 0.003
+  const top = thickness / 2 + 0.0015
   const etched = (name: string, color: string, opacity: number) => (
-    <meshBasicMaterial name={name} color={color} transparent opacity={opacity} depthWrite={false} toneMapped={false} userData={{ baseOpacity: opacity }} />
+    <meshBasicMaterial name={name} color={color} transparent opacity={opacity} depthWrite={false} toneMapped={false} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} userData={{ baseOpacity: opacity }} />
   )
   const label = (text: string, x: number, z: number, size: number, color: string, opacity: number, anchorX: 'left' | 'center' = 'center') => (
     <Text font={monoFont} fontSize={size} position={[x, top, z]} rotation={[-Math.PI / 2, 0, 0]} anchorX={anchorX} anchorY="middle">
@@ -232,12 +281,18 @@ export function Specimen({
   return (
     <group position={position}>
       <group ref={tree} scale={reducedMotion ? 1 : 0.0001}>
-        <mesh geometry={shape.wood} material={bark} castShadow receiveShadow />
-        <instancedMesh ref={leaves} args={[undefined, undefined, shape.leaves.length]} material={leafMat} castShadow>
-          <planeGeometry args={[0.13, 0.13]} />
-        </instancedMesh>
+        <mesh geometry={shape.wood} material={fillMat} />
+        <lineSegments geometry={wire} material={wireMat} />
+        <points geometry={crown} material={crownMat} />
       </group>
       <DegreeDial radius={Math.max(1.1, shape.trunkRadius * 6)} opacity={0.35} />
+      {tag && (
+        <group ref={tagAnchor} position={[0, Math.max(shape.height, 1.4) + 0.35, 0]}>
+          <Html center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+            <p className="wow-tag wow-mono">{tag}</p>
+          </Html>
+        </group>
+      )}
 
       <group ref={disc} visible={false}>
         <group ref={face}>
@@ -248,7 +303,7 @@ export function Specimen({
               e.stopPropagation()
               const i = pick(e)
               setHover(i >= 0 ? { modelId: model.id, ring: i } : null)
-              document.body.style.cursor = i >= 0 && model.rings[i]?.flags.length ? 'pointer' : 'default'
+              document.body.style.cursor = primary && i >= 0 && model.rings[i]?.flags.length ? 'pointer' : 'default'
             }}
             onPointerOut={() => {
               setHover(null)
@@ -262,7 +317,7 @@ export function Specimen({
               // A drag to turn the scene is not a click on a ring.
               if (!d || Math.hypot(e.nativeEvent.clientX - d[0], e.nativeEvent.clientY - d[1]) > 6) return
               const i = pick(e)
-              select(i >= 0 && model.rings[i]?.flags.length ? { modelId: model.id, ring: i } : null)
+              if (primary) select(i >= 0 && model.rings[i]?.flags.length ? { modelId: model.id, ring: i } : null)
             }}
           >
             <cylinderGeometry args={[R, R, thickness, 160, 1]} />

@@ -1,27 +1,141 @@
 [
-  { "do": "wait", "ms": 4000 },
-  { "do": "shot", "name": "01-grown" },
-  { "do": "drag", "from": [0.55, 0.42], "to": [0.45, 0.4] },
-  { "do": "wait", "ms": 1500 },
-  { "do": "shot", "name": "02-turned" },
-  { "do": "scroll", "dy": 320 },
-  { "do": "wait", "ms": 250 },
-  { "do": "scroll", "dy": 320 },
-  { "do": "wait", "ms": 250 },
-  { "do": "scroll", "dy": 320 },
-  { "do": "wait", "ms": 1800 },
-  { "do": "shot", "name": "03-cut" },
-  { "do": "scroll", "dy": 600 },
-  { "do": "wait", "ms": 300 },
-  { "do": "scroll", "dy": 600 },
-  { "do": "wait", "ms": 300 },
-  { "do": "scroll", "dy": 500 },
-  { "do": "wait", "ms": 1200 },
-  { "do": "shot", "name": "04-readout-at-scar" },
-  { "do": "click", "selector": ".wow-rail li:first-child button" },
-  { "do": "wait", "ms": 1500 },
-  { "do": "shot", "name": "05-evidence" },
-  { "do": "click", "selector": ".wow-card-close" },
-  { "do": "wait", "ms": 1200 },
-  { "do": "shot", "name": "06-back" }
+  {
+    "do": "wait",
+    "ms": 4000
+  },
+  {
+    "do": "shot",
+    "name": "01-grown"
+  },
+  {
+    "do": "drag",
+    "from": [
+      0.55,
+      0.42
+    ],
+    "to": [
+      0.45,
+      0.4
+    ]
+  },
+  {
+    "do": "wait",
+    "ms": 1500
+  },
+  {
+    "do": "shot",
+    "name": "02-turned"
+  },
+  {
+    "do": "scroll",
+    "dy": 320
+  },
+  {
+    "do": "wait",
+    "ms": 250
+  },
+  {
+    "do": "scroll",
+    "dy": 320
+  },
+  {
+    "do": "wait",
+    "ms": 250
+  },
+  {
+    "do": "scroll",
+    "dy": 320
+  },
+  {
+    "do": "wait",
+    "ms": 1800
+  },
+  {
+    "do": "shot",
+    "name": "03-cut"
+  },
+  {
+    "do": "scroll",
+    "dy": 600
+  },
+  {
+    "do": "wait",
+    "ms": 300
+  },
+  {
+    "do": "scroll",
+    "dy": 600
+  },
+  {
+    "do": "wait",
+    "ms": 300
+  },
+  {
+    "do": "scroll",
+    "dy": 500
+  },
+  {
+    "do": "wait",
+    "ms": 1200
+  },
+  {
+    "do": "shot",
+    "name": "04-readout-at-scar"
+  },
+  {
+    "do": "click",
+    "selector": ".wow-rail li:first-child button"
+  },
+  {
+    "do": "wait",
+    "ms": 1500
+  },
+  {
+    "do": "shot",
+    "name": "05-evidence"
+  },
+  {
+    "do": "click",
+    "selector": ".wow-card-close"
+  },
+  {
+    "do": "wait",
+    "ms": 1200
+  },
+  {
+    "do": "shot",
+    "name": "06-back"
+  },
+  {
+    "do": "key",
+    "key": "c"
+  },
+  {
+    "do": "wait",
+    "ms": 3800
+  },
+  {
+    "do": "shot",
+    "name": "07-compare"
+  },
+  {
+    "do": "scroll",
+    "dy": 900
+  },
+  {
+    "do": "wait",
+    "ms": 1600
+  },
+  {
+    "do": "shot",
+    "name": "08-compare-cut"
+  },
+  {
+    "do": "key",
+    "key": "c"
+  },
+  {
+    "do": "wait",
+    "ms": 600
+  }
 ]

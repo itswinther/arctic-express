@@ -138,6 +138,40 @@ function buildTree(ageYears: number, seed: number): TreeShape {
 }
 
 /** A leaf card drawn on a canvas: an alpha-tested oval leaf with a midrib. */
+/** The crown as a point cloud: a few points scattered around every leaf position (wireframe-instrument look). */
+export function crownPoints(shape: TreeShape, seed: number): THREE.BufferGeometry {
+  const key = shape
+  const hit = crownCache.get(key)
+  if (hit) return hit
+  const rand = rng(seed + 11)
+  const pos: number[] = []
+  const shade: number[] = []
+  const p = new THREE.Vector3()
+  const q = new THREE.Quaternion()
+  const sc = new THREE.Vector3()
+  for (const m of shape.leaves) {
+    m.decompose(p, q, sc)
+    for (let k = 0; k < 4; k++) {
+      pos.push(p.x + (rand() - 0.5) * 0.14, p.y + (rand() - 0.5) * 0.12, p.z + (rand() - 0.5) * 0.14)
+      shade.push(0.45 + rand() * 0.55)
+    }
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.setAttribute('shade', new THREE.Float32BufferAttribute(shade, 1))
+  crownCache.set(key, g)
+  return g
+}
+const crownCache = new WeakMap<TreeShape, THREE.BufferGeometry>()
+
+/** Wood as a triangulated wireframe, built once per tree. */
+export function woodWire(shape: TreeShape): THREE.WireframeGeometry {
+  let g = wireCache.get(shape)
+  if (!g) wireCache.set(shape, (g = new THREE.WireframeGeometry(shape.wood)))
+  return g
+}
+const wireCache = new WeakMap<TreeShape, THREE.WireframeGeometry>()
+
 export function leafTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas')
   c.width = c.height = 128
