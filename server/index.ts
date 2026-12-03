@@ -7,7 +7,7 @@ import { streamSSE } from 'hono/streaming'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { CREDITS_PER_VERIFICATION, type AgentEvent, type Verification } from '../shared/contract.ts'
+import { CREDITS_PER_VERIFICATION, type AgentEvent, type Verification, CREDIT_PURCHASE } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
 import { detectHistorySource } from './clients/keenable.ts'
 import {
@@ -333,7 +333,10 @@ app.post('/api/credits/reset', async (c) => {
 })
 
 app.post('/api/credits/checkout', async (c) => {
-  const body = await c.req.json<{ customerId?: string }>().catch(() => ({}) as { customerId?: string })
+  const body = await c.req.json<{ customerId?: string; credits?: number }>().catch(() => ({}) as { customerId?: string; credits?: number })
+  const credits = body.credits ?? CREDIT_PURCHASE.defaultCredits
+  if (!Number.isInteger(credits) || credits < CREDIT_PURCHASE.minCredits || credits > CREDIT_PURCHASE.maxCredits)
+    return c.json({ error: `credits must be a whole number from ${CREDIT_PURCHASE.minCredits} to ${CREDIT_PURCHASE.maxCredits}` }, 400)
   // Through the tunnel: only this browser's own CREEM customer (cookie) is passed on; locally the body's, as before.
   let buyer = body.customerId
   if (buyer !== undefined && (typeof buyer !== 'string' || buyer.length > ID_MAX)) return c.json({ error: 'unknown customer' }, 403)
@@ -348,6 +351,7 @@ app.post('/api/credits/checkout', async (c) => {
     const productId = await ensureCreditPackProduct()
     const ch = await creem.createCheckout({
       product_id: productId,
+      units: credits,
       success_url: successUrl(c.req.header('host'), isTunnel(c)),
       request_id: nonce,
       ...(buyer?.startsWith('cust_') ? { customer: { id: buyer } } : {}),

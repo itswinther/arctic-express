@@ -260,16 +260,19 @@ export class NotCreditPackError extends Error {
 export async function ensureCreditPackProduct(): Promise<string> {
   // The CREEM product is keyed by pack size AND price, so changing CREDIT_PACK in shared/contract.ts
   // creates (or reuses) the matching product instead of charging the old price from a cached id.
-  const key = `${CREDIT_PACK_EXTERNAL_ID}-${Math.round(CREDIT_PACK.priceEur * 100)}c`
+  // One product = one credit at the per-check price, VAT on top; the buyer picks the number of credits (checkout units).
+  const key = `credit-unit-${Math.round((CREDIT_PACK.priceEur / CREDIT_PACK.credits) * 100)}c-ex`
   const s = load()
   if (s.productId && s.productKey === key) return s.productId
   const p = await creem.upsertProduct({
     external_id: key,
-    name: `Business verification credits (${CREDIT_PACK.credits})`,
-    description: `${CREDIT_PACK.credits} business verifications: web history, change flags, adverse media and an analyst memo`,
-    price: Math.round(CREDIT_PACK.priceEur * 100),
+    name: 'Business verification credit',
+    description: 'One business verification: web history, change flags, adverse media and an analyst memo',
+    price: Math.round((CREDIT_PACK.priceEur / CREDIT_PACK.credits) * 100),
     currency: 'EUR',
     billing_type: 'onetime',
+    tax_mode: 'exclusive',
+    tax_category: 'saas',
   })
   const s2 = load()
   s2.productId = p.id
@@ -283,12 +286,12 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
   if (checkout.status !== 'completed') throw new Error(`Checkout ${checkout.id} is ${checkout.status ?? 'unknown'}, not completed`)
   const customerId = creem.checkoutCustomerId(checkout)
   if (!customerId) throw new Error(`Checkout ${checkout.id} has no customer`)
-  // Only the current credit pack grants credits, and CREDIT_PACK.credits per unit of it (S4).
+  // Only the current credit product grants credits, one credit per unit bought (S4).
   const productId = creem.checkoutProductId(checkout)
   if (!productId || productId !== (await ensureCreditPackProduct())) throw new NotCreditPackError(checkout.id, productId)
   const units = Math.max(1, Math.floor(Number((checkout as any).units ?? 1) || 1))
   const acc = await accountFor(customerId)
-  await creem.creditAccount(acc, CREDIT_PACK.credits * units, `checkout-${checkout.id}`, `credit pack ${checkout.id}`)
+  await creem.creditAccount(acc, units, `checkout-${checkout.id}`, `credit pack ${checkout.id}`)
   const s = load()
   s.grantedCheckouts[checkout.id] = s.grantedCheckouts[checkout.id] ?? { customerId, at: new Date().toISOString() }
   s.defaultCustomerId = customerId

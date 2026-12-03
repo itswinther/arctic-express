@@ -231,9 +231,9 @@ const cookieOf = (setCookie: string) => setCookie.split(';')[0]
   assert.equal(r2.status, 409)
   assert.equal(credited.length, 0)
   const g = await credits.grantForCheckout({ id: 'ch_two', status: 'completed', customer: 'cust_buyer4', product: { id: 'prod_pack_current' }, units: 2 } as any)
-  assert.deepEqual(credited, [{ acc: 'acc_buyer4', amount: CREDIT_PACK.credits * 2 }])
-  assert.equal(g.balance, CREDIT_PACK.credits * 2)
-  ok('S4: only the current credit-pack product grants credits (CREDIT_PACK.credits x units); others refused, nothing granted')
+  assert.deepEqual(credited, [{ acc: 'acc_buyer4', amount: 2 }])
+  assert.equal(g.balance, 2)
+  ok('S4: only the current credit product grants credits (one per unit bought); others refused, nothing granted')
 }
 
 // ---------- R4 ----------

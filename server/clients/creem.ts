@@ -51,6 +51,8 @@ export async function upsertProduct(p: {
   price: number // cents
   currency: 'EUR' | 'USD'
   billing_type: 'onetime' | 'recurring'
+  tax_mode?: 'inclusive' | 'exclusive' // exclusive: VAT is added on top of the price
+  tax_category?: 'saas' | 'digital-goods-service' | 'ebooks'
 }): Promise<Product> {
   const d = await call<any>('POST', '/v1/products', p)
   return { ...d, id: d.id ?? d.product?.id }

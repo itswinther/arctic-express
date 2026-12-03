@@ -631,3 +631,15 @@ button.case-register:hover .case-register-v {
 .case-register + .case-watch {
   margin-top: calc(4 * var(--k));
 }
+
+.credits-count {
+  width: 4.5em;
+  margin-left: 0.4em;
+  padding: 0.15em 0.35em;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.85;
+}

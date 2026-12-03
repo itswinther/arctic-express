@@ -12,7 +12,7 @@ what really changed, checks adverse media and the regulator's register, and writ
 | `/cases/new` | Type a website → live check, credits 20 → 19, captures climb, checks flip one by one, ~15–30 s | Refunded automatically if the check fails |
 | `/wow` tree rings | One ring per capture, oldest in the centre; the slice cuts itself and stops on the glowing scar (the business change); click a scar = dated before/after; `C` = compare with holvi.com (clean, grey rings) | Invented by us; foliage never means "trust" |
 | `/proof` | 33 of 33 warned firms escalated · 4 of 30 licensed; one disc per firm, one ring per capture | ⓘ has the key and the method |
-| `/pricing`, `/terms`, `/privacy` | Buyer, packs, monitoring price, CREEM as merchant of record, test mode | Only the Starter pack (20 for €30) is sold today |
+| `/pricing`, `/terms`, `/privacy` | Buyer, packs, monitoring price, CREEM as merchant of record, test mode | Buyers pick any number of checks (5–1,000) at €1.50 + VAT; CREEM adds the VAT on top |
 | `/?present` | Presenter mode: `N` next step, `L` the line to say | The pitch and the demo are the same thing |
 
 ## The numbers (all in `docs/CLAIMS.md` with sources)

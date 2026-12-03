@@ -169,6 +169,9 @@ export interface MonitoringUsage {
 export const MONITORING_PRICE_EUR = 0.5 // per monitored merchant per month (docs/PRICING.md)
 
 export const CREDITS_PER_VERIFICATION = 1
+/** What a buyer can order in one CREEM checkout: any number of credits at the per-check price, VAT added on top by CREEM
+ *  (tax_mode exclusive), so the net per check stays EUR 1.50. */
+export const CREDIT_PURCHASE = { minCredits: 5, maxCredits: 1000, defaultCredits: 20, vat: 'exclusive' as const }
 export const CREDIT_PACK = { credits: 20, priceEur: 30 } // EUR 1.50 per verification (Starter pack; other packs and plans: docs/PRICING.md)
 
 /** HTTP API served by server/ under /api (proxied by Vite in dev). */

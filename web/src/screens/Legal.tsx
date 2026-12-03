@@ -2,10 +2,10 @@
 // shared/contract.ts (what the app charges) and docs/PRICING.md (packs and plans priced but not sold in the app yet).
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CREDIT_PACK, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../shared/contract'
+import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../shared/contract'
 import { BRAND, pageTitle } from '../app/brand'
 import { fmtCount, fmtEur } from '../lib/format'
-import { buyPack } from './NewCheck'
+import { buyPack, CreditCount } from './NewCheck'
 import { TopBar } from './TopBar'
 import '../styles/legal.css'
 
@@ -35,9 +35,9 @@ function Page({ title, screen, children }: { title: ReactNode; screen: string; c
   )
 }
 
-/** Packs and plans from docs/PRICING.md. Only the Starter pack (CREDIT_PACK) is sold in the app today. */
+/** Packs and plans from docs/PRICING.md. The app sells single checks in any number (CREDIT_PURCHASE). */
 const PACKS: { name: string; what: string; price: string; note: string }[] = [
-  { name: 'Starter', what: fmtCount(CREDIT_PACK.credits, 'check'), price: fmtEur(CREDIT_PACK.priceEur), note: `${fmtEur(PER_CHECK)} a check · sold here today` },
+  { name: 'Any number', what: `${CREDIT_PURCHASE.minCredits}–${fmtCount(CREDIT_PURCHASE.maxCredits)} checks`, price: `${fmtEur(PER_CHECK)} each`, note: 'plus VAT · sold here today' },
   { name: 'Team', what: '100 checks', price: '€150', note: '€1.50 a check' },
   { name: 'Volume', what: '1,000 checks', price: '€1,200', note: '€1.20 a check' },
   { name: 'Platform plan', what: '500 checks + 1,000 monitored merchants', price: '€1,000 / month', note: 'API and webhooks into the review queue' },
@@ -46,6 +46,7 @@ const PACKS: { name: string; what: string; price: string; note: string }[] = [
 
 export function Pricing() {
   const [error, setError] = useState<string | null>(null)
+  const [n, setN] = useState(CREDIT_PURCHASE.defaultCredits)
   return (
     <Page screen="Pricing" title={`${fmtEur(PER_CHECK)} a check.`}>
       <p className="legal-lead">
@@ -53,10 +54,11 @@ export function Pricing() {
         merchant&rsquo;s web history, minutes of analyst time per business, with a dated, sourced memo. A person still decides.
       </p>
       <div className="legal-buy">
-        <button type="button" className="cta" onClick={() => void buyPack(setError)} data-buy>
-          Buy {fmtCount(CREDIT_PACK.credits, 'check')} · {fmtEur(CREDIT_PACK.priceEur)}
+        <CreditCount value={n} onChange={setN} />
+        <button type="button" className="cta" onClick={() => void buyPack(setError, n)} data-buy>
+          Buy {fmtCount(n, 'check')} · {fmtEur(n * PER_CHECK)} + VAT
         </button>
-        <span className="legal-note">Paid through CREEM, merchant of record. Test mode during the event.</span>
+        <span className="legal-note">Any number from {CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits}. VAT is added at checkout by CREEM, merchant of record. Test mode during the event.</span>
         {error && (
           <p className="legal-error" role="alert">
             {error}
@@ -91,7 +93,7 @@ export function Pricing() {
         ))}
       </dl>
       <p className="legal-text">
-        Only the Starter pack is sold in the app today; the other packs and plans are priced, not yet on sale. Credits are
+        Today the app sells checks one by one ({CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits} at a time, VAT added at checkout); the other packs and plans are priced, not yet on sale. Credits are
         valid for 12 months. A check that fails on our side gives its credit back.
       </p>
     </Page>

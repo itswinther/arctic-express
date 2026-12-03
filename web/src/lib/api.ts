@@ -110,9 +110,9 @@ export function startVerify(url: string, customerId?: string): Promise<Result<{ 
 /** Credits needed for one check (for the "Run check (1 credit)" label). */
 export const CHECK_COST = CREDITS_PER_VERIFICATION
 
-/** Create a CREEM checkout for one credit pack; the caller redirects to `checkoutUrl` (window.location.assign). */
-export const startCheckout = (customerId?: string) =>
-  call<{ checkoutUrl: string }>('/api/credits/checkout', { method: 'POST', body: customerId ? { customerId } : {} })
+/** Create a CREEM checkout for `credits` credits (VAT added by CREEM); the caller redirects to `checkoutUrl`. */
+export const startCheckout = (credits?: number, customerId?: string) =>
+  call<{ checkoutUrl: string }>('/api/credits/checkout', { method: 'POST', body: { ...(customerId ? { customerId } : {}), ...(credits ? { credits } : {}) } })
 
 /** After CREEM redirects back to /credits/return?checkout_id=…: verify with CREEM and grant the pack. */
 export const confirmCheckout = (checkoutId: string) => call<CreditBalance>('/api/credits/confirm', { method: 'POST', body: { checkoutId } })
