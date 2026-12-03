@@ -117,7 +117,9 @@ export const EVAL_CUSTOMER_ID = 'local-eval'
  * evaluation that stops at credit 10 would record fake errors. Its debits are still written (balance goes negative),
  * so the ledger shows what the evaluation used. Every other customer, `local-demo` included, is blocked at 0.
  */
-const neverBlocked = (customerId: string): boolean => customerId === EVAL_CUSTOMER_ID && process.env.NODE_ENV !== 'production'
+/** The evaluation may overdraw only with an explicit opt-in (ALLOW_EVAL_OVERDRAFT=1, dev .env) and never in production. */
+export const evalOverdraftAllowed = (): boolean => process.env.ALLOW_EVAL_OVERDRAFT === '1' && process.env.NODE_ENV !== 'production'
+const neverBlocked = (customerId: string): boolean => customerId === EVAL_CUSTOMER_ID && evalOverdraftAllowed()
 
 export class InsufficientCreditsError extends Error {
   constructor(
@@ -258,4 +260,10 @@ export function resetLocalCredits(customerId: string = LOCAL_CUSTOMER_ID): Credi
   ensureLocalAllowance(s, customerId)
   save(s)
   return { customerId, balance: localBalance(load(), customerId) }
+}
+
+/** Which customer ids an HTTP request may name: CREEM customers, the demo customer, and local-eval only when the eval overdraft is opted in. */
+export function requestCustomerAllowed(customerId?: string): boolean {
+  if (!customerId || !isLocalCustomer(customerId)) return true
+  return customerId === LOCAL_CUSTOMER_ID || (customerId === EVAL_CUSTOMER_ID && evalOverdraftAllowed())
 }

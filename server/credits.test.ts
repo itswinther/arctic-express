@@ -33,7 +33,7 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
   return new Response('{}', { status: 404 })
 }) as typeof fetch
 
-const { reserveVerification, refundVerification, getBalance, resetLocalCredits, InsufficientCreditsError, runIdUsed } = await import('./credits.ts')
+const { reserveVerification, refundVerification, getBalance, resetLocalCredits, InsufficientCreditsError, runIdUsed, requestCustomerAllowed } = await import('./credits.ts')
 const bal = async (id: string) => (await getBalance(id)).balance
 const settle = (ps: Promise<unknown>[]) => Promise.allSettled(ps)
 
@@ -69,7 +69,18 @@ try {
   assert.equal(resetLocalCredits('local-demo').balance, 10)
   console.log('ok  reset -> 10')
 
-  // local-eval is never blocked in dev (debits still recorded)
+  // Without the explicit opt-in, local-eval is blocked like anyone else, and HTTP may not name it
+  delete process.env.ALLOW_EVAL_OVERDRAFT
+  assert.equal(requestCustomerAllowed('local-eval'), false)
+  assert.equal(requestCustomerAllowed('local-x'), false)
+  assert.equal(requestCustomerAllowed('local-demo'), true)
+  for (let i = 0; i < 10; i++) await reserveVerification(`noflag_${i}`, 1, 'local-eval')
+  await assert.rejects(reserveVerification('noflag_10', 1, 'local-eval'), InsufficientCreditsError)
+  resetLocalCredits('local-eval')
+  console.log('ok  local-eval without ALLOW_EVAL_OVERDRAFT: blocked at 0, not nameable over HTTP')
+  // With ALLOW_EVAL_OVERDRAFT=1 (dev .env) local-eval is never blocked (debits still recorded)
+  process.env.ALLOW_EVAL_OVERDRAFT = '1'
+  assert.equal(requestCustomerAllowed('local-eval'), true)
   for (let i = 0; i < 12; i++) await reserveVerification(`eval_${i}`, 1, 'local-eval')
   assert.equal(await bal('local-eval'), -2)
   console.log('ok  local-eval: 12 runs on a 10 allowance, never blocked (balance -2)')

@@ -22,6 +22,7 @@ import {
   resetLocalCredits,
   LOCAL_CUSTOMER_ID,
   type ChargeResult,
+  requestCustomerAllowed,
 } from './credits.ts'
 import { envOptional, loadEnv } from './env.ts'
 import { makeId, normalizeDomain, verify } from './pipeline.ts'
@@ -116,6 +117,7 @@ app.post('/api/verify', async (c) => {
   } catch {
     return c.json({ error: 'not a valid website' }, 400)
   }
+  if (!requestCustomerAllowed(body.customerId)) return c.json({ error: 'unknown customer' }, 403)
   const customer = resolveCustomer(body.customerId)
   // Debit before answering (brief section 7: balance 10 -> 9 at the start). Reservations per customer are serialized,
   // so parallel POSTs with 1 credit left start one run and get 402 for the rest. Every customer is blocked at 0,
