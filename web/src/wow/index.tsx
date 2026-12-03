@@ -17,7 +17,7 @@ import { Stage, pickQuality } from './Stage'
 import { useReducedMotion } from './useReducedMotion'
 import { useWow } from './store'
 import { CUT_PX, RING_PX } from './theme'
-import { Chapter, Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
+import { Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import './wow.css'
 
 export { CoreSample } from './CoreSample'
@@ -205,7 +205,6 @@ export default function Wow() {
 
       {model && (
         <>
-          <Chapter model={model} />
           <Headline model={model} />
           <Readout model={model} />
           <Rail model={model} />
