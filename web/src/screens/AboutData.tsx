@@ -238,7 +238,7 @@ export function registerShort(r: RegisterCheck): string {
   return acr ?? r.register
 }
 
-/** One quiet line for the case facts: "FCA: no entry", "FIN-FSA: authorised (FRN 123456)", "not needed (…)". */
+/** One quiet line for the case facts: "FCA: no register match", "FIN-FSA: authorised (FRN 123456)", "not needed (…)". */
 export function registerLine(r: RegisterCheck): string {
   const reg = registerShort(r)
   switch (r.status) {
@@ -247,7 +247,7 @@ export function registerLine(r: RegisterCheck): string {
     case 'warning':
       return `${reg}: on the warning list`
     case 'not_found':
-      return `${reg}: no entry`
+      return `${reg}: no register match`
     case 'not_applicable':
       return 'not needed (not a regulated business)'
     default:
@@ -258,7 +258,7 @@ export function registerLine(r: RegisterCheck): string {
 const REGISTER_WORD: Record<RegisterCheck['status'], string> = {
   authorised: 'Authorised',
   warning: 'Warning list entry',
-  not_found: 'No entry',
+  not_found: 'No register match',
   not_applicable: 'Not needed: not a regulated business',
   not_checked: 'Not checked: no register reachable',
 }

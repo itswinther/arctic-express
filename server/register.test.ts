@@ -11,6 +11,8 @@ import {
   parseDecision,
   parseReadings,
   planFor,
+  forgetRegisterReadings,
+  REGISTER_REMEMBER_MS,
   runRegisterStep,
   statusFrom,
   type Deps,
@@ -167,7 +169,8 @@ await test('step: no facts read from the site -> not_checked, no model call, not
   assert.equal(out.incomplete, undefined)
 })
 
-await test('step: every register search fails -> incomplete (step register), never not_found', async () => {
+await test('step: every register search fails, nothing remembered -> incomplete (step register), never not_found', async () => {
+  forgetRegisterReadings()
   const d = deps(async () => ({ jurisdiction: 'GB', regulated: 'yes' }), {
     search: async () => {
       throw new Error('Keenable /search 503')
@@ -178,10 +181,54 @@ await test('step: every register search fails -> incomplete (step register), nev
   assert.match(out.incomplete ?? '', /could not be completed/)
 })
 
-await test('step: model returns non-JSON -> incomplete, not a guess', async () => {
+await test('step: model returns non-JSON, nothing remembered -> incomplete, not a guess', async () => {
+  forgetRegisterReadings()
   const out = await runRegisterStep({ domain: 'shumbazs.com', facts: shumbaFacts, texts: [] }, deps(async () => { throw new Error('Verda returned non-JSON') }))
   assert.equal(out.check.status, 'not_checked')
   assert.ok(out.incomplete)
+})
+
+// a register page that names the firm and its reference number (readings must quote what is on the page)
+const registerPage = (name: string, ref: string): Partial<Deps> => ({
+  search: async () => [{ url: `https://register.fca.org.uk/s/firm?id=${ref}`, title: `${name} - FCA register`, snippet: `${name} Authorised ${ref}` }],
+  fetchPages: async (urls) => urls.map((url) => ({ url, content: `${name} Status: Authorised. Firm reference number ${ref}.`, acquired_at: '2026-12-03T12:00:00Z' })),
+})
+
+await test('step: register search misses once -> second pass reads the authorisation (no flip to no match)', async () => {
+  let reads = 0
+  const ask: Ask = async (m) =>
+    /which financial regulator/.test(m[0].content)
+      ? { jurisdiction: 'GB', regulated: 'yes', legalName: 'Flaky Pay Ltd' }
+      : reads++ === 0
+        ? { items: [] }
+        : { items: [{ index: 0, kind: 'authorisation', matches: 'name', basis: 'register_entry', entityName: 'Flaky Pay Ltd', referenceNumber: '900001' }] }
+  const out = await runRegisterStep({ domain: 'flakypay.example', facts: { companyName: 'Flaky Pay Ltd', businessCategory: 'payments' }, texts: [] }, deps(ask, registerPage('Flaky Pay Ltd', '900001')))
+  assert.equal(out.check.status, 'authorised')
+  assert.equal(reads, 2)
+})
+
+await test('step: a later run that finds no match keeps the authorisation read in the last 24 h; after 24 h it says no match', async () => {
+  forgetRegisterReadings()
+  const facts = { companyName: 'Steady Bank Oy', businessCategory: 'business banking' }
+  const found: Ask = async (m) =>
+    /which financial regulator/.test(m[0].content)
+      ? { jurisdiction: 'GB', regulated: 'yes' }
+      : { items: [{ index: 0, kind: 'authorisation', matches: 'name', basis: 'register_entry', entityName: 'Steady Bank Oy', referenceNumber: '900002' }] }
+  const missed: Ask = async (m) => (/which financial regulator/.test(m[0].content) ? { jurisdiction: 'GB', regulated: 'yes' } : { items: [] })
+  const t0 = new Date('2026-12-03T12:00:00Z')
+  const first = await runRegisterStep({ domain: 'steadybank.example', facts, texts: [] }, deps(found, { ...registerPage('Steady Bank Oy', '900002'), now: () => t0 }))
+  assert.equal(first.check.status, 'authorised')
+  const later = await runRegisterStep({ domain: 'steadybank.example', facts, texts: [] }, deps(missed, { ...registerPage('Steady Bank Oy', '900002'), now: () => new Date(t0.getTime() + 60 * 60 * 1000) }))
+  assert.equal(later.check.status, 'authorised')
+  assert.equal(later.check.checkedAt, first.check.checkedAt, 'keeps its own read date')
+  assert.match(later.event, /this run's search found no match/)
+  const failed = await runRegisterStep({ domain: 'steadybank.example', facts, texts: [] }, deps(found, { now: () => new Date(t0.getTime() + 7200_000), search: async () => { throw new Error('Keenable /search 503') } }))
+  assert.equal(failed.check.status, 'authorised', 'a failed lookup (after its retry) shows the reading from the last 24 h')
+  assert.equal(failed.check.checkedAt, first.check.checkedAt)
+  assert.match(failed.event, /this run's lookup failed/)
+  const dayLater = await runRegisterStep({ domain: 'steadybank.example', facts, texts: [] }, deps(missed, { ...registerPage('Steady Bank Oy', '900002'), now: () => new Date(t0.getTime() + REGISTER_REMEMBER_MS + 1) }))
+  assert.equal(dayLater.check.status, 'not_found')
+  assert.match(dayLater.check.summary, /No register match found for Steady Bank Oy .*a search miss is not proof the firm is unlicensed/)
 })
 
 await test('riskBandFor ignores register gaps (informational step)', () => {

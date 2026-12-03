@@ -1,0 +1,108 @@
+{
+  "startedAt": "2026-12-03T12:57:20.796Z",
+  "api": "http://localhost:8788",
+  "runs": [
+    {
+      "run": 1,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031257",
+      "seconds": 30.1,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 2,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031257_2",
+      "seconds": 12,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 3,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031258",
+      "seconds": 10,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 4,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031258_2",
+      "seconds": 12,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 5,
+      "domain": "holvi.com",
+      "id": "v_holvi.com_202612031258_3",
+      "seconds": 14,
+      "riskBand": "no_findings",
+      "businessLine": "Passed",
+      "flags": [
+        "adverse_media:low"
+      ],
+      "register": "authorised (FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register)",
+      "incomplete": [],
+      "captures": 12
+    },
+    {
+      "run": 1,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031258",
+      "seconds": 16,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    },
+    {
+      "run": 2,
+      "domain": "shumbazs.com",
+      "id": "v_shumbazs.com_202612031258_2",
+      "seconds": 14,
+      "riskBand": "escalate",
+      "businessLine": "Failed (2024-11-03 high, 2026-06-19 high)",
+      "flags": [
+        "adverse_media:medium",
+        "business_change:high",
+        "policies_missing:medium"
+      ],
+      "register": "warning (UK FCA Financial Services Register)",
+      "incomplete": [],
+      "captures": 8
+    }
+  ]
+}
