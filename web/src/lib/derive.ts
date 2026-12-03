@@ -293,26 +293,28 @@ export function rowFromCase(v: Verification): EvalRow | null {
 }
 
 const raised = (r: EvalRow) => !r.error && !!r.riskBand && r.riskBand !== 'no_findings'
-const counted = (r: EvalRow) => !r.error && !!r.riskBand
+const escalated = (r: EvalRow) => !r.error && r.riskBand === 'escalate'
+const counted = (r: EvalRow) => !r.error && !!r.riskBand && !r.incomplete?.length
 
 export function proofSummary(evals: EvalFile | null, cases: Verification[]): ProofSummary {
   const fromEval = !!evals && evals.rows.length > 0
   const rows = fromEval ? evals!.rows : cases.map(rowFromCase).filter((r): r is EvalRow => !!r)
   const side = (label: EvalRow['label']) => {
     const rs = rows.filter((r) => r.label === label && counted(r))
-    return { raised: rs.filter(raised).length, total: rs.length }
+    return { escalated: rs.filter(escalated).length, raised: rs.filter(raised).length, total: rs.length }
   }
   const warned = side('regulator_warning')
   const legitimate = side('legitimate')
   const sentence =
-    `${warned.raised} of ${warned.total} regulator-warned ${warned.total === 1 ? 'firm' : 'firms'} raised a finding. ` +
-    `${legitimate.raised} of ${legitimate.total} legitimate ${legitimate.total === 1 ? 'fintech' : 'fintechs'} did.`
+    `${warned.escalated} of ${warned.total} regulator-warned ${warned.total === 1 ? 'firm was' : 'firms were'} escalated for review. ` +
+    `${legitimate.escalated} of ${legitimate.total} legitimate ${legitimate.total === 1 ? 'fintech was' : 'fintechs were'}.`
   return {
     source: fromEval ? 'evaluation' : 'cases',
     file: fromEval ? evalFileNames.get(evals!) : undefined,
     warned,
     legitimate,
-    errors: rows.filter((r) => !counted(r)).length,
+    errors: rows.filter((r) => r.error || !r.riskBand).length,
+    incomplete: rows.filter((r) => !r.error && !!r.riskBand && !!r.incomplete?.length).length,
     rows,
     sentence,
   }

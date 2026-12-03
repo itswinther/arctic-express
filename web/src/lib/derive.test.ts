@@ -124,15 +124,17 @@ test('proofSummary', () => {
       { domain: 'c.com', label: 'regulator_warning', labelSource: 'x', flags: [], captures: 0, error: 'Keenable 503' },
       { domain: 'd.com', label: 'legitimate', labelSource: 'x', riskBand: 'review', flags: [], captures: 20 },
       { domain: 'e.com', label: 'legitimate', labelSource: 'x', riskBand: 'no_findings', flags: [], captures: 20 },
+      { domain: 'f.com', label: 'legitimate', labelSource: 'x', riskBand: 'review', flags: [], captures: 4, incomplete: [{ step: 'history', message: '429' }] },
     ],
   }
   const p = proofSummary(ev, cases)
   assert.equal(p.source, 'evaluation')
-  assert.deepEqual(p.warned, { raised: 1, total: 2 })
-  assert.deepEqual(p.legitimate, { raised: 1, total: 2 })
+  assert.deepEqual(p.warned, { escalated: 1, raised: 1, total: 2 })
+  assert.deepEqual(p.legitimate, { escalated: 0, raised: 1, total: 2 })
   assert.equal(p.errors, 1)
-  assert.equal(p.rows.length, 5)
-  assert.equal(p.sentence, '1 of 2 regulator-warned firms raised a finding. 1 of 2 legitimate fintechs did.')
+  assert.equal(p.incomplete, 1, 'an incomplete run is left out of both counts')
+  assert.equal(p.rows.length, 6)
+  assert.equal(p.sentence, '1 of 2 regulator-warned firms were escalated for review. 0 of 2 legitimate fintechs were.')
   const latest = latestEval({ '../../../evidence/eval-202612031200.json': ev, '../../../evidence/eval-202612031300.json': { startedAt: 'x', rows: [] } })
   assert.equal(latest, ev, 'prefers the newest finished file')
   assert.equal(proofSummary(latest, cases).file, 'evidence/eval-202612031200.json')

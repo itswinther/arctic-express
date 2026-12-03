@@ -1,4 +1,5 @@
-// Proof `/proof`: "<a> of <n> regulator-warned firms raised a finding. <b> of <n> legitimate fintechs did." (brief section 4, row 3).
+// Proof `/proof`: "<a> of <n> regulator-warned firms were escalated for review. <b> of <n> legitimate fintechs were." (brief section 4, row 3;
+// headline metric changed from "raised a finding" to Escalate by the owner at 12:55; any-finding numbers live in ⓘ).
 // The pair is the one thing at display size; one row of ring discs per side shows each firm.
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -12,13 +13,13 @@ import { TopBar } from './TopBar'
 import { useCountUp } from './useCountUp'
 import '../styles/proof.css'
 
-/** One firm as a disc: one ring per capture (up to 14), the outer ring in the finding colour when it raised a finding. */
+/** One firm as a disc: one ring per capture (up to 14), the outer ring in the finding colour when it was escalated. */
 function Disc({ row, index }: { row: EvalRow; index: number }) {
-  const raised = !row.error && !!row.riskBand && row.riskBand !== 'no_findings'
+  const raised = !row.error && !row.incomplete?.length && row.riskBand === 'escalate'
   const rings = Math.max(1, Math.min(row.captures, 14))
   const R = 26
   const radii = Array.from({ length: rings }, (_, i) => 3 + ((R - 3) * (i + 1)) / rings)
-  const label = `${row.domain}: ${fmtCount(row.captures, 'capture')}, ${row.error ? 'run failed' : raised ? 'raised a finding' : 'no findings'}`
+  const label = `${row.domain}: ${fmtCount(row.captures, 'capture')}, ${row.error ? 'run failed' : row.incomplete?.length ? 'check incomplete' : raised ? 'escalated' : row.riskBand === 'review' ? 'review' : 'no findings'}`
   return (
     <li className={`disc${raised ? ' is-raised' : ''}${row.error ? ' is-error' : ''}`} style={{ '--i': index } as React.CSSProperties} title={label}>
       <svg viewBox="-28 -28 56 56" role="img" aria-label={label}>
@@ -52,8 +53,8 @@ function Side({ value, caption, rows, row }: { value: number; caption: string; r
   )
 }
 
-/** "3 of 3 regulator-warned firms raised a finding" → "of 3 regulator-warned firms raised a finding" (the number is set large). */
-const captionOf = (half: string) => half.replace(/^\d+\s+/, '').replace(/\.$/, '')
+/** The number is set large; the caption carries the rest of the sentence. */
+const captionOf = (total: number, who: string) => `of ${total} ${who} escalated for review`
 
 export default function Proof() {
   const [cases, setCases] = useState<Verification[] | null>(null)
@@ -66,7 +67,6 @@ export default function Proof() {
   const story = useMemo(() => (cases ? openingStory(cases) : null), [cases])
 
   if (!summary) return <main className="proof" />
-  const [warnHalf, legitHalf] = summary.sentence.split(/(?<=\.)\s+/)
   const warnedRows = summary.rows.filter((r) => r.label === 'regulator_warning')
   const legitRows = summary.rows.filter((r) => r.label === 'legitimate')
 
@@ -76,9 +76,18 @@ export default function Proof() {
         <AboutData entry={fmtCount(summary.rows.length, 'firm')}>
           <AboutSection title="What is counted">
             <p className="about-text">
-              A firm raised a finding when its check ended Review or Escalate. Each disc is one firm, with one ring per capture of
-              its website; the outer ring is orange when the firm raised a finding.
+              A firm is escalated when its check ends in the risk band Escalate: at least one high-severity finding. A person then
+              decides; the check never approves or rejects on its own. Each disc is one firm, with one ring per capture of its
+              website; the outer ring is orange when the firm was escalated.
               {summary.errors > 0 && ` ${fmtCount(summary.errors, 'run')} that failed are left out of both counts.`}
+              {summary.incomplete > 0 &&
+                ` ${fmtCount(summary.incomplete, 'run')} where part of the check failed after retries are left out of both counts.`}
+            </p>
+          </AboutSection>
+          <AboutSection title="Any finding, not only Escalate">
+            <p className="about-text">
+              Counting Review as well as Escalate: {summary.warned.raised} of {summary.warned.total} regulator-warned firms and{' '}
+              {summary.legitimate.raised} of {summary.legitimate.total} legitimate fintechs raised at least one finding.
             </p>
           </AboutSection>
           <AboutSection title="Source">
@@ -118,9 +127,10 @@ export default function Proof() {
 
       <h1 className="sr-only">{summary.sentence}</h1>
       <div className="proof-pair">
-        <Side value={summary.warned.raised} caption={captionOf(warnHalf)} rows={warnedRows} row={0} />
-        <Side value={summary.legitimate.raised} caption={captionOf(legitHalf ?? '')} rows={legitRows} row={1} />
+        <Side value={summary.warned.escalated} caption={captionOf(summary.warned.total, 'regulator-warned firms were')} rows={warnedRows} row={0} />
+        <Side value={summary.legitimate.escalated} caption={captionOf(summary.legitimate.total, 'legitimate fintechs were')} rows={legitRows} row={1} />
       </div>
+      <p className="proof-def mono">Escalate = at least one high-severity finding. A person decides.</p>
 
       {story && (
         <div className="proof-next arrive" style={{ '--delay': '1.1s' } as React.CSSProperties}>

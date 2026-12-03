@@ -189,6 +189,8 @@ export interface EvalRow {
   captures: number
   firstSeenAt?: string
   error?: string // a failed run is recorded, never dropped or counted as "no findings"
+  /** Parts of the check that failed after retries: the row is counted as incomplete, never as a finding or as clean. */
+  incomplete?: Verification['incomplete']
 }
 
 export interface EvalFile {
@@ -201,11 +203,13 @@ export interface EvalFile {
 export interface ProofSummary {
   source: 'evaluation' | 'cases' // 'cases' only until an evaluation file exists
   file?: string
-  warned: { raised: number; total: number }
-  legitimate: { raised: number; total: number }
+  /** escalated = risk band Escalate (at least one high-severity finding); raised = Review or Escalate. */
+  warned: { escalated: number; raised: number; total: number }
+  legitimate: { escalated: number; raised: number; total: number }
   errors: number
+  incomplete: number // runs left out of both counts because a part of the check failed
   rows: EvalRow[] // for the row of ring discs
-  /** "<a> of <n> regulator-warned firms raised a finding. <b> of <n> legitimate fintechs did." */
+  /** Headline (owner 12:55): "<a> of <n> regulator-warned firms were escalated for review. <b> of <n> legitimate fintechs were." */
   sentence: string
 }
 
