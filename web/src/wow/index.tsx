@@ -165,7 +165,7 @@ export default function Wow() {
         </span>
       </div>
 
-      <Crosshair />
+      <Crosshair model={model} />
       <Loading ready={ready && !!model} />
     </div>
   )

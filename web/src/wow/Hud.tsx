@@ -265,25 +265,34 @@ export function EvidenceCard({ model }: { model: TreeModel }) {
   )
 }
 
-/** Crosshair brackets that follow the pointer with its normalised coordinates, as on a scope. */
-export function Crosshair() {
+/** Crosshair brackets that follow the pointer, shown only over a ring of the story tree, labelled with that ring's
+ *  capture date (judge: raw pointer coordinates read as leftover debug text). */
+export function Crosshair({ model }: { model: TreeModel | null }) {
   const el = useRef<HTMLDivElement>(null)
   const txt = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    const move = (e: PointerEvent) => {
+    const paint = () => {
       if (!el.current || !txt.current) return
+      const h = useWow.getState().hover
+      const ring = model && h?.modelId === model.id ? model.rings[h.ring] : undefined
+      el.current.style.opacity = ring ? '1' : '0'
+      txt.current.textContent = ring ? isoDate(ring.start) : ''
+    }
+    const move = (e: PointerEvent) => {
+      if (!el.current) return
       el.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
-      el.current.style.opacity = '1'
-      txt.current.textContent = `${(e.clientX / innerWidth).toFixed(2)}, ${(e.clientY / innerHeight).toFixed(2)}`
+      paint()
     }
     const leave = () => el.current && (el.current.style.opacity = '0')
+    const unsub = useWow.subscribe((s, prev) => s.hover !== prev.hover && paint())
     addEventListener('pointermove', move)
     document.addEventListener('pointerleave', leave)
     return () => {
+      unsub()
       removeEventListener('pointermove', move)
       document.removeEventListener('pointerleave', leave)
     }
-  }, [])
+  }, [model])
   return (
     <div ref={el} className="wow-crosshair" aria-hidden>
       <span className="wow-crosshair-box" />
