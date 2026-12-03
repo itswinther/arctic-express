@@ -13,9 +13,11 @@ export interface SiteFacts {
   country?: string
   teamMembers?: string[] // names shown on the site, if any
   contactEmail?: string
+  /** What CREEM's own merchant review asks for, read from the newest capture. */
+  policies?: { terms?: boolean; privacy?: boolean; pricing?: boolean; customDomain?: boolean }
 }
 
-/** One layer of the core sample: the site as captured at one moment. */
+/** One growth ring (wow screen) / one stratum: the site as captured at one moment. */
 export interface Layer {
   id: string // `${verificationId}:L${index}`, index 0 = oldest
   capturedAt: string // ISO 8601
@@ -34,6 +36,7 @@ export type FlagKind =
   | 'address_change'
   | 'team_removed' // team names disappeared
   | 'adverse_media' // negative press or regulator warning found by search
+  | 'policies_missing' // newest capture lacks Terms, Privacy Policy or visible pricing
 
 export type Severity = 'high' | 'medium' | 'low'
 

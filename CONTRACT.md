@@ -27,11 +27,11 @@ Run: `npm install`, then `npm run dev` → web http://localhost:5173 (API on :87
 
 **Wow lane:** `web/src/wow/index.tsx` default-exports the `/wow` route. It also exports, for the Screens lane and presenter mode:
 ```ts
-export function CoreSample(props: {
+export function HistoryTree(props: {   // was CoreSample; the wow concept is now a tree with growth rings
   verification: Verification        // layers oldest-first, flags; from /api/cases/:id or a live run
-  focusFlagId?: string              // camera eases to this seam
+  focusFlagId?: string              // camera eases to this scar
   liveEvents?: AgentEvent[]         // when set, layers/flags appear as events arrive (hero moment)
   onReady?: (ctx: { renderer: THREE.WebGLRenderer; scene: THREE.Scene }) => void
 }): JSX.Element
 ```
-Until Core commits real cases, build against a hand-written fixture in `web/src/wow/fixture.ts` that follows `Verification` exactly (2 cores: one clean company with ~20 calm layers, one with seams: young site, business change, address change, team removed, adverse media).
+Until Core commits real cases, build against a hand-written fixture in `web/src/wow/fixture.ts` that follows `Verification` exactly (2 trees: one clean company with ~20 calm rings, one with scars: young site, business change, address change, team removed, adverse media).

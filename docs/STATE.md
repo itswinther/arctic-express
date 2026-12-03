@@ -3,11 +3,11 @@
 If this file and another document disagree, this file wins. Update it in the same commit as the code.
 
 ## Decision
-**Idea: CHOSEN 11:05 by the owner.** Working name **STRATA is a placeholder**; the team picks the real name later. Use "STRATA" in code identifiers only where a name is unavoidable, so it is one rename.
+**Idea: CHOSEN 10:58 by the owner.** Working name **STRATA is a placeholder**; the team picks the real name later. Use "STRATA" in code identifiers only where a name is unavoidable, so it is one rename.
 
 **What it is:** a business-verification (KYB) agent. Before a payment provider, merchant-of-record, neobank or marketplace onboards a business, the agent reads that company's **web history** (Keenable Time Machine), flags what shell companies cannot hide (site appeared weeks ago, business line changed, address moved, team page wiped, adverse media), and writes a dated, sourced risk memo (Verda Inference). Each verification is paid with **CREEM credits** (~EUR 3/check); approved merchants are watched afterwards by **Keenable Monitors** (bait-and-switch after approval). A human decides; the agent never gives a verdict alone.
 
-**3D wow screen:** each company is a rock **core sample**; every web capture is a layer, a change (business, address, team) is a coloured seam with its date and source. Owners sit beside it with their own smaller cores.
+**3D wow screen (changed 11:35 by the owner):** each company is a **tree with growth rings**; every web capture is a ring (oldest at the centre), a change (business, address, team, adverse media) is a glowing scar in its ring with date and source. Owned by the teammate's session (Wow lane).
 
 **Buyers, in order:** (1) payment providers and merchant-of-record platforms (CREEM, Paddle, Lemon Squeezy, Stripe, Adyen) for merchant onboarding and ongoing website monitoring; (2) neobanks with business accounts (Holvi, Qonto, Revolut Business); (3) marketplaces verifying traders; (4) B2B lenders, factoring, supplier onboarding. Incumbents (Sayari ~$61k/yr median, Orbis, LegitScript, G2 Risk Solutions) price out small fintechs.
 
@@ -30,6 +30,8 @@ Rulings so far, in the owner's words:
 - "The solution should be very unique and **3D has to be a part of it**."
 - "The challenge doesn't necessarily have to be an agent for CREEM, it's a very open one."
 - 10:50: "The main challenge is build an agent people would pay for. Use that and heavily consider grading criteria."
+- 11:10: "Make sure the wow factor is high."
+- 11:18: **"The UI is very clean; all the info like *how we know* goes under a tab, not cluttering the UI."** Rule for every screen: show the value, its state and one short label; sources, method, definitions and update times live behind one "About this data" / ⓘ panel per page (library: general).
 - Team of 3, coding is split. The owner's usage limit is close: **the main build is handed to a teammate**. Everything needed to continue lives in this file and `docs/RESEARCH.md`.
 
 Judging criteria, word for word (main track, 20 each): Technical execution ("does it work, is the code solid?") · CREEM + Keenable integration ("are both tools central to the product?") · Business logic ("would someone pay for it, does the pricing make sense?") · Creativity ("how original is the idea?") · Demo ("does it run?").
@@ -54,7 +56,7 @@ Research: `docs/RESEARCH.md` (Keenable, CREEM, Verda and 3D facts with sources).
 | 3D | The core-sample wow screen | wow screen | |
 
 ### Wow screen
-The company as a 3D rock core: one layer per web capture, seams for changes, each with date and source; owners beside it. Memory sentence: "the fraud check that reads a company's web history like rock layers". Recipe, spike and rungs come from the parallax brief.
+The company as a 3D tree whose growth rings are its web history; scars mark changes. Spec: `docs/parallax/brief.md` section 7. Spike 13:15, rung 1 14:00, rung 2 14:45, wow feature freeze 15:30, bug window 15:30–16:30.
 
 ## Clock (EET, dev started 09:30, T = 8.5 h)
 | Phase | Until |
@@ -71,18 +73,18 @@ The company as a 3D rock core: one layer per web capture, seams for changes, eac
 | Video recorded, uploaded to YouTube, submitted | 17:30 |
 | **Deadline** | 18:00 |
 
-## Stack (decided 11:25 by the lead)
+## Stack (decided 11:00 by the lead)
 Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
 
 ## Built and verified
 - 11:30 Wow lane SPIKE: `/wow` renders the fixture company as a tree + ring cross-section (one ring per capture, flagged rings glow) at 120 fps headed (Apple M6, 1440x900); first motion 1.8 s. Gate 10/11: the only FAIL is a console 404 for `/favicon.ico` (not Wow lane, see Requests).
-- 11:45 `bash tools/smoke.sh`: **PASS, 6 of 6**. Time Machine enabled on our org: holvi.com has 100+ captures; `collapse=month` gives 23 back to 2019-06-16 (kill test passed).
-- 11:25 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
+- 11:15 `bash tools/smoke.sh`: **PASS, 6 of 6**. Time Machine enabled on our org: holvi.com has 100+ captures; `collapse=month` gives 23 back to 2019-06-16 (kill test passed).
+- 11:05 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
 - `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
 
 ## Next
 2. Core lane: first slice `POST /api/verify` end to end (Keenable history → extract → compare → Verda memo → CREEM credits), plus frozen cases in `data/cases/` (M).
-3. Wow lane (teammate): spike = the core sample from the fixture at 60 fps on the demo laptop, due 13:15 (M).
+3. Wow lane (teammate): spike = one tree with rings from the fixture at 60 fps on the demo laptop, due 13:15 (M).
 4. Lead: `parallax-domain` research, references and checkpoint; brief by 12:45 (M).
 5. Evidence: FCA warning list vs legitimate fintechs (M).
 6. Real name (owner + team), then README at the end.
