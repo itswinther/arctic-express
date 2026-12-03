@@ -5,13 +5,13 @@ If this file and another document disagree, this file wins. Update it in the sam
 ## Decision
 **Idea: CHOSEN 10:58 by the owner.** Working name **STRATA is a placeholder**; the team picks the real name later. Use "STRATA" in code identifiers only where a name is unavoidable, so it is one rename.
 
-**What it is:** a business-verification (KYB) agent. Before a payment provider, merchant-of-record, neobank or marketplace onboards a business, the agent reads that company's **web history** (Keenable Time Machine), flags what shell companies cannot hide (site appeared weeks ago, business line changed, address moved, team page wiped, adverse media), and writes a dated, sourced risk memo (Verda Inference). Each verification is paid with **CREEM credits** (~EUR 3/check); approved merchants are watched afterwards by **Keenable Monitors** (bait-and-switch after approval). A human decides; the agent never gives a verdict alone.
+**What it is:** a business-verification (KYB) agent. Before a payment provider, merchant-of-record, neobank or marketplace onboards a business, the agent reads that company's **web history** (Keenable Time Machine), flags what shell companies cannot hide (site appeared weeks ago, business line changed, address moved, team page wiped, adverse media), and writes a dated, sourced risk memo (Verda Inference). Each verification is paid with **CREEM credits** (EUR 1.50/check); approved merchants are watched afterwards by **Keenable Monitors** (bait-and-switch after approval). A human decides; the agent never gives a verdict alone.
 
 **3D wow screen (changed 11:35 by the owner):** each company is a **tree with growth rings**; every web capture is a ring (oldest at the centre), a change (business, address, team, adverse media) is a glowing scar in its ring with date and source. Owned by the teammate's session (Wow lane).
 
 **Buyers, in order:** (1) payment providers and merchant-of-record platforms (CREEM, Paddle, Lemon Squeezy, Stripe, Adyen) for merchant onboarding and ongoing website monitoring; (2) neobanks with business accounts (Holvi, Qonto, Revolut Business); (3) marketplaces verifying traders; (4) B2B lenders, factoring, supplier onboarding. Incumbents (Sayari ~$61k/yr median, Orbis, LegitScript, G2 Risk Solutions) price out small fintechs.
 
-**Pricing:** CREEM credit packs, ~EUR 3 per verification; ~EUR 0.20 per company per month for monitoring. Cost per check ~EUR 0.20 (about 30 Time Machine captures at $4/1k, ~10 searches, Verda tokens): ~90 % margin, shown on screen.
+**Pricing (changed by the business lead, see `docs/PRICING.md`):** EUR 1.50 per check in CREEM credit packs (app sells the Starter pack: 20 checks for EUR 30); EUR 0.50 per approved merchant per month for monitoring; EUR 9 founder pre-check. Cost per check ~EUR 0.20 (about 30 Time Machine captures at $4/1k, ~10 searches, Verda tokens): ~90 % margin, shown on screen.
 
 **Success test:** a risk analyst enters a company website and within ~60 s sees its web-history core with dated, sourced flags, paid for with CREEM credits; on a labelled set the flags separate regulator-warned firms from legitimate ones.
 

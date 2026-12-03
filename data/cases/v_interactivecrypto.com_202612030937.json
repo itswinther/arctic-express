@@ -276,7 +276,7 @@
     "verdaPromptTokens": 13182,
     "verdaCompletionTokens": 2603,
     "costEur": 0.1633,
-    "priceEur": 3
+    "priceEur": 1.5
   },
   "creditsCharged": 1,
   "label": "regulator_warning",

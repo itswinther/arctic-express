@@ -10,7 +10,7 @@ const stateFile = join(runtimeDir, 'credits.json')
 export const LOCAL_CUSTOMER_ID = 'local-demo'
 /** Customers on the local ledger (no CREEM account): the demo customer and e.g. `local-eval` for the evaluation run. */
 export const isLocalCustomer = (id: string): boolean => id.startsWith('local-')
-export const CREDIT_PACK_EXTERNAL_ID = 'credit-pack-10'
+export const CREDIT_PACK_EXTERNAL_ID = `credit-pack-${CREDIT_PACK.credits}`
 const ACCOUNT_NAME = 'verifications'
 
 interface LedgerEntry {
@@ -23,6 +23,7 @@ interface LedgerEntry {
 
 interface RuntimeState {
   productId?: string
+  productExternalId?: string // the pack productId was made for; a different pack makes a new CREEM product
   defaultCustomerId?: string // the last customer who bought a pack through CREEM
   accounts: Record<string, string> // customerId -> CREEM credit account id
   grantedCheckouts: Record<string, { customerId: string; at: string }>
@@ -222,7 +223,7 @@ export function refundVerification(runId: string, customerId?: string): Promise<
 
 export async function ensureCreditPackProduct(): Promise<string> {
   const s = load()
-  if (s.productId) return s.productId
+  if (s.productId && s.productExternalId === CREDIT_PACK_EXTERNAL_ID) return s.productId
   const p = await creem.upsertProduct({
     external_id: CREDIT_PACK_EXTERNAL_ID,
     name: `Business verification credits (${CREDIT_PACK.credits})`,
@@ -233,6 +234,7 @@ export async function ensureCreditPackProduct(): Promise<string> {
   })
   const s2 = load()
   s2.productId = p.id
+  s2.productExternalId = CREDIT_PACK_EXTERNAL_ID
   save(s2)
   return p.id
 }

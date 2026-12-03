@@ -115,7 +115,7 @@ export interface CreditBalance {
 }
 
 export const CREDITS_PER_VERIFICATION = 1
-export const CREDIT_PACK = { credits: 10, priceEur: 30 } // EUR 3 per verification
+export const CREDIT_PACK = { credits: 20, priceEur: 30 } // EUR 1.50 per verification (Starter pack; other packs and plans: docs/PRICING.md)
 
 /** HTTP API served by server/ under /api (proxied by Vite in dev). */
 export interface Api {

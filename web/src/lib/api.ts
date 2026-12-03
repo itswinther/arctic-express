@@ -13,7 +13,7 @@ import {
 // ---------- results and errors ----------
 
 export type ApiErrorKind =
-  | 'insufficient_credits' // 402: show "Buy 10 checks · €30"
+  | 'insufficient_credits' // 402: show "Buy 20 checks · €30"
   | 'credits_unavailable' // 503: the credit ledger (CREEM) could not be read; the run was not started
   | 'checkout_pending' // 409: CREEM says the checkout is not completed yet
   | 'bad_request' // 400: e.g. "not a valid website"

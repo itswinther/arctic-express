@@ -23,7 +23,7 @@ const economics = (calls: number, tm: number) => ({
   verdaPromptTokens: 18400,
   verdaCompletionTokens: 950,
   costEur: 0.19,
-  priceEur: 3,
+  priceEur: 1.5,
 })
 
 // ---------- 1. A long, calm history: one joinery workshop since 2015 ----------
