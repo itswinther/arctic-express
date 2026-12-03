@@ -26,7 +26,7 @@ Then, in the first hour:
 | `docs/DEMO.md` | The timed demo script | The presenter |
 | `docs/ASSETS.md` | Source and licence of every asset | Whoever adds an asset |
 | `evidence/` | Raw results, one file per run | Whoever measures |
-| `tools/wow-gate.mjs`, `tools/page-checks.js` | The wow screen's finish gate and the page checks | `parallax-domain` copies fresh versions into `docs/parallax/` at handoff; these are for use before that |
+| `docs/parallax/wow-gate.mjs`, `docs/parallax/page-checks.js` | The wow screen's finish gate and the page checks | `parallax-domain` copies fresh versions into `docs/parallax/` at handoff; these are for use before that |
 | `verify.sh` | One command, PASS or FAIL | Add the project's real checks |
 
 ## Rules the README keeps
