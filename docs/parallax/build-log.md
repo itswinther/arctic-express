@@ -3,7 +3,15 @@
 Orchestrator: `docs/parallax/orchestrator-prompt.md`. Unattended: no (owner present).
 
 ## State
-_Updated 12:58 EET for a handoff: the owner is switching to a friend's Claude account. Next session: send `Read docs/parallax/orchestrator-prompt.md and follow it`; step 0 resumes from here._
+_Updated 13:30 EET by the resumed orchestrator (new account, same laptop). Older notes below this block still apply unless this block says otherwise._
+
+**Since 13:06 (this session)**
+- Committed the stopped delegate's pipeline fixes (3865e1a, verify.sh PASS). Proof leads with Escalate (ea3f527): "32 of 33 regulator-warned firms were escalated for review. 5 of 30 legitimate fintechs were." + mono line "Escalate = at least one high-severity finding. A person decides."; any-finding counts in ⓘ; incomplete runs excluded from both counts. Contract (c86d73c): dev `DELETE /api/monitors/:domain`; `Flag.before/after` always English.
+- Eval run 2 `evidence/eval-202612031100.json`: 63 rows, but 12 errors "API down for 120 s" from the 13:04 shutdown (11 warned incl. the 3 frozen, 1 legit). Re-running those with `--retry-errors` against `PORT=8788 npx tsx server/index.ts` (background). Clean rows so far: warned escalate 22/22, legit escalate 4/29 (monzo, starling: adverse_media high; adyen, satispay: address_change high). The proof screen uses the newest FINISHED file, so it shows run 1 while the retry runs. When done: update evidence/README.md (both runs disclosed), commit evidence/, check /proof.
+- Running builders (background): parallax-logic (dev unwatch endpoint, English gloss of before/after, no "fraud" wording on named companies); parallax-ui (presenter calls unwatch, useRun polls GET /api/verify/:id, page-checks on /proof).
+- Teammate branch `origin/pricing/1-50-per-check` (4e122b4, Starter pack 20 checks for EUR 30 + docs/PRICING.md) does NOT merge cleanly: conflicts in server/credits.ts (both sides re-key the CREEM product cache; main keys by price, branch by pack size) and web/src/lib/api.ts (a comment). Not merged; waiting for the owner.
+- Cloudflare tunnel: this account has no Cloudflare access (no token in .env, wrangler not logged in). Finishing the tunnel needs the owner.
+- Processes: `npm run dev` (5173 + 8787) and the eval API on 8788 started by this session.
 
 **Roles.** This session is the parallax orchestrator AND the ship-fast lead (Core, Evidence, Story) since 11:58. The teammate (Mikael) runs the Wow lane in his own session (`web/src/wow/**`), on the demo laptop (Apple M6). Another friend is changing the price to €1.50 per check (see "Pricing change" below). After every commit: `git pull --rebase --autostash` then `git push origin main` (never force, never .env). Builders never run git; commit with explicit paths only.
 
@@ -89,3 +97,7 @@ _Updated 12:58 EET for a handoff: the owner is switching to a friend's Claude ac
 - 12:58 Owner: switching to a friend's Claude account soon; another friend changes the price to €1.50 everywhere. Made pricing safe to change: CREEM product keyed by price (credits.ts), ⓘ panel shows today's price from CREDIT_PACK. State section rewritten for the handoff.
 - 13:01 Cloudflare named tunnel `strata-webhooks` created (87725cfb-…); ingress config and token calls returned 503/1070 (Cloudflare tunnel service outage). Left for the next session.
 - 13:01 Owner: the next session is on the same laptop with the same skills, another Max plan.
+- 13:20 Resumed orchestrator (owner's new account). verify.sh PASS on the delegate's uncommitted work; committed 3865e1a. Eval run 2 resumed on :8788 to 63 rows.
+- 13:25 Proof headline switched to Escalate per owner 12:55 (ea3f527). Captions built from counts ("of 33 regulator-warned firms were escalated for review"), not from splitting the sentence, so each half reads alone. Disc outer ring = escalated.
+- 13:28 Eval run 2 had 12 rows erroring "API down for 120 s" (the previous session killed :8788 at 13:04 mid-run): not pipeline failures; re-run with --retry-errors rather than reported.
+- 13:30 Teammate pricing branch checked: conflicts in server/credits.ts and web/src/lib/api.ts; not merged (owner said merge only if clean).
