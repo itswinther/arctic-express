@@ -22,6 +22,8 @@ const TIMEOUT_MS = 60_000
 // every queued call waits for its reset. Other processes on the same key are not counted: their 429s are retried.
 const VERDA_MAX = 90
 const VERDA_WINDOW_MS = 30_000
+/** Queue time and retry sleeps of one chat() together (R2). */
+const VERDA_MAX_TOTAL_WAIT_MS = 75_000
 const RESERVE = 8
 export const verdaLimiter = new RateLimiter('verda', VERDA_MAX, VERDA_WINDOW_MS, Date.now, 50)
 
@@ -43,8 +45,9 @@ export function parseResetMs(v: string | null | undefined): number | undefined {
 export function observeRateHeaders(h: { get(name: string): string | null }, limiter = verdaLimiter, now = Date.now()): void {
   const remaining = Number(h.get('x-ratelimit-remaining-requests'))
   const reset = parseResetMs(h.get('x-ratelimit-reset-requests'))
+  // The window is at most VERDA_WINDOW_MS: a larger reset (a bad header) must not hold every later call (R2).
   if (h.get('x-ratelimit-remaining-requests') !== null && Number.isFinite(remaining) && remaining < RESERVE && reset !== undefined)
-    limiter.pauseUntil(now + reset + 250)
+    limiter.pauseUntil(now + Math.min(reset, VERDA_WINDOW_MS) + 250)
 }
 
 export function verdaModel(): string {
@@ -64,13 +67,15 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
 
   // 429: wait as long as Retry-After says (plus jitter); 5xx, timeouts and network errors: exponential backoff.
   // Up to 6 retries within ~75 s of waiting (a full rate-limit window and more); anything else (4xx) fails at once.
-  let waited = 0
+  let waited = 0 // queue time and retry sleeps together (R2)
   for (let attempt = 0; ; attempt++) {
     let err: Error
     let wait: number | undefined
     let is429 = false
     try {
-      await verdaLimiter.acquire()
+      const q0 = Date.now()
+      await verdaLimiter.acquire(q0 + Math.max(0, VERDA_MAX_TOTAL_WAIT_MS - waited))
+      waited += Date.now() - q0
       if (usage) usage.verdaCalls++
       const res = await fetch(`${base}/chat/completions`, {
         method: 'POST',
@@ -101,7 +106,6 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
         wait =
           retryAfterMs(parsed?.message ?? parsed?.error?.message, parsed, res.headers.get('retry-after')) ??
           parseResetMs(res.headers.get('x-ratelimit-reset-requests'))
-        if (wait !== undefined) verdaLimiter.pauseUntil(Date.now() + wait)
         console.warn(`verda 429: ${text.slice(0, 160)} (reset ${res.headers.get('x-ratelimit-reset-requests') ?? '?'})`)
       }
     } catch (e) {
@@ -111,7 +115,9 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
     }
     if (attempt >= 6) throw err
     const delay = (wait ?? 1000 * 2 ** attempt) + 100 + Math.random() * 300
-    if (waited + delay > 75_000) throw new Error(`${err.message} (gave up after ${(waited / 1000).toFixed(1)} s of retries)`)
+    if (waited + delay > VERDA_MAX_TOTAL_WAIT_MS) throw new Error(`${err.message} (gave up after ${(waited / 1000).toFixed(1)} s of retries)`)
+    // Only a call that will retry holds the shared limiter, and never past its remaining budget (R2).
+    if (is429 && wait !== undefined) verdaLimiter.pauseUntil(Date.now() + Math.min(wait, VERDA_MAX_TOTAL_WAIT_MS - waited))
     waited += delay
     if (is429) retryStats.verda429++
     else retryStats.verdaOther++

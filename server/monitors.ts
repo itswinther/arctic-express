@@ -8,12 +8,12 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { parseEnv } from 'node:util'
 import type { Flag, MerchantMonitor, MonitorCheck, Severity, SiteFacts, Verification } from '../shared/contract.ts'
 import { billMonitoredMerchant, customerForVerification, forgetLocalMonitoring } from './billing.ts'
 import * as keenable from './clients/keenable.ts'
 import { sleep } from './clients/ratelimit.ts'
 import { chatJson, type ChatMessage } from './clients/verda.ts'
+import { envFileFirst } from './env.ts'
 import { delimit, delimiterTag, isHttpUrl, sanitizeUntrusted } from './sanitize.ts'
 
 // ---------- errors ----------
@@ -91,6 +91,13 @@ function publicView(r: StoredMonitor): MerchantMonitor {
   return structuredClone(r.monitor)
 }
 
+/** What a request through the tunnel may see of a monitor: no `billing` (its event id names the paying customer, S2). */
+export function tunnelView<T extends MerchantMonitor | null | undefined>(m: T): T {
+  if (!m) return m
+  const { billing: _billing, ...rest } = m
+  return rest as T
+}
+
 function byMonitorId(s: Store, monitorId: string): StoredMonitor | undefined {
   return Object.values(s.monitors).find((r) => r.monitor.monitorId === monitorId)
 }
@@ -108,13 +115,10 @@ export function listWatched(): MerchantMonitor[] {
 
 const WATCH_FOR = 'What the business sells or does, its name, address, team, and its Terms, Privacy and pricing pages'
 
-/** PUBLIC_WEBHOOK_BASE from the environment, or read fresh from .env (so a new tunnel URL needs no restart). */
-export function publicWebhookBase(): string | undefined {
-  let v = process.env.PUBLIC_WEBHOOK_BASE
-  if (!v) {
-    const f = join(process.cwd(), '.env')
-    if (existsSync(f)) v = parseEnv(readFileSync(f, 'utf8')).PUBLIC_WEBHOOK_BASE
-  }
+/** PUBLIC_WEBHOOK_BASE read fresh from .env first (so a new tunnel URL, or removing it, needs no restart; S3), then
+ *  the environment when .env has none. */
+export function publicWebhookBase(file?: string): string | undefined {
+  const v = envFileFirst('PUBLIC_WEBHOOK_BASE', { file })
   if (!v) return undefined
   try {
     const u = new URL(v)
@@ -208,7 +212,11 @@ export function watch(input: WatchInput): Promise<MerchantMonitor> {
 }
 
 /** On Approve: watch the homepage of the verified company. `find` resolves live runs and frozen cases. */
-export async function createForVerification(verificationId: string, find: (id: string) => Verification | undefined): Promise<MerchantMonitor> {
+export async function createForVerification(
+  verificationId: string,
+  find: (id: string) => Verification | undefined,
+  opts: { publicRequest?: boolean } = {},
+): Promise<MerchantMonitor> {
   const v = find(verificationId)
   if (!v) throw new MonitorError(404, 'verification not found')
   if (v.status !== 'done') throw new MonitorError(409, `verification is ${v.status}`)
@@ -229,7 +237,7 @@ export async function createForVerification(verificationId: string, find: (id: s
   // (customer, domain, month). The monitor exists either way: a billing failure leaves `billing` absent and the event
   // pending (retried on GET /api/credits), and is logged, never shown as billed.
   try {
-    const billing = await billMonitoredMerchant({ customerId: customerForVerification(v.id), domain: m.domain })
+    const billing = await billMonitoredMerchant({ customerId: customerForVerification(v.id, opts), domain: m.domain })
     const same = (b?: MerchantMonitor['billing']) => b?.eventId === billing.eventId
     if (same(m.billing)) return m
     return await locked((s) => {

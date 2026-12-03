@@ -59,6 +59,7 @@ step "unit: public site (tunnel guard, limiter, persisted runs, Verda price)" np
 step "unit: eval fixes (address, grouping, fines, Verda limiter)" npx tsx server/evalfixes.test.ts
 step "unit: register lookup" npx tsx server/register.test.ts
 step "unit: logic fixes (progress, decisions, sources, English first)" npx tsx server/logicfixes.test.ts
+step "unit: review fixes (public customer, buyer cookie, .env switch, pack product, limiter deadline, ledger)" npx tsx server/reviewfixes.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
 
 # Every sponsor API the product depends on answers with real data (needs .env).

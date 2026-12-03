@@ -25,7 +25,7 @@ Model: `deepseek-4-1-flash-1017` (`VERDA_MODEL`), endpoint `https://inference.ve
 | Verda completion tokens per check | 1,929 | 1,644 | 4,156 |
 | Our total cost per check (Keenable + Verda) | €0.12 | €0.12 | €0.21 |
 
-Price per check €1.50 → about 92 % margin. <!-- PRICE-SOURCE: replace with the Verda per-token prices read from the API (lane A, 15:15) -->
+Price per check €1.50 → about 92 % margin. Verda cost uses Verda's list prices for `deepseek-4-1-flash-1017` (USD per 1M tokens: $0.075 input, $0.003 cached input, $0.30 output), read at server start (`server/clients/usage.ts`, `verdaPriceSource` on each run); at those prices Verda is under €0.01 of a check, the rest is Keenable.
 
 Evaluation (`evidence/README.md`): on 63 real firms, 33 / 33 UK FCA-warned firms were escalated for review vs 4 / 30 licensed fintechs.
 
@@ -43,4 +43,4 @@ Evaluation (`evidence/README.md`): on 63 real firms, 33 / 33 UK FCA-warned firms
 - A larger model (`kimi-k3-1-pro`) for the memo only, with the fast model for the many per-capture reads.
 
 ## Discord summary (to post in the Verda channel)
-> **Tervas**: a KYB agent that reads a company's web history like tree rings. Verda Inference makes every judgement: reading each archived capture (any language), deciding what really changed, picking which regulator register to check, and writing a dated, sourced memo an analyst can sign. 33 / 33 FCA-warned firms escalated vs 4 / 30 licensed fintechs on 63 real firms; ~€0.12 cost per €1.50 check. Write-up: <repo link>/docs/VERDA.md
+> **Tervas**: a KYB agent that reads a company's web history like tree rings. Verda Inference makes every judgement: reading each archived capture (any language), deciding what really changed, picking which regulator register to check, and writing a dated, sourced memo an analyst can sign. 33 / 33 FCA-warned firms escalated vs 4 / 30 licensed fintechs on 63 real firms; ~€0.12 cost per €1.50 check. Write-up: https://github.com/itswinther/arctic-express/blob/main/docs/VERDA.md

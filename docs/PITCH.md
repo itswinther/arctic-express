@@ -14,16 +14,16 @@ About 150 words per minute. Little text on screen: the screen shows, you tell. P
 | Finals +0:30 | `/wow` compare (`C`) | "Same view, a clean company: holvi.com, twelve calm rings." |
 
 ## Where the numbers come from
-- **8 captures, MBA school → domain for sale → crypto, June 2026:** `data/cases/v_shumbazs.com_202612031019.json`; live repeat in `evidence/repeat-*.json` (pending, M6 run).
+- **8 captures, MBA school → domain for sale → crypto, June 2026:** `data/cases/v_shumbazs.com_202612031019.json`; live repeat 5 of 5 identical in `evidence/repeat-202612031243.json`.
 - **33 of 33, 4 of 30 (Escalate):** `evidence/eval-202612031100.json`; selection rules in `data/labelled/firms.json`.
 - **€1.50 per check:** `shared/contract.ts` `CREDIT_PACK` (20 checks for €30); `docs/PRICING.md`.
 - **~12 cents our cost:** mean €0.12 over run 2's records, `evidence/runs/`; Verda list prices read at startup (`server/clients/usage.ts`).
 
 ## Hardest questions
 - **"33 of 33 is circular: you find the FCA's own warning."** "Partly, and we say so. Without adverse media, the web history alone still raises a finding on 31 of 33 warned firms and 6 of 30 licensed ones. It's in the evidence README."
-- **"Your legitimate firms are Revolut and Monzo, of course they look old. What about a real startup?"** "We picked 20 young legitimate firms by rule before running them: newly authorised fintechs and Y Combinator's newest batch." Then the control number (pending: `evidence/control-*.json`). If it's high: "A new site alone gives Review, not a rejection; that's what an analyst wants to see first."
+- **"Your legitimate firms are Revolut and Monzo, of course they look old. What about a real startup?"** "We picked 20 young legitimate firms by rule before running them: newly authorised fintechs and Y Combinator's newest batch." "4 of 20 were escalated, all on site age alone: their domains really are three to six months old, we checked the registries. A brand-new site goes to a person; the agent never declines anyone." (`evidence/control-202612031238.json`)
 - **"You escalated Monzo."** "It has real FCA fines. The memo shows them, dated, next to 'authorised' from the register. An analyst wants to see that; the agent doesn't decide."
-- **"Isn't this just domain age?"** "shumbazs.com is from 2018. Buying an old domain beats an age check. It doesn't beat reading the history."
+- **"Isn't this just domain age?"** "We scored that rule on the same firms. 'Younger than six months' misses the four warned firms on old domains, shumbazs.com since 2018 among them, and escalates nine of twenty young legitimate firms; Tervas escalates four." (`evidence/baseline-age.txt`)
 - **"Is this an agent or a pipeline?"** "It decides its own next step: whether the business needs a licence, which country's regulator, which register page to read, and it says when it couldn't."
 - **"Prompt injection: a scam site tells your model to say clean."** "Site text only reaches the model inside random per-request delimiters, with look-alike tags stripped; unit-tested." (Recorded hostile-page run: pending.)
 - **"Is CREEM more than a checkout?"** "A credit wallet with debit per check and automatic refunds on failure, signed webhooks, and a usage meter for monitoring, one event per merchant per month."

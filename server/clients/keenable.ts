@@ -97,11 +97,13 @@ async function post<T>(path: string, body: unknown, usage?: Usage): Promise<T> {
 
 async function request<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown, usage?: Usage, headers?: Record<string, string>): Promise<T> {
   const limiters = limitersFor(path)
-  let waited = 0
+  let waited = 0 // queue time and retry sleeps together: the whole budget is MAX_TOTAL_WAIT_MS (R2)
   let n429 = 0
   let nErr = 0
   for (;;) {
-    for (const l of limiters) await l.acquire()
+    const q0 = Date.now()
+    for (const l of limiters) await l.acquire(q0 + Math.max(0, MAX_TOTAL_WAIT_MS - waited))
+    waited += Date.now() - q0
     try {
       return await requestOnce<T>(method, path, body, usage, headers)
     } catch (e) {
@@ -114,8 +116,6 @@ async function request<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: str
         if (n429 >= MAX_429_RETRIES) break429(path, e, waited)
         n429++
         wait = ((e as KeenableError).retryAfterMs ?? 1000 * 2 ** (n429 - 1)) + 100 + Math.random() * 300
-        // everyone else in this process holds too, so the queue does not walk into the same wall
-        for (const l of limiters) l.pauseUntil(Date.now() + wait)
         retryStats.keenable429++
       } else {
         if (nErr >= MAX_ERROR_RETRIES) {
@@ -130,6 +130,9 @@ async function request<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: str
         retryStats.keenableGaveUp++
         throw new KeenableError((e as KeenableError).status ?? 0, (e as KeenableError).code, `${err.message} (gave up after ${(waited / 1000).toFixed(1)} s of retries)`)
       }
+      // Only a call that will retry holds everyone else in this process (so the queue does not walk into the same wall),
+      // and never past this call's remaining budget: a 429 asking for minutes no longer stalls every later call (R2).
+      if (is429) for (const l of limiters) l.pauseUntil(Date.now() + Math.min(wait, MAX_TOTAL_WAIT_MS - waited))
       waited += wait
       if (usage) usage.keenableRetries++
       console.warn(`keenable ${path}: ${is429 ? '429 rate limited' : err.message.slice(0, 80)}; retry ${is429 ? n429 : nErr}/${is429 ? MAX_429_RETRIES : MAX_ERROR_RETRIES} in ${(wait / 1000).toFixed(1)} s`)

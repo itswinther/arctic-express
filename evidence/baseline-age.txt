@@ -1,0 +1,18 @@
+rule                                 warned |     licensed |  young legit
+do nothing                             0/33 |         0/30 |         0/20
+site younger than  3 months            25/33 |         0/30 |         5/20
+site younger than  6 months            29/33 |         0/30 |         9/20
+site younger than 12 months            29/33 |         3/30 |        15/20
+site younger than 24 months            30/33 |         3/30 |        17/20
+Tervas Escalate                       33/33 |         4/30 |         4/20
+
+warned firms the 6-month age rule misses, all escalated by Tervas:
+  aixinvestment.com: first seen 2020-07-05, Tervas escalate, high findings: address_change, adverse_media
+  shumbazs.com: first seen 2018-06-22, Tervas escalate, high findings: business_change
+  t-seedgrowth.com: first seen 2025-02-01, Tervas escalate, high findings: adverse_media
+  interactivecrypto.com: first seen 2018-01-24, Tervas escalate, high findings: adverse_media
+licensed firms Tervas escalates (the age rule does not):
+  monzo.com: high findings: adverse_media
+  starlingbank.com: high findings: adverse_media
+  adyen.com: high findings: address_change
+  satispay.com: high findings: address_change

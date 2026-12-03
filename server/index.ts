@@ -1,7 +1,7 @@
 // API entry (Core lane). Serves the Api in shared/contract.ts under /api.
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { streamSSE } from 'hono/streaming'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -13,7 +13,10 @@ import {
   ensureCreditPackProduct,
   grantForCheckout,
   InsufficientCreditsError,
+  isLocalCustomer,
+  LedgerUnreadableError,
   markWebhookEvent,
+  NotCreditPackError,
   refundVerification,
   reserveVerification,
   resolveCustomer,
@@ -25,14 +28,15 @@ import {
   requestCustomerAllowed,
 } from './credits.ts'
 import { envOptional, loadEnv } from './env.ts'
-import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, unwatch, viaTunnel } from './monitors.ts'
-import { handleGetCredits, recordCreemEvent, RECORDED_CREEM_EVENTS } from './billing.ts'
+import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, tunnelView, unwatch, viaTunnel } from './monitors.ts'
+import { customerForVerification, handleGetCredits, recordCreemEvent, RECORDED_CREEM_EVENTS } from './billing.ts'
+import { buyerCookie, buyerFromCookie } from './session.ts'
 import { loadVerification, saveVerification } from './persist.ts'
 import { loadDecision, recordDecision } from './decisions.ts'
-import { PublicRateLimiter, publicCustomerAllowed, publicSiteOn } from './public.ts'
+import { PublicRateLimiter, publicCustomerAllowed, publicCustomerFor, publicSiteOn } from './public.ts'
 import { loadVerdaPrices, verdaPrice } from './clients/usage.ts'
 import { verdaModel } from './clients/verda.ts'
-import { makeId, normalizeDomain, verify } from './pipeline.ts'
+import { InvalidDomainError, makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
 
 loadEnv()
@@ -45,6 +49,22 @@ const port = Number(process.env.PORT ?? 8787)
 const publicVerifyLimiter = new PublicRateLimiter()
 // Monitors cost Keenable monitor slots (100 per org): stricter than checks.
 const publicMonitorLimiter = new PublicRateLimiter(2, 10 * 60_000, 10, 60 * 60_000)
+const isTunnel = (c: Context) => viaTunnel((n) => c.req.header(n))
+/** The CREEM customer this browser proved it is (signed cookie from /api/credits/confirm), through the tunnel only. */
+const cookieBuyer = (c: Context) => buyerFromCookie(c.req.header('cookie'))
+
+/**
+ * The customer a request acts for; null = refuse (403). Through the tunnel never another customer (S1, S2): absent ->
+ * this browser's proven buyer, else local-public. Locally as before: explicit, else the last CREEM buyer, else local-demo.
+ * Throws LedgerUnreadableError when the local ledger cannot be read.
+ */
+function requestCustomer(c: Context, explicit: unknown): string | null {
+  if (isTunnel(c)) return publicCustomerFor(explicit, cookieBuyer(c))
+  if (explicit !== undefined && explicit !== null && explicit !== '' && typeof explicit !== 'string') return null
+  const id = (explicit as string | undefined) || undefined
+  if (!requestCustomerAllowed(id)) return null
+  return resolveCustomer(id)
+}
 app.use('*', async (c, next) => {
   const header = (n: string) => c.req.header(n)
   if (!viaTunnel(header)) return next()
@@ -55,10 +75,11 @@ app.use('*', async (c, next) => {
       ? c.json({ error: 'not public yet' }, 503)
       : c.html('<!doctype html><meta charset="utf-8"><title>Tervas</title><body style="background:#0b0d10;color:#ece8e1;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0"><p>Tervas is not public yet.</p>', 503)
   }
-  if (!publicCustomerAllowed(c.req.query('customerId'))) return c.json({ error: 'unknown customer' }, 403)
+  // A customer id through the tunnel: local-public, or a cust_ id only with this browser's signed buyer cookie (S2).
+  if (!publicCustomerAllowed(c.req.query('customerId'), cookieBuyer(c))) return c.json({ error: 'unknown customer' }, 403)
   if (c.req.method === 'POST' && c.req.path.startsWith('/api/') && !c.req.path.startsWith('/api/webhooks/')) {
     const body = (await c.req.raw.clone().json().catch(() => ({}))) as Record<string, unknown> | null
-    if (!publicCustomerAllowed(body?.customerId)) return c.json({ error: 'unknown customer' }, 403)
+    if (!publicCustomerAllowed(body?.customerId, cookieBuyer(c))) return c.json({ error: 'unknown customer' }, 403)
     if (c.req.path.startsWith('/api/monitors')) {
       const r = publicMonitorLimiter.take(c.req.header('cf-connecting-ip') ?? 'unknown')
       if (!r.ok) {
@@ -175,15 +196,24 @@ app.post('/api/verify', async (c) => {
   let domain: string
   try {
     domain = normalizeDomain(body.url)
-  } catch {
-    return c.json({ error: 'not a valid website' }, 400)
+  } catch (e) {
+    // Before any charge: hosts a run id cannot hold (IP literals, underscores) are refused with a short reason (R5).
+    return c.json({ error: 'not a valid website', ...(e instanceof InvalidDomainError ? { reason: e.message } : {}) }, 400)
   }
-  if (!requestCustomerAllowed(body.customerId)) return c.json({ error: 'unknown customer' }, 403)
-  const customer = resolveCustomer(body.customerId)
-  // Debit before answering (brief section 7: balance 10 -> 9 at the start). Reservations per customer are serialized,
-  // so parallel POSTs with 1 credit left start one run and get 402 for the rest. Every customer is blocked at 0,
-  // local-demo included; only local-eval (the evaluation runner) is never blocked in dev (server/credits.ts).
-  const { id, run } = claimRun(domain)
+  let customer: string | null
+  let claimed: { id: string; run: Run }
+  try {
+    customer = requestCustomer(c, body.customerId)
+    if (!customer) return c.json({ error: 'unknown customer' }, 403)
+    // Debit before answering (brief section 7: balance 10 -> 9 at the start). Reservations per customer are serialized,
+    // so parallel POSTs with 1 credit left start one run and get 402 for the rest. Every customer is blocked at 0,
+    // local-demo included; only local-eval (the evaluation runner) is never blocked in dev (server/credits.ts).
+    claimed = claimRun(domain)
+  } catch (e) {
+    if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503) // fail closed (R3)
+    throw e
+  }
+  const { id, run } = claimed
   let charge: ChargeResult
   try {
     charge = await reserveVerification(id, CREDITS_PER_VERIFICATION, customer)
@@ -256,7 +286,13 @@ app.get('/api/verify/:id/events', (c) => {
 })
 
 // Balance plus this month's monitoring usage (CREEM meter; lane B, server/billing.ts).
-app.get('/api/credits', handleGetCredits)
+// Through the tunnel: only this browser's own customer (local-public, or its cookie-proven CREEM buyer).
+app.get('/api/credits', (c) => {
+  if (!isTunnel(c)) return handleGetCredits(c)
+  const id = publicCustomerFor(c.req.query('customerId'), cookieBuyer(c))
+  if (!id) return c.json({ error: 'unknown customer' }, 403)
+  return handleGetCredits(c, id)
+})
 
 // Dev only: demo reset (brief section 7). Restores the local demo ledger to one pack; never touches CREEM.
 app.post('/api/credits/reset', async (c) => {
@@ -265,24 +301,33 @@ app.post('/api/credits/reset', async (c) => {
   try {
     return c.json(resetLocalCredits(body.customerId ?? LOCAL_CUSTOMER_ID))
   } catch (e) {
+    if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
     return c.json({ error: (e as Error).message }, 400)
   }
 })
 
 app.post('/api/credits/checkout', async (c) => {
   const body = await c.req.json<{ customerId?: string }>().catch(() => ({}) as { customerId?: string })
+  // Through the tunnel: only this browser's own CREEM customer (cookie) is passed on; locally the body's, as before.
+  let buyer = body.customerId
+  if (isTunnel(c)) {
+    const id = publicCustomerFor(body.customerId, cookieBuyer(c))
+    if (!id) return c.json({ error: 'unknown customer' }, 403)
+    buyer = id.startsWith('cust_') ? id : undefined
+  }
   try {
     const productId = await ensureCreditPackProduct()
     const ch = await creem.createCheckout({
       product_id: productId,
-      success_url: successUrl(c.req.header('host'), viaTunnel((n) => c.req.header(n))),
+      success_url: successUrl(c.req.header('host'), isTunnel(c)),
       request_id: `pack-${Date.now()}`,
-      ...(body.customerId?.startsWith('cust_') ? { customer: { id: body.customerId } } : {}),
-      metadata: body.customerId ? { customerId: body.customerId } : undefined,
+      ...(buyer?.startsWith('cust_') ? { customer: { id: buyer } } : {}),
+      metadata: buyer ? { customerId: buyer } : undefined,
     })
     if (!ch.checkout_url) throw new Error('CREEM returned no checkout_url')
     return c.json({ checkoutUrl: ch.checkout_url })
   } catch (e) {
+    if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
     return c.json({ error: (e as Error).message }, 502)
   }
 })
@@ -293,8 +338,13 @@ app.post('/api/credits/confirm', async (c) => {
   try {
     const checkout = await creem.getCheckout(body.checkoutId)
     if (checkout.status !== 'completed') return c.json({ error: `checkout is ${checkout.status}`, status: checkout.status }, 409)
-    return c.json(await grantForCheckout(checkout))
+    const granted = await grantForCheckout(checkout)
+    // Through the tunnel the buyer's browser gets the proof it is this CREEM customer (signed, httpOnly; S2).
+    if (isTunnel(c) && granted.customerId.startsWith('cust_')) c.header('Set-Cookie', buyerCookie(granted.customerId))
+    return c.json(granted)
   } catch (e) {
+    if (e instanceof NotCreditPackError) return c.json({ error: e.message }, 409)
+    if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
     return c.json({ error: (e as Error).message }, 502)
   }
 })
@@ -321,7 +371,14 @@ app.post('/api/webhooks/creem', async (c) => {
       // Never trust the body for amounts or customer: re-fetch the checkout from CREEM (same path as /confirm).
       const checkout = await creem.getCheckout(event.object.id)
       if (checkout.status !== 'completed') return c.json({ error: `checkout is ${checkout.status}` }, 409)
-      result = { ok: true, granted: await grantForCheckout(checkout) }
+      try {
+        result = { ok: true, granted: await grantForCheckout(checkout) }
+      } catch (e) {
+        // Another product (the Platform plan, an old pack): no credits, acknowledged so CREEM does not retry it (S4).
+        if (!(e instanceof NotCreditPackError)) throw e
+        console.warn(e.message)
+        result = { ok: true, ignored: 'not the credit pack' }
+      }
     }
     // credits.*, refund.created and similar: recorded only (lane B), after the same signature check.
     if (RECORDED_CREEM_EVENTS.has(event.eventType)) result = { ok: true, recorded: recordCreemEvent(event).type }
@@ -336,15 +393,24 @@ app.post('/api/webhooks/creem', async (c) => {
 
 function monitorError(c: any, e: unknown) {
   if (e instanceof MonitorError) return c.json({ error: e.message }, e.status as 404)
+  if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
   return c.json({ error: (e as Error).message }, 502)
 }
 
 app.post('/api/monitors', async (c) => {
   const body = await c.req.json<{ verificationId?: string }>().catch(() => ({}) as { verificationId?: string })
   if (!body.verificationId) return c.json({ error: 'verificationId is required' }, 400)
+  const tunnel = isTunnel(c)
   try {
-    const find = (id: string) => runs.get(id)?.verification ?? loadCases().find((x) => x.id === id)
-    return c.json(await createForVerification(body.verificationId, find))
+    // Live run, frozen case, or a finished run persisted on disk (older than the 30-min TTL or before a restart; R4).
+    const find = (id: string) => runs.get(id)?.verification ?? loadCases().find((x) => x.id === id) ?? loadVerification(id)
+    if (tunnel) {
+      // Monitoring bills whoever paid for the check: through the tunnel only that buyer may approve it (S2).
+      const payer = customerForVerification(body.verificationId, { publicRequest: true })
+      if (!isLocalCustomer(payer) && payer !== cookieBuyer(c)) return c.json({ error: 'not your verification' }, 403)
+    }
+    const m = await createForVerification(body.verificationId, find, { publicRequest: tunnel })
+    return c.json(tunnel ? tunnelView(m) : m)
   } catch (e) {
     return monitorError(c, e)
   }
@@ -352,12 +418,13 @@ app.post('/api/monitors', async (c) => {
 
 app.get('/api/monitors/:domain', (c) => {
   const m = getMonitor(c.req.param('domain'))
-  return c.json(m ?? null) // 200 with null when not watched (contract)
+  return c.json((isTunnel(c) ? tunnelView(m) : m) ?? null) // 200 with null when not watched (contract); no billing through the tunnel
 })
 
 app.post('/api/monitors/:domain/check', async (c) => {
   try {
-    return c.json(await checkNow(c.req.param('domain')))
+    const m = await checkNow(c.req.param('domain'))
+    return c.json(isTunnel(c) ? tunnelView(m) : m)
   } catch (e) {
     return monitorError(c, e)
   }
@@ -413,7 +480,9 @@ if (distRoot) {
   app.get('*', (c) => (isApi(c.req.path) ? c.json({ error: 'not found' }, 404) : c.html(indexHtml)))
 }
 
-serve({ fetch: app.fetch, port }, () => {
+// Tests import the app without listening (TERVAS_NO_LISTEN=1, server/reviewfixes.test.ts).
+export { app }
+if (process.env.TERVAS_NO_LISTEN !== '1') serve({ fetch: app.fetch, port }, () => {
   console.log(`api on http://localhost:${port}`)
   detectHistorySource().then((s) => console.log(`history source: ${s}`))
   if (distRoot) console.log(`web app from ${distRoot}/`)

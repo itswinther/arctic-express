@@ -41,7 +41,9 @@ the agent never does. After approval, Keenable Monitors watch the site and flag 
 | Regulator-warned firms escalated for review (UK FCA warning list) | **33 of 33** | [`evidence/eval-202612031100.json`](evidence/eval-202612031100.json) |
 | Licensed fintechs escalated | **4 of 30** | same file |
 | With the web-history checks only (no adverse media): any finding | 31 of 33 warned vs 6 of 30 licensed | [`evidence/README.md`](evidence/README.md) |
-| Young legitimate firms (control set, 20, chosen before the run) | pending: running on the demo laptop | `data/labelled/firms-young.json` |
+| Young legitimate firms (control set: 20 newly authorised fintechs and YC Fall 2026 companies, chosen before the run) | **4 of 20** escalated, all on site age alone (their domains are 3–6 months old, per the registries' RDAP records); 9 Review, 7 No findings | [`evidence/control-202612031238.json`](evidence/control-202612031238.json) |
+| Same check, run again | shumbazs.com 5 of 5 identical (Escalate, same two dated business-line changes); holvi.com No findings every time; its register line read authorised 2 of 3 before the register fix (14:50), 5 of 5 after | [`evidence/repeat-202612031243.json`](evidence/repeat-202612031243.json), [`evidence/repeat-202612031257.json`](evidence/repeat-202612031257.json) |
+| The obvious simple rule, "escalate every site younger than 6 months" | 29 of 33 warned, 0 of 30 licensed, **9 of 20** young legitimate; it misses the 4 warned firms on old domains (shumbazs.com since 2018, interactivecrypto.com since 2018), which Tervas escalates on what changed | [`evidence/baseline-age.txt`](evidence/baseline-age.txt), `python evidence/baseline_age.py` |
 | Our cost per check (Keenable + Verda) | €0.12 mean, €0.21 max, vs €1.50 price | [`docs/VERDA.md`](docs/VERDA.md), `evidence/runs/` |
 
 ## ▍For the judges
@@ -198,7 +200,7 @@ arctic-express/
 We'd rather be precise than impressive.
 
 - **Real:** every check on screen and in `evidence/` was a live run against Keenable, Verda and CREEM (test mode). Nothing is synthetic; the 5 cases in `data/cases/` are frozen copies of real runs.
-- **The labels are public:** 33 firms from the UK FCA warning list (the 30 newest warnings plus 3 earlier ones) and 30 licensed fintechs named before any run. The warned firms' sites were mostly days old, which makes them easy; the control set of 20 young legitimate firms tests that.
+- **The labels are public:** 33 firms from the UK FCA warning list (the 30 newest warnings plus 3 earlier ones) and 30 licensed fintechs named before any run. The warned firms' sites were mostly days old, which makes them easy; the control set of 20 young legitimate firms tests that: 4 of 20 reach Escalate on site age alone. A brand-new site goes to a person; the agent never declines anyone.
 - **Escalate leans on adverse media:** without it, 17 of 33 warned firms reach Escalate (any finding stays 32 of 33). We show both.
 - **A person decides:** the agent sets a risk band (No findings, Review, Escalate) and writes a memo; Approve and Reject are the analyst's buttons, and the screen says so.
 - **Not validated:** precision on a customer's real applications (our pilot offer, `docs/PRICING.md`), non-UK regulators beyond the register lookup, and sites with no archived captures (reported as "no history", never as clean).

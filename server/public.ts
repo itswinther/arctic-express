@@ -1,29 +1,36 @@
 // Public site (tervas.app through the Cloudflare tunnel): customer check and the per-IP rate limit for POST /api/verify.
 // The host/path guard is tunnelBlocked in server/monitors.ts.
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { parseEnv } from 'node:util'
+import { envFileFirst } from './env.ts'
+import { PUBLIC_CUSTOMER_ID } from './credits.ts'
 
-/** The owner's switch for the public site: PUBLIC_SITE=on in .env (read fresh, so flipping it needs no restart).
+/** The owner's switch for the public site: PUBLIC_SITE=on in .env, read from the file first and fresh (cached ~2 s),
+ *  so flipping it either way needs no restart; process.env only when there is no .env or no PUBLIC_SITE in it.
  *  Off (the default): through the tunnel only signed webhooks on hooks.* get in; tervas.app answers 503 "not public yet". */
-let cached: { at: number; on: boolean } | null = null
-export function publicSiteOn(now: number = Date.now()): boolean {
-  if (cached && now - cached.at < 2000) return cached.on
-  let v = process.env.PUBLIC_SITE
-  if (v === undefined) {
-    const f = join(process.cwd(), '.env')
-    if (existsSync(f)) v = parseEnv(readFileSync(f, 'utf8')).PUBLIC_SITE
-  }
-  const on = (v ?? '').trim().toLowerCase() === 'on'
-  cached = { at: now, on }
-  return on
+export function publicSiteOn(now: number = Date.now(), file?: string): boolean {
+  const v = envFileFirst('PUBLIC_SITE', { now, file })
+  return (v ?? '').trim().toLowerCase() === 'on'
 }
 
-/** Through the tunnel a request may name only the local demo customer or a CREEM customer (cust_...); absent = local-demo. */
-export function publicCustomerAllowed(customerId: unknown): boolean {
-  if (customerId === undefined || customerId === null || customerId === '') return true
-  if (typeof customerId !== 'string') return false
-  return customerId === 'local-demo' || /^cust_[A-Za-z0-9]{4,64}$/.test(customerId)
+const CREEM_CUSTOMER = /^cust_[A-Za-z0-9]{4,64}$/
+
+/**
+ * Which customer a request through the tunnel acts for (findings S1, S2). Never another customer:
+ * - absent: the buyer whose signed cookie this browser holds, else the public demo customer (local-public);
+ * - 'local-public': the public demo customer;
+ * - a CREEM id (cust_...): only with the signed buyer cookie for that same id (set by /api/credits/confirm);
+ * - anything else (local-demo, local-eval, a cust_ id without proof): null = 403.
+ */
+export function publicCustomerFor(customerId: unknown, cookieCustomer?: string): string | null {
+  if (customerId === undefined || customerId === null || customerId === '') return cookieCustomer ?? PUBLIC_CUSTOMER_ID
+  if (typeof customerId !== 'string') return null
+  if (customerId === PUBLIC_CUSTOMER_ID) return PUBLIC_CUSTOMER_ID
+  if (CREEM_CUSTOMER.test(customerId) && cookieCustomer === customerId) return customerId
+  return null
+}
+
+/** Through the tunnel a request may name only the public demo customer or its own (cookie-proven) CREEM customer. */
+export function publicCustomerAllowed(customerId: unknown, cookieCustomer?: string): boolean {
+  return publicCustomerFor(customerId, cookieCustomer) !== null
 }
 
 export type RateDecision = { ok: true } | { ok: false; retryAfterS: number }

@@ -64,6 +64,8 @@ export interface Checkout {
   customer?: string | { id: string; email?: string }
   order?: { id?: string; customer?: string | null; status?: string }
   metadata?: Record<string, unknown>
+  product?: string | { id?: string }
+  units?: number
 }
 
 export async function createCheckout(c: {
@@ -85,6 +87,14 @@ export function checkoutCustomerId(c: Checkout): string | undefined {
   if (typeof c.customer === 'string') return c.customer
   if (c.customer && typeof c.customer === 'object') return c.customer.id
   if (c.order?.customer) return c.order.customer
+  return undefined
+}
+
+/** The product a checkout sold (CREEM returns it as an id or an expanded object; the order carries it too). */
+export function checkoutProductId(c: Checkout): string | undefined {
+  const p = c.product ?? (c.order as { product?: string | { id?: string } } | undefined)?.product
+  if (typeof p === 'string') return p
+  if (p && typeof p === 'object' && typeof p.id === 'string') return p.id
   return undefined
 }
 

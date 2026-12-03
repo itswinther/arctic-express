@@ -10,9 +10,22 @@
  * the server spread out, not in bursts that network jitter could squeeze into one second. Callers queue (FIFO)
  * instead of failing.
  */
+/** A queued caller's deadline passed before a slot opened (the caller's whole wait budget covers queue time; R2). */
+export class RateLimitWaitError extends Error {
+  constructor(name: string, waitedMs: number) {
+    super(`${name}: no rate-limit slot within ${(waitedMs / 1000).toFixed(1)} s`)
+    this.name = 'RateLimitWaitError'
+  }
+}
+
+interface Waiter {
+  resolve: () => void
+  timer?: ReturnType<typeof setTimeout>
+}
+
 export class RateLimiter {
   private starts: number[] = []
-  private queue: (() => void)[] = []
+  private queue: Waiter[] = []
   private timer: ReturnType<typeof setTimeout> | undefined
   private pausedUntil = 0
 
@@ -25,10 +38,29 @@ export class RateLimiter {
     private gapMs?: number,
   ) {}
 
-  /** Resolves when a request may start. */
-  acquire(): Promise<void> {
-    return new Promise((resolve) => {
-      this.queue.push(resolve)
+  /** Resolves when a request may start. With `deadlineMs` (epoch ms) a caller still queued then is rejected with
+   *  RateLimitWaitError and leaves the queue, so a long pause cannot hold it past its own budget. */
+  acquire(deadlineMs?: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const t0 = this.now()
+      const w: Waiter = { resolve }
+      if (deadlineMs !== undefined) {
+        const left = deadlineMs - t0
+        const expire = () => {
+          const i = this.queue.indexOf(w)
+          if (i < 0) return
+          this.queue.splice(i, 1)
+          reject(new RateLimitWaitError(this.name, this.now() - t0))
+        }
+        if (left <= 0) {
+          this.queue.push(w)
+          this.pump() // may start it at once
+          expire()
+          return
+        }
+        w.timer = setTimeout(expire, left)
+      }
+      this.queue.push(w)
       this.pump()
     })
   }
@@ -63,7 +95,9 @@ export class RateLimiter {
         return
       }
       this.starts.push(t)
-      this.queue.shift()!()
+      const w = this.queue.shift()!
+      if (w.timer) clearTimeout(w.timer)
+      w.resolve()
     }
   }
 }

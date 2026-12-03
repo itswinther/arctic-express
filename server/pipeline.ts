@@ -20,6 +20,7 @@ import * as keenable from './clients/keenable.ts'
 import { Usage } from './clients/usage.ts'
 import { chat, chatJson, verdaModel, type ChatMessage } from './clients/verda.ts'
 import { refundVerification, reserveVerification, type ChargeResult } from './credits.ts'
+import { validRunId } from './persist.ts'
 import { countryKey, parseAddress, sameStreetAddress, type ParsedAddress } from './address.ts'
 import { liveDeps, runRegisterStep, type RegisterOutcome } from './register.ts'
 import { adverseDetail, delimit, delimiterTag, isHttpUrl, scrubFlag, scrubLayer, scrubVerification, searchSafeName } from './sanitize.ts'
@@ -48,10 +49,18 @@ export interface VerifyOptions {
 
 // ---------- helpers ----------
 
+/** A website the run id cannot hold: refused before any credit is charged (R5). The message is the short reason. */
+export class InvalidDomainError extends Error {}
+
 export function normalizeDomain(input: string): string {
   const s = input.trim()
   const u = new URL(s.includes('://') ? s : `https://${s}`)
-  return u.hostname.toLowerCase().replace(/^www\./, '')
+  const host = u.hostname.toLowerCase().replace(/\.+$/, '').replace(/^www\./, '')
+  if (host.startsWith('[') || host.includes(':') || /^\d+(\.\d+){3}$/.test(host))
+    throw new InvalidDomainError("IP addresses are not supported: enter the website's domain name")
+  if (host.includes('_')) throw new InvalidDomainError('a domain name cannot contain "_"')
+  if (!host || !validRunId(makeId(host))) throw new InvalidDomainError('not a domain name a check can be stored under')
+  return host
 }
 
 export function makeId(domain: string, at = new Date()): string {
@@ -516,6 +525,19 @@ export function businessPrompt(texts: string[]): ChatMessage[] {
 }
 
 type Groups = { items?: { index: number; businessId: string }[] }
+
+/** Indexes 0..n-1 a model reply's `items` does not cover; null when `items` is not an array at all (R1). */
+export function uncoveredIndexes(items: unknown, n: number): number[] | null {
+  if (!Array.isArray(items)) return null
+  const seen = new Set<number>()
+  for (const it of items) {
+    const i = Number((it as { index?: unknown } | null)?.index)
+    if (Number.isInteger(i)) seen.add(i)
+  }
+  const missing: number[] = []
+  for (let i = 0; i < n; i++) if (!seen.has(i)) missing.push(i)
+  return missing
+}
 export type GroupAsk = (messages: ChatMessage[], opts: { maxTokens: number; temperature: number }) => Promise<Groups>
 
 /** Business id per capture. Same texts -> same grouping (temperature 0, then cached for the process). */
@@ -545,7 +567,11 @@ export async function businessGroups<W extends { layer: { facts: SiteFacts } }>(
   try {
     const cached = groupCache.get(key)
     res = cached ? { items: cached } : await ask(businessPrompt(texts), { maxTokens: 400, temperature: 0 })
-    if (!cached && Array.isArray(res.items)) remember(groupCache, key, res.items)
+    // A reply in another shape, or one that skips an item, is not "same business": the comparison did not happen (R1).
+    const missing = uncoveredIndexes(res?.items, texts.length)
+    if (missing === null) throw new Error('the reply had no items list')
+    if (missing.length) throw new Error(`the reply skipped item${missing.length === 1 ? '' : 's'} ${missing.join(', ')}`)
+    if (!cached) remember(groupCache, key, res.items!)
   } catch (e) {
     // not "same business": the comparison did not happen
     note('compare', ['Business line'], `Business descriptions of ${texts.length} captures could not be compared (${reason(e)})`)
@@ -871,12 +897,20 @@ export function adversePrompt(name: string, domain: string, hits: keenable.Searc
   ]
 }
 
-async function adverseMedia(
+type Screen = { items?: { index: number; relevant: boolean; kind?: string; quote?: string; reason?: string }[] }
+export interface AdverseDeps {
+  search: (q: keenable.SearchParams, usage: Usage) => Promise<keenable.SearchResult[]>
+  screen: (messages: ChatMessage[], opts: { maxTokens: number }, usage: Usage) => Promise<Screen>
+}
+const liveAdverseDeps: AdverseDeps = { search: (q, u) => keenable.search(q, u), screen: (m, o, u) => chatJson<Screen>(m, o, u) }
+
+export async function adverseMedia(
   name: string,
   domain: string,
   usage: Usage,
   nextFlagId: () => string,
   note: Note,
+  deps: AdverseDeps = liveAdverseDeps,
 ): Promise<{ flags: Flag[]; hits: number; screened: boolean }> {
   // The name comes from the site: no quotes or search operators of its own may reach the query.
   const safeName = searchSafeName(name) || domain.split('.')[0]
@@ -889,7 +923,7 @@ async function adverseMedia(
   const errors: string[] = []
   const lists = await Promise.all(
     queries.map((q) =>
-      keenable.search(q, usage).catch((e) => {
+      deps.search(q, usage).catch((e) => {
         errors.push(reason(e))
         return [] as keenable.SearchResult[]
       }),
@@ -912,14 +946,23 @@ async function adverseMedia(
     }
   if (!hits.length) return { flags: [], hits: 0, screened: true }
 
-  type Screen = { items?: { index: number; relevant: boolean; kind?: string; quote?: string; reason?: string }[] }
+  const sent = Math.min(hits.length, 16)
   let res: Screen
   try {
-    res = await chatJson<Screen>(adversePrompt(name, domain, hits.slice(0, 16)), { maxTokens: 1500 }, usage)
+    res = await deps.screen(adversePrompt(name, domain, hits.slice(0, 16)), { maxTokens: 1500 }, usage)
   } catch (e) {
-    note('adverse_media', ['Adverse media'], `${Math.min(hits.length, 16)} adverse-media search results could not be screened (${reason(e)})`)
+    note('adverse_media', ['Adverse media'], `${sent} adverse-media search results could not be screened (${reason(e)})`)
     return { flags: [], hits: hits.length, screened: false }
   }
+  // A reply in another shape is not "0 relevant" (R1): recorded as incomplete, like a failed call.
+  const missing = uncoveredIndexes(res?.items, sent)
+  if (missing === null) {
+    note('adverse_media', ['Adverse media'], `${sent} adverse-media search results could not be screened (the reply had no items list)`)
+    return { flags: [], hits: hits.length, screened: false }
+  }
+  // Results the reply skipped were not screened: the findings it did return stand, and the check is incomplete.
+  if (missing.length)
+    note('adverse_media', ['Adverse media'], `${missing.length} of ${sent} adverse-media search results were not screened (the reply skipped them)`)
 
   const titles: Record<string, string> = {
     regulator_warning: 'Regulator warning',
@@ -969,7 +1012,7 @@ async function adverseMedia(
     return true
   })
   const flags: Flag[] = kept.slice(0, 5).map((d) => ({ id: nextFlagId(), ...d }))
-  return { flags, hits: hits.length, screened: true }
+  return { flags, hits: hits.length, screened: missing.length === 0 }
 }
 
 // ---------- merchant policies (what CREEM's own merchant review asks for) ----------

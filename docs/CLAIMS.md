@@ -1,7 +1,28 @@
 # Claims
 
-Every claim a judge will see (README, pitch, write-up, film, screens), with its exact wording and what backs it. If a claim has no row, it is not allowed. Wording counts as much as numbers: "live", "found automatically", "independent test" each need a row.
+Every claim a judge will see (README, pitch, VERDA.md, screens), with its exact wording and what backs it. If a claim has no row, it is not allowed.
 
 | # | Where it appears | Exact wording | Source (file, run or sentence) | Checked by, when |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
+| 1 | Proof screen, README, pitch, VERDA.md | "33 of 33 regulator-warned firms were escalated for review" | `evidence/eval-202612031100.json` (labels: UK FCA warning list, `data/labelled/firms.json`) | orchestrator, 16:10 |
+| 2 | Proof screen, README, pitch | "4 of 30 legitimate (licensed) fintechs were escalated" | same file; the 4 listed in `evidence/baseline-age.txt` | orchestrator, 16:10 |
+| 3 | README, pitch | "Without adverse media … any finding on 31 of 33 warned vs 6 of 30 licensed"; "17 of 33 reach Escalate" | `evidence/README.md` (history-only and no-adverse-media recounts of run 2) | orchestrator, 13:30 |
+| 4 | README, pitch | "4 of 20 young legitimate firms escalated, all on site age alone" | `evidence/control-202612031238.json`; RDAP dates in `docs/HANDOFF-M6.md` Results | orchestrator, 16:00 |
+| 5 | README, pitch | "'younger than 6 months' … 29 of 33, 0 of 30, 9 of 20; misses the 4 warned firms on old domains" | `evidence/baseline-age.txt` from `evidence/baseline_age.py` | orchestrator, 16:10 |
+| 6 | README, pitch | "shumbazs.com 5 of 5 identical" | `evidence/repeat-202612031243.json` | orchestrator, 16:00 |
+| 7 | README | "holvi.com register authorised 2 of 3 before the register fix, 5 of 5 after" | `evidence/repeat-202612031243.json`, `evidence/repeat-202612031257.json` | orchestrator, 16:00 |
+| 8 | Opening, pitch | "shumbazs.com was an MBA education business in 2018, a domain for sale in 2024, and since June 2026 a crypto investment trading business" | `data/cases/v_shumbazs.com_202612031019.json` (flags F0 2024-11-03, F1 2026-06-19; capture text "This domain name is for sale") | UI lane, 15:40 |
+| 9 | Opening | "Read from 8 captures of its website by Keenable Time Machine, for one CREEM credit" | same case: 8 layers, `historySource: time-machine`; `CREDITS_PER_VERIFICATION` in `shared/contract.ts` | UI lane, 15:40 |
+| 10 | Pitch | "FCA warning 2026-11-26" / register "on the warning list" | case flags F3/F4; register step `server/register.ts`, repeat runs | orchestrator, 16:00 |
+| 11 | Working view, pricing, README, pitch | "€1.50 per check", "Buy 20 for €30" | `CREDIT_PACK` in `shared/contract.ts`; `docs/PRICING.md` | orchestrator, 16:10 |
+| 12 | README, pitch, VERDA.md | "about €0.12 our cost per check (max €0.21)", "Verda under a cent" | `docs/VERDA.md` measured table, 92 runs `evidence/runs/*_2026120311*.json`; list prices `server/clients/usage.ts` | orchestrator, 16:10 |
+| 13 | VERDA.md | "9,398 prompt / 1,929 completion tokens per check (mean)" | same 92 runs | lane A, 14:00 |
+| 14 | README, pitch | "Every judgement step is a Verda Inference call" | `server/pipeline.ts` (extract, compare, grouping, adverse media screening, register, memo all via `server/clients/verda.ts`) | orchestrator, 16:10 |
+| 15 | README, pitch, screens | "A person decides"; "never rejects anyone" | Decision buttons are the analyst's; memo prompt forbids approve/reject (`server/pipeline.ts` memo prompt); rule-based risk band | orchestrator, 16:10 |
+| 16 | README, pitch | "refunded if the check fails" | `server/credits.ts` refundVerification; test `server/credits.test.ts` | lane B, 13:00 |
+| 17 | README, pitch | "approved merchants are watched afterwards through Keenable Monitors, billed through CREEM" (usage meter, one event per merchant per month) | `server/monitors.ts`, `server/billing.ts`; tests `server/monitors.test.ts` | lane B, 14:30 |
+| 18 | Pitch | "Site text only reaches the model inside random per-request delimiters, with look-alike tags stripped; unit-tested" | `server/sanitize.ts`, `server/sanitize.test.ts` | lane A, 13:00 |
+| 19 | README | "CREEM is in test mode" | `.env` CREEM_API_BASE = test-api; smoke "CREEM checkout: creem.io/test/…" | orchestrator, 16:10 |
+| 20 | README | "No key needed to open the screens" | screens read `data/cases/` through the API; to be re-checked with an empty `.env` before submit | open: check 17:00 |
+| 21 | Pitch (finals) | "Keenable Monitors fires a signed webhook, and the case gets 'Site changed after approval'" | `server/monitors.ts` handleKeenableWebhook (Standard Webhooks HMAC); live 3× test pending | open: live test |
+| 22 | Pitch | "eight years of its website" | first capture 2018-06-22 to 2026 | orchestrator, 16:10 |

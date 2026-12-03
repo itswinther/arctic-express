@@ -65,3 +65,41 @@ name, address, team): 31 / 33 vs 11 / 30.
 ## Reproduce
 `npx tsx evidence/run-eval.ts --new` (API on :8787; charges the separate `local-eval` ledger, needs `ALLOW_EVAL_OVERDRAFT=1` in dev).
 Resume an unfinished file: `npx tsx evidence/run-eval.ts`; re-run failed rows: `--retry-errors`.
+
+## Control set: 20 young legitimate firms (M6 run, 12:38 UTC, before the 15:00 freeze)
+
+`evidence/control-202612031238.json`, firms and selection rules in `data/labelled/firms-young.json` (committed before the run, 54d33f5).
+
+| Band | Firms |
+| --- | --- |
+| Escalate (4) | boat.dev, dreamscalelabs.com, halmoslabs.com, godhands.ai: all on `young_site` (high) alone |
+| Review (9) | incard.com, atoa.me, nsave.com, wealthvector.com, fastshift.co.uk, asakana.co, capveon.ai, covera-agents.com, herdr.dev |
+| No findings (7) | nogginmobile.com, katanox.com, myquartz.ai, finmo.net, armadillopay.com, usecollarai.com, gethesperai.com |
+
+0 incomplete, 0 errors. Independent check, not through Keenable: the 4 escalated domains were registered 2026-06-10 to 2026-09-16
+(RDAP), so `young_site` is factually right; whether age alone should escalate is a policy choice. The YC Fall 2026 batch was
+confirmed on ycombinator.com for all 10 of half B. Half A (FCA/MFSA firms) rests on trade-press announcements; the FCA
+register page is JavaScript-rendered, so FRNs were not confirmed (needs the FCA register API).
+
+## Repeat runs
+
+- `evidence/repeat-202612031243.json`: shumbazs.com ×5 identical (Escalate; Business line Failed 2024-11-03 and 2026-06-19; register warning, UK FCA), 14–18 s each. holvi.com ×3: No findings and Business line Passed every time, but the register line read authorised, authorised, not_found.
+- Cause: a search miss fell through to not_found. Fixed 14:50 (retry once, keep a positive reading for 24 h, a miss reads "No register match", never "unlicensed").
+- `evidence/repeat-202612031257.json` after the fix: holvi.com 5/5 authorised, shumbazs.com 2/2 warning, bands unchanged.
+
+## Baseline: the obvious simple approach (domain age), scored on the same firms
+
+`python evidence/baseline_age.py` → `evidence/baseline-age.txt` (no API calls; reads the eval and control files above).
+
+| Rule | Warned (33) | Licensed (30) | Young legitimate (20) |
+| --- | --- | --- | --- |
+| Do nothing | 0 | 0 | 0 |
+| Site younger than 3 months | 25 | 0 | 5 |
+| Site younger than 6 months | 29 | 0 | 9 |
+| Site younger than 12 months | 29 | 3 | 15 |
+| **Tervas Escalate** | **33** | **4** | **4** |
+
+The age rule misses the 4 warned firms on old domains (aixinvestment.com 2020, shumbazs.com 2018, t-seedgrowth.com 2025-02,
+interactivecrypto.com 2018); Tervas escalates them on a business-line change, an address change or adverse media. Tervas's 4
+licensed escalations (Monzo and Starling on FCA fines; Adyen and Satispay on address changes) are what an age rule cannot see,
+and also its false-positive cost. No age threshold matches Tervas on both the warned and the young legitimate firms.

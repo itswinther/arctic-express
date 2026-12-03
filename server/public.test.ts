@@ -63,14 +63,17 @@ const cf = (host: string) => h({ 'cf-ray': 'abc', 'cf-connecting-ip': '203.0.113
 // 4) customer ids through the tunnel
 {
   assert.equal(publicCustomerAllowed(undefined), true)
-  assert.equal(publicCustomerAllowed('local-demo'), true)
-  assert.equal(publicCustomerAllowed('cust_4uQ2abcdEF'), true)
+  assert.equal(publicCustomerAllowed('local-public'), true)
+  assert.equal(publicCustomerAllowed('local-demo'), false, 'the owner demo ledger is not for public visitors')
+  assert.equal(publicCustomerAllowed('cust_4uQ2abcdEF'), false, 'a CREEM id needs the buyer cookie')
+  assert.equal(publicCustomerAllowed('cust_4uQ2abcdEF', 'cust_4uQ2abcdEF'), true)
+  assert.equal(publicCustomerAllowed('cust_4uQ2abcdEF', 'cust_other1234'), false)
   assert.equal(publicCustomerAllowed('local-eval'), false)
   assert.equal(publicCustomerAllowed('local-anything'), false)
   assert.equal(publicCustomerAllowed('someone'), false)
   assert.equal(publicCustomerAllowed('cust_../x'), false)
   assert.equal(publicCustomerAllowed(42), false)
-  ok('customerId: only local-demo or a CREEM customer id through the tunnel')
+  ok('customerId: only local-public or the cookie-proven CREEM customer through the tunnel')
 }
 
 // 5) limiter: 3 per 10 min per IP, 30 per hour global
@@ -133,14 +136,15 @@ const cf = (host: string) => h({ 'cf-ray': 'abc', 'cf-connecting-ip': '203.0.113
 }
 
 {
-  // 8) the owner's switch: off unless PUBLIC_SITE=on (env wins over .env; cached ~2 s)
+  // 8) the owner's switch: off unless PUBLIC_SITE=on (.env read first and fresh, cached ~2 s; env only without one)
   const keep = process.env.PUBLIC_SITE
+  const none = join(mkdtempSync(join(tmpdir(), 'tervas-env-')), 'no.env')
   process.env.PUBLIC_SITE = 'off'
-  assert.equal(publicSiteOn(1e12), false)
+  assert.equal(publicSiteOn(1e12, none), false)
   process.env.PUBLIC_SITE = 'on'
-  assert.equal(publicSiteOn(1e12 + 5000), true)
+  assert.equal(publicSiteOn(1e12 + 5000, none), true)
   process.env.PUBLIC_SITE = 'yes'
-  assert.equal(publicSiteOn(1e12 + 10000), false, 'only the exact word on opens the site')
+  assert.equal(publicSiteOn(1e12 + 10000, none), false, 'only the exact word on opens the site')
   if (keep === undefined) delete process.env.PUBLIC_SITE
   else process.env.PUBLIC_SITE = keep
   n++

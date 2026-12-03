@@ -52,6 +52,6 @@ Status: **open** · **building** (lane, due) · **done** (commit) · **answer** 
 | # | They ask | Status | What we do |
 | --- | --- | --- | --- |
 | V1 | "Does Verda run the solution or is it a side feature?" | done | Every judgement step is a Verda call (`docs/VERDA.md`). |
-| V2 | "Documented process, why each Verda product" | done, numbers pending | `docs/VERDA.md`. |
+| V2 | "Documented process, why each Verda product" | done | `docs/VERDA.md`. |
 | V3 | Summary posted in Verda's Discord | needs owner | Text ready at the end of `docs/VERDA.md`. |
 | V4 | "Only one model and only Inference?" | open, owner decision | Option: memo on `kimi-k3-1-pro` (measure latency first); hosting the API on a Verda instance needs Verda Cloud credentials. |

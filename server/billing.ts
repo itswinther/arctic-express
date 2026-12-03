@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path'
 import type { Context } from 'hono'
 import { MONITORING_PRICE_EUR, type CreditBalance, type MerchantMonitor, type MonitoringUsage } from '../shared/contract.ts'
 import { CreemError } from './clients/creem.ts'
-import { getBalance, isLocalCustomer, resolveCustomer, runtimeState } from './credits.ts'
+import { getBalance, isLocalCustomer, LedgerUnreadableError, resolveCustomer, runtimeState } from './credits.ts'
 import { env } from './env.ts'
 
 export const METER_EXTERNAL_ID = 'tervas-monitored-merchants'
@@ -175,14 +175,15 @@ export const monthOf = (iso: string): string => iso.slice(0, 7) // UTC: ISO stri
 export const usageEventId = (customerId: string, domain: string, month: string): string =>
   `tervas-mon:${customerId}:${domain.toLowerCase()}:${month}`
 
-/** Who pays for a monitor: the customer charged for the approved verification, else the current customer (as credits.ts). */
-export function customerForVerification(verificationId: string): string {
+/** Who pays for a monitor: the customer charged for the approved verification, else the current customer (as credits.ts);
+ *  for a public request (through the tunnel) that fallback is the public demo customer, never the last CREEM buyer (S1). */
+export function customerForVerification(verificationId: string, opts: { publicRequest?: boolean } = {}): string {
   const s = runtimeState()
   const creemCharge = s.creemCharges[verificationId]
   if (creemCharge) return creemCharge.customerId
   const local = s.localLedger.find((e) => e.ref === verificationId && e.delta < 0)
   if (local) return local.customerId
-  return resolveCustomer()
+  return resolveCustomer(undefined, opts)
 }
 
 const toBilling = (e: UsageEvent): Billing => ({ meter: e.meter, eventId: e.eventId, at: e.at, priceEur: e.priceEur })
@@ -297,10 +298,14 @@ export function pendingEvents(customerId: string): number {
 
 // ---------- GET /api/credits ----------
 
-/** GET /api/credits: the credit balance plus this month's monitoring. A CREEM failure answers 502, never a made-up balance. */
-export async function handleGetCredits(c: Context): Promise<Response> {
+/**
+ * GET /api/credits: the credit balance plus this month's monitoring. A CREEM failure answers 502 and an unreadable local
+ * ledger 503, never a made-up balance. `customerId`: the customer the route resolved (through the tunnel: never another
+ * customer); without it the query's customerId as before.
+ */
+export async function handleGetCredits(c: Context, customerId?: string): Promise<Response> {
   try {
-    const bal = await getBalance(c.req.query('customerId'))
+    const bal = await getBalance(typeof customerId === 'string' ? customerId : c.req.query('customerId'))
     if (bal.ledger === 'creem') await retryPending(bal.customerId)
     const monitoring = monitoringUsage(bal.customerId)
     const pending = pendingEvents(bal.customerId)
@@ -310,6 +315,7 @@ export async function handleGetCredits(c: Context): Promise<Response> {
     const body: CreditBalance & { ledger: 'creem' | 'local' } = { ...bal, monitoring }
     return c.json(body)
   } catch (e) {
+    if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
     return c.json({ error: (e as Error).message }, 502)
   }
 }

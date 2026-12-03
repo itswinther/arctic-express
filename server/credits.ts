@@ -1,13 +1,17 @@
 // Credits: CREEM customer-credits accounts, plus a local ledger in data/runtime/ when no CREEM customer exists yet.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { CREDIT_PACK, type CreditBalance } from '../shared/contract.ts'
+import { CREDIT_PACK, CREDITS_PER_VERIFICATION, type CreditBalance } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
 
 const runtimeDir = join(process.cwd(), 'data', 'runtime')
 const stateFile = join(runtimeDir, 'credits.json')
 
 export const LOCAL_CUSTOMER_ID = 'local-demo'
+/** The customer of every public request (through the tunnel) that names no customer and holds no buyer cookie (S1). */
+export const PUBLIC_CUSTOMER_ID = 'local-public'
+/** Checks the public demo customer starts with (and gets back on a reset). */
+export const PUBLIC_ALLOWANCE_CHECKS = 3
 /** Customers on the local ledger (no CREEM account): the demo customer and e.g. `local-eval` for the evaluation run. */
 export const isLocalCustomer = (id: string): boolean => id.startsWith('local-')
 export const CREDIT_PACK_EXTERNAL_ID = `credit-pack-${CREDIT_PACK.credits}`
@@ -32,19 +36,32 @@ interface RuntimeState {
   creemCharges: Record<string, { customerId: string; credits: number; at: string; refundedAt?: string }> // run id -> CREEM debit
 }
 
-function load(): RuntimeState {
-  const empty: RuntimeState = { accounts: {}, grantedCheckouts: {}, webhookEvents: {}, localLedger: [], creemCharges: {} }
-  if (!existsSync(stateFile)) return empty
-  try {
-    return { ...empty, ...JSON.parse(readFileSync(stateFile, 'utf8')) }
-  } catch {
-    return empty
+/** credits.json exists but cannot be read: fail closed (routes answer 503), never treat the ledger as empty (R3). */
+export class LedgerUnreadableError extends Error {
+  constructor(cause: unknown) {
+    super(`credits ledger unreadable (${(cause as Error)?.message ?? cause})`)
   }
 }
 
+function load(): RuntimeState {
+  const empty: RuntimeState = { accounts: {}, grantedCheckouts: {}, webhookEvents: {}, localLedger: [], creemCharges: {} }
+  if (!existsSync(stateFile)) return empty
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(readFileSync(stateFile, 'utf8'))
+  } catch (e) {
+    throw new LedgerUnreadableError(e)
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new LedgerUnreadableError('not an object')
+  return { ...empty, ...(parsed as Partial<RuntimeState>) }
+}
+
+/** Write a temp file and rename it over credits.json, so a crash or a parallel reader never sees a torn file. */
 function save(s: RuntimeState): void {
   mkdirSync(runtimeDir, { recursive: true })
-  writeFileSync(stateFile, JSON.stringify(s, null, 2))
+  const tmp = `${stateFile}.${process.pid}.tmp`
+  writeFileSync(tmp, JSON.stringify(s, null, 2))
+  renameSync(tmp, stateFile)
 }
 
 export function runtimeState(): RuntimeState {
@@ -59,9 +76,13 @@ export function markWebhookEvent(id: string): boolean {
   return true
 }
 
-/** Resolve which customer a request is for: explicit, else the last CREEM buyer, else the local demo customer. */
-export function resolveCustomer(customerId?: string): string {
+/**
+ * Resolve which customer a request is for: explicit, else (local requests only) the last CREEM buyer, else the local
+ * demo customer. A public request (through the tunnel) never falls back to another customer: it gets local-public (S1).
+ */
+export function resolveCustomer(customerId?: string, opts: { publicRequest?: boolean } = {}): string {
   if (customerId) return customerId
+  if (opts.publicRequest) return PUBLIC_CUSTOMER_ID
   return load().defaultCustomerId ?? LOCAL_CUSTOMER_ID
 }
 
@@ -90,14 +111,19 @@ export async function getBalance(customerId?: string): Promise<CreditBalance & {
   return { customerId: id, balance: await creem.accountBalance(acc), ledger: 'creem' }
 }
 
+/** Starting credits of a local-ledger customer: one pack, or PUBLIC_ALLOWANCE_CHECKS checks for the public demo customer. */
+export function localAllowance(customerId: string): number {
+  return customerId === PUBLIC_CUSTOMER_ID ? PUBLIC_ALLOWANCE_CHECKS * CREDITS_PER_VERIFICATION : CREDIT_PACK.credits
+}
+
 /** The local demo customer starts with one pack's worth of credits so the demo runs before a CREEM purchase. */
 function ensureLocalAllowance(s: RuntimeState, customerId: string): void {
   if (s.localLedger.some((e) => e.customerId === customerId && e.ref === 'local-allowance')) return
   s.localLedger.push({
     at: new Date().toISOString(),
     customerId,
-    delta: CREDIT_PACK.credits,
-    reason: 'local demo allowance (no CREEM customer yet)',
+    delta: localAllowance(customerId),
+    reason: customerId === PUBLIC_CUSTOMER_ID ? 'public demo allowance' : 'local demo allowance (no CREEM customer yet)',
     ref: 'local-allowance',
   })
   save(s)
@@ -221,6 +247,16 @@ export function refundVerification(runId: string, customerId?: string): Promise<
   })
 }
 
+/** A completed checkout for something other than today's credit pack (an old pack, the Platform plan): nothing granted (S4). */
+export class NotCreditPackError extends Error {
+  constructor(
+    readonly checkoutId: string,
+    readonly productId: string | undefined,
+  ) {
+    super(`Checkout ${checkoutId} is for product ${productId ?? 'unknown'}, not the current credit pack: no credits granted`)
+  }
+}
+
 export async function ensureCreditPackProduct(): Promise<string> {
   // The CREEM product is keyed by pack size AND price, so changing CREDIT_PACK in shared/contract.ts
   // creates (or reuses) the matching product instead of charging the old price from a cached id.
@@ -247,7 +283,10 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
   if (checkout.status !== 'completed') throw new Error(`Checkout ${checkout.id} is ${checkout.status ?? 'unknown'}, not completed`)
   const customerId = creem.checkoutCustomerId(checkout)
   if (!customerId) throw new Error(`Checkout ${checkout.id} has no customer`)
-  const units = Number((checkout as any).units ?? 1) || 1
+  // Only the current credit pack grants credits, and CREDIT_PACK.credits per unit of it (S4).
+  const productId = creem.checkoutProductId(checkout)
+  if (!productId || productId !== (await ensureCreditPackProduct())) throw new NotCreditPackError(checkout.id, productId)
+  const units = Math.max(1, Math.floor(Number((checkout as any).units ?? 1) || 1))
   const acc = await accountFor(customerId)
   await creem.creditAccount(acc, CREDIT_PACK.credits * units, `checkout-${checkout.id}`, `credit pack ${checkout.id}`)
   const s = load()
@@ -271,5 +310,5 @@ export function resetLocalCredits(customerId: string = LOCAL_CUSTOMER_ID): Credi
 /** Which customer ids an HTTP request may name: CREEM customers, the demo customer, and local-eval only when the eval overdraft is opted in. */
 export function requestCustomerAllowed(customerId?: string): boolean {
   if (!customerId || !isLocalCustomer(customerId)) return true
-  return customerId === LOCAL_CUSTOMER_ID || (customerId === EVAL_CUSTOMER_ID && evalOverdraftAllowed())
+  return customerId === LOCAL_CUSTOMER_ID || customerId === PUBLIC_CUSTOMER_ID || (customerId === EVAL_CUSTOMER_ID && evalOverdraftAllowed())
 }

@@ -14,6 +14,7 @@ process.env.KEENABLE_API_KEY = 'test'
 process.env.VERDA_INFERENCE_BASE = 'http://verda.fake/v1'
 process.env.VERDA_INFERENCE_API_KEY = 'test'
 process.env.PUBLIC_WEBHOOK_BASE = 'https://tunnel.example.com'
+process.env.TERVAS_ENV_FILE = join(dir, 'no.env') // the repo .env is read first for PUBLIC_WEBHOOK_BASE (S3): keep it out
 process.env.MONITOR_CHECK_TIMEOUT_MS = '1500'
 delete process.env.NODE_ENV
 
