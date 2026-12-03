@@ -28,8 +28,8 @@
 .proof-caption {
   margin: var(--s3) 0 0;
   font-family: var(--mono);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--k));
+  line-height: calc(18 * var(--k));
   color: var(--muted);
   max-width: 30em;
 }
@@ -40,8 +40,8 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  max-width: min(620px, 36vw);
+  gap: calc(12 * var(--k));
+  max-width: min(calc(620 * var(--k)), 36vw);
 }
 .disc {
   width: var(--disc, clamp(40px, 3.3vw, 60px));
@@ -94,7 +94,7 @@
 .proof-label-row {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  gap: 12px;
+  gap: calc(12 * var(--k));
 }
 
 @media (prefers-reduced-motion: reduce) {

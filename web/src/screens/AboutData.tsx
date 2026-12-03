@@ -2,7 +2,7 @@
 // sources, method, model, call counts and cost vs price live inside it and nowhere else on the screen.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import type { Verification } from '../../../shared/contract'
+import type { AgentStep, MerchantMonitor, Verification } from '../../../shared/contract'
 import { fmtCount, fmtDate, fmtEur } from '../lib/format'
 import '../styles/about.css'
 
@@ -122,8 +122,100 @@ function SourceLink({ url, date }: { url: string; date?: string }) {
   )
 }
 
+const STEP_WORD: Record<AgentStep, string> = {
+  history: 'Reading the web history',
+  extract: 'Reading each capture',
+  compare: 'Comparing captures',
+  adverse_media: 'Adverse media search',
+  memo: 'Writing the memo',
+  charge: 'Charging the credit',
+  done: 'Finishing',
+  error: 'Stopped',
+}
+
+const VIA_WORD = { webhook: 'webhook from Keenable', check_now: 'Check now', replay: 'recorded replay (dev)' } as const
+
+function fmtStamp(iso: string): string {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? iso : `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`
+}
+
+/** Keenable Monitors after approval: the monitor, how results reach us, and every check it ran. */
+function MonitorAbout({ m }: { m: MerchantMonitor }) {
+  const href = safeHref(m.url)
+  return (
+    <AboutSection title="Watching after approval (Keenable Monitors)" id="monitor">
+      <dl className="about-dl is-wide">
+        <dt>Monitor</dt>
+        <dd className="mono">{m.monitorId}</dd>
+        <dt>Watched page</dt>
+        <dd className="mono about-wrap">
+          {href ? (
+            <a href={href} target="_blank" rel="noreferrer noopener">
+              {m.url}
+            </a>
+          ) : (
+            m.url
+          )}
+        </dd>
+        <dt>Watching since</dt>
+        <dd className="mono">{fmtStamp(m.since)}</dd>
+        <dt>Status</dt>
+        <dd>{m.status === 'active' ? 'Active' : m.status === 'paused' ? 'Paused' : 'Disabled'}</dd>
+        <dt>Webhook</dt>
+        <dd>{m.webhook ? 'On: Keenable sends signed change events' : 'Off: results are read when a check runs'}</dd>
+        <dt>For case</dt>
+        <dd className="mono about-wrap">{m.verificationId}</dd>
+      </dl>
+      <ol className="about-checks">
+        {m.checks.length === 0 && <li className="about-text">No check has run yet.</li>}
+        {m.checks.map((c, i) => (
+          <li key={`${c.at}-${i}`} className={`about-check${c.changed ? ' is-changed' : ''}`}>
+            <div className="about-check-head">
+              <span className="about-date num">{fmtStamp(c.at)}</span>
+              <span className="about-check-result">{c.changed ? 'Changed' : 'No change'}</span>
+              <span className="about-check-via">via {VIA_WORD[c.via] ?? c.via}</span>
+            </div>
+            {c.summary && <p className="about-text">{c.summary}</p>}
+            {!!c.removed?.length && (
+              <p className="about-diff">
+                <span className="about-quote-label">Removed</span>
+                {c.removed.join(' … ')}
+              </p>
+            )}
+            {!!c.added?.length && (
+              <p className="about-diff">
+                <span className="about-quote-label">Added</span>
+                {c.added.join(' … ')}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+      {m.findings.length > 0 && (
+        <ol className="about-findings">
+          {m.findings.map((f) => (
+            <li key={f.id} data-about-id={f.id} className="about-finding">
+              <div className="about-finding-head">
+                <span className="mono about-id">{f.id.split(':').pop()}</span>
+                <span className="about-finding-title">{f.title}</span>
+                <span className="about-date num">{fmtDate(f.at)}</span>
+              </div>
+              <ul className="about-sources">
+                {f.sources.map((s, i) => (
+                  <SourceLink key={i} url={s.url} date={s.capturedAt ?? s.publishedAt} />
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      )}
+    </AboutSection>
+  )
+}
+
 /** Everything behind the ⓘ for one verification: findings with their sources, captures, method, model, calls, cost vs price. */
-export function VerificationAbout({ v }: { v: Verification }) {
+export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: MerchantMonitor | null }) {
   const e = v.economics
   const margin = e.priceEur > 0 ? Math.round(((e.priceEur - e.costEur) / e.priceEur) * 100) : null
   const findings = [...v.flags].sort((a, b) => a.at.localeCompare(b.at))
@@ -154,6 +246,22 @@ export function VerificationAbout({ v }: { v: Verification }) {
           ))}
         </ol>
       </AboutSection>
+
+      {!!v.incomplete?.length && (
+        <AboutSection title="Not fully checked" id="incomplete">
+          <p className="about-text">These parts could not be read after retries. Their checks read Review, never Passed.</p>
+          <ul className="about-incomplete">
+            {v.incomplete.map((g, i) => (
+              <li key={i}>
+                <span className="about-incomplete-k">{g.check ?? STEP_WORD[g.step] ?? g.step}</span>
+                <span className="about-text">{g.message}</span>
+              </li>
+            ))}
+          </ul>
+        </AboutSection>
+      )}
+
+      {monitor && <MonitorAbout m={monitor} />}
 
       <AboutSection title={`Captures read (${fmtCount(v.layers.length, 'capture')})`}>
         <ul className="about-sources">

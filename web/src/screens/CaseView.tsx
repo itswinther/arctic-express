@@ -1,8 +1,8 @@
 // Working view `/cases/:id` and `/cases/new` (brief section 5): a KYB case page. An analyst reviews one business and decides.
 // Top emphasis: the risk band and the checks marked Failed. Colour signals state only, always with its word.
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Component, Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import type { CheckRow, Flag, Verification } from '../../../shared/contract'
+import type { AgentEvent, CheckResult, Flag, MerchantMonitor, MonitorCheck, Verification } from '../../../shared/contract'
 import { pageTitle } from '../app/brand'
 import { getCase, startVerify, useRun } from '../lib/api'
 import { checkRows, riskBandLabel } from '../lib/derive'
@@ -12,7 +12,13 @@ import { AboutData, VerificationAbout, useAbout } from './AboutData'
 import { CreditsLine, NewCheckForm, useCredits } from './NewCheck'
 import { TopBar } from './TopBar'
 import { usePresenter } from '../app/presenter'
+import { useMonitor, type MonitorState } from './monitor'
 import '../styles/case.css'
+
+// The wow lane's tree (CONTRACT.md `CoreSample`). Its chunk is fetched while "New check" is on screen, so the tree's
+// first frame does not wait for three.js once a run starts.
+const loadWow = () => import('../wow/index.tsx')
+const CoreSample = lazy(() => loadWow().then((m) => ({ default: m.CoreSample })))
 
 const RESULT_WORD = { pending: 'Pending', passed: 'Passed', review: 'Review', failed: 'Failed' } as const
 const DECISIONS = ['Approve', 'Request info', 'Escalate to EDD', 'Reject'] as const
@@ -53,8 +59,82 @@ function MemoText({ text }: { text: string }) {
   )
 }
 
-function Evidence({ flags }: { flags: Flag[] }) {
+/** A row on the checks list: the seven checks from derive.ts, plus "Site after approval" while the case is watched. */
+type Row = { name: string; result: CheckResult; message: string; flags: Flag[]; monitor?: MerchantMonitor }
+
+const SEV = { high: 0, medium: 1, low: 2 } as const
+
+/** The eighth row (owner, pass 2): present only while the case is watched by Keenable Monitors. */
+function monitorRow(m: MerchantMonitor): Row {
+  const findings = [...m.findings].sort((a, b) => SEV[a.severity] - SEV[b.severity] || b.at.localeCompare(a.at))
+  if (findings.length) {
+    const top = findings[0]
+    return { name: 'Site after approval', result: top.severity === 'high' ? 'failed' : 'review', message: `${top.title}: ${top.detail}`, flags: findings, monitor: m }
+  }
+  const n = m.checks.length
+  const message = n > 1 ? `No change in ${fmtCount(n, 'check')} since ${fmtDate(m.since)}` : `No change since ${fmtDate(m.since)}`
+  return { name: 'Site after approval', result: 'passed', message, flags: [], monitor: m }
+}
+
+/** The monitor check that produced a finding: same day and changed, else the newest changed check. */
+function checkFor(f: Flag, m: MerchantMonitor): MonitorCheck | undefined {
+  const changed = m.checks.filter((c) => c.changed)
+  return changed.find((c) => fmtDate(c.at) === fmtDate(f.at)) ?? changed[0]
+}
+
+const joinText = (xs?: string[]) => (xs && xs.length ? xs.join(' … ') : undefined)
+
+function SourcesButton({ id }: { id: string }) {
   const { open } = useAbout()
+  return (
+    <button type="button" className="evidence-src" onClick={() => open(id)}>
+      Sources
+      <svg viewBox="0 0 20 20" aria-hidden>
+        <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="9.25" y="8.5" width="1.5" height="6" rx="0.75" fill="currentColor" />
+        <circle cx="10" cy="6" r="1" fill="currentColor" />
+      </svg>
+    </button>
+  )
+}
+
+/** Expand of "Site after approval": what the homepage lost and gained, and when Keenable saw it. */
+function SiteChangeEvidence({ flags, monitor }: { flags: Flag[]; monitor: MerchantMonitor }) {
+  return (
+    <ul className="evidence">
+      {flags.map((f) => {
+        const c = checkFor(f, monitor)
+        const removed = joinText(c?.removed) ?? f.before
+        const added = joinText(c?.added) ?? f.after
+        return (
+          <li key={f.id} className="evidence-item">
+            <div className="evidence-head">
+              <span className="evidence-date mono">Checked {fmtDate(c?.at ?? f.at)}</span>
+              <span className="evidence-title">{f.title}</span>
+              <SourcesButton id={f.id} />
+            </div>
+            <p className="evidence-detail">{f.detail}</p>
+            <div className="evidence-change">
+              <div>
+                <span className="evidence-k">Removed</span>
+                {removed ? <q>{removed}</q> : <span className="evidence-none">nothing removed</span>}
+              </div>
+              <span className="evidence-arrow" aria-hidden>
+                →
+              </span>
+              <div>
+                <span className="evidence-k">Added</span>
+                {added ? <q>{added}</q> : <span className="evidence-none">nothing added</span>}
+              </div>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function Evidence({ flags }: { flags: Flag[] }) {
   return (
     <ul className="evidence">
       {flags.map((f) => (
@@ -62,14 +142,7 @@ function Evidence({ flags }: { flags: Flag[] }) {
           <div className="evidence-head">
             <span className="evidence-date mono">{fmtDate(f.at)}</span>
             <span className="evidence-title">{f.title}</span>
-            <button type="button" className="evidence-src" onClick={() => open(f.id)}>
-              Sources
-              <svg viewBox="0 0 20 20" aria-hidden>
-                <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                <rect x="9.25" y="8.5" width="1.5" height="6" rx="0.75" fill="currentColor" />
-                <circle cx="10" cy="6" r="1" fill="currentColor" />
-              </svg>
-            </button>
+            <SourcesButton id={f.id} />
           </div>
           <p className="evidence-detail">{f.detail}</p>
           {(f.before || f.after) && (
@@ -93,7 +166,7 @@ function Evidence({ flags }: { flags: Flag[] }) {
   )
 }
 
-function Checks({ rows, live }: { rows: CheckRow[]; live: boolean }) {
+function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
   const [openRow, setOpenRow] = useState<string | null>(null)
   return (
     <section className="checks" aria-labelledby="checks-h">
@@ -105,7 +178,11 @@ function Checks({ rows, live }: { rows: CheckRow[]; live: boolean }) {
           const expandable = r.flags.length > 0
           const isOpen = openRow === r.name && expandable
           return (
-            <li key={r.name} className={`check is-${r.result}${isOpen ? ' is-open' : ''}${live ? ' is-live' : ''}`} data-check={r.name}>
+            <li
+              key={r.name}
+              className={`check is-${r.result}${isOpen ? ' is-open' : ''}${live || r.monitor ? ' is-live' : ''}${r.monitor ? ' is-after' : ''}`}
+              data-check={r.name}
+            >
               <button
                 type="button"
                 className="check-row"
@@ -117,7 +194,9 @@ function Checks({ rows, live }: { rows: CheckRow[]; live: boolean }) {
                 <span className="check-result" key={r.result}>
                   {RESULT_WORD[r.result]}
                 </span>
-                <span className="check-msg">{r.message}</span>
+                <span className="check-msg" title={r.message}>
+                  {r.message}
+                </span>
                 {expandable && (
                   <svg className="check-chev" viewBox="0 0 20 20" aria-hidden>
                     <path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -126,7 +205,7 @@ function Checks({ rows, live }: { rows: CheckRow[]; live: boolean }) {
               </button>
               {isOpen && (
                 <div className="check-expand">
-                  <Evidence flags={r.flags} />
+                  {r.monitor ? <SiteChangeEvidence flags={r.flags} monitor={r.monitor} /> : <Evidence flags={r.flags} />}
                 </div>
               )}
             </li>
@@ -137,9 +216,17 @@ function Checks({ rows, live }: { rows: CheckRow[]; live: boolean }) {
   )
 }
 
-function DecisionBox({ caseId }: { caseId: string }) {
+function DecisionBox({ v, mon }: { v: Verification; mon: MonitorState }) {
   const [decision, setDecision] = useState<{ d: Decision; at: string } | null>(null)
-  useEffect(() => setDecision(null), [caseId])
+  useEffect(() => setDecision(null), [v.id])
+  // Cold open of a case that was approved (its domain is watched for this case): the approval is shown again.
+  const restored = !decision && mon.monitor?.verificationId === v.id ? { d: 'Approve' as Decision, at: mon.monitor.since } : null
+  const shown = decision ?? restored
+  const decide = (d: Decision) => {
+    setDecision({ d, at: new Date().toISOString() })
+    // Approve also starts Keenable Monitors on the merchant's homepage (one monitor per domain).
+    if (d === 'Approve' && !mon.monitor) void mon.watch(v.id)
+  }
   return (
     <section className="decision" aria-labelledby="decision-h">
       <h2 id="decision-h" className="case-h2">
@@ -147,21 +234,70 @@ function DecisionBox({ caseId }: { caseId: string }) {
       </h2>
       <div className="decision-btns" role="group" aria-label="Decision">
         {DECISIONS.map((d) => (
-          <button
-            key={d}
-            type="button"
-            className={`decision-btn${decision?.d === d ? ' is-on' : ''}`}
-            aria-pressed={decision?.d === d}
-            onClick={() => setDecision({ d, at: new Date().toISOString() })}
-          >
+          <button key={d} type="button" className={`decision-btn${shown?.d === d ? ' is-on' : ''}`} aria-pressed={shown?.d === d} onClick={() => decide(d)}>
             {d}
           </button>
         ))}
       </div>
       <p className="audit mono" aria-live="polite">
-        {decision ? `${decision.d} · recorded ${decision.at.slice(0, 16).replace('T', ' ')} UTC by the analyst` : 'No decision recorded'}
+        {shown ? `${shown.d} · recorded ${shown.at.slice(0, 16).replace('T', ' ')} UTC by the analyst` : 'No decision recorded'}
       </p>
+      {shown?.d === 'Approve' && (mon.starting || (!mon.monitor && mon.error)) && (
+        <p className={`audit${mon.error ? ' is-error' : ''}`} role="status">
+          {mon.starting ? 'Starting to watch the site…' : `Watching did not start: ${mon.error}`}
+        </p>
+      )}
     </section>
+  )
+}
+
+/** "Watching since <date>" and "Check now": one quiet line under the case facts. Details live in the ⓘ panel. */
+function WatchLine({ mon }: { mon: MonitorState }) {
+  const m = mon.monitor!
+  const last = m.checks[0]
+  // After a check on this page, one short word on what it found; the dated list is in the ⓘ panel.
+  const note = mon.checking ? null : mon.error ? `The check did not finish: ${mon.error}` : mon.ran && last ? (last.changed ? 'The site changed' : 'No change found') : null
+  return (
+    <div className="case-watch" data-watch>
+      <span className="case-watch-k">
+        Watching since <span className="mono">{fmtDate(m.since)}</span>
+      </span>
+      <button type="button" className="watch-btn" onClick={() => void mon.checkNow()} disabled={mon.checking} aria-busy={mon.checking} data-check-now>
+        {mon.checking ? 'Checking the site…' : 'Check now'}
+      </button>
+      <span className="case-watch-note" aria-live="polite">
+        {note}
+      </span>
+    </div>
+  )
+}
+
+/** Swallows a failure of the 3D tree: the working view never breaks because of it. */
+class TreeBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(e: unknown) {
+    // eslint-disable-next-line no-console
+    console.warn('Live tree left out:', e)
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+/** Live growth (brief section 9): the company's tree grows from the captures as they are read. Secondary: it sits in
+ *  the memo's place while the run goes, and gives that place to the memo when the run ends. */
+function LiveTree({ v, events }: { v: Verification; events: AgentEvent[] }) {
+  return (
+    <TreeBoundary>
+      <figure className="case-tree" aria-label={`${v.domain} as a tree, one ring per capture read so far`} data-live-tree>
+        <Suspense fallback={null}>
+          <CoreSample verification={v} liveEvents={events} />
+        </Suspense>
+      </figure>
+    </TreeBoundary>
   )
 }
 
@@ -169,7 +305,23 @@ function errorLine(error: string): string {
   return /keenable|time ?machine|timeout|timed out|fetch|ECONN|network/i.test(error) ? 'Keenable did not answer' : `The check stopped: ${error}`
 }
 
-function CaseBody({ v, status, error, rows, onRetry }: { v: Verification; status: 'running' | 'done' | 'error'; error?: string | null; rows: CheckRow[]; onRetry?: () => void }) {
+function CaseBody({
+  v,
+  status,
+  error,
+  rows,
+  onRetry,
+  mon,
+  events,
+}: {
+  v: Verification
+  status: 'running' | 'done' | 'error'
+  error?: string | null
+  rows: Row[]
+  onRetry?: () => void
+  mon: MonitorState
+  events: AgentEvent[] | null
+}) {
   const running = status === 'running'
   const captures = v.layers.length
   const band = riskBandLabel(v.riskBand)
@@ -195,6 +347,7 @@ function CaseBody({ v, status, error, rows, onRetry }: { v: Verification; status
               </dd>
             </div>
           </dl>
+          {mon.monitor && !running && <WatchLine mon={mon} />}
         </div>
         <div className={`band ${running ? 'is-pending' : `is-${v.riskBand}`}`} data-band>
           <span className="band-k">Risk band</span>
@@ -217,6 +370,7 @@ function CaseBody({ v, status, error, rows, onRetry }: { v: Verification; status
       <div className="case-grid">
         <Checks rows={rows} live={running} />
         <aside className="case-side">
+          {running && events && <LiveTree v={v} events={events} />}
           <section className="memo" aria-labelledby="memo-h">
             <h2 id="memo-h" className="case-h2">
               Memo
@@ -233,7 +387,7 @@ function CaseBody({ v, status, error, rows, onRetry }: { v: Verification; status
               <p className="memo-wait">{running ? 'The memo is written once the checks are done.' : 'No memo for this check.'}</p>
             )}
           </section>
-          {!running && <DecisionBox caseId={v.id} />}
+          {!running && <DecisionBox v={v} mon={mon} />}
         </aside>
       </div>
     </>
@@ -267,23 +421,47 @@ export default function CaseView() {
   const [balance] = useCredits(`${id}:${status}:${run.reached.includes('charge')}`)
   const shownBalance = balance
 
-  // PARALLAX-QUESTION: lib/derive.ts DECIDED_AFTER counts 'charge' as "past the checks", but the server emits `charge`
-  // first (server/pipeline.ts), so every check read Passed at once. Until derive drops it, 'charge' only counts after 'memo'.
-  const reached = useMemo(() => run.reached.filter((s) => s !== 'charge' || run.reached.includes('memo')), [run.reached])
-  const rows = useMemo(
-    () => (v ? checkRows(v, liveId ? { running: status === 'running', reached } : undefined) : []),
-    [v, liveId, status, reached],
-  )
+  const reached = run.reached
+
+  // Keenable Monitors: read once the case is on screen and its run has finished (404 = not watched).
+  const mon = useMonitor(v && status !== 'running' ? v.domain : null)
+
+  const rows = useMemo<Row[]>(() => {
+    if (!v) return []
+    // `Verification.incomplete` is read by derive.ts: a check listed there reads Review with its message.
+    const base = checkRows(v, liveId ? { running: status === 'running', reached } : undefined)
+    return mon.monitor && status !== 'running' ? [...base, monitorRow(mon.monitor)] : base
+  }, [v, liveId, status, reached, mon.monitor])
 
   useEffect(() => {
     document.title = pageTitle(v ? `${v.domain} · case` : 'New check')
   }, [v])
+
+  // Presenter mode: `M` runs "Check now" on a watched case; `Shift+M` feeds the recorded change (dev replay). Nothing on screen.
+  const { checkNow, replay } = mon
+  const watched = !!mon.monitor
+  useEffect(() => {
+    if (!presenter.active || !watched) return
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+      if (e.code !== 'KeyM' || e.metaKey || e.ctrlKey || e.altKey) return
+      e.preventDefault()
+      void (e.shiftKey ? replay() : checkNow())
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [presenter.active, watched, checkNow, replay])
 
   const retry = async () => {
     if (!v) return
     const r = await startVerify(v.domain)
     if (r.ok) navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true } })
   }
+
+  useEffect(() => {
+    if (isNew || live) void loadWow()
+  }, [isNew, live])
 
   const presenterRun = presenter.active && isNew && (location.state as { autoRun?: boolean } | null)?.autoRun
 
@@ -300,7 +478,7 @@ export default function CaseView() {
         {!isNew && <NewCheckForm balance={shownBalance} key={`bar-${id}`} />}
         {v && (
           <AboutData entry={fmtCount(v.layers.length, 'capture')}>
-            <VerificationAbout v={v} />
+            <VerificationAbout v={v} monitor={mon.monitor} />
           </AboutData>
         )}
       </TopBar>
@@ -317,7 +495,15 @@ export default function CaseView() {
           />
         </div>
       ) : v ? (
-        <CaseBody v={v} status={status} error={liveId ? run.error : frozen?.error} rows={rows} onRetry={retry} />
+        <CaseBody
+          v={v}
+          status={status}
+          error={liveId ? run.error : frozen?.error}
+          rows={rows}
+          onRetry={retry}
+          mon={mon}
+          events={liveId ? run.events : null}
+        />
       ) : loadError ? (
         <div className="case-new">
           <h1 className="case-new-h">No case with this id</h1>
@@ -333,4 +519,3 @@ export default function CaseView() {
     </main>
   )
 }
-
