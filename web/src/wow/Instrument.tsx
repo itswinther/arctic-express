@@ -141,3 +141,69 @@ export function Dust({ count = 380, size = [10, 6, 8] as [number, number, number
     </points>
   )
 }
+
+/**
+ * A very faint aurora low in the night sky: background candy only, never competing with the tree or the scars.
+ * Drawn on a sky dome that follows the camera (no parallax, never clips), additive, below the bloom threshold,
+ * desaturated teal fading to violet at the top of the curtain. Motion is a slow drift; still with reduced motion.
+ */
+export function Aurora({ strength = 0.26, reducedMotion = false }: { strength?: number; reducedMotion?: boolean }) {
+  const mesh = useRef<THREE.Mesh>(null)
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        name: 'aurora',
+        side: THREE.BackSide,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uStrength: { value: strength }, uPitch: { value: 0 } },
+        vertexShader: /* glsl */ `
+varying vec3 vDir;
+void main() {
+  vDir = normalize(position);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`,
+        fragmentShader: /* glsl */ `
+uniform float uTime;
+uniform float uStrength;
+uniform float uPitch; // the camera looks down: place the curtain relative to the view, not the true horizon
+varying vec3 vDir;
+float h(float n){ return fract(sin(n) * 43758.5453); }
+float n1(float x){ float i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f); return mix(h(i), h(i+1.0), f); }
+void main() {
+  vec3 d = normalize(vDir);
+  float el = d.y - uPitch;
+  float az = atan(d.z, d.x);
+  float t = uTime;
+  // the curtain's lower edge waves slowly along the horizon
+  float base = 0.06 + 0.03 * sin(az * 2.0 + t * 0.035) + 0.025 * (n1(az * 4.0 - t * 0.05) - 0.5);
+  float above = el - base;
+  // bright lower edge, long soft fade upwards, nothing below the edge
+  float curtain = smoothstep(-0.015, 0.02, above) * exp(-max(above, 0.0) / 0.11);
+  // fine vertical rays that shimmer and drift
+  float rays = 0.55 + 0.45 * n1(az * 38.0 + 3.0 * sin(az * 3.0 + t * 0.06) + t * 0.12);
+  // only some stretches of the sky, so it never reads as a ring around the scene
+  float patches = smoothstep(0.35, 0.75, n1(az * 1.6 + t * 0.01 + 2.0));
+  float k = curtain * rays * patches * uStrength;
+  vec3 teal = vec3(0.30, 0.95, 0.72);
+  vec3 violet = vec3(0.55, 0.40, 0.95);
+  vec3 col = mix(teal, violet, smoothstep(0.02, 0.16, above));
+  gl_FragColor = vec4(col * k, 1.0);
+}`,
+      }),
+    [strength],
+  )
+  const fwd = useMemo(() => new THREE.Vector3(), [])
+  useFrame((state) => {
+    if (mesh.current) mesh.current.position.copy(state.camera.position)
+    material.uniforms.uPitch.value = state.camera.getWorldDirection(fwd).y
+    if (!reducedMotion) material.uniforms.uTime.value = state.clock.elapsedTime
+  })
+  return (
+    <mesh ref={mesh} material={material} renderOrder={-10} frustumCulled={false}>
+      <sphereGeometry args={[40, 64, 32]} />
+    </mesh>
+  )
+}

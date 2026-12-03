@@ -8,7 +8,7 @@ import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-
 import { Bloom, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import { cutOf, useWow } from './store'
-import { Dust, WireGround } from './Instrument'
+import { Aurora, Dust, WireGround } from './Instrument'
 import { HOME_AZ, type View } from './Specimen'
 import { C } from './theme'
 
@@ -167,6 +167,7 @@ export function Stage({
     >
       <color attach="background" args={[C.ground]} />
       <fog attach="fog" args={[C.ground, 10, 30]} />
+      <Aurora reducedMotion={reducedMotion} />
 
       <spotLight position={[-3.5, 7, 4.5]} angle={0.55} penumbra={1} intensity={120} color="#f4f1ec" decay={2} />
       <directionalLight position={[3, 3.5, -5]} intensity={1.1} color="#e6e9f0" />
