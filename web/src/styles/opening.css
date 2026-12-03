@@ -17,12 +17,13 @@
   margin: 0;
   font-family: var(--display);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  /* -0.02em: at 900 weight -0.03em made words touch ("wasan"); proportional numerals so "2018" sets as one word */
+  letter-spacing: -0.02em;
   line-height: 0.95;
   color: var(--text);
   text-wrap: balance;
   overflow-wrap: break-word;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
 }
 .opening-sentence.is-short {
   font-size: clamp(64px, 7.5vw, 148px);
@@ -32,13 +33,17 @@
   font-size: clamp(56px, 6.25vw, 124px);
   max-width: 15em;
 }
+.opening-sentence.is-longer {
+  font-size: clamp(52px, 5.6vw, 112px);
+  max-width: 16.5em;
+}
 
 .opening-support {
   margin: clamp(32px, 3.4vw, 64px) 0 0;
   font-size: clamp(18px, 1.39vw, 26px);
   line-height: 1.4;
   color: var(--muted);
-  max-width: 40em;
+  max-width: 48em;
 }
 
 .opening-story .cta {

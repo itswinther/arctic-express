@@ -3,15 +3,21 @@
 // presenter mode leaves no trace on the screens.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { getCases, resetCredits, unwatchMonitor } from '../lib/api'
+import { getCases, getVerification, resetCredits, unwatchMonitor } from '../lib/api'
 import { HERO_DOMAIN } from '../lib/demo'
 import { latestEval, openingStory, proofSummary } from '../lib/derive'
 import '../styles/presenter.css'
 
 const KEY = 'presenter-step'
 
+/** PARALLAX-QUESTION: the wow screen (web/src/wow/index.tsx, teammate's lane) finds `?case=` only among the frozen cases
+ *  in GET /api/cases, so a live run id opens a different company there. Step 3 keeps the frozen opening case until the
+ *  wow lane also loads a missing id from GET /api/cases/:id (which serves persisted runs); then set this to true. */
+const WOW_LOADS_RUN_BY_ID = false
+
 type Step = { screen: string; go: (ctx: Ctx) => { to: string; state?: unknown }; line: (ctx: Ctx) => string }
-type Ctx = { caseId: string | null; proofLine: string | null }
+/** caseId: the frozen opening case. runId: the live run step 2 started; runDone: the same id once it has finished. */
+type Ctx = { caseId: string | null; proofLine: string | null; runId?: string | null; runDone?: string | null }
 
 export const STEPS: Step[] = [
   { screen: 'Opening, sentence on screen', go: () => ({ to: '/' }), line: () => "This company's website looks fine today. Its history doesn't." },
@@ -22,7 +28,11 @@ export const STEPS: Step[] = [
   },
   {
     screen: "Wow, the same company's tree",
-    go: (c) => ({ to: c.caseId ? `/wow?case=${encodeURIComponent(c.caseId)}` : '/wow' }),
+    // The run started in step 2 when it finished (finding #15), else the frozen opening case.
+    go: (c) => {
+      const id = c.runDone ?? c.caseId
+      return { to: id ? `/wow?case=${encodeURIComponent(id)}` : '/wow' }
+    },
     line: () => 'Each ring is a capture. The glowing scar is where it changed business.',
   },
   {
@@ -70,11 +80,18 @@ export function PresenterProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const goTo = useCallback(
-    (n: number) => {
+    async (n: number) => {
       const s = STEPS[n]
       if (!s) return
       writeStep(n)
       setStep(n)
+      // Step 3 shows the company just checked live, but only a finished run (never a half-grown tree).
+      ctx.current.runDone = null
+      const runId = ctx.current.runId
+      if (n === 2 && runId && WOW_LOADS_RUN_BY_ID) {
+        const r = await getVerification(runId)
+        ctx.current.runDone = r.ok && r.data.status === 'done' ? runId : null
+      }
       const { to, state } = s.go(ctx.current)
       navigate(to, { state })
       say(n)
@@ -89,7 +106,7 @@ export function PresenterProvider({ children }: { children: ReactNode }) {
     const ready = getCases().then((r) => {
       if (!r.ok) return
       const story = openingStory(r.data)
-      ctx.current = { caseId: story?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
+      ctx.current = { ...ctx.current, caseId: story?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
     })
     // Dev only: full credits and the hero domain unwatched, so step 2's run ends without a "Watching since" line.
     // Neither blocks the presenter: a failure (or 404 before the endpoint exists) only goes to the console.
@@ -100,7 +117,7 @@ export function PresenterProvider({ children }: { children: ReactNode }) {
           if (!r.ok) console.warn(`Presenter: could not unwatch ${HERO_DOMAIN} (${r.error.message})`)
         })
       : Promise.resolve()
-    Promise.all([ready, reset, unwatch]).finally(() => goTo(0))
+    Promise.all([ready, reset, unwatch]).finally(() => void goTo(0))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -109,9 +126,16 @@ export function PresenterProvider({ children }: { children: ReactNode }) {
     if (!active || ctx.current.caseId) return
     getCases().then((r) => {
       if (!r.ok) return
-      ctx.current = { caseId: openingStory(r.data)?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
+      ctx.current = { ...ctx.current, caseId: openingStory(r.data)?.caseId ?? null, proofLine: proofSummary(latestEval(), r.data).sentence }
     })
   }, [active])
+
+  // Step 2's live run: its id is the case URL the run navigates to.
+  useEffect(() => {
+    if (step !== 1) return
+    const m = /^\/cases\/(v_[^/]+)$/.exec(location.pathname)
+    if (m) ctx.current.runId = decodeURIComponent(m[1])
+  }, [step, location.pathname])
 
   useEffect(() => {
     if (!active) return
@@ -124,7 +148,7 @@ export function PresenterProvider({ children }: { children: ReactNode }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.key === 'n' || e.key === 'N') {
         e.preventDefault()
-        if (step + 1 < STEPS.length) goTo(step + 1)
+        if (step + 1 < STEPS.length) void goTo(step + 1)
       } else if (e.key === 'Escape') {
         writeStep(-1)
         setStep(-1)

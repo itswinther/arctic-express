@@ -199,3 +199,45 @@ input {
   align-items: center;
   gap: var(--s3);
 }
+
+.bar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(44 * var(--k));
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+  text-decoration: none;
+}
+.bar-link:hover {
+  color: var(--text);
+}
+
+/* ---------- the quiet footer line (Pricing · Terms · Privacy) ---------- */
+.site-foot {
+  position: absolute;
+  right: var(--margin);
+  bottom: var(--s1);
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--k));
+  font-size: calc(13 * var(--k));
+  color: var(--muted);
+  z-index: 2;
+}
+.site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(44 * var(--k));
+  padding: 0 calc(4 * var(--k));
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.site-foot a:hover {
+  color: var(--text);
+}
+.site-foot a + a::before {
+  content: '·';
+  margin-right: calc(8 * var(--k));
+  color: var(--muted);
+}

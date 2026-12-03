@@ -2,6 +2,7 @@
 // All copy that carries meaning (counts, dates, labels) is formatted here once.
 import {
   CHECK_ORDER,
+  CREDITS_PER_VERIFICATION,
   type AgentStep,
   type CheckName,
   type CheckResult,
@@ -11,6 +12,7 @@ import {
   type EvalRow,
   type Flag,
   type FlagKind,
+  type Layer,
   type OpeningStory,
   type ProofSummary,
   type RiskBand,
@@ -90,22 +92,56 @@ function passedLine(name: CheckName, v: Verification): string {
   }
 }
 
-export function checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[] }): CheckRow[] {
+/** What changed, in a few words, for the row: "MBA education → domain for sale", "no Terms", "Regulator warning (fca.org.uk)". */
+function changeWords(f: Flag, v: Verification): string {
+  switch (f.kind) {
+    case 'business_change': {
+      const layers = byDate(v.layers)
+      const prev = [...layers].reverse().find((l) => l.capturedAt < f.at && l.facts.businessCategory)
+      const next = layers.find((l) => l.capturedAt >= f.at && l.facts.businessCategory)
+      const m = /from (.+?) to (.+?)\.?$/.exec(f.detail)
+      const before = prev ? stateWords(prev) : m && categoryWords(m[1])
+      const after = next ? stateWords(next) : m && categoryWords(m[2])
+      return before && after ? `${before} → ${after}` : f.title
+    }
+    case 'young_site': {
+      const days = daysBetween(f.at, v.requestedAt)
+      return Number.isFinite(days) && days >= 0 ? `first capture, ${fmtCount(days, 'day')} before this check` : f.title
+    }
+    case 'policies_missing':
+      return f.after ? `no ${f.after}` : f.title
+    case 'name_change':
+    case 'address_change':
+      return f.before && f.after && f.before.length <= 32 && f.after.length <= 32 ? `${f.before} → ${f.after}` : f.title
+    default:
+      return f.title
+  }
+}
+
+/** One short line for a check with findings, date first (the date is what the decision turns on); full text on expand. */
+export function flagLine(flags: Flag[], v: Verification): string {
+  const top = flags[0]
+  const more = flags.length > 1 ? ` · +${flags.length - 1} more` : ''
+  return `${fmtDate(top.at)} · ${changeWords(top, v)}${more}`
+}
+
+export function checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[]; checksDone?: CheckName[] }): CheckRow[] {
   const running = opts?.running ?? v.status === 'running'
   const stopped = v.status === 'error'
   const reached = opts?.reached
+  // AgentEvent.checksDone (when the server sends it): a check flips the moment its own step ends, one by one.
+  const done = opts?.checksDone?.length ? new Set(opts.checksDone) : null
   return CHECK_ORDER.map((name) => {
     const flags = v.flags.filter((f) => CHECK_KINDS[name].includes(f.kind)).sort(byStrength)
     if (flags.length) {
-      const top = flags[0]
       const result: CheckResult = flags.some((f) => f.severity === 'high') ? 'failed' : 'review'
-      return { name, result, message: `${top.title}: ${top.detail}`, flags }
+      return { name, result, message: flagLine(flags, v), flags }
     }
     // Input not read (an API failed after retries): never "Passed" (contract: Verification.incomplete).
     const gap = (v.incomplete ?? []).find((g) => (g.check ? g.check === name : INCOMPLETE_STEP_CHECKS[g.step]?.includes(name)))
     if (gap) return { name, result: 'review', message: `Not completed: ${gap.message}`, flags }
     // No flag of this kind. Passed only once the run has got past this check.
-    const decided = reached ? DECIDED_AFTER[name].some((s) => reached.includes(s)) : !running && !stopped
+    const decided = !running && !stopped ? true : done?.has(name) || (reached ? DECIDED_AFTER[name].some((s) => reached.includes(s)) : false)
     if (!decided) {
       return { name, result: 'pending', message: stopped ? 'Not checked: the run stopped before this check' : 'Checking…', flags }
     }
@@ -192,6 +228,45 @@ function businessChangeSides(v: Verification, f: Flag): { before?: string; after
   return { before, after, beforeAt: oldest?.capturedAt ?? f.sources.find((s) => s.capturedAt)?.capturedAt }
 }
 
+const byDate = <T extends { capturedAt: string }>(xs: T[]) => [...xs].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt))
+
+/** A parked domain is "a domain for sale", whatever category the extraction gave it (the capture says so in its own words). */
+const FOR_SALE = /\b(this )?domain( name)? (is |may be )?for sale\b|\bparked domain\b|\bbuy this domain\b/i
+const isForSale = (l: Layer) => FOR_SALE.test(`${l.facts.businessDescription ?? ''} ${l.title ?? ''}`)
+
+/** "mba education" → "MBA education" (no article): the row's short form. */
+function categoryWords(category: string): string {
+  return businessPhrase(category).replace(/^an? /, '').replace(/ business$/, '')
+}
+function stateWords(l: Layer): string {
+  return isForSale(l) ? 'domain for sale' : categoryWords(l.facts.businessCategory!)
+}
+function statePhrase(l: Layer): string {
+  return isForSale(l) ? 'a domain for sale' : businessPhrase(l.facts.businessCategory!)
+}
+
+/**
+ * Every business the site described, oldest first, one per business-line change up to `last`: the capture before the
+ * first change, then the capture at each change. Consecutive repeats are merged.
+ */
+function businessStates(v: Verification, last: Flag): { phrase: string; at: string }[] {
+  const layers = byDate(v.layers).filter((l) => l.facts.businessCategory)
+  const changes = v.flags.filter((f) => f.kind === 'business_change' && f.at <= last.at).sort((a, b) => a.at.localeCompare(b.at))
+  if (!changes.length) return []
+  const first = [...layers].reverse().find((l) => l.capturedAt < changes[0].at)
+  const states: { phrase: string; at: string }[] = []
+  for (const l of [first, ...changes.map((f) => layers.find((x) => x.capturedAt >= f.at))]) {
+    if (!l) return []
+    const phrase = statePhrase(l)
+    if (states.at(-1)?.phrase.toLowerCase() !== phrase.toLowerCase()) states.push({ phrase, at: l.capturedAt })
+  }
+  return states
+}
+
+const NBSP = '\u00a0'
+/** "June 2026" that never splits across lines. */
+const monthYear = (iso?: string) => fmtMonthYear(iso).replace(' ', NBSP)
+
 function weeksPhrase(days: number): string {
   if (days < 14) return fmtCount(Math.max(days, 1), 'day')
   return fmtCount(Math.floor(days / 7), 'week')
@@ -199,16 +274,25 @@ function weeksPhrase(days: number): string {
 
 function supportLine(v: Verification): string {
   const n = v.layers.length
+  // Both sponsors in one short line (finding #1): what read the history, and what one check costs.
+  const cost = CREDITS_PER_VERIFICATION === 1 ? 'one CREEM credit' : fmtCount(CREDITS_PER_VERIFICATION, 'CREEM credit')
   return v.historySource === 'time-machine'
-    ? `Read from ${fmtCount(n, 'capture')} of its website by Keenable Time Machine.`
-    : `Read from ${fmtCount(n, 'dated page')} of its website found by Keenable.`
+    ? `Read from ${fmtCount(n, 'capture')} of its website by Keenable Time Machine, for ${cost}.`
+    : `Read from ${fmtCount(n, 'dated page')} of its website found by Keenable, for ${cost}.`
 }
 
 function storyFor(v: Verification, f: Flag): OpeningStory | null {
   if (f.kind === 'business_change') {
+    // Three states when the site changed business twice or more (finding #11): the first, the one before now, and now.
+    const states = businessStates(v, f)
+    if (states.length >= 3) {
+      const [a, b, c] = [states[0], states[states.length - 2], states[states.length - 1]]
+      const sentence = `${v.domain} was ${a.phrase} in${NBSP}${fmtYear(a.at)}, ${b.phrase} in${NBSP}${fmtYear(b.at)}, and since ${monthYear(f.at)} ${c.phrase}.`
+      return { caseId: v.id, domain: v.domain, kind: 'business_change', sentence, captureCount: v.layers.length, supportLine: supportLine(v) }
+    }
     const s = businessChangeSides(v, f)
     if (!s.before || !s.after || s.before.toLowerCase() === s.after.toLowerCase()) return null
-    const sentence = `${v.domain} was ${businessPhrase(s.before)} in ${fmtYear(s.beforeAt ?? v.firstSeenAt)}. Since ${fmtMonthYear(f.at)} it has been ${businessPhrase(s.after)}.`
+    const sentence = `${v.domain} was ${businessPhrase(s.before)} in${NBSP}${fmtYear(s.beforeAt ?? v.firstSeenAt)}. Since ${monthYear(f.at)} it has been ${businessPhrase(s.after)}.`
     return { caseId: v.id, domain: v.domain, kind: 'business_change', sentence, captureCount: v.layers.length, supportLine: supportLine(v) }
   }
   const first = v.firstSeenAt ?? f.at

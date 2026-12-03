@@ -1,4 +1,4 @@
-// Credits line + "New check" field (brief section 5): "19 checks left · €1.50 per check", "Run check (1 credit)",
+// Credits line + "New check" field (brief section 5): "19 CREEM credits · €1.50 per check · Buy 20 for €30", "Run check (1 credit)",
 // and when the balance is empty the button becomes "Buy 20 checks · €30" (CREEM checkout).
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -18,11 +18,29 @@ export function useCredits(refreshKey: unknown) {
   return [balance, setBalance] as const
 }
 
+/** "20 CREEM credits · €1.50 per check" and the CREEM checkout one click away: "Buy 20 for €30" (finding #1). */
 export function CreditsLine({ balance }: { balance: number | null }) {
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
   if (balance === null) return null
+  const buy = async () => {
+    setBusy(true)
+    await buyPack(setError)
+    setBusy(false)
+  }
   return (
     <span className="credits num" data-credits>
-      {fmtCount(Math.max(0, balance), 'check')} left · {fmtEur(PER_CHECK)} per check
+      <span>
+        {fmtCount(Math.max(0, balance), 'CREEM credit')} · {fmtEur(PER_CHECK)} per check
+      </span>
+      <button type="button" className="credits-buy" onClick={() => void buy()} disabled={busy} aria-busy={busy} data-buy-pack>
+        {busy ? 'Opening CREEM…' : `Buy ${fmtCount(CREDIT_PACK.credits)} for ${fmtEur(CREDIT_PACK.priceEur)}`}
+      </button>
+      {error && (
+        <span className="credits-error" role="alert">
+          {error}
+        </span>
+      )}
     </span>
   )
 }

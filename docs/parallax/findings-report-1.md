@@ -29,3 +29,10 @@ Lane: who fixes it. Minutes are estimates.
 Not findings: viewports (critic 13) and the ban list (critic 14) pass.
 
 **Kept, so fixes don't break them:** the opening's single sentence, the 33 / 4 pair on the proof screen, the glowing scar ring on the cut, "a person decides" everywhere.
+
+## Status 15:50
+- **Fixed (logic + UI lanes, verify.sh PASS 15:48):** 1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 16, 18, 19, 20. #7 needed no change (reset credits before each run).
+- **Wow lane (Mikael, M6):** 1, 2, 3, 4, 8 of `wow-fixes-1.md` committed by 15:45; 5, 6, 7 in progress; 9 added (open a live run by id).
+- **Waiting on the wow lane:** #15 presenter step 3 shows the run just made: built behind `WOW_LOADS_RUN_BY_ID = false` in `web/src/app/presenter.tsx` until wow fix 9 lands.
+- **Partly:** #1's proof ⓘ cost line naming CREEM was not done (the proof ⓘ has no cost line; CREEM is named on the opening, the working view and /pricing).
+- **Also:** `tools/smoke.sh` step 3 passes when Keenable returns the page but its schema extraction fails (`answer_error: summary_failed`, seen twice at 15:15); the line says so. The search fallback is the only user of `structured`.

@@ -9,6 +9,7 @@ import { getCases } from '../lib/api'
 import { latestEval, openingStory, proofSummary } from '../lib/derive'
 import { fmtCount } from '../lib/format'
 import { AboutData, AboutSection, safeHref } from './AboutData'
+import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
 import { useCountUp } from './useCountUp'
 import '../styles/proof.css'
@@ -84,6 +85,13 @@ export default function Proof() {
                 ` ${fmtCount(summary.incomplete, 'run')} where part of the check failed after retries are left out of both counts.`}
             </p>
           </AboutSection>
+          <AboutSection title="Key">
+            <p className="about-text">
+              One disc per firm, one ring per capture of its website (up to 14 drawn): a long history reads as a dense disc, a
+              young site as a single ring. Orange outer ring = escalated; grey = not escalated or not fully checked; faded = the
+              run failed.
+            </p>
+          </AboutSection>
           <AboutSection title="Any finding, not only Escalate">
             <p className="about-text">
               Counting Review as well as Escalate: {summary.warned.raised} of {summary.warned.total} regulator-warned firms and{' '}
@@ -139,6 +147,7 @@ export default function Proof() {
           </Link>
         </div>
       )}
+      <SiteFooter />
     </main>
   )
 }

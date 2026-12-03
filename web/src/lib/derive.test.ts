@@ -56,6 +56,24 @@ test(`checkRows on all ${cases.length} frozen cases`, () => {
   }
 })
 
+test('checkRows: row message is date-first and short (finding #5)', () => {
+  for (const v of cases) for (const r of checkRows(v)) if (r.flags.length) assert.match(r.message, /^\d{4}-\d{2}-\d{2} · /, `${v.id} ${r.name}`)
+  const shumba = cases.find((c) => c.domain === 'shumbazs.com')
+  if (shumba) {
+    const bl = checkRows(shumba).find((r) => r.name === 'Business line')!
+    assert.equal(bl.message, '2024-11-03 · MBA education → domain for sale · +1 more')
+  }
+  for (const v of cases) for (const r of checkRows(v)) if (r.flags.length) console.log(`    ${v.domain} ${r.name}: ${r.message}`)
+})
+
+test('checkRows while running: checksDone flips a check before its step group ends', () => {
+  const v = cases[0]
+  const live: Verification = { ...v, status: 'running', flags: [] }
+  const rows = checkRows(live, { running: true, reached: ['history'], checksDone: ['Site age'] })
+  assert.equal(rows.find((r) => r.name === 'Site age')!.result, 'passed')
+  assert.equal(rows.find((r) => r.name === 'Address')!.result, 'pending')
+})
+
 test('checkRows while running: pending until reached, flags show immediately', () => {
   const v = cases.find((c) => c.flags.some((f) => f.kind === 'adverse_media'))!
   const live: Verification = { ...v, status: 'running', flags: [] }
