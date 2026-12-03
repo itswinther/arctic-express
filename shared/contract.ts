@@ -129,6 +129,78 @@ export interface Api {
   'POST /api/credits/checkout': { req: { customerId?: string }; res: { checkoutUrl: string } }
   /** Called after CREEM redirects back; verifies the checkout with CREEM and grants credits. */
   'POST /api/credits/confirm': { req: { checkoutId: string }; res: CreditBalance }
+  /** Dev only: restore the local demo ledger (customerId default 'local-demo'; any 'local-*' id). Never touches CREEM. */
+  'POST /api/credits/reset': { req: { customerId?: string }; res: CreditBalance }
   'POST /api/webhooks/creem': unknown
   'POST /api/webhooks/keenable': unknown
+}
+
+// ---------- UI <-> logic derivations (parallax build, orchestrator 2026-12-03) ----------
+// Implemented by parallax-logic in web/src/lib/derive.ts as the `Derivations` functions below;
+// screens import them and never re-derive. All copy that carries meaning (counts, dates, labels) is formatted there once.
+
+/** The seven checks on the working view, in display order. */
+export type CheckName = 'Site age' | 'Business line' | 'Company name' | 'Address' | 'Team page' | 'Adverse media' | 'Store policies'
+export const CHECK_ORDER: CheckName[] = ['Site age', 'Business line', 'Company name', 'Address', 'Team page', 'Adverse media', 'Store policies']
+/** none of that kind -> passed; any high -> failed; otherwise review; pending while a run has not reached that check. */
+export type CheckResult = 'pending' | 'passed' | 'review' | 'failed'
+
+export interface CheckRow {
+  name: CheckName
+  result: CheckResult
+  /** One line: `flag.title: flag.detail` of the strongest flag, or a passed line in analyst words. */
+  message: string
+  /** Flags of this check's kinds, strongest first (evidence for the expand). */
+  flags: Flag[]
+}
+
+/** The opening screen's sentence, derived from one frozen case (brief section 4, row 1). */
+export interface OpeningStory {
+  caseId: string
+  domain: string
+  kind: 'business_change' | 'young_site'
+  /** The full sentence, e.g. "example.com was a furniture shop in 2019. Since March 2024 it sells crypto." */
+  sentence: string
+  captureCount: number
+  /** "Read from 23 captures of its website by Keenable Time Machine." */
+  supportLine: string
+}
+
+/** One finished firm of the evaluation (evidence/eval-<time>.json). */
+export interface EvalRow {
+  domain: string
+  label: 'regulator_warning' | 'legitimate'
+  /** Where the label comes from: the regulator's warning page, or the firm's licence register entry. */
+  labelSource: string
+  verificationId?: string
+  riskBand?: RiskBand
+  flags: { kind: FlagKind; severity: Severity; at: string }[]
+  captures: number
+  firstSeenAt?: string
+  error?: string // a failed run is recorded, never dropped or counted as "no findings"
+}
+
+export interface EvalFile {
+  startedAt: string
+  finishedAt?: string
+  rows: EvalRow[]
+}
+
+/** "raised a finding" = riskBand !== 'no_findings' (errored rows are excluded from n and reported separately). */
+export interface ProofSummary {
+  source: 'evaluation' | 'cases' // 'cases' only until an evaluation file exists
+  file?: string
+  warned: { raised: number; total: number }
+  legitimate: { raised: number; total: number }
+  errors: number
+  rows: EvalRow[] // for the row of ring discs
+  /** "<a> of <n> regulator-warned firms raised a finding. <b> of <n> legitimate fintechs did." */
+  sentence: string
+}
+
+export interface Derivations {
+  openingStory(cases: Verification[]): OpeningStory | null
+  checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[] }): CheckRow[]
+  proofSummary(evals: EvalFile | null, cases: Verification[]): ProofSummary
+  riskBandLabel(b: RiskBand): 'No findings' | 'Review' | 'Escalate'
 }

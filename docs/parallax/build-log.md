@@ -1,0 +1,28 @@
+# Build log: STRATA (working name)
+
+Orchestrator: `docs/parallax/orchestrator-prompt.md`. Unattended: no (owner present).
+
+## State
+- 11:52 Setup and contract done. Dev server: `npm run dev` (web :5173, API :8787) started by the orchestrator. Browser: Playwright `channel: "chrome"` (Chrome 158). Contract: `shared/contract.ts` derivation types + `POST /api/credits/reset`.
+- Builders: parallax-ui (screens), parallax-logic (lib, evaluation) spawned 11:55. Wow lane runs in the teammate's own session (not spawned here).
+- Next: integrate builders' first returns; wow rung 1 gate + wow check 1 at 14:00.
+- Open decisions: CREEM-backed balance for the demo (see Decisions 11:50).
+
+## Browser launch settings (everyone uses these)
+- Playwright 1.65.2 from the repo: outside the repo use `NODE_PATH=C:/Users/casim/Projects/arctic-express/node_modules` or `createRequire('C:/Users/casim/Projects/arctic-express/node_modules/')`. Verified.
+- `chromium.launch({ channel: 'chrome' })`. The bundled Chromium and `msedge` are not installed on this machine; do not use them.
+- Demo viewport 1440 x 900 (`deviceScaleFactor: 1`); projector 1920 x 1080.
+- page-checks.js and still screenshots: `reducedMotion: 'reduce'`. Wow screen, hero moment, presenter mode, judge's walk: motion on.
+- Wow gate: `node docs/parallax/wow-gate.mjs --url http://localhost:5173/wow --out docs/parallax/wow-gate/rung-<n> --channel chrome --viewport 1440x900 [--steps docs/parallax/wow-steps.json]`. This machine is Windows (not the demo laptop, which is the teammate's Apple M6): run headless here, frame rate indicative only.
+
+## Wow
+- 11:30 Spike passed (teammate's lane, recorded in docs/STATE.md): tree + ring cross-section from fixture, 120 fps headed on Apple M6, gate 10/11 (favicon 404, since fixed).
+- 11:45 Orchestrator screenshot of `/wow` (Chrome, headless, reduced motion): renders cryptobrokerscapital.com from the frozen cases as a sapling + glowing cross-section disc, 0 console errors. Lane not spawned by this orchestrator (teammate's session owns it).
+
+## Decisions and events
+- 11:44 Fresh start (no build log). Clock 11:44, ahead of the 12:00 setup slot.
+- 11:45 Playwright bundled browser and Edge missing; Chrome channel works. Logged above.
+- 11:48 Contract: added `CheckName`, `CHECK_ORDER`, `CheckResult`, `CheckRow`, `OpeningStory`, `EvalRow`, `EvalFile`, `ProofSummary`, `Derivations` (implemented in `web/src/lib/derive.ts`). "Raised a finding" defined as `riskBand !== 'no_findings'`, errored runs excluded from n and counted separately (fills a gap in brief section 4 row 3).
+- 11:50 Server (Core lane's folder, done by the orchestrator because the reset in brief section 7 did not exist and the Core lane is idle): `POST /api/credits/reset` (dev only, 404 when NODE_ENV=production) restores a local-ledger customer to one pack; any `local-*` customer id now uses the local ledger, so the evaluation runs as `local-eval` and never touches the demo balance. Open: the demo balance is the local ledger until someone buys a pack through CREEM; after that it is a CREEM credit account, which the reset cannot restore (shows N → N−1 instead of 10 → 9).
+- 11:52 Owner: "lots of credits on each challenge partner, don't limit the tests". Evaluation raised from 20 + 20 to 30 + 30 firms (minimum 20 + 20), concurrency up to 4; the cut "evaluation size 40 → 20" is removed from the cut line. The proof screen's link and sentence take n from the data, never "40" hard-coded.
+- 11:52 Data note: frozen cases have one weak `business_change` (interactivecrypto.com: "crypto price data → crypto information site"); the other warned firms are `young_site`. parallax-logic is told to look for a stronger business-change case during the evaluation and freeze it (new files in `data/cases/` only, via the Core CLI `--save`).

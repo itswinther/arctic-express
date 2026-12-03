@@ -8,6 +8,8 @@ const runtimeDir = join(process.cwd(), 'data', 'runtime')
 const stateFile = join(runtimeDir, 'credits.json')
 
 export const LOCAL_CUSTOMER_ID = 'local-demo'
+/** Customers on the local ledger (no CREEM account): the demo customer and e.g. `local-eval` for the evaluation run. */
+export const isLocalCustomer = (id: string): boolean => id.startsWith('local-')
 export const CREDIT_PACK_EXTERNAL_ID = 'credit-pack-10'
 const ACCOUNT_NAME = 'verifications'
 
@@ -77,9 +79,9 @@ function localBalance(s: RuntimeState, customerId: string): number {
 
 export async function getBalance(customerId?: string): Promise<CreditBalance & { ledger: 'creem' | 'local' }> {
   const id = resolveCustomer(customerId)
-  if (id === LOCAL_CUSTOMER_ID) {
+  if (isLocalCustomer(id)) {
     const s = load()
-    ensureLocalAllowance(s)
+    ensureLocalAllowance(s, id)
     return { customerId: id, balance: localBalance(load(), id), ledger: 'local' }
   }
   const acc = await accountFor(id)
@@ -87,11 +89,11 @@ export async function getBalance(customerId?: string): Promise<CreditBalance & {
 }
 
 /** The local demo customer starts with one pack's worth of credits so the demo runs before a CREEM purchase. */
-function ensureLocalAllowance(s: RuntimeState): void {
-  if (s.localLedger.some((e) => e.customerId === LOCAL_CUSTOMER_ID && e.ref === 'local-allowance')) return
+function ensureLocalAllowance(s: RuntimeState, customerId: string): void {
+  if (s.localLedger.some((e) => e.customerId === customerId && e.ref === 'local-allowance')) return
   s.localLedger.push({
     at: new Date().toISOString(),
-    customerId: LOCAL_CUSTOMER_ID,
+    customerId,
     delta: CREDIT_PACK.credits,
     reason: 'local demo allowance (no CREEM customer yet)',
     ref: 'local-allowance',
@@ -110,11 +112,11 @@ export interface ChargeResult {
 /** Debit credits for one verification; idempotent on verificationId. */
 export async function chargeVerification(verificationId: string, credits: number, customerId?: string): Promise<ChargeResult> {
   const id = resolveCustomer(customerId)
-  if (id === LOCAL_CUSTOMER_ID) {
+  if (isLocalCustomer(id)) {
     const s = load()
-    ensureLocalAllowance(s)
+    ensureLocalAllowance(s, id)
     const s2 = load()
-    if (!s2.localLedger.some((e) => e.ref === verificationId)) {
+    if (!s2.localLedger.some((e) => e.customerId === id && e.ref === verificationId)) {
       s2.localLedger.push({ at: new Date().toISOString(), customerId: id, delta: -credits, reason: 'verification', ref: verificationId })
       save(s2)
     }
@@ -163,4 +165,14 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
   s.defaultCustomerId = customerId
   save(s)
   return { customerId, balance: await creem.accountBalance(acc) }
+}
+
+/** Dev only (demo reset): put a local-ledger customer back to its starting allowance. CREEM balances are never touched. */
+export function resetLocalCredits(customerId: string = LOCAL_CUSTOMER_ID): CreditBalance {
+  if (!isLocalCustomer(customerId)) throw new Error('only local-ledger customers can be reset')
+  const s = load()
+  s.localLedger = s.localLedger.filter((e) => e.customerId !== customerId || e.ref === 'local-allowance')
+  ensureLocalAllowance(s, customerId)
+  save(s)
+  return { customerId, balance: localBalance(load(), customerId) }
 }

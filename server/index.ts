@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { CREDITS_PER_VERIFICATION, type AgentEvent, type Verification } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
 import { detectHistorySource } from './clients/keenable.ts'
-import { ensureCreditPackProduct, getBalance, grantForCheckout, markWebhookEvent, resolveCustomer, runtimeState, LOCAL_CUSTOMER_ID } from './credits.ts'
+import { ensureCreditPackProduct, getBalance, grantForCheckout, markWebhookEvent, resolveCustomer, runtimeState, isLocalCustomer, resetLocalCredits, LOCAL_CUSTOMER_ID } from './credits.ts'
 import { envOptional, loadEnv } from './env.ts'
 import { makeId, normalizeDomain, verify } from './pipeline.ts'
 
@@ -85,7 +85,7 @@ app.post('/api/verify', async (c) => {
     return c.json({ error: 'not a valid website' }, 400)
   }
   const customer = resolveCustomer(body.customerId)
-  if (customer !== LOCAL_CUSTOMER_ID) {
+  if (!isLocalCustomer(customer)) {
     // CREEM customers need credits up front; the local demo ledger never blocks.
     const bal = await getBalance(customer).catch(() => undefined)
     if (!bal) return c.json({ error: 'credits_unavailable', customerId: customer }, 503) // fail closed
@@ -139,6 +139,17 @@ app.get('/api/credits', async (c) => {
     return c.json(await getBalance(c.req.query('customerId')))
   } catch (e) {
     return c.json({ error: (e as Error).message }, 502)
+  }
+})
+
+// Dev only: demo reset (brief section 7). Restores the local demo ledger to one pack; never touches CREEM.
+app.post('/api/credits/reset', async (c) => {
+  if (process.env.NODE_ENV === 'production') return c.json({ error: 'not available' }, 404)
+  const body = await c.req.json<{ customerId?: string }>().catch(() => ({}) as { customerId?: string })
+  try {
+    return c.json(resetLocalCredits(body.customerId ?? LOCAL_CUSTOMER_ID))
+  } catch (e) {
+    return c.json({ error: (e as Error).message }, 400)
   }
 })
 
