@@ -131,6 +131,20 @@ export interface AgentEvent {
   message: string // one line, analyst words: "Found 41 captures since 2014-03-02"
   layer?: Layer // emitted when a layer is ready
   flag?: Flag // emitted when a flag is raised
+  /** Captures read so far, on 'extract' events: the working view's "Captures read" climbs with it. */
+  progress?: { done: number; total: number }
+  /** Checks whose result is final after this event; the working view flips these rows one by one. */
+  checksDone?: CheckName[]
+}
+
+/** The analyst's decision on a case, stored with the run record on the server (survives reload). */
+export type DecisionKind = 'approve' | 'request_info' | 'escalate_edd' | 'reject'
+export interface CaseDecision {
+  verificationId: string
+  decision: DecisionKind
+  at: string // ISO 8601
+  by: string // "the analyst" in the demo
+  note?: string
 }
 
 export interface CreditBalance {
@@ -166,6 +180,10 @@ export interface Api {
   /** Start a live verification. Debits credits. */
   'POST /api/verify': { req: { url: string; customerId?: string }; res: { id: string } }
   'GET /api/verify/:id': Verification
+  /** The stored decision, or null when none is recorded. */
+  'GET /api/verify/:id/decision': CaseDecision | null
+  /** Body: { decision: DecisionKind, note?: string }. Records (replaces) the decision; returns it. */
+  'POST /api/verify/:id/decision': CaseDecision
   /** text/event-stream of AgentEvent */
   'GET /api/verify/:id/events': AgentEvent
   'GET /api/credits': CreditBalance
