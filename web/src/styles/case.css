@@ -98,7 +98,13 @@
 .bar .newcheck {
   position: relative;
 }
-/* The top bar also carries the site nav, so its search box is a little narrower than the page one. */
+/* The top bar also carries the site nav, so its search box is a little narrower than the page one, and on
+   screens under 1600 px it is left out (search stays one click away under "Check a website" and on the home page). */
+@media (max-width: 1599px) {
+  .bar .newcheck {
+    display: none;
+  }
+}
 .bar .newcheck-input {
   width: calc(170 * var(--k));
 }
