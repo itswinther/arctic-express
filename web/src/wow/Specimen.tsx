@@ -10,7 +10,7 @@ import { makeRingMaterial, writeRings } from './ringMaterial'
 import { ringAt, type TreeModel } from './rings'
 import { cutOf, scrubOf, useWow } from './store'
 import { DegreeDial, monoFont } from './Instrument'
-import { C } from './theme'
+import { C, CUT_PX, RING_PX } from './theme'
 
 const BARK_FRAC = 0.94
 const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1)
@@ -177,6 +177,7 @@ export function Specimen({
   const tagAnchor = useRef<THREE.Group>(null)
   const cutP = useRef(0)
   const markerR = useRef(0)
+  const untilP = useRef(-1)
   const downAt = useRef<[number, number] | null>(null)
 
   const setHover = useWow((s) => s.setHover)
@@ -217,7 +218,15 @@ export function Specimen({
     const scrub = primary ? scrubOf(st.scroll, model.rings.length) : -1
 
     uniforms.uTime.value = state.clock.elapsedTime
-    uniforms.uUntil.value = scrub
+    // Rings grown on the face, as a smooth fractional count: all of them while the slice comes out, rewinding to the
+    // first ring as it lands (driven by the same damped cut, so there is no snap), then growing outward with the readout.
+    if (primary) {
+      const n = model.rings.length
+      const readout = Math.min(Math.max(st.scroll - CUT_PX, 0) / RING_PX + 1, n)
+      const target = THREE.MathUtils.lerp(n, readout, THREE.MathUtils.smoothstep(cutP.current, 0.7, 1))
+      untilP.current = reducedMotion || untilP.current < 0 ? target : THREE.MathUtils.damp(untilP.current, target, 6, dt)
+      uniforms.uUntil.value = untilP.current
+    } else uniforms.uUntil.value = -1
     const hover = st.hover?.modelId === model.id ? st.hover.ring : -1
     uniforms.uHover.value = hover >= 0 ? hover : scrub
     uniforms.uSelect.value = st.selected?.modelId === model.id ? st.selected.ring : -1

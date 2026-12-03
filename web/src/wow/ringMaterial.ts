@@ -10,7 +10,7 @@ export type RingUniforms = {
   uCount: { value: number }
   uHover: { value: number }
   uSelect: { value: number }
-  uUntil: { value: number } // rings after this index are not yet "grown" on the scrubbed date (-1 = all grown)
+  uUntil: { value: number } // how many rings are "grown" on the scrubbed date, fractional so rings fade in (-1 = all grown)
   uTime: { value: number }
   uSeed: { value: number }
   uAccent: { value: THREE.Color }
@@ -82,16 +82,17 @@ if (rr > BARK) {
   col = mix(vec3(0.0075, 0.008, 0.009), vec3(0.022, 0.023, 0.026), grain * 0.7 + 0.3 * smoothstep(0.0, 0.08, r));
   if (idx >= 0) {
     float fi = float(idx);
-    bool grown = uUntil < 0.0 || fi <= uUntil + 0.5;
+    // 0..1: fractional, so a ring (and its scar) fades in as the readout reaches it instead of popping.
+    float grown = uUntil < 0.0 ? 1.0 : clamp(uUntil - fi, 0.0, 1.0);
     // One crisp light line at the outer edge of each ring (one capture).
     float w = fwidth(r) * 1.3;
     float line = 1.0 - smoothstep(0.0, w, abs(r - outer));
-    col = mix(col, uLine * 0.55, line * (grown ? 0.85 : 0.12));
+    col = mix(col, uLine * 0.55, line * mix(0.12, 0.85, grown));
     float f = clamp((r - inner) / max(outer - inner, 1e-4), 0.0, 1.0);
     if (abs(fi - uHover) < 0.5) col += vec3(0.012);
     if (abs(fi - uSelect) < 0.5) col += vec3(0.03);
     float s = uScar[idx];
-    if (s > 0.0 && grown) {
+    if (s > 0.0 && grown > 0.001) {
       float n = vnoise(dir * 3.5 + vec2(uTime * 0.15, r * 10.0));
       // A fixed-width glow in the middle of the ring, so wide rings (few captures) do not turn into broad bands.
       float d = abs(r - 0.5 * (inner + outer));
@@ -99,7 +100,7 @@ if (rr > BARK) {
       float pick = uSelect < 0.0 ? 1.0 : (abs(fi - uSelect) < 0.5 ? 1.7 : 0.45);
       // High: the warm accent; medium: amber; low: a quiet light line, no glow (it never reads as a red flag).
       vec3 tint = s > 2.5 ? uAccent * 1.7 : s > 1.5 ? uReview * 1.05 : uLine * 0.16;
-      ringEmit = tint * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6));
+      ringEmit = tint * grown * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6));
     }
   }
 }
