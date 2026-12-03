@@ -1,31 +1,149 @@
 {
-  "title": "<Project> / system architecture",
-  "tag": "local demo",
-  "inputs": "<the data or capture that goes in> · <the user's request> · <any model or asset>",
-  "alt": "<One sentence: the browser client calls one local API; its two components read and write committed files, so the demo runs with no keys.>",
+  "title": "Tervas / system architecture",
+  "tag": "demo laptop + tunnel",
+  "inputs": "a company website to check · the analyst's decision · Keenable web history · regulator registers",
+  "alt": "The browser calls one Hono API; the API reads web history and registers through Keenable, makes every judgement with Verda Inference, bills through CREEM, and keeps frozen cases and evidence as committed files.",
   "rows": [
-    {"boxes": [
-      {"id": "client", "title": "Browser client", "tech": "<framework> · <3D library>",
-       "lines": ["<opening> · <proof> · <wow screen> · <working view>", "<the routes a judge opens>"]}
-    ]},
-    {"boxes": [
-      {"id": "api", "title": "<Service name>", "tech": ":8000", "code": "<module.server>",
-       "children": [
-         {"title": "<Component>", "code": "<method or model>", "lines": ["<what it decides>", "<its output>"]},
-         {"title": "<Component>", "code": "<method or model>", "lines": ["<what it decides>", "<its output>"]}
-       ],
-       "footer": "<what the service serves>"}
-    ]},
-    {"files": {"id": "files", "title": "Committed files", "note": "Demo data + generated outputs",
-      "columns": [
-        {"title": "<Input data>", "code": "data/"},
-        {"title": "<Derived data>", "code": "data/derived/"},
-        {"title": "Evidence", "code": "evidence/"},
-        {"title": "Wow scene data", "code": "public/wow/"}
-      ]}}
+    {
+      "boxes": [
+        {
+          "id": "client",
+          "title": "Browser client",
+          "tech": "React 19 · React Three Fiber 9",
+          "lines": [
+            "opening · proof · 3D tree rings · working view",
+            "/  /proof  /wow  /cases/:id  /cases/new  ?present"
+          ]
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "id": "api",
+          "title": "Tervas API",
+          "tech": ":8787 · Hono 4",
+          "code": "server/index.ts",
+          "children": [
+            {
+              "title": "Agent",
+              "code": "server/pipeline.ts",
+              "lines": [
+                "captures → facts → changes",
+                "media → register → memo"
+              ]
+            },
+            {
+              "title": "Credits",
+              "code": "server/credits.ts",
+              "lines": [
+                "1 credit per check",
+                "refund on failure"
+              ]
+            },
+            {
+              "title": "Monitors",
+              "code": "server/monitors.ts",
+              "lines": [
+                "watch after Approve",
+                "signed webhooks"
+              ]
+            },
+            {
+              "title": "Guard",
+              "code": "server/public.ts",
+              "lines": [
+                "public switch, rate limits",
+                "dev endpoints local only"
+              ]
+            }
+          ],
+          "footer": "SSE events per check · built web app · webhooks via Cloudflare tunnel"
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "id": "keenable",
+          "title": "Keenable",
+          "tech": "web for agents",
+          "lines": [
+            "Time Machine captures",
+            "search · fetch · Monitors"
+          ]
+        },
+        {
+          "id": "verda",
+          "title": "Verda",
+          "tech": "Inference API",
+          "lines": [
+            "every judgement step",
+            "deepseek-4-1-flash · JSON mode"
+          ]
+        },
+        {
+          "id": "creem",
+          "title": "CREEM",
+          "tech": "merchant of record",
+          "lines": [
+            "credit wallet · checkout",
+            "usage meter · webhooks"
+          ]
+        }
+      ]
+    },
+    {
+      "files": {
+        "id": "files",
+        "title": "Committed files",
+        "note": "every number on screen comes from here",
+        "columns": [
+          {
+            "title": "Frozen cases",
+            "code": "data/cases/"
+          },
+          {
+            "title": "Labelled firms",
+            "code": "data/labelled/"
+          },
+          {
+            "title": "Evaluation runs",
+            "code": "evidence/"
+          },
+          {
+            "title": "Run records",
+            "code": "evidence/runs/"
+          }
+        ]
+      }
+    }
   ],
   "edges": [
-    {"from": "client", "to": "api", "label": "/api/*", "sub": "HTTP / JSON", "both": true},
-    {"from": "api", "to": "files", "label": "read / write", "dashed": true, "both": true}
+    {
+      "from": "client",
+      "to": "api",
+      "label": "/api/*",
+      "sub": "HTTP / JSON / SSE",
+      "both": true
+    },
+    {
+      "from": "api",
+      "to": "keenable",
+      "label": "REST",
+      "both": true
+    },
+    {
+      "from": "api",
+      "to": "verda",
+      "label": "REST",
+      "both": true
+    },
+    {
+      "from": "api",
+      "to": "creem",
+      "label": "REST + webhooks",
+      "both": true
+    }
   ]
 }

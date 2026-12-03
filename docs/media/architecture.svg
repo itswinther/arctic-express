@@ -1,42 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc"><title id="title">&lt;Project&gt; / system architecture</title><desc id="desc">&lt;One sentence: the browser client calls one local API; its two components read and write committed files, so the demo runs with no keys.&gt;</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#8c959f" stroke-width="1.5"/></marker></defs><style>text{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;fill:#1f2328;font-size:18px}.heading{font-size:23px;font-weight:600}.sub{font-size:20px;font-weight:600}.title{font-size:24px;font-weight:500}.meta{fill:#59636e;font-size:17px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#59636e}.label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;letter-spacing:1px;fill:#59636e}</style><rect width="1200" height="900" fill="#ffffff"/>
-<text x="40" y="44" class="title" text-anchor="start">&lt;Project&gt; / system architecture</text>
-<text x="1160" y="44" class="label" text-anchor="end">LOCAL DEMO</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1118" viewBox="0 0 1200 1118" role="img" aria-labelledby="title desc"><title id="title">Tervas / system architecture</title><desc id="desc">The browser calls one Hono API; the API reads web history and registers through Keenable, makes every judgement with Verda Inference, bills through CREEM, and keeps frozen cases and evidence as committed files.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#8c959f" stroke-width="1.5"/></marker></defs><style>text{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;fill:#1f2328;font-size:18px}.heading{font-size:23px;font-weight:600}.sub{font-size:20px;font-weight:600}.title{font-size:24px;font-weight:500}.meta{fill:#59636e;font-size:17px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#59636e}.label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;letter-spacing:1px;fill:#59636e}</style><rect width="1200" height="1118" fill="#ffffff"/>
+<text x="40" y="44" class="title" text-anchor="start">Tervas / system architecture</text>
+<text x="1160" y="44" class="label" text-anchor="end">DEMO LAPTOP + TUNNEL</text>
 <text x="40" y="86" class="label" text-anchor="start">INPUTS</text>
-<text x="128" y="86" class="meta" text-anchor="start">&lt;the data or capture that goes in&gt; · &lt;the user&#x27;s request&gt; · &lt;any model or asset&gt;</text>
+<text x="128" y="86" class="meta" text-anchor="start">a company website to check · the analyst&#x27;s decision · Keenable web history · regulator registers</text>
 <rect x="40" y="120" width="1120" height="122" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
 <text x="62" y="160" class="heading" text-anchor="start">Browser client</text>
-<text x="1138" y="160" class="code" text-anchor="end">&lt;framework&gt; · &lt;3D library&gt;</text>
-<text x="62" y="192" class="" text-anchor="start">&lt;opening&gt; · &lt;proof&gt; · &lt;wow screen&gt; · &lt;working view&gt;</text>
-<text x="62" y="216" class="meta" text-anchor="start">&lt;the routes a judge opens&gt;</text>
+<text x="1138" y="160" class="code" text-anchor="end">React 19 · React Three Fiber 9</text>
+<text x="62" y="192" class="" text-anchor="start">opening · proof · 3D tree rings · working view</text>
+<text x="62" y="216" class="meta" text-anchor="start">/  /proof  /wow  /cases/:id  /cases/new  ?present</text>
 <rect x="40" y="338" width="1120" height="286" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
-<text x="62" y="378" class="heading" text-anchor="start">&lt;Service name&gt;</text>
-<text x="1138" y="378" class="code" text-anchor="end">:8000</text>
-<text x="62" y="404" class="code" text-anchor="start">&lt;module.server&gt;</text>
-<rect x="62" y="442" width="528" height="128" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
-<text x="80" y="476" class="sub" text-anchor="start">&lt;Component&gt;</text>
-<text x="80" y="500" class="code" text-anchor="start">&lt;method or model&gt;</text>
-<text x="80" y="526" class="meta" text-anchor="start">&lt;what it decides&gt;</text>
-<text x="80" y="548" class="meta" text-anchor="start">&lt;its output&gt;</text>
-<rect x="610" y="442" width="528" height="128" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
-<text x="628" y="476" class="sub" text-anchor="start">&lt;Component&gt;</text>
-<text x="628" y="500" class="code" text-anchor="start">&lt;method or model&gt;</text>
-<text x="628" y="526" class="meta" text-anchor="start">&lt;what it decides&gt;</text>
-<text x="628" y="548" class="meta" text-anchor="start">&lt;its output&gt;</text>
-<text x="62" y="604" class="meta" text-anchor="start">&lt;what the service serves&gt;</text>
-<rect x="40" y="720" width="1120" height="140" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3" stroke-dasharray="5 5"/>
-<text x="62" y="754" class="label" text-anchor="start">COMMITTED FILES</text>
-<text x="1138" y="754" class="meta" text-anchor="end">Demo data + generated outputs</text>
-<text x="62" y="802" class="" text-anchor="start">&lt;Input data&gt;</text>
-<text x="62" y="830" class="code" text-anchor="start">data/</text>
-<text x="331" y="802" class="" text-anchor="start">&lt;Derived data&gt;</text>
-<text x="331" y="830" class="code" text-anchor="start">data/derived/</text>
-<text x="600" y="802" class="" text-anchor="start">Evidence</text>
-<text x="600" y="830" class="code" text-anchor="start">evidence/</text>
-<text x="869" y="802" class="" text-anchor="start">Wow scene data</text>
-<text x="869" y="830" class="code" text-anchor="start">public/wow/</text>
+<text x="62" y="378" class="heading" text-anchor="start">Tervas API</text>
+<text x="1138" y="378" class="code" text-anchor="end">:8787 · Hono 4</text>
+<text x="62" y="404" class="code" text-anchor="start">server/index.ts</text>
+<rect x="62" y="442" width="254" height="128" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="80" y="476" class="sub" text-anchor="start">Agent</text>
+<text x="80" y="500" class="code" text-anchor="start">server/pipeline.ts</text>
+<text x="80" y="526" class="meta" text-anchor="start">captures → facts → changes</text>
+<text x="80" y="548" class="meta" text-anchor="start">media → register → memo</text>
+<rect x="336" y="442" width="254" height="128" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="354" y="476" class="sub" text-anchor="start">Credits</text>
+<text x="354" y="500" class="code" text-anchor="start">server/credits.ts</text>
+<text x="354" y="526" class="meta" text-anchor="start">1 credit per check</text>
+<text x="354" y="548" class="meta" text-anchor="start">refund on failure</text>
+<rect x="610" y="442" width="254" height="128" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="628" y="476" class="sub" text-anchor="start">Monitors</text>
+<text x="628" y="500" class="code" text-anchor="start">server/monitors.ts</text>
+<text x="628" y="526" class="meta" text-anchor="start">watch after Approve</text>
+<text x="628" y="548" class="meta" text-anchor="start">signed webhooks</text>
+<rect x="884" y="442" width="254" height="128" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="902" y="476" class="sub" text-anchor="start">Guard</text>
+<text x="902" y="500" class="code" text-anchor="start">server/public.ts</text>
+<text x="902" y="526" class="meta" text-anchor="start">public switch, rate limits</text>
+<text x="902" y="548" class="meta" text-anchor="start">dev endpoints local only</text>
+<text x="62" y="604" class="meta" text-anchor="start">SSE events per check · built web app · webhooks via Cloudflare tunnel</text>
+<rect x="40" y="720" width="351" height="122" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="62" y="760" class="heading" text-anchor="start">Keenable</text>
+<text x="369" y="760" class="code" text-anchor="end">web for agents</text>
+<text x="62" y="792" class="" text-anchor="start">Time Machine captures</text>
+<text x="62" y="816" class="meta" text-anchor="start">search · fetch · Monitors</text>
+<rect x="425" y="720" width="351" height="122" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="447" y="760" class="heading" text-anchor="start">Verda</text>
+<text x="753" y="760" class="code" text-anchor="end">Inference API</text>
+<text x="447" y="792" class="" text-anchor="start">every judgement step</text>
+<text x="447" y="816" class="meta" text-anchor="start">deepseek-4-1-flash · JSON mode</text>
+<rect x="809" y="720" width="351" height="122" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="831" y="760" class="heading" text-anchor="start">CREEM</text>
+<text x="1138" y="760" class="code" text-anchor="end">merchant of record</text>
+<text x="831" y="792" class="" text-anchor="start">credit wallet · checkout</text>
+<text x="831" y="816" class="meta" text-anchor="start">usage meter · webhooks</text>
+<rect x="40" y="938" width="1120" height="140" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3" stroke-dasharray="5 5"/>
+<text x="62" y="972" class="label" text-anchor="start">COMMITTED FILES</text>
+<text x="1138" y="972" class="meta" text-anchor="end">every number on screen comes from here</text>
+<text x="62" y="1020" class="" text-anchor="start">Frozen cases</text>
+<text x="62" y="1048" class="code" text-anchor="start">data/cases/</text>
+<text x="331" y="1020" class="" text-anchor="start">Labelled firms</text>
+<text x="331" y="1048" class="code" text-anchor="start">data/labelled/</text>
+<text x="600" y="1020" class="" text-anchor="start">Evaluation runs</text>
+<text x="600" y="1048" class="code" text-anchor="start">evidence/</text>
+<text x="869" y="1020" class="" text-anchor="start">Run records</text>
+<text x="869" y="1048" class="code" text-anchor="start">evidence/runs/</text>
 <path d="M600 242 V338" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
 <text x="622" y="286" class="code" text-anchor="start">/api/*</text>
-<text x="622" y="310" class="meta" text-anchor="start">HTTP / JSON</text>
-<path d="M600 624 V720" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="5 5" marker-start="url(#arrow)"/>
-<text x="622" y="678" class="code" text-anchor="start">read / write</text>
+<text x="622" y="310" class="meta" text-anchor="start">HTTP / JSON / SSE</text>
+<path d="M215 624 V720" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="237" y="678" class="code" text-anchor="start">REST</text>
+<path d="M600 624 V720" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="622" y="678" class="code" text-anchor="start">REST</text>
+<path d="M985 624 V720" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="1007" y="678" class="code" text-anchor="start">REST + webhooks</text>
 </svg>

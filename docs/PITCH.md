@@ -1,24 +1,35 @@
-# Pitch (<length> seconds)
+# Pitch (90 seconds, round 1; finals 150 s add the "Finals" rows)
 
-<Create this in the last third, when there are numbers to cite. For a public release with no judges, use the same table for the README's opening and the launch post instead of a spoken pitch.>
-
-About 150 words per minute. Little text on screen: the screen shows, you tell.
+About 150 words per minute. Little text on screen: the screen shows, you tell. Presenter mode: open `/?present`, press `N` for each step.
 
 | Time | On screen | Say |
 | --- | --- | --- |
-| 0:00 | <name and result> | <What it is and what it achieved, in one breath.> |
-| | <the hero moment: the live step that shows it working> | |
-| | <the wow screen> | |
-| | <the numbers> | |
-| | <why it is fair or real> | |
-| | <how to check it> | |
+| 0:00 | `/` opening: shumbazs.com sentence | "Payment providers onboard businesses they've never heard of. This one passes a normal website check today. But Tervas read eight years of its website: it was an MBA school, then a domain for sale, and since June it sells crypto investments." |
+| 0:15 | `N` → `/cases/new`, live check on shumbazs.com, credits 20 → 19 | "That's a live check. It costs one CREEM credit, €1.50. Keenable Time Machine pulls every archived capture, Verda reads each one, in any language, and decides what really changed." |
+| 0:30 | checks flip; Business line turns Failed with its date; Register line | "Business line: failed, dated, with the capture it came from. Then the agent does the analyst's next step itself: it picks the regulator, reads the FCA register, and finds the warning. It never rejects anyone. Escalate means a person looks." |
+| 0:50 | `N` → `/wow`, the tree rings; hand the laptop over | "Every company is a tree. One ring per capture. The ring where the business turned glows. A scam site is a sapling." |
+| 1:05 | `N` → `/proof` | "We ran it on 63 real firms: 33 on the FCA warning list, all 33 escalated. 30 licensed fintechs: 4 escalated, and we show you why each one." |
+| 1:20 | proof, ⓘ open on the any-finding numbers | "€1.50 a check, about 12 cents our cost, and approved merchants are watched afterwards through Keenable Monitors, billed through CREEM. Tervas." |
+| Finals +0:00 | working view of an approved merchant, `M` (Check now) | "After approval, the demo merchant switches its site to crypto. Keenable Monitors fires a signed webhook, and the case gets 'Site changed after approval', dated." |
+| Finals +0:30 | `/wow` compare (`C`) | "Same view, a clean company: holvi.com, twelve calm rings." |
 
 ## Where the numbers come from
-- **<number>:** <file in `evidence/`, run id>
+- **8 captures, MBA school → domain for sale → crypto, June 2026:** `data/cases/v_shumbazs.com_202612031019.json`; live repeat in `evidence/repeat-*.json` (pending, M6 run).
+- **33 of 33, 4 of 30 (Escalate):** `evidence/eval-202612031100.json`; selection rules in `data/labelled/firms.json`.
+- **€1.50 per check:** `shared/contract.ts` `CREDIT_PACK` (20 checks for €30); `docs/PRICING.md`.
+- **~12 cents our cost:** mean €0.12 over run 2's records, `evidence/runs/`; Verda list prices read at startup (`server/clients/usage.ts`).
 
 ## Hardest questions
-- **If they ask <question>:** <honest answer, including what was not done>
+- **"33 of 33 is circular: you find the FCA's own warning."** "Partly, and we say so. Without adverse media, the web history alone still raises a finding on 31 of 33 warned firms and 6 of 30 licensed ones. It's in the evidence README."
+- **"Your legitimate firms are Revolut and Monzo, of course they look old. What about a real startup?"** "We picked 20 young legitimate firms by rule before running them: newly authorised fintechs and Y Combinator's newest batch." Then the control number (pending: `evidence/control-*.json`). If it's high: "A new site alone gives Review, not a rejection; that's what an analyst wants to see first."
+- **"You escalated Monzo."** "It has real FCA fines. The memo shows them, dated, next to 'authorised' from the register. An analyst wants to see that; the agent doesn't decide."
+- **"Isn't this just domain age?"** "shumbazs.com is from 2018. Buying an old domain beats an age check. It doesn't beat reading the history."
+- **"Is this an agent or a pipeline?"** "It decides its own next step: whether the business needs a licence, which country's regulator, which register page to read, and it says when it couldn't."
+- **"Prompt injection: a scam site tells your model to say clean."** "Site text only reaches the model inside random per-request delimiters, with look-alike tags stripped; unit-tested." (Recorded hostile-page run: pending.)
+- **"Is CREEM more than a checkout?"** "A credit wallet with debit per check and automatic refunds on failure, signed webhooks, and a usage meter for monitoring, one event per merchant per month."
+- **"What does it cost you?"** "About 12 cents a check, mostly Keenable Time Machine calls; Verda is under a cent at list price."
 
 ## Fallbacks
-- Offline copy of the demo: <path>
-- Recorded video: <path>
+- Live check fails or is slow: open the frozen case `/cases/v_shumbazs.com_202612031019` (same story, real run from 10:19).
+- Monitors webhook doesn't arrive: `Shift+M` in presenter mode replays a recorded real Keenable event through the same handler (dev only).
+- Recorded video: pending (`docs/media/`).

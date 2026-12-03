@@ -1,53 +1,62 @@
-<!--
-README template for a judged build. Structure modelled on the README of Morpheus (bede-lau/Morpheus,
-1st place claimed at the OpenAI DevDay Exchange Community Hackathon, London, 2026), merged with what the
-judging criteria need. Fill every <...>; delete a section only if the project has nothing for it.
-Every number here must trace to a file in evidence/ or a committed data file (docs/CLAIMS.md).
-Delete these comments when you fill it in.
--->
-
-<p align="center"><img src="docs/media/logo.png" width="420" alt="<project name> logo" /></p>
+<p align="center"><img src="docs/media/tervas-logo.webp" width="360" alt="Tervas logo" /></p>
 
 <p align="center">
-  <b><award or event line: "Built for <challenge> @ <event>, <city>" or, after the result, "🏆 1st place @ <event>"></b><br/>
-  <sub><date> · <built in N hours/days> · <one fact about the event or the team></sub>
+  <b>Built for the main track (CREEM + Keenable) and the Verda bounty @ Arctic Express Ground Hack, Espoo</b><br/>
+  <sub>2026-12-03 · built in one day · a team of three, with Claude Code agents</sub>
 </p>
 
 <p align="center">
-  <b><One sentence: what it does, in the user's words.></b><br/>
-  <sub><input> → <step> → <step> → <output, with the honest qualifier></sub>
+  <b>Tervas reads a company's web history like tree rings, so a risk analyst sees what a business used to be before they onboard it.</b><br/>
+  <sub>company website → every archived capture (Keenable Time Machine) → what changed, adverse media, the regulator's register (Verda) → a dated, sourced memo → a person decides; €1.50 per check in CREEM credits</sub>
 </p>
 
 <p align="center">
-  <!-- One badge per real thing: stack versions, the models used, test counts. Shields.io, flat-square. -->
-  <img alt="<library>" src="https://img.shields.io/badge/<library>-<version>-111?style=flat-square"/>
-  <img alt="Tests" src="https://img.shields.io/badge/tests-<n>%20passing-19c37d?style=flat-square"/>
+  <img alt="React" src="https://img.shields.io/badge/React-19.3-111?style=flat-square"/>
+  <img alt="three.js" src="https://img.shields.io/badge/three.js-0.187-111?style=flat-square"/>
+  <img alt="Hono" src="https://img.shields.io/badge/Hono-4.13-111?style=flat-square"/>
+  <img alt="Verda" src="https://img.shields.io/badge/Verda-deepseek--4--1--flash-111?style=flat-square"/>
+  <img alt="Tests" src="https://img.shields.io/badge/unit%20suites-9%20passing-19c37d?style=flat-square"/>
 </p>
 
 <p align="center">
-  <img src="docs/media/hero.jpg" alt="<what the hero image shows, with the real record in it>" width="100%"/>
+  <img src="docs/parallax/screens/opening-1440.png" alt="Opening screen: shumbazs.com was an MBA education business in 2018. Since June 2026 it has been a crypto investment trading business." width="100%"/>
 </p>
 
 ---
 
 ## ▍The problem
 
-<Two short paragraphs. First: the question the user really has, and why today's answer fails ("spec sheets can't answer that"). Second: what this does about it, end to end, in plain words.>
+A payment provider, merchant-of-record or neobank has to decide whether to onboard a business it has never heard of. Today's
+website checks are point-in-time ("Website was Online when the business record was ordered"), so a scam that buys an old domain,
+or a shop that turns into a crypto exchange after approval, looks fine on the day of the check. Incumbent tools that go deeper
+(Sayari, Orbis, LegitScript) are priced for enterprises.
+
+Tervas reads **every archived capture** of the company's website with Keenable Time Machine, decides with Verda what really
+changed (business line, name, address, team page, policies), searches adverse media, looks the firm up on its regulator's
+register, and writes a memo where every finding is dated and cites the capture it came from. The analyst approves or rejects;
+the agent never does. After approval, Keenable Monitors watch the site and flag a bait-and-switch.
 
 | Result | Value | Source |
 | --- | --- | --- |
-| <the sponsor's own metric, first> | <number> | [`evidence/<file>`](evidence/<file>) |
+| Regulator-warned firms escalated for review (UK FCA warning list) | **33 of 33** | [`evidence/eval-202612031100.json`](evidence/eval-202612031100.json) |
+| Licensed fintechs escalated | **4 of 30** | same file |
+| With the web-history checks only (no adverse media): any finding | 31 of 33 warned vs 6 of 30 licensed | [`evidence/README.md`](evidence/README.md) |
+| Young legitimate firms (control set, 20, chosen before the run) | pending: running on the demo laptop | `data/labelled/firms-young.json` |
+| Our cost per check (Keenable + Verda) | €0.12 mean, €0.21 max, vs €1.50 price | [`docs/VERDA.md`](docs/VERDA.md), `evidence/runs/` |
 
 ## ▍For the judges
 
 | Criterion, as written | Where to see it | Evidence |
 | --- | --- | --- |
-| <criterion and weight, word for word> | <screen or section> | <file or test> |
+| Technical execution (20): "does it work, is the code solid?" | `/cases/new`: a live check streams each step; failures are recorded, never shown as "no findings" | `bash verify.sh` (typecheck, 9 unit suites, sponsor API smoke); [`docs/parallax/judge-challenges.md`](docs/parallax/judge-challenges.md) |
+| CREEM + Keenable integration (20): "are both tools central to the product?" | Every check reads Keenable Time Machine, search and fetch, and costs 1 CREEM credit; Approve starts a Keenable monitor, billed as a CREEM usage event | `server/pipeline.ts`, `server/credits.ts`, `server/billing.ts`, `server/monitors.ts` |
+| Business logic (20): "would someone pay for it, does the pricing make sense?" | Credits line and the ⓘ panel on the working view: price, our cost, margin | [`docs/PRICING.md`](docs/PRICING.md) |
+| Creativity (20) | `/wow`: each company is a 3D tree, one ring per capture; the ring where the business changed glows | `web/src/wow/` |
+| Demo (20): "does it run?" | `?present` walks the pitch with one key per step; frozen real cases open every screen without a live call | `data/cases/` |
+| Verda bounty | Every judgement step is a Verda Inference call | [`docs/VERDA.md`](docs/VERDA.md) |
 
 ## ▍The pipeline at a glance
 
-<!-- Mermaid renders on GitHub. Keep the four node styles: input (dark, green edge), stage (white),
-     model/AI (black), output (green). Numbered subgraphs read as a story: 01 · INPUT → THING. -->
 ```mermaid
 flowchart LR
     classDef input fill:#0b0f0e,stroke:#19c37d,color:#e8f3ec,stroke-width:1.5px
@@ -55,123 +64,132 @@ flowchart LR
     classDef model fill:#111,stroke:#111,color:#fff,stroke-width:1px
     classDef output fill:#19c37d,stroke:#0b3d31,color:#04120d,stroke-width:1.5px
 
-    IN[("<input><br/><size or format>")]:::input
+    IN[("company website<br/>e.g. shumbazs.com")]:::input
 
-    subgraph S1["01 · <STAGE NAME>"]
-      direction TB
-      A1["<step><br/><detail with a number>"]:::stage
-      A2["<AI step><br/><what it decides>"]:::model
-      A1 --> A2
+    subgraph S1["01 · PAY"]
+      C1["1 CREEM credit<br/>refunded if the check fails"]:::stage
     end
-
-    subgraph S2["02 · <STAGE NAME>"]
-      direction TB
-      B1["<step>"]:::stage
-      B2["<step>"]:::stage
-      B1 --> B2
+    subgraph S2["02 · READ THE HISTORY"]
+      K1["Keenable Time Machine<br/>one capture per month, back to 2018"]:::stage
+      V1["Verda: facts per capture<br/>(any language)"]:::model
     end
+    subgraph S3["03 · DECIDE WHAT CHANGED"]
+      V2["Verda: business line, name,<br/>address, team, policies"]:::model
+      K2["Keenable search: adverse media"]:::stage
+      R1["Agent: which regulator?<br/>reads the register"]:::model
+    end
+    subgraph S4["04 · REPORT"]
+      V3["Verda: memo citing<br/>every finding by id"]:::model
+    end
+    OUT[("risk band + dated, sourced memo<br/>a person decides")]:::output
+    MON[("after Approve: Keenable Monitors<br/>+ CREEM usage meter")]:::output
 
-    IN --> S1 --> S2
-    S2 --> OUT{{"<the output a user acts on>"}}:::output
+    IN --> C1 --> K1 --> V1 --> V2 --> K2 --> R1 --> V3 --> OUT --> MON
 ```
-
-| Stage | Model or method | What it decides |
-| --- | --- | --- |
-| **<stage>** | `<model or algorithm>` | <the decision, in one line> |
-
----
 
 ## ▍The demo
 
-<One sentence on how the app opens, and one that every number on screen is read from committed data.>
+The app opens on a real frozen case; every number on screen is read from `data/cases/` or `evidence/`.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/00-<step>.jpg" alt="<alt>"/><br/><sub><b>00 · <STEP>.</b> <What happens, with a real number or record.></sub></td>
-<td width="50%"><img src="docs/media/01-<step>.jpg" alt="<alt>"/><br/><sub><b>01 · <STEP>.</b> <...></sub></td>
+<td width="50%"><img src="docs/parallax/screens/opening-1440.png" alt="Opening screen"/><br/><sub><b>00 · OPENING.</b> shumbazs.com: an MBA education business in 2018, a crypto investment trading business since June 2026, read from 8 captures.</sub></td>
+<td width="50%"><img src="docs/parallax/screens/working-view-1440.png" alt="Working view"/><br/><sub><b>01 · LIVE CHECK.</b> Seven checks flip one by one; Business line fails with its date; the memo cites each finding.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/media/02-<step>.jpg" alt="<alt>"/><br/><sub><b>02 · <STEP>.</b> <...></sub></td>
-<td><img src="docs/media/03-<step>.jpg" alt="<alt>"/><br/><sub><b>03 · <WOW SCREEN>.</b> <...></sub></td>
+<td><img src="docs/parallax/wow-gate/rung-3/04-readout-at-scar.png" alt="3D tree rings"/><br/><sub><b>02 · TREE RINGS.</b> One ring per capture; the ring where the business changed glows. A scam site is a sapling.</sub></td>
+<td><img src="docs/parallax/screens/proof-1440.png" alt="Proof screen"/><br/><sub><b>03 · PROOF.</b> 33 of 33 regulator-warned firms escalated for review; 4 of 30 licensed fintechs.</sub></td>
 </tr>
 </table>
-
-**Controls:** `<key>` <action> · `<key>` <action>.
 
 ---
 
 ## ▍Architecture
 
-<!-- Generate with: python docs/diagrams/architecture.py docs/diagrams/architecture.json docs/media -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/architecture-dark.svg">
-  <img src="docs/media/architecture.svg" width="1200" alt="<one sentence: what calls what, and what reads which files>">
+  <img src="docs/media/architecture.svg" width="1200" alt="The browser calls one Hono API; the API reads web history and registers through Keenable, makes every judgement with Verda Inference, bills through CREEM, and keeps frozen cases and evidence as committed files.">
 </picture>
 
-<Two or three sentences: what each service does, and what runs offline.>
+The React client (with React Three Fiber for the tree rings) talks to one Hono API over HTTP and server-sent events. The API
+calls Keenable (Time Machine, search, fetch, Monitors), Verda Inference (every judgement) and CREEM (credit wallet, checkout,
+usage meter, webhooks). Webhooks reach the laptop through a Cloudflare tunnel on `hooks.tervas.app`; the public site on
+`tervas.app` stays closed until the owner switches it on.
 
-**Committed state the client reads:** `<path>` (<count>) · `<path>` (<count>).
+**Committed state the client reads:** `data/cases/` (5 frozen real checks) · `evidence/eval-*.json` (2 evaluation runs over 63 labelled firms) · `evidence/runs/` (every run's full record with sources).
 
-<!-- Optional: one more Mermaid flowchart for the hardest part, with ok (green) and no (amber) outcomes:
-     classDef ok fill:#19c37d,stroke:#0b3d31,color:#04120d
-     classDef no fill:#f0a429,stroke:#7a4d06,color:#1d1200 -->
-
-| <Thing compared> | <property> | <property> | Result |
-| --- | --- | --- | --- |
-| **<case>** | | | ✅ <result> |
-| **<case>** | | | ⚠️ <partial, and why> |
+Site text is hostile input: it reaches Verda only inside per-request random delimiters, with look-alike tags stripped
+(`server/sanitize.ts`, unit-tested).
 
 ---
 
 ## ▍Run it
 
-Requirements: <runtime versions>, <browser>.
+Requirements: Node 22+, Chrome (for the Playwright checks).
 
 ```sh
-git clone <repo url> && cd <repo>
-<install command>
-<fetch-data command, if data is not committed>   # <what it fetches, checksummed>
+git clone https://github.com/itswinther/arctic-express && cd arctic-express
+npm install
 ```
 
 ```sh
-<run command>                                    # <url>
+npm run api          # API on http://localhost:8787 (no auto-restart; use this for demos)
+npx vite             # app on http://localhost:5173
+npm run demo         # or: build the app and serve it from the API on :8787
 ```
 
 | URL | What |
 | --- | --- |
-| `/` | <the demo: what a judge sees first> |
-| `/?view=<view>` | <the working view> |
+| `/` | Opening: the strongest real case, in one sentence |
+| `/proof` | The evaluation: escalated, warned vs licensed |
+| `/wow` | The 3D tree rings (`C` compares with a clean company) |
+| `/cases/new` | The working view: run a live check |
+| `/?present` | Presenter mode: `N` for the next step, `L` for the line to say |
 
-**No key needed to run the demo.** <What is committed so it runs offline.> Keys only matter for producing new data:
+**No key needed to open the screens:** they read the frozen cases in `data/cases/`. Keys matter only for new checks:
 
 ```sh
 # .env
-<KEY_NAME>=...      # <what it is used for, and nothing else>
+KEENABLE_API_KEY=...          # Time Machine, search, fetch, Monitors
+VERDA_INFERENCE_API_KEY=...   # every judgement step
+CREEM_API_KEY=...             # test mode: credit wallet, checkout, usage meter
+CREEM_WEBHOOK_SECRET=...      # verifies CREEM webhooks (fails closed without it)
+PUBLIC_SITE=off               # on = tervas.app serves the app through the tunnel
 ```
 
 ### Tests
 
 ```sh
-<test command>                                   # <n> tests
+bash verify.sh       # typecheck, 9 unit suites, sponsor API smoke; prints PASS or FAIL
 ```
 
-<One sentence on what the tests cover.>
+The suites cover the prompt sanitiser, credits (charge, refund, parallel reserves), the CREEM meter, the Keenable rate limiter,
+Monitors and signed webhooks, the public-site guard, the evaluation fixes, the register lookup and the screen derivations.
+
+Re-run the evaluation: `npx tsx evidence/run-eval.ts --new` (63 firms, about 16 minutes). Repeatability:
+`npx tsx evidence/run-repeat.ts shumbazs.com:5 holvi.com:3`.
 
 ---
 
 ## ▍Repository map
 
 ```
-<repo>/
-├── <folder>/            <one line: what is in it>
-├── evidence/            measured results, one file per run
-└── docs/                <contracts, demo script, assets>
+arctic-express/
+├── server/              Hono API: the agent (pipeline.ts, register.ts), credits, billing, monitors, guard
+├── shared/contract.ts   the types every lane builds against
+├── web/src/             screens, presenter mode; web/src/wow/ the 3D tree rings
+├── data/cases/          frozen real checks the screens open from
+├── data/labelled/       the evaluation firms and the control set, with label sources
+├── evidence/            evaluation runs, run records, the runners
+└── docs/                pricing, Verda write-up, judge challenges, brief and build log
 ```
 
 | Doc | |
 | --- | --- |
-| [docs/DEMO.md](docs/DEMO.md) | <90-second demo script with talking points> |
-| [docs/ASSETS.md](docs/ASSETS.md) | Provenance and licence of every asset |
+| [docs/PRICING.md](docs/PRICING.md) | Price list, packs, plans, cost and margin |
+| [docs/VERDA.md](docs/VERDA.md) | How Verda runs the solution, measured tokens, process |
+| [docs/parallax/judge-challenges.md](docs/parallax/judge-challenges.md) | The hardest questions, and what we built or answer |
+| [evidence/README.md](evidence/README.md) | Both evaluation runs, selection rules, false positives |
 
 ---
 
@@ -179,17 +197,21 @@ git clone <repo url> && cd <repo>
 
 We'd rather be precise than impressive.
 
-- <What is synthetic, sampled or assumed, and what is real.>
-- <What was measured or recorded, and what is a scripted preview, with a link to the details.>
-- <What a person decided by hand, and that the UI says so.>
-- <What is not validated.>
-- <Any allowance or threshold you declared, and where it is shown.>
+- **Real:** every check on screen and in `evidence/` was a live run against Keenable, Verda and CREEM (test mode). Nothing is synthetic; the 5 cases in `data/cases/` are frozen copies of real runs.
+- **The labels are public:** 33 firms from the UK FCA warning list (the 30 newest warnings plus 3 earlier ones) and 30 licensed fintechs named before any run. The warned firms' sites were mostly days old, which makes them easy; the control set of 20 young legitimate firms tests that.
+- **Escalate leans on adverse media:** without it, 17 of 33 warned firms reach Escalate (any finding stays 32 of 33). We show both.
+- **A person decides:** the agent sets a risk band (No findings, Review, Escalate) and writes a memo; Approve and Reject are the analyst's buttons, and the screen says so.
+- **Not validated:** precision on a customer's real applications (our pilot offer, `docs/PRICING.md`), non-UK regulators beyond the register lookup, and sites with no archived captures (reported as "no history", never as clean).
+- **CREEM is in test mode;** monitoring usage is metered for pack customers and invoiced only on the Platform plan.
 
 ## ▍Credits
 
 | | |
 | --- | --- |
-| <what it is used for> | [<library or asset>](<url>) (<licence>) |
-| Models | <model names and the APIs they were called through> |
+| Web history, search, fetch, monitoring | [Keenable](https://keenable.ai) (Time Machine, Search, Fetch, Monitors) |
+| Payments, credits, usage billing | [CREEM](https://creem.io) (test mode) |
+| Models | `deepseek-4-1-flash-1017` through [Verda Inference](https://verda.com) |
+| 3D | [three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs) (MIT) |
+| Labels | [UK FCA warning list](https://www.fca.org.uk/consumers/warning-list-unauthorised-firms), national regulators' registers |
 
-<p align="center"><sub>Built in <time> at <event>, <city>, <date>, with <tools>.</sub></p>
+<p align="center"><sub>Built in one day at Arctic Express Ground Hack, Espoo, 2026-12-03, with Claude Code.</sub></p>
