@@ -15,11 +15,11 @@ Run: `npm install`, then `npm run dev` → web http://localhost:5173 (API on :87
 
 | Lane | Who | Owns | Model |
 | --- | --- | --- | --- |
-| Lead | winther's session, later the teammate | `shared/contract.ts`, `CONTRACT.md`, `docs/STATE.md`, `package.json`, configs, `verify.sh`, `web/src/main.tsx` until the parallax brief hands it to Screens | strongest |
-| Core | agent in the lead's session | `server/**`, `data/cases/**`, `tools/smoke.sh` | strongest |
+| Lead | the parallax orchestrator session (since 11:58; previous lead session stopped) | `shared/contract.ts`, `CONTRACT.md`, `docs/STATE.md`, `package.json`, configs, `verify.sh`, README, `docs/PITCH.md`, `docs/VERDA.md`; `web/src/main.tsx` handed to Screens | strongest |
+| Core | parallax-logic (core) agents of the lead session | `server/**`, `data/cases/**`, `tools/smoke.sh` | strongest |
 | Wow (world + interaction) | **teammate's own Claude session** | `web/src/wow/**`, `web/public/wow/**`, `docs/parallax/wow-steps.json`, `docs/parallax/credits.md` (append only) | strongest |
 | Screens | parallax-ui (after the brief) | `web/src/app/**`, `web/src/screens/**`, `web/src/styles/**`, `web/public/` except `wow/` | strongest |
-| Evidence | later | `evidence/**`, `data/labelled/**` | mid |
+| Evidence | parallax-logic of the lead session | `evidence/**`, `data/labelled/**`, `web/src/lib/**` | strongest |
 
 ## Interfaces
 
