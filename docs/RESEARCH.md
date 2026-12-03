@@ -51,7 +51,21 @@ Hackathon rule: main track = build with **both CREEM and Keenable**. Team choice
 | Promo `[promo code removed]` = €500 compute | hackathon brief |
 | Bounty needs: Verda runs the solution (not a side feature), documented process (idea → prototype, why each Verda product), summary link posted in their Discord | hackathon brief |
 
-GPU instances, serverless containers and open 3D models: see the 3D section below (pending).
+GPU instances, serverless containers and open 3D models: see "3D" below.
+
+## 3D (Verda compute, open models, browser stack)
+
+| Fact | Source |
+| --- | --- |
+| Verda GPU on-demand $/GPU-h: L40S 48GB 2.079, A100 80GB 2.545, RTX PRO 6000 96GB 3.041, H100 5.508, H200 7.184, B200 10.19. Boot "as little as 30 s" (marketing). Images: Ubuntu or JupyterLab + startup script, no ready ComfyUI/vLLM image named | verda.com/gpu-instances, docs.verda.com/instances/create-an-instance |
+| Verda Serverless Containers: any Docker image (Hub, GHCR, private), scale to zero, billed per replica in 10-min blocks, spot ~50 % off; GPUs B300..L40S (H100 $6.059/h, L40S $2.287/h); health check on a port+path; called with the Inference API key as Bearer. No cold-start numbers | verda.com/serverless-containers, docs.verda.com/serverless-containers/quickstart |
+| Verda Inference models are text only as far as documented (no image or 3D model) | docs.verda.com/inference/models |
+| **TRELLIS.2** (Microsoft, MIT; nvdiffrast deps have own licences): image-to-3D, 4B, >=24 GB VRAM, H100 ~3 s at 512³, ~17 s at 1024³; exports PBR GLB. No Docker/ComfyUI path in README: budget ~1 h for a CUDA Dockerfile | github.com/microsoft/TRELLIS.2 |
+| Pixal3D (TencentARC, MIT, 2026-05) on TRELLIS.2 backbone, single or multi-view images | huggingface.co/TencentARC/Pixal3D |
+| Hunyuan3D 2.1: Tencent Community License, reportedly not valid in EU/UK (unverified) → avoid in Finland | app.cinevva.com timeline |
+| Text-to-3D in practice = text → image → TRELLIS.2. Image feeders: Z-Image Turbo (Apache 2.0), Qwen-Image (Apache 2.0); FLUX.2 dev is non-commercial | andrew.ooo roundup (check model cards) |
+| npm today: three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2, @sparkjsdev/spark 2.4.0 (Gaussian splats) | npm view, 2026-12-03 |
+| Not new: hosted "prompt in, pay per GLB" (Meshy, Tripo, Rodin, fal.ai TRELLIS 2 at $0.25–0.35/model); World Labs Marble sells generated worlds (~$1.20 each). No dedicated AI 3D asset marketplace found (one search) | docs.meshy.ai/api/pricing, 3daistudio.com, metavert.io |
 
 ## Landscape: what is not new
 
