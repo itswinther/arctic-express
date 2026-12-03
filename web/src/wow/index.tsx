@@ -10,12 +10,13 @@ import '@fontsource/jetbrains-mono/500.css'
 import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
-import { toTreeModel } from './rings'
+import { toTreeModel, type TreeModel } from './rings'
 import * as THREE from 'three'
 import { HOME_AZ, Specimen, specimenLayout, type Layout } from './Specimen'
 import { Stage, pickQuality } from './Stage'
 import { useReducedMotion } from './useReducedMotion'
 import { useWow } from './store'
+import { CUT_PX, RING_PX } from './theme'
 import { Chapter, Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import './wow.css'
 
@@ -107,6 +108,37 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
+/** At rest the story shows its scar (critic run 1): once the tree has grown, the slice cuts itself out (1.5 s) and the
+ *  readout stops on the first glowing scar ring. Any scroll, key or touch takes over and the auto cut stops. */
+function useAutoCut(model: TreeModel | null, reducedMotion: boolean) {
+  const readyAt = useWow((s) => s.readyAt)
+  useEffect(() => {
+    if (!model || !readyAt) return
+    const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
+    if (scar < 0) return
+    const target = CUT_PX + scar * RING_PX + 1
+    const GROWN_MS = 3200
+    const DURATION_MS = reducedMotion ? 0 : 1500
+    let raf = 0
+    let last = useWow.getState().scroll
+    if (last !== 0) return
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+    const step = () => {
+      const st = useWow.getState()
+      if (st.scroll !== last || st.compare || st.selected) return // the viewer took over
+      const t = DURATION_MS ? Math.min((performance.now() - readyAt - GROWN_MS) / DURATION_MS, 1) : 1
+      if (t >= 0) {
+        last = target * ease(t)
+        useWow.setState({ scroll: last })
+        if (t >= 1) return
+      }
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [model, readyAt, reducedMotion])
+}
+
 export default function Wow() {
   const cases = useCases()
   const ready = useWow((s) => !!s.readyAt)
@@ -124,6 +156,7 @@ export default function Wow() {
   )
   const views = useMemo(() => (layout ? { ...layout, compare: pair?.views } : null), [layout, pair])
   useWowInput(model)
+  useAutoCut(model, reducedMotion)
 
   return (
     <div className="wow-root">
