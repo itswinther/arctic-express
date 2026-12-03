@@ -34,11 +34,15 @@ function useCases(): Verification[] | null {
   return cases
 }
 
-/** The story is the case with the longest history and the most findings; ?case=<id or domain> picks one. */
+/** The opening's hero case; a cold /wow (no ?case) opens it so the story matches the pitch. */
+const HERO_DOMAIN = 'shumbazs.com'
+
+/** ?case=<id or domain> picks the story; otherwise the opening's hero case, else the longest history with the most findings. */
 function pickStory(cases: Verification[]): Verification {
   const id = new URLSearchParams(location.search).get('case')
   const score = (c: Verification) => c.layers.length + c.flags.filter((f) => f.severity !== 'low').length
-  return cases.find((c) => c.id === id || c.domain === id) ?? [...cases].sort((a, b) => score(b) - score(a))[0]
+  const hero = [...cases].filter((c) => c.domain === HERO_DOMAIN).sort((a, b) => b.id.localeCompare(a.id))[0]
+  return cases.find((c) => c.id === id || c.domain === id) ?? hero ?? [...cases].sort((a, b) => score(b) - score(a))[0]
 }
 
 /** The legitimate company shown beside the story on `C`: the longest history with nothing above low. */
