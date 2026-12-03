@@ -42,6 +42,10 @@ check "Keenable Time Machine versions >= 5 ($SITE)" "$code" "$body" "len(d.get('
 split "$(post "$KEENABLE_API_BASE/time-machine/fetch" "{\"urls\":[\"https://holvi.com/\"],\"as_of\":\"2020-06-01T00:00:00Z\",\"content\":{\"max_chars\":300}}" -H "X-API-Key: $KEENABLE_API_KEY")"
 check "Keenable Time Machine fetch as_of 2020-06-01" "$code" "$body" "d['results'][0]['status']=='ok'" "d['results'][0]['acquired_at']"
 
+# 4c. Keenable Monitors API answers (list only: creates nothing)
+split "$(curl -s -m 30 -w '\n%{http_code}' "$KEENABLE_API_BASE/monitors" -H "X-API-Key: $KEENABLE_API_KEY")"
+check "Keenable Monitors list" "$code" "$body" "isinstance(d.get('data'), list)" "f\"{len(d['data'])} monitors on the org\""
+
 # 5. CREEM: a credit-pack product and a checkout URL in the test store
 split "$(post "$CREEM_API_BASE/v1/products" '{"external_id":"smoke-credit-pack","name":"Verification credits (smoke test)","description":"Smoke test credit pack","price":300,"currency":"EUR","billing_type":"onetime"}' -H "x-api-key: $CREEM_API_KEY")"
 check "CREEM product" "$code" "$body" "d.get('id') or d.get('product',{}).get('id')" "d.get('id') or d.get('product',{}).get('id')"

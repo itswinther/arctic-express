@@ -1,0 +1,67 @@
+{
+  "_recorded": {
+    "what": "A real Keenable Monitors run (page monitor, sensitivity any) on a page whose text changes on every load, recorded 2026-12-03 for the dev replay (POST /api/monitors/:domain/replay).",
+    "fromKeenable": [
+      "event.data.run: the run object exactly as GET /v1/monitors/{id}/runs returned it (id, status, times, changes incl. diff)",
+      "event.data.page.title and event.data.page.change (= run.changes.diff)"
+    ],
+    "builtHere": [
+      "envelope id/type/created_at in the documented monitor.page.changed shape (no webhook was configured for this run)",
+      "event.data.monitor_id and event.data.page.url: rewritten to a neutral https://example-merchant.test/ (the replay replaces both with the watched monitor's)"
+    ],
+    "originalPage": "https://www.random.org/integers/ (rnd=new)"
+  },
+  "event": {
+    "id": "evt_recorded_487aa579f1e741b09807866d",
+    "type": "monitor.page.changed",
+    "created_at": "2026-12-03T10:32:11.958Z",
+    "data": {
+      "monitor_id": "mon_recorded",
+      "run": {
+        "id": "mrun_487aa579f1e741b09807866d",
+        "object": "monitor_run",
+        "status": "completed",
+        "changes": {
+          "changed": true,
+          "notified": false,
+          "baseline": false,
+          "version": 3,
+          "source": "live",
+          "summary": null,
+          "items": [],
+          "diff": {
+            "previous_at": "2026-12-03T10:32:03.457Z",
+            "ratio": 0.032,
+            "added": [
+              "10:32:11"
+            ],
+            "removed": [
+              "10:32:04"
+            ]
+          }
+        },
+        "created_at": "2026-12-03T10:32:10.229Z",
+        "started_at": "2026-12-03T10:32:10.238Z",
+        "ended_at": "2026-12-03T10:32:11.958Z"
+      },
+      "page": {
+        "url": "https://example-merchant.test/",
+        "title": "RANDOM.ORG - Integer Generator",
+        "summary": null,
+        "change": {
+          "previous_at": "2026-12-03T10:32:03.457Z",
+          "ratio": 0.032,
+          "added": [
+            "10:32:11"
+          ],
+          "removed": [
+            "10:32:04"
+          ]
+        }
+      }
+    },
+    "metadata": {
+      "domain": "example-merchant.test"
+    }
+  }
+}

@@ -92,6 +92,10 @@ const MAX_TOTAL_WAIT_MS = 30_000
  * waiting. Anything still failing is thrown: callers must record it, never read it as an empty answer.
  */
 async function post<T>(path: string, body: unknown, usage?: Usage): Promise<T> {
+  return request<T>('POST', path, body, usage)
+}
+
+async function request<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown, usage?: Usage, headers?: Record<string, string>): Promise<T> {
   const limiters = limitersFor(path)
   let waited = 0
   let n429 = 0
@@ -99,7 +103,7 @@ async function post<T>(path: string, body: unknown, usage?: Usage): Promise<T> {
   for (;;) {
     for (const l of limiters) await l.acquire()
     try {
-      return await postOnce<T>(path, body, usage)
+      return await requestOnce<T>(method, path, body, usage, headers)
     } catch (e) {
       const err = e as Error
       const is429 = e instanceof KeenableError && e.status === 429
@@ -140,12 +144,13 @@ function break429(path: string, e: unknown, waited: number): never {
   throw new KeenableError(429, err.code, `Keenable ${path} still rate limited after ${MAX_429_RETRIES} retries (${(waited / 1000).toFixed(1)} s)`)
 }
 
-async function postOnce<T>(path: string, body: unknown, usage?: Usage): Promise<T> {
+async function requestOnce<T>(method: string, path: string, body: unknown, usage?: Usage, headers?: Record<string, string>): Promise<T> {
   const base = env('KEENABLE_API_BASE', 'https://api.keenable.ai/v1').replace(/\/$/, '')
   const res = await fetch(`${base}${path}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'X-API-Key': env('KEENABLE_API_KEY') },
-    body: JSON.stringify(body),
+    method,
+    headers: { 'content-type': 'application/json', 'X-API-Key': env('KEENABLE_API_KEY'), ...(headers ?? {}) },
+    // Keenable's front end answers 411 to a POST without a body, so POSTs always send one ({} at least)
+    body: method === 'GET' || method === 'DELETE' ? undefined : JSON.stringify(body ?? {}),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
   const text = await res.text()
@@ -264,4 +269,82 @@ export async function detectHistorySource(force = false): Promise<'time-machine'
 
 export function historySourceCached(): 'time-machine' | 'search-fallback' | undefined {
   return detected
+}
+
+// ---------- Monitors (docs.keenable.ai; shapes verified live 2026-12-03) ----------
+
+export interface KMonitorChanges {
+  changed: boolean
+  notified?: boolean
+  baseline?: boolean
+  version?: number
+  source?: string
+  summary?: string | null
+  items?: unknown[]
+  diff?: { previous_at?: string; ratio?: number; added?: string[]; removed?: string[] } | null
+}
+
+export interface KMonitor {
+  id: string // mon_...
+  name: string
+  status: 'active' | 'paused' | 'disabled' | string
+  page?: { url: string; watch_for?: string; sensitivity?: string } | null
+  schedule?: { type: string; value: string } | null
+  /** `secret` (whsec_...) is returned only by the create call. Never log it. */
+  webhook?: { url: string; events: string[]; secret?: string } | null
+  metadata?: Record<string, unknown> | null
+  last_run_at?: string | null
+  created_at: string
+}
+
+export interface KMonitorRun {
+  id: string // mrun_...
+  monitor_id: string
+  status: 'queued' | 'running' | 'completed' | 'failed' | string
+  changes?: KMonitorChanges | null
+  error?: { code?: string; message?: string } | string | null
+  created_at: string
+  started_at?: string | null
+  ended_at?: string | null
+}
+
+export interface CreateMonitorBody {
+  name: string
+  type: 'page'
+  page: { url: string; watch_for: string; sensitivity: 'meaningful' | 'any' }
+  schedule: { type: 'interval'; value: string }
+  webhook?: { url: string; events: string[] } // omitted = no webhook (Keenable rejects webhook:false)
+  metadata?: Record<string, string>
+}
+
+export function createMonitor(body: CreateMonitorBody, idempotencyKey: string): Promise<KMonitor> {
+  return request<KMonitor>('POST', '/monitors', body, undefined, { 'Idempotency-Key': idempotencyKey })
+}
+export function getMonitor(id: string): Promise<KMonitor> {
+  return request<KMonitor>('GET', `/monitors/${encodeURIComponent(id)}`)
+}
+export function updateMonitor(id: string, patch: Partial<Pick<CreateMonitorBody, 'webhook' | 'page' | 'schedule'>>): Promise<KMonitor> {
+  return request<KMonitor>('PATCH', `/monitors/${encodeURIComponent(id)}`, patch)
+}
+export function deleteMonitor(id: string): Promise<unknown> {
+  return request<unknown>('DELETE', `/monitors/${encodeURIComponent(id)}`)
+}
+export async function listMonitors(name?: string): Promise<KMonitor[]> {
+  const d = await request<{ data?: KMonitor[] }>('GET', `/monitors${name ? `?name=${encodeURIComponent(name)}` : ''}`)
+  return d.data ?? []
+}
+/** Run now. 409 `run_in_progress` while a run is going (thrown as KeenableError 409). */
+export function triggerMonitor(id: string): Promise<KMonitorRun> {
+  return request<KMonitorRun>('POST', `/monitors/${encodeURIComponent(id)}/trigger`, {})
+}
+export function getMonitorRun(id: string, runId: string): Promise<KMonitorRun> {
+  return request<KMonitorRun>('GET', `/monitors/${encodeURIComponent(id)}/runs/${encodeURIComponent(runId)}`)
+}
+export async function listMonitorRuns(id: string): Promise<KMonitorRun[]> {
+  const d = await request<{ data?: KMonitorRun[] }>('GET', `/monitors/${encodeURIComponent(id)}/runs`)
+  return d.data ?? []
+}
+export async function listMonitorVersions(id: string): Promise<Record<string, unknown>[]> {
+  const d = await request<{ data?: Record<string, unknown>[] }>('GET', `/monitors/${encodeURIComponent(id)}/versions`)
+  return d.data ?? []
 }

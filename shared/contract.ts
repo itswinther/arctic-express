@@ -232,6 +232,8 @@ export interface MerchantMonitor {
   monitorId: string // Keenable mon_...
   url: string // watched homepage
   since: string // ISO, when the monitor was created ("Watching since <date>")
+  /** ISO, when Keenable finished the first snapshot; absent while it is still being taken (Check now answers 409 then). */
+  baselineAt?: string
   status: 'active' | 'paused' | 'disabled'
   webhook: boolean // true when Keenable delivers signed webhooks to us (public URL configured)
   checks: MonitorCheck[] // newest first

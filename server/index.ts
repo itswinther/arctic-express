@@ -25,11 +25,19 @@ import {
   requestCustomerAllowed,
 } from './credits.ts'
 import { envOptional, loadEnv } from './env.ts'
+import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked } from './monitors.ts'
 import { makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
 
 loadEnv()
 const app = new Hono()
+const port = Number(process.env.PORT ?? 8787)
+
+// A Cloudflare quick tunnel exposes this port for Keenable webhooks only: anything else that arrives through it is refused.
+app.use('*', async (c, next) => {
+  if (tunnelBlocked(c.req.method, c.req.path, (n) => c.req.header(n))) return c.json({ error: 'not available through the tunnel' }, 403)
+  await next()
+})
 const casesDir = join(process.cwd(), 'data', 'cases')
 const SUCCESS_URL = process.env.CREDITS_SUCCESS_URL ?? 'http://localhost:5173/credits/return'
 
@@ -253,14 +261,60 @@ app.post('/api/webhooks/creem', async (c) => {
   }
 })
 
-// Keenable Monitors (post-approval watching) are not wired yet; accept and log.
-app.post('/api/webhooks/keenable', async (c) => {
-  const raw = await c.req.text()
-  console.log(`keenable webhook: ${raw.slice(0, 200)}`)
-  return c.json({ ok: true })
+// ---------- Keenable Monitors (after Approve) ----------
+
+function monitorError(c: any, e: unknown) {
+  if (e instanceof MonitorError) return c.json({ error: e.message }, e.status as 404)
+  return c.json({ error: (e as Error).message }, 502)
+}
+
+app.post('/api/monitors', async (c) => {
+  const body = await c.req.json<{ verificationId?: string }>().catch(() => ({}) as { verificationId?: string })
+  if (!body.verificationId) return c.json({ error: 'verificationId is required' }, 400)
+  try {
+    const find = (id: string) => runs.get(id)?.verification ?? loadCases().find((x) => x.id === id)
+    return c.json(await createForVerification(body.verificationId, find))
+  } catch (e) {
+    return monitorError(c, e)
+  }
 })
 
-const port = Number(process.env.PORT ?? 8787)
+app.get('/api/monitors/:domain', (c) => {
+  const m = getMonitor(c.req.param('domain'))
+  return m ? c.json(m) : c.json({ error: 'not watched' }, 404)
+})
+
+app.post('/api/monitors/:domain/check', async (c) => {
+  try {
+    return c.json(await checkNow(c.req.param('domain')))
+  } catch (e) {
+    return monitorError(c, e)
+  }
+})
+
+// Dev only: a recorded real monitor.page.changed, signed and POSTed through /api/webhooks/keenable (stage fallback).
+app.post('/api/monitors/:domain/replay', async (c) => {
+  if (process.env.NODE_ENV === 'production') return c.json({ error: 'not available' }, 404)
+  try {
+    return c.json(await replay(c.req.param('domain'), port))
+  } catch (e) {
+    return monitorError(c, e)
+  }
+})
+
+// Standard Webhooks signature with the monitor's own secret; fails closed (401/503, nothing applied).
+app.post('/api/webhooks/keenable', async (c) => {
+  const raw = await c.req.text()
+  try {
+    const r = await handleKeenableWebhook(raw, (n) => c.req.header(n))
+    if (r.status >= 400) console.warn(`keenable webhook refused: ${r.status} ${String(r.body.error ?? '')}`)
+    return c.json(r.body, r.status as 200)
+  } catch (e) {
+    console.error('keenable webhook failed', (e as Error).message)
+    return c.json({ error: 'apply failed' }, 500) // Keenable retries; the delivery id is marked only after success
+  }
+})
+
 serve({ fetch: app.fetch, port }, () => {
   console.log(`api on http://localhost:${port}`)
   detectHistorySource().then((s) => console.log(`history source: ${s}`))
