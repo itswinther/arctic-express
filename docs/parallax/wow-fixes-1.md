@@ -27,5 +27,10 @@ Do them in this order, one commit each, and re-check the screen after each one a
 8. **Cold `/wow` without `?case`** opens interactivecrypto.com (`web/src/wow/index.tsx:41` picks the highest score).
    Default to the opening's case, shumbazs.com (`v_shumbazs.com_202612031019`).
 
+9. **Open a live run by id (added 15:45).** Presenter step 3 should show the case just run live in step 2. Today
+   `web/src/wow/index.tsx` looks `?case=` up only in the frozen list from GET /api/cases, so a live id falls back to
+   another company. When the id is not in that list, fetch `/api/cases/<id>` (it already serves persisted live runs).
+   Then tell the owner's session, which flips `WOW_LOADS_RUN_BY_ID` to true in `web/src/app/presenter.tsx`.
+
 Keep, so fixes don't break them: the glowing orange scar ring on the cut cross-section (the critic's "strongest image in
 the build"), the scar click showing dated before/after text "Captured by Keenable Time Machine", and the 20-second path.

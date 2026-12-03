@@ -303,3 +303,33 @@
 .about-gap {
   margin-top: var(--s2);
 }
+
+/* A capture: its stored text under its date, then the live site, labelled as today's (finding #4). */
+.about-source.is-capture {
+  align-items: baseline;
+}
+.about-capture {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--k));
+  min-width: 0;
+}
+.about-capture-text {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: calc(13 * var(--k));
+  line-height: calc(19 * var(--k));
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.about-capture-text span + span::before {
+  content: ' · ';
+  color: var(--muted);
+}
+.about-source.is-capture .about-capture a {
+  align-self: flex-start;
+  color: var(--muted);
+}
+.about-capture-text.is-same {
+  color: var(--muted);
+}

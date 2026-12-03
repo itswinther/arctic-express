@@ -48,3 +48,9 @@ Part C, after B: rehearse the live demo three times on the M6 and record the fal
 
 ## Results 2
 (the M6 session writes here)
+
+## Update from the owner's session (15:50) — read this after `git pull --no-rebase`
+- The owner's server and screen fixes are pushed (findings-report-1.md "Status 15:50"). **Part B can start now**, after Part A's wow fixes 5–7 or at 16:15, whichever is first.
+- `docs/parallax/wow-fixes-1.md` has a new **fix 9**: in `web/src/wow/index.tsx`, when `?case=<id>` is not in the GET /api/cases list, fetch `/api/cases/<id>` (it serves persisted live runs) so presenter step 3 can show the run just made. When it works, say so under Results 2; the owner's session flips `WOW_LOADS_RUN_BY_ID` in `web/src/app/presenter.tsx`.
+- `tools/smoke.sh` step 3 was edited by the owner's session: Keenable's schema extraction sometimes answers `answer_error: summary_failed` with the page intact; the step now passes on the content and says so. Keep that when you touch the file.
+- After pulling, restart your API (new routes: GET/POST /api/verify/:id/decision; checks now stream progress). Before Part B: `curl -s -X POST localhost:8787/api/credits/reset`.

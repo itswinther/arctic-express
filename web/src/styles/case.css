@@ -6,22 +6,43 @@
   padding: calc(112 * var(--k)) var(--margin) var(--s8);
 }
 
-.bar-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: calc(44 * var(--k));
-  font-size: calc(14 * var(--k));
-  color: var(--muted);
-  text-decoration: none;
-}
-.bar-link:hover {
-  color: var(--text);
-}
 
 .credits {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
   font-size: calc(14 * var(--k));
   color: var(--muted);
   white-space: nowrap;
+}
+.credits-buy {
+  min-height: calc(44 * var(--k));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 500;
+  font-size: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: text-decoration-color 0.2s;
+}
+.credits-buy:hover {
+  text-decoration-color: currentColor;
+}
+.credits-buy:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.credits-error {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  font-size: calc(13 * var(--k));
+  color: var(--accent);
 }
 
 /* ---------- new check field ---------- */
@@ -465,10 +486,11 @@
   border-color: var(--text);
 }
 
+/* Decision sits above the memo (finding #6): the rule goes under it, between deciding and reading. */
 .decision {
-  margin-top: var(--s4);
-  padding-top: var(--s3);
-  border-top: 1px solid var(--line);
+  margin: 0 0 var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
 }
 .decision-btns {
   display: flex;

@@ -5,7 +5,9 @@ import {
   CREDITS_PER_VERIFICATION,
   type AgentEvent,
   type AgentStep,
+  type CaseDecision,
   type CreditBalance,
+  type DecisionKind,
   type HistorySource,
   type Verification,
 } from '../../../shared/contract.ts'
@@ -132,6 +134,13 @@ export async function unwatchMonitor(domain: string): Promise<Result<null>> {
     return { ok: false, error: { kind: 'network', message: `The API did not answer (${(e as Error).message})` } }
   }
 }
+
+/** The analyst's stored decision on a case; null when none is recorded. 404 = the endpoint or run is unknown (callers fall back to local state). */
+export const getDecision = (id: string) => call<CaseDecision | null>(`/api/verify/${encodeURIComponent(id)}/decision`)
+
+/** Record (replace) the analyst's decision; the server's record comes back and drives the audit line. */
+export const postDecision = (id: string, decision: DecisionKind, note?: string) =>
+  call<CaseDecision>(`/api/verify/${encodeURIComponent(id)}/decision`, { method: 'POST', body: note ? { decision, note } : { decision } })
 
 /** Reads the checkout id CREEM appends to the success URL (checkout_id, or checkoutId). */
 export function checkoutIdFromUrl(search: string = typeof window !== 'undefined' ? window.location.search : ''): string | null {

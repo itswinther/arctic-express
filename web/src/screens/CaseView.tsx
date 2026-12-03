@@ -2,14 +2,15 @@
 // Top emphasis: the risk band and the checks marked Failed. Colour signals state only, always with its word.
 import { Component, Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import type { AgentEvent, CheckResult, Flag, MerchantMonitor, MonitorCheck, Verification } from '../../../shared/contract'
+import type { AgentEvent, CaseDecision, CheckName, CheckResult, DecisionKind, Flag, MerchantMonitor, MonitorCheck, Verification } from '../../../shared/contract'
 import { pageTitle } from '../app/brand'
-import { getCase, startVerify, useRun } from '../lib/api'
+import { getCase, getDecision, postDecision, startVerify, useRun } from '../lib/api'
 import { checkRows, riskBandLabel } from '../lib/derive'
 import { fmtCount, fmtDate } from '../lib/format'
 import { HERO_DOMAIN } from '../lib/demo'
 import { AboutData, VerificationAbout, registerLine, useAbout } from './AboutData'
 import { CreditsLine, NewCheckForm, rateLimitedLine, useCredits } from './NewCheck'
+import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
 import { usePresenter } from '../app/presenter'
 import { useMonitor, type MonitorState } from './monitor'
@@ -23,15 +24,31 @@ const CoreSample = lazy(() => loadWow().then((m) => ({ default: m.CoreSample }))
 const RESULT_WORD = { pending: 'Pending', passed: 'Passed', review: 'Review', failed: 'Failed' } as const
 const DECISIONS = ['Approve', 'Request info', 'Escalate to EDD', 'Reject'] as const
 type Decision = (typeof DECISIONS)[number]
+const DECISION_KIND: Record<Decision, DecisionKind> = { Approve: 'approve', 'Request info': 'request_info', 'Escalate to EDD': 'escalate_edd', Reject: 'reject' }
+const DECISION_WORD = Object.fromEntries(Object.entries(DECISION_KIND).map(([w, k]) => [k, w])) as Record<DecisionKind, Decision>
 
-/** Memo text with its flag citations ("[v_…:F0]") turned into buttons that open the ⓘ panel at that finding. */
-function withCites(text: string, open: (id: string) => void): ReactNode[] {
+/** Memo text with its citations turned into buttons that open the ⓘ panel: flags ("[v_…:F0]") at that finding, the
+ *  agent's register lookup ("[register]") at the register sources, as a chip "R". Without a register record the token is dropped. */
+function withCites(text: string, open: (id: string) => void, hasRegister: boolean): ReactNode[] {
   const parts: ReactNode[] = []
-  const re = /\[([^\]]*?:F\d+[^\]]*)\]/g
+  const re = /\[register\]|\[([^\]]*?:F\d+[^\]]*)\]/g
   let last = 0
   let m: RegExpExecArray | null
   while ((m = re.exec(text))) {
     parts.push(text.slice(last, m.index))
+    last = m.index + m[0].length
+    if (!m[1]) {
+      if (!hasRegister && typeof parts[parts.length - 1] === 'string') parts[parts.length - 1] = (parts[parts.length - 1] as string).replace(/\s+$/, '')
+      if (hasRegister)
+        parts.push(
+          <span key={m.index} className="cite-group">
+            <button type="button" className="cite" onClick={() => open('register')} aria-label="Sources of the register lookup">
+              R
+            </button>
+          </span>,
+        )
+      continue
+    }
     const ids = m[1].split(/[,;]\s*/).map((x) => x.trim()).filter((x) => /:F\d+$/.test(x))
     parts.push(
       <span key={m.index} className="cite-group">
@@ -42,18 +59,17 @@ function withCites(text: string, open: (id: string) => void): ReactNode[] {
         ))}
       </span>,
     )
-    last = m.index + m[0].length
   }
   parts.push(text.slice(last))
   return parts
 }
 
-function MemoText({ text }: { text: string }) {
+function MemoText({ text, hasRegister }: { text: string; hasRegister: boolean }) {
   const { open } = useAbout()
   return (
     <>
       {text.split(/\n{2,}/).map((para, i) => (
-        <p key={i}>{withCites(para, open)}</p>
+        <p key={i}>{withCites(para, open, hasRegister)}</p>
       ))}
     </>
   )
@@ -69,7 +85,8 @@ function monitorRow(m: MerchantMonitor): Row {
   const findings = [...m.findings].sort((a, b) => SEV[a.severity] - SEV[b.severity] || b.at.localeCompare(a.at))
   if (findings.length) {
     const top = findings[0]
-    return { name: 'Site after approval', result: top.severity === 'high' ? 'failed' : 'review', message: `${top.title}: ${top.detail}`, flags: findings, monitor: m }
+    const more = findings.length > 1 ? ` · +${findings.length - 1} more` : ''
+    return { name: 'Site after approval', result: top.severity === 'high' ? 'failed' : 'review', message: `${fmtDate(top.at)} · ${top.title}${more}`, flags: findings, monitor: m }
   }
   const n = m.checks.length
   const message = n > 1 ? `No change in ${fmtCount(n, 'check')} since ${fmtDate(m.since)}` : `No change since ${fmtDate(m.since)}`
@@ -216,14 +233,31 @@ function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
   )
 }
 
+type Shown = { d: Decision; at: string; by: string }
+const fromRecord = (r: CaseDecision): Shown | null => (DECISION_WORD[r.decision] ? { d: DECISION_WORD[r.decision], at: r.at, by: r.by || 'the analyst' } : null)
+
+/** The analyst decides; the decision is stored with the run record on the server (GET/POST /api/verify/:id/decision)
+ *  and the audit line is the server's record. If the endpoint is missing (404) or fails, it falls back to local state. */
 function DecisionBox({ v, mon }: { v: Verification; mon: MonitorState }) {
-  const [decision, setDecision] = useState<{ d: Decision; at: string } | null>(null)
-  useEffect(() => setDecision(null), [v.id])
+  const [decision, setDecision] = useState<Shown | null>(null)
+  const [saveNote, setSaveNote] = useState<string | null>(null)
+  useEffect(() => {
+    setDecision(null)
+    setSaveNote(null)
+    let alive = true
+    getDecision(v.id).then((r) => alive && r.ok && r.data && setDecision((cur) => cur ?? fromRecord(r.data!)))
+    return () => void (alive = false)
+  }, [v.id])
   // Cold open of a case that was approved (its domain is watched for this case): the approval is shown again.
-  const restored = !decision && mon.monitor?.verificationId === v.id ? { d: 'Approve' as Decision, at: mon.monitor.since } : null
+  const restored = !decision && mon.monitor?.verificationId === v.id ? { d: 'Approve' as Decision, at: mon.monitor.since, by: 'the analyst' } : null
   const shown = decision ?? restored
   const decide = (d: Decision) => {
-    setDecision({ d, at: new Date().toISOString() })
+    setDecision({ d, at: new Date().toISOString(), by: 'the analyst' })
+    setSaveNote(null)
+    postDecision(v.id, DECISION_KIND[d]).then((r) => {
+      if (r.ok) setDecision(fromRecord(r.data) ?? { d, at: new Date().toISOString(), by: 'the analyst' })
+      else if (r.error.kind !== 'not_found') setSaveNote(`Not saved on the server (${r.error.message}); kept on this page.`)
+    })
     // Approve also starts Keenable Monitors on the merchant's homepage (one monitor per domain).
     if (d === 'Approve' && !mon.monitor) void mon.watch(v.id)
   }
@@ -240,8 +274,13 @@ function DecisionBox({ v, mon }: { v: Verification; mon: MonitorState }) {
         ))}
       </div>
       <p className="audit mono" aria-live="polite">
-        {shown ? `${shown.d} · recorded ${shown.at.slice(0, 16).replace('T', ' ')} UTC by the analyst` : 'No decision recorded'}
+        {shown ? `${shown.d} · recorded ${shown.at.slice(0, 16).replace('T', ' ')} UTC by ${shown.by}` : 'No decision recorded'}
       </p>
+      {saveNote && (
+        <p className="audit is-error" role="status">
+          {saveNote}
+        </p>
+      )}
       {shown?.d === 'Approve' && (mon.starting || (!mon.monitor && mon.error)) && (
         <p className={`audit${mon.error ? ' is-error' : ''}`} role="status">
           {mon.starting ? 'Starting to watch the site…' : `Watching did not start: ${mon.error}`}
@@ -354,7 +393,9 @@ function CaseBody({
   events: AgentEvent[] | null
 }) {
   const running = status === 'running'
-  const captures = v.layers.length
+  // While running, "Captures read" climbs with AgentEvent.progress (capture N of M); without it, the layers so far.
+  const progress = running && events ? [...events].reverse().find((e) => e.progress)?.progress : undefined
+  const captures = Math.max(v.layers.length, progress?.done ?? 0)
   const band = riskBandLabel(v.riskBand)
   return (
     <>
@@ -374,7 +415,7 @@ function CaseBody({
             <div>
               <dt>Captures read</dt>
               <dd className="num" data-captures>
-                {fmtCount(captures, 'capture')}
+                {progress && progress.total > captures ? `${captures} of ${fmtCount(progress.total, 'capture')}` : fmtCount(captures, 'capture')}
               </dd>
             </div>
           </dl>
@@ -406,13 +447,15 @@ function CaseBody({
         <Checks rows={rows} live={running} />
         <aside className="case-side">
           {running && events && <LiveTree v={v} events={events} />}
+          {/* Decision first (finding #6): the buttons stay above the fold at 1440 x 900; the memo follows. */}
+          {!running && <DecisionBox v={v} mon={mon} />}
           <section className="memo" aria-labelledby="memo-h">
             <h2 id="memo-h" className="case-h2">
               Memo
             </h2>
             {v.memo ? (
               <>
-                <MemoText text={v.memo} />
+                <MemoText text={v.memo} hasRegister={!!v.register} />
                 {/* The agent identifies itself in the memo (brief section 8, agent rules). */}
                 <p className="memo-sign mono">
                   Automated check, {v.model || 'model pending'}, {fmtDate(v.completedAt ?? v.requestedAt)}
@@ -422,7 +465,6 @@ function CaseBody({
               <p className="memo-wait">{running ? 'The memo is written once the checks are done.' : 'No memo for this check.'}</p>
             )}
           </section>
-          {!running && <DecisionBox v={v} mon={mon} />}
         </aside>
       </div>
     </>
@@ -457,6 +499,8 @@ export default function CaseView() {
   const shownBalance = balance
 
   const reached = run.reached
+  // Checks the server has finished, one by one (AgentEvent.checksDone); empty when the server does not send it.
+  const checksDone = useMemo(() => [...new Set(run.events.flatMap((e) => e.checksDone ?? []))] as CheckName[], [run.events])
 
   // Keenable Monitors: read once the case is on screen and its run has finished (404 = not watched).
   const mon = useMonitor(v && status !== 'running' ? v.domain : null)
@@ -464,9 +508,9 @@ export default function CaseView() {
   const rows = useMemo<Row[]>(() => {
     if (!v) return []
     // `Verification.incomplete` is read by derive.ts: a check listed there reads Review with its message.
-    const base = checkRows(v, liveId ? { running: status === 'running', reached } : undefined)
+    const base = checkRows(v, liveId ? { running: status === 'running', reached, checksDone } : undefined)
     return mon.monitor && status !== 'running' ? [...base, monitorRow(mon.monitor)] : base
-  }, [v, liveId, status, reached, mon.monitor])
+  }, [v, liveId, status, reached, checksDone, mon.monitor])
 
   useEffect(() => {
     document.title = pageTitle(v ? `${v.domain} · case` : 'New check')
@@ -555,6 +599,7 @@ export default function CaseView() {
           <p className="memo-wait">Reading the web history…</p>
         </div>
       ) : null}
+      <SiteFooter />
     </main>
   )
 }

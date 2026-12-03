@@ -6,6 +6,7 @@ import {
   CREDIT_PACK,
   CREDITS_PER_VERIFICATION,
   type AgentStep,
+  type Layer,
   type MerchantMonitor,
   type MonitoringUsage,
   type RegisterCheck,
@@ -127,6 +128,37 @@ function SourceLink({ url, date }: { url: string; date?: string }) {
       ) : (
         <span>{url}</span>
       )}
+    </li>
+  )
+}
+
+/** A capture of the company's site (finding #4). Time Machine is an API, so there is no archive page to link: the
+ *  capture's own stored text is shown under its date, and the only link is the site as it is today, labelled so. */
+const captureText = (layer?: Layer) => (layer ? [layer.title, layer.facts.businessDescription].filter((x, i, a): x is string => !!x && a.indexOf(x) === i) : [])
+
+function CaptureSource({ url, date, layer, same }: { url: string; date?: string; layer?: Layer; same?: boolean }) {
+  const href = safeHref(url)
+  const said = same ? [] : captureText(layer)
+  return (
+    <li className="about-source is-capture">
+      {date && <span className="about-date num">{fmtDate(date)}</span>}
+      <div className="about-capture">
+        {same && <p className="about-capture-text is-same">Same text as the capture before</p>}
+        {said.length > 0 && (
+          <p className="about-capture-text">
+            {said.map((t, i) => (
+              <span key={i}>{t}</span>
+            ))}
+          </p>
+        )}
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer noopener" aria-label={`${url}, the live site today (not the capture)`} title={url}>
+            live site today
+          </a>
+        ) : (
+          <span>{url}</span>
+        )}
+      </div>
     </li>
   )
 }
@@ -332,6 +364,7 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
   const price = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
   const margin = price > 0 ? Math.round(((price - e.costEur) / price) * 100) : null
   const findings = [...v.flags].sort((a, b) => a.at.localeCompare(b.at))
+  const layerAt = (iso: string) => v.layers.find((l) => l.capturedAt === iso)
   const usage = useMonitoringUsage()
   return (
     <>
@@ -346,9 +379,13 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
                 <span className="about-date num">{fmtDate(f.at)}</span>
               </div>
               <ul className="about-sources">
-                {f.sources.map((s, i) => (
-                  <SourceLink key={i} url={s.url} date={s.capturedAt ?? s.publishedAt} />
-                ))}
+                {f.sources.map((s, i) =>
+                  s.capturedAt ? (
+                    <CaptureSource key={i} url={s.url} date={s.capturedAt} layer={layerAt(s.capturedAt)} />
+                  ) : (
+                    <SourceLink key={i} url={s.url} date={s.publishedAt} />
+                  ),
+                )}
               </ul>
               {f.sources.some((s) => s.quote) && (
                 <p className="about-quote">
@@ -381,8 +418,8 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
 
       <AboutSection title={`Captures read (${fmtCount(v.layers.length, 'capture')})`}>
         <ul className="about-sources">
-          {v.layers.map((l) => (
-            <SourceLink key={l.id} url={l.url} date={l.capturedAt} />
+          {v.layers.map((l, i) => (
+            <CaptureSource key={l.id} url={l.url} date={l.capturedAt} layer={l} same={i > 0 && captureText(l).join() === captureText(v.layers[i - 1]).join()} />
           ))}
         </ul>
       </AboutSection>
@@ -397,6 +434,7 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
           checked for Terms, Privacy Policy and pricing. A finding with high severity marks its check Failed; medium or low
           marks it Review. The agent raises findings only; a person approves or rejects.
         </p>
+        <p className="about-text about-gap">Search results vary between runs; repeat runs are in evidence/repeat-*.json.</p>
       </AboutSection>
 
       <AboutSection title="Model">

@@ -7,6 +7,7 @@ import { getCases } from '../lib/api'
 import { openingStory } from '../lib/derive'
 import { fmtCount } from '../lib/format'
 import { AboutData, VerificationAbout } from './AboutData'
+import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
 import '../styles/opening.css'
 
@@ -20,7 +21,8 @@ export default function Opening() {
   const v = story && cases ? cases.find((c) => c.id === story.caseId) : undefined
 
   // Long sentences set a step smaller so they stay four lines or fewer at display size.
-  const size = story && story.sentence.length > 78 ? 'is-long' : 'is-short'
+  const len = story?.sentence.length ?? 0
+  const size = len > 120 ? 'is-longer' : len > 78 ? 'is-long' : 'is-short'
 
   return (
     <main className="opening">
@@ -53,6 +55,7 @@ export default function Opening() {
           <p className="opening-support">No frozen case to open with yet.</p>
         </div>
       )}
+      <SiteFooter />
     </main>
   )
 }

@@ -195,8 +195,8 @@ exactlyOne('glossPrompt', glossPrompt([NASTY, '医疗器械']), 'site_content')
     return { items: [{ index: 0, english: 'medical devices (医疗器械)' }] }
   })
   assert.equal(calls, 1)
-  assert.equal(flags[0].before, 'furniture retail')
-  assert.equal(flags[0].after, 'medical devices (医疗器械)')
+  assert.equal(flags[0].before, 'Furniture retail') // capitalised (finding #18)
+  assert.equal(flags[0].after, 'Medical devices (医疗器械)') // English first, original in brackets
   assert.equal(flags[2].before, 'Hans Müller')
   await glossFlags([mk('A', 'B')], {} as any, async () => (calls++, { items: [] }))
   assert.equal(calls, 1, 'no call when all English')

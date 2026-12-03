@@ -28,6 +28,7 @@ import { envOptional, loadEnv } from './env.ts'
 import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, unwatch, viaTunnel } from './monitors.ts'
 import { handleGetCredits, recordCreemEvent, RECORDED_CREEM_EVENTS } from './billing.ts'
 import { loadVerification, saveVerification } from './persist.ts'
+import { loadDecision, recordDecision } from './decisions.ts'
 import { PublicRateLimiter, publicCustomerAllowed, publicSiteOn } from './public.ts'
 import { loadVerdaPrices, verdaPrice } from './clients/usage.ts'
 import { verdaModel } from './clients/verda.ts'
@@ -201,6 +202,27 @@ app.get('/api/verify/:id', (c) => {
   if (run?.verification) return c.json(run.verification)
   const v = loadCases().find((x) => x.id === id) ?? loadVerification(id)
   return v ? c.json(v) : c.json({ error: 'not found' }, 404)
+})
+
+// The analyst's decision (finding #16), stored in data/runtime/decisions/. Through the tunnel the frozen cases are
+// read-only, so public visitors cannot change what judges see; local requests may always write.
+const isFrozenCase = (id: string) => loadCases().some((x) => x.id === id)
+const knownVerification = (id: string) => !!runs.get(id)?.verification || isFrozenCase(id) || !!loadVerification(id)
+app.get('/api/verify/:id/decision', (c) => {
+  const id = c.req.param('id')
+  if (!knownVerification(id)) return c.json({ error: 'not found' }, 404)
+  return c.json(loadDecision(id))
+})
+app.post('/api/verify/:id/decision', async (c) => {
+  const id = c.req.param('id')
+  const body = await c.req.json().catch(() => ({}))
+  const frozen = isFrozenCase(id)
+  const r = recordDecision(id, body, {
+    exists: frozen || knownVerification(id),
+    frozen,
+    publicRequest: viaTunnel((n) => c.req.header(n)),
+  })
+  return r.ok ? c.json(r.decision) : c.json({ error: r.error }, r.status)
 })
 
 app.get('/api/verify/:id/events', (c) => {
