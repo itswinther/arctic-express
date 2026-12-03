@@ -27,7 +27,7 @@ Run: `npm install`, then `npm run dev` → web http://localhost:5173 (API on :87
 
 **Wow lane:** `web/src/wow/index.tsx` default-exports the `/wow` route. It also exports, for the Screens lane and presenter mode:
 ```ts
-export function HistoryTree(props: {   // was CoreSample; the wow concept is now a tree with growth rings
+export function CoreSample(props: {   // name kept from the spike; renders the company as a tree with growth rings
   verification: Verification        // layers oldest-first, flags; from /api/cases/:id or a live run
   focusFlagId?: string              // camera eases to this scar
   liveEvents?: AgentEvent[]         // when set, layers/flags appear as events arrive (hero moment)
