@@ -138,6 +138,7 @@ export default function Wow() {
         )}
       </SceneBoundary>
       <div className="wow-grid" aria-hidden />
+      <div className="wow-topshade" aria-hidden />
 
       <nav className="wow-nav">
         <a href="/" data-wow-back>
