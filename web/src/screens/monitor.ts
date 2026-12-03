@@ -29,6 +29,8 @@ async function monitorCall(path: string, method: 'GET' | 'POST', body?: unknown)
     if (typeof json?.error === 'string') return { ok: false, message: json.error }
     return { ok: false, message: res.status >= 500 ? 'the server did not answer, try again' : `HTTP ${res.status}` }
   }
+  // GET 200 with null = not watched (contract since 13:45; the 404 above stays for older servers).
+  if (json === null && method === 'GET') return { ok: true, data: null }
   if (!json || typeof json.domain !== 'string') return { ok: false, message: 'The API returned no monitor' }
   return { ok: true, data: { ...json, checks: json.checks ?? [], findings: json.findings ?? [] } as MerchantMonitor }
 }

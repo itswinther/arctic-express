@@ -138,7 +138,7 @@ export interface Api {
   'POST /api/credits/reset': { req: { customerId?: string }; res: CreditBalance }
   /** Keenable Monitors (after Approve). One monitor per domain. */
   'POST /api/monitors': { req: { verificationId: string }; res: MerchantMonitor }
-  'GET /api/monitors/:domain': MerchantMonitor // 404 when the domain is not watched
+  'GET /api/monitors/:domain': MerchantMonitor | null // 200 with null when the domain is not watched (no console 404 on every case view)
   /** Run the monitor now (Keenable trigger), wait for the run (<= ~20 s), apply any change; same code path as the webhook. */
   'POST /api/monitors/:domain/check': { req: {}; res: MerchantMonitor }
   /** Dev only: feed a recorded monitor.page.changed event through the webhook handler (fallback for the stage). */
