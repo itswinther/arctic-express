@@ -1,0 +1,160 @@
+{
+  "id": "v_usecollarai.com_202612031241",
+  "domain": "usecollarai.com",
+  "requestedAt": "2026-12-03T12:41:42.663Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_usecollarai.com_202612031241:L0",
+      "capturedAt": "2025-12-15T11:18:41Z",
+      "url": "https://usecollarai.com",
+      "title": "Home | Collar",
+      "facts": {
+        "companyName": "Collar",
+        "businessDescription": "We build for Secure, offline operator teams — hands-free, precision automation with private, document-based AI answers.",
+        "businessCategory": "offline ai automation",
+        "address": "Singapore",
+        "country": "Singapore",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L1",
+      "capturedAt": "2026-04-24T00:07:27Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar AI",
+      "facts": {
+        "companyName": "Collar",
+        "businessDescription": "Military-grade agentic AI, deployed on your infrastructure, helping anyone build and use agents easily while retaining full control and ownership over their data.",
+        "businessCategory": "agentic ai platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L2",
+      "capturedAt": "2026-05-31T11:19:27Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar AI: Domain-Expert Agents for Enterprise Workflows",
+      "facts": {
+        "companyName": "Collar AI",
+        "businessDescription": "Collar agents own your highest-value workflows end-to-end, deployed across the enterprise.",
+        "businessCategory": "enterprise ai agents",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L3",
+      "capturedAt": "2026-06-29T06:03:29Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar AI: Domain-expert due diligence agents that own the whole workflow",
+      "facts": {
+        "companyName": "Collar",
+        "businessDescription": "We build domain-expert agents that own the entire due diligence workflow — gathering and reading every document, analysing it against your criteria, and producing the memo your team ships.",
+        "businessCategory": "ai due diligence agents",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L4",
+      "capturedAt": "2026-07-30T08:20:29Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar AI: Your AI deal agent",
+      "facts": {
+        "companyName": "Collar AI",
+        "businessDescription": "Your AI deal agent. The entire deal funnel runs by itself — source, diligence, chase, memo.",
+        "businessCategory": "ai deal sourcing",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L5",
+      "capturedAt": "2026-08-29T08:31:28Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar AI: Source, research and diligence deals with one company brain",
+      "facts": {
+        "companyName": "Collar AI",
+        "businessDescription": "Source, research and diligence deals with one company brain.",
+        "businessCategory": "deal sourcing software",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L6",
+      "capturedAt": "2026-09-30T03:13:35Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar AI: AI-native investor relations and equity research for undercovered public companies",
+      "facts": {
+        "companyName": "Collar AI",
+        "businessDescription": "AI-native investor relations and equity research for undercovered public companies.",
+        "businessCategory": "investor relations software",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L7",
+      "capturedAt": "2026-10-30T02:06:35Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar",
+      "facts": {
+        "companyName": "Collar",
+        "businessDescription": "An IR CRM that runs itself. No more spreadsheets. Drop in models, scripts, press releases, guidance and call notes, and Collar updates every investor record and next step for you.",
+        "businessCategory": "investor relations software",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_usecollarai.com_202612031241:L8",
+      "capturedAt": "2026-11-30T06:07:34Z",
+      "url": "https://usecollarai.com",
+      "title": "Collar",
+      "facts": {
+        "companyName": "Collar",
+        "businessDescription": "AI that gets your investor relations work done across all your platforms, into one place.",
+        "businessCategory": "investor relations ai",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [],
+  "riskBand": "no_findings",
+  "memo": "This memo concerns Collar (usecollarai.com), a firm describing itself as providing AI investor relations software across multiple platforms, with no address shown on the site. The rule-based risk band is no_findings and no flags were raised. The register lookup performed on 2026-12-03 returned not_applicable for Singapore, on the basis that investor relations software needs no financial licence, so no register was consulted [register]. The site's history was drawn from nine archived captures dated 2025-12-15 to 2026-11-30, but no company registry or legal-entity check appears to have been completed, and the absence of a published address leaves the operating entity unconfirmed. A human should therefore confirm the legal entity and its registration details, and ask the merchant to explain why no business address is shown and who operates the site.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 20,
+    "verdaPromptTokens": 12036,
+    "verdaCompletionTokens": 2266,
+    "costEur": 0.0908,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2025-12-15T11:18:41Z",
+  "companyName": "Collar",
+  "register": {
+    "register": "none",
+    "jurisdiction": "SG",
+    "status": "not_applicable",
+    "summary": "The site describes investor relations software that needs no financial licence, so no regulator register was checked.",
+    "checkedAt": "2026-12-03T12:41:54.771Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:41:59.406Z",
+  "label": "legitimate"
+}

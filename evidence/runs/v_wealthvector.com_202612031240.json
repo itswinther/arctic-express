@@ -1,0 +1,210 @@
+{
+  "id": "v_wealthvector.com_202612031240",
+  "domain": "wealthvector.com",
+  "requestedAt": "2026-12-03T12:40:10.510Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_wealthvector.com_202612031240:L0",
+      "capturedAt": "2026-07-22T11:12:09Z",
+      "url": "https://wealthvector.com",
+      "title": "Model B custody for UK wealth managers and advisers",
+      "facts": {
+        "companyName": "WealthVector",
+        "businessDescription": "The award-winning, AI-native custody and investment platform for wealth managers and advisers.",
+        "businessCategory": "custody platform",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 1fec8b",
+          "Person 695c56",
+          "Person 178aa9",
+          "Person 50ccf9",
+          "Person 7a986e",
+          "Person beeaec",
+          "Person c4d94f",
+          "Person 54f43f",
+          "Person 50a2ee",
+          "Person 585886",
+          "Person 6032cf",
+          "Person 272cf6"
+        ]
+      },
+      "flagIds": [
+        "v_wealthvector.com_202612031240:F0"
+      ]
+    },
+    {
+      "id": "v_wealthvector.com_202612031240:L1",
+      "capturedAt": "2026-08-30T17:28:08Z",
+      "url": "https://wealthvector.com",
+      "title": "Model B custody for UK wealth managers and advisers",
+      "facts": {
+        "companyName": "WealthVector",
+        "businessDescription": "The award-winning, AI-native custody and investment platform for wealth managers and advisers.",
+        "businessCategory": "custody platform",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 1fec8b",
+          "Person 695c56",
+          "Person 178aa9",
+          "Person 50ccf9",
+          "Person 7a986e",
+          "Person beeaec",
+          "Person c4d94f",
+          "Person 54f43f",
+          "Person 50a2ee",
+          "Person 585886",
+          "Person 6032cf",
+          "Person 272cf6"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wealthvector.com_202612031240:L2",
+      "capturedAt": "2026-09-25T02:03:52Z",
+      "url": "https://wealthvector.com",
+      "title": "Model B custody for UK wealth managers and advisers",
+      "facts": {
+        "companyName": "WealthVector",
+        "businessDescription": "The award-winning, AI-native custody and investment platform for wealth managers and advisers.",
+        "businessCategory": "custody platform",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 1fec8b",
+          "Person 695c56",
+          "Person 178aa9",
+          "Person 50ccf9",
+          "Person 7a986e",
+          "Person beeaec",
+          "Person c4d94f",
+          "Person 54f43f",
+          "Person 50a2ee",
+          "Person 585886",
+          "Person 6032cf",
+          "Person 272cf6"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wealthvector.com_202612031240:L3",
+      "capturedAt": "2026-10-30T19:28:52Z",
+      "url": "https://wealthvector.com",
+      "title": "Model B custody for UK wealth managers and advisers",
+      "facts": {
+        "companyName": "WealthVector",
+        "businessDescription": "The award-winning, AI-native custody and investment platform for wealth managers and advisers.",
+        "businessCategory": "custody platform",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 1fec8b",
+          "Person 695c56",
+          "Person 178aa9",
+          "Person 50ccf9",
+          "Person 7a986e",
+          "Person beeaec",
+          "Person c4d94f",
+          "Person 54f43f",
+          "Person 50a2ee",
+          "Person 585886",
+          "Person 6032cf",
+          "Person 272cf6"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_wealthvector.com_202612031240:L4",
+      "capturedAt": "2026-11-30T16:27:53Z",
+      "url": "https://wealthvector.com",
+      "title": "Model B custody for UK wealth managers and advisers",
+      "facts": {
+        "companyName": "WealthVector",
+        "businessDescription": "The award-winning, AI-native custody and investment platform for wealth managers and advisers, authorised and regulated by the Financial Conduct Authority as a Model B custody provider.",
+        "businessCategory": "model b custody",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 1fec8b",
+          "Person 695c56",
+          "Person 178aa9",
+          "Person 50ccf9",
+          "Person 7a986e",
+          "Person beeaec",
+          "Person c4d94f",
+          "Person 54f43f",
+          "Person 50a2ee",
+          "Person 585886",
+          "Person 6032cf",
+          "Person 272cf6"
+        ],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_wealthvector.com_202612031240:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_wealthvector.com_202612031240:F0",
+      "kind": "young_site",
+      "severity": "medium",
+      "at": "2026-07-22T11:12:09Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-07-22, 134 days ago.",
+      "sources": [
+        {
+          "url": "https://wealthvector.com",
+          "capturedAt": "2026-07-22T11:12:09Z"
+        }
+      ]
+    },
+    {
+      "id": "v_wealthvector.com_202612031240:F1",
+      "kind": "policies_missing",
+      "severity": "low",
+      "at": "2026-11-30T16:27:53Z",
+      "title": "Merchant policies missing",
+      "detail": "No visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "visible pricing",
+      "sources": [
+        {
+          "url": "https://wealthvector.com",
+          "capturedAt": "2026-11-30T16:27:53Z"
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "Memo for compliance review, WealthVector (wealthvector.com), prepared 2026-12-03. The site describes itself as an AI-native custody and investment platform for wealth managers, claiming authorisation and regulation by the FCA as a Model B custody provider, but shows no address. The rule-based risk band is review, with a medium flag for a young site first captured 2026-07-22 [v_wealthvector.com_202612031240:F0] and a low flag for missing policies, as no visible pricing was found across archived policy URLs, the live homepage and the newest capture of 2026-11-30 [v_wealthvector.com_202612031240:F1]. The agent's own FCA Financial Services Register lookup on 2026-12-03 returned not_found, with no entry for WealthVector or wealthvector.com [register]. A human should ask the merchant to explain this mismatch and provide its licence documents, confirm the legal entity in the company registry, and establish whether any authorised entity actually operates this website. The pricing and policy gap should also be put to the merchant, and the absence of a stated address means the operating entity still needs to be identified.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 9,
+    "timeMachineCalls": 12,
+    "verdaPromptTokens": 15007,
+    "verdaCompletionTokens": 1899,
+    "costEur": 0.1095,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-07-22T11:12:09Z",
+  "companyName": "WealthVector",
+  "register": {
+    "register": "UK FCA Financial Services Register",
+    "jurisdiction": "GB",
+    "status": "not_found",
+    "summary": "No entry for WealthVector or wealthvector.com found on the FCA register, searched 2026-12-03.",
+    "checkedAt": "2026-12-03T12:40:26.034Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:40:37.699Z",
+  "label": "legitimate"
+}

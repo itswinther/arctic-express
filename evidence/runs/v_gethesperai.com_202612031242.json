@@ -1,0 +1,136 @@
+{
+  "id": "v_gethesperai.com_202612031242",
+  "domain": "gethesperai.com",
+  "requestedAt": "2026-12-03T12:42:34.753Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_gethesperai.com_202612031242:L0",
+      "capturedAt": "2026-05-31T06:08:10Z",
+      "url": "https://gethesperai.com",
+      "title": "AI-Powered Claims Investigation for Insurance",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "Hesper AI builds AI investigation agents that detect and investigate insurance fraud end-to-end, from red flag triage to evidence gathering, statement analysis, and investigation-ready reports.",
+        "businessCategory": "insurance fraud investigation ai",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gethesperai.com_202612031242:L1",
+      "capturedAt": "2026-06-27T14:42:11Z",
+      "url": "https://gethesperai.com",
+      "title": "AI-Powered Claims Investigation for Insurance",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "AI investigation agents that detect and investigate insurance fraud end-to-end, from red flag triage to evidence gathering, statement analysis, and investigation-ready reports.",
+        "businessCategory": "insurance fraud investigation ai",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gethesperai.com_202612031242:L2",
+      "capturedAt": "2026-07-30T13:46:12Z",
+      "url": "https://gethesperai.com",
+      "title": "AI Claims Automation - First Notice to Final Recovery",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "Hesper is the AI claims resolution platform whose AI agents run the entire claims lifecycle - intake, coverage, investigation, settlement, recovery.",
+        "businessCategory": "ai claims automation",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gethesperai.com_202612031242:L3",
+      "capturedAt": "2026-08-30T15:22:12Z",
+      "url": "https://gethesperai.com",
+      "title": "AI Claims Automation - First Notice to Final Recovery",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "Hesper is the AI claims resolution platform whose AI agents run the entire claims lifecycle - intake, coverage, investigation, settlement, recovery.",
+        "businessCategory": "ai claims automation",
+        "contactEmail": "support@gethesperai.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gethesperai.com_202612031242:L4",
+      "capturedAt": "2026-09-30T02:43:11Z",
+      "url": "https://gethesperai.com",
+      "title": "AI Claims Automation - First Notice to Final Recovery",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "Hesper AI is an AI claims resolution platform for property and casualty carriers, TPAs and MGAs.",
+        "businessCategory": "ai claims automation",
+        "contactEmail": "support@gethesperai.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gethesperai.com_202612031242:L5",
+      "capturedAt": "2026-10-30T14:19:12Z",
+      "url": "https://gethesperai.com",
+      "title": "AI Claims Automation - First Notice to Final Recovery",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "Hesper AI is an AI claims resolution platform for property and casualty carriers, TPAs and MGAs.",
+        "businessCategory": "ai claims automation",
+        "contactEmail": "support@gethesperai.com",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gethesperai.com_202612031242:L6",
+      "capturedAt": "2026-11-30T19:28:12Z",
+      "url": "https://gethesperai.com",
+      "title": "AI Claims Automation - First Notice to Final Recovery",
+      "facts": {
+        "companyName": "Hesper AI",
+        "businessDescription": "Hesper AI is an AI claims resolution platform for property and casualty carriers, TPAs and MGAs.",
+        "businessCategory": "ai claims automation",
+        "contactEmail": "support@gethesperai.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [],
+  "riskBand": "no_findings",
+  "memo": "Memo for compliance review, Hesper AI (gethesperai.com). The site describes an AI claims resolution platform for property and casualty carriers, TPAs and MGAs, and shows no address; the rule-based checks returned no findings and the risk band is no_findings. The register lookup on 2026-12-03 returned not_applicable with no register or jurisdiction identified [register], because the described activity is claims software rather than a licensed financial service; that result is informational only and does not change the risk band. Archived captures of the site exist from 2026-05-31 to 2026-11-30 (seven captures), but no company registry or legal entity check was completed, so the entity behind the site is not confirmed. A human should confirm the legal entity in the relevant company registry, check whether the site's claims about carrier and TPA customers can be substantiated, and ask the merchant for its business registration details given the absence of any address on the site. No flags were raised, and no checks beyond the register lookup and archive review were completed.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 16,
+    "verdaPromptTokens": 15045,
+    "verdaCompletionTokens": 1999,
+    "costEur": 0.102,
+    "verdaPriceSource": "list-price",
+    "priceEur": 1.5
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-05-31T06:08:10Z",
+  "companyName": "Hesper AI",
+  "register": {
+    "register": "none",
+    "jurisdiction": "unknown",
+    "status": "not_applicable",
+    "summary": "The site describes AI claims software that needs no financial licence, so no regulator register was checked.",
+    "checkedAt": "2026-12-03T12:42:42.780Z",
+    "sources": []
+  },
+  "completedAt": "2026-12-03T12:42:49.124Z",
+  "label": "legitimate"
+}
