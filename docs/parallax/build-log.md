@@ -20,6 +20,8 @@ Orchestrator: `docs/parallax/orchestrator-prompt.md`. Unattended: no (owner pres
 - 11:30 Spike passed (teammate's lane, recorded in docs/STATE.md): tree + ring cross-section from fixture, 120 fps headed on Apple M6, gate 10/11 (favicon 404, since fixed).
 - 11:45 Orchestrator screenshot of `/wow` (Chrome, headless, reduced motion): renders cryptobrokerscapital.com from the frozen cases as a sapling + glowing cross-section disc, 0 console errors. Lane not spawned by this orchestrator (teammate's session owns it).
 
+- 3c5e92a (wow-lane): tree growth, scroll-to-cut cross-section, findings rail and evidence card (rungs 1-2 per its message). Not yet gated by the orchestrator.
+
 ## Decisions and events
 - 11:44 Fresh start (no build log). Clock 11:44, ahead of the 12:00 setup slot.
 - 11:45 Playwright bundled browser and Edge missing; Chrome channel works. Logged above.
@@ -30,3 +32,4 @@ Orchestrator: `docs/parallax/orchestrator-prompt.md`. Unattended: no (owner pres
 - 11:58 Owner additions (verbatim intent): this session is also the ship-fast lead (Core → parallax-logic, Evidence, Story per ship-fast phases 4–5); after every commit `git pull --rebase` + push to origin/main (never force, never .env). Tasks: (1) before 13:00 strip "<site_content>", "</site_content>", "<case_data>", "</case_data>" from all site-derived strings in server/pipeline.ts before prompts, re-run verify.sh; (2) 13:30–14:15 Keenable Monitors on Approve (POST /v1/monitors on the homepage, "Watching since <date>", details in ⓘ), POST /api/webhooks/keenable with fail-closed signature check adding a dated "Site changed after approval" finding, dev-only replay of a recorded monitor.page.changed; placed on the cut line right after "1920 viewport tuning"; ask owner first whether Keenable can trigger a monitor on demand; (3) 16:00–16:45, never cut: docs/VERDA.md one page + 3-minute Verda talking points in docs/PITCH.md, tell owner when pushed; (4) CREEM test store expiry note in STATE Known issues, stay in test mode.
 - 11:58 Cut line now: 1920 viewport tuning → Keenable Monitors → the decision audit line → live growth on the working view → "Store policies" check. (Evaluation size cut removed at 11:52.)
 - 12:05 Owner: the teammate works only on the wow screen; all other work stays in this session. When the owner's usage runs out, the owner switches to the teammate's session: that session resumes from this log (orchestrator step 0), so the State section must stay current after every integration and be pushed.
+- 12:10 Security review: unsafe href scheme in `web/src/wow/Hud.tsx:200` (Wow lane's file, not edited here). Request filed in STATE; Core lane to drop non-http(s) source URLs server-side.
