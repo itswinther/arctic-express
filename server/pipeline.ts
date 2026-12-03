@@ -1,4 +1,5 @@
-// The verification agent: web history -> facts per capture -> change flags -> adverse media -> memo -> charge.
+// The verification agent: charge (1 credit, refunded on error) -> web history -> facts per capture -> change flags
+// -> adverse media -> memo.
 // verify() is an async generator of AgentEvent; its return value is the finished Verification.
 import {
   CREDIT_PACK,
@@ -17,8 +18,8 @@ import {
 import * as keenable from './clients/keenable.ts'
 import { Usage } from './clients/usage.ts'
 import { chat, chatJson, verdaModel, type ChatMessage } from './clients/verda.ts'
-import { chargeVerification } from './credits.ts'
-import { delimit } from './sanitize.ts'
+import { refundVerification, reserveVerification, type ChargeResult } from './credits.ts'
+import { delimit, isHttpUrl, scrubFlag, scrubLayer, scrubVerification, searchSafeName } from './sanitize.ts'
 
 const MAX_LAYERS = 12
 const MIN_TM_VERSIONS = 3
@@ -35,6 +36,9 @@ export interface VerifyOptions {
   customerId?: string
   label?: Verification['label']
   id?: string
+  /** A charge already reserved by the caller (the API reserves before it answers, so it can return 402). Without one
+   *  the run reserves its own credit at the start (CLI). Either way the run refunds it if it ends in error. */
+  charge?: ChargeResult
   /** Called once with the live Verification object; it is mutated as the run progresses. */
   onStart?: (v: Verification) => void
 }
@@ -271,7 +275,7 @@ async function tmLayer(home: string, subpages: string[], asOf: string, usage: Us
   const results = await keenable.tmFetch([home, ...subpages], asOf, PAGE_CHARS, usage)
   const pages: Page[] = []
   for (const r of results) {
-    if (r.status !== 'ok' || !r.content || !r.acquired_at) continue
+    if (r.status !== 'ok' || !r.content || !r.acquired_at || !isHttpUrl(r.url)) continue
     // a sub-page captured long before the homepage capture would describe another era: skip it
     if (pages.length > 0 && daysBetween(r.acquired_at, pages[0].capturedAt) > 400) continue
     pages.push({ url: r.url, path: new URL(r.url).pathname.replace(/\/$/, '') || '/', capturedAt: r.acquired_at, title: r.title, content: r.content })
@@ -576,10 +580,12 @@ export function adversePrompt(name: string, domain: string, hits: keenable.Searc
 }
 
 async function adverseMedia(name: string, domain: string, usage: Usage, nextFlagId: () => string): Promise<{ flags: Flag[]; hits: number }> {
-  const quoted = `"${name}"`
+  // The name comes from the site: no quotes or search operators of its own may reach the query.
+  const safeName = searchSafeName(name) || domain.split('.')[0]
+  const quoted = `"${safeName}"`
   const queries: keenable.SearchParams[] = [
     { query: `${quoted} fraud scam warning complaints`, exclude_domains: [domain], max_results: 8, snippet_max_length: 500 },
-    { query: `${name} ${domain} warning unauthorised firm`, site: 'fca.org.uk', max_results: 5, snippet_max_length: 500 },
+    { query: `${safeName} ${domain} warning unauthorised firm`, site: 'fca.org.uk', max_results: 5, snippet_max_length: 500 },
     { query: `${domain} scam review warning`, exclude_domains: [domain], max_results: 6, snippet_max_length: 500 },
   ]
   const lists = await Promise.all(queries.map((q) => keenable.search(q, usage).catch(() => [] as keenable.SearchResult[])))
@@ -589,6 +595,7 @@ async function adverseMedia(name: string, domain: string, usage: Usage, nextFlag
     for (const r of list) {
       if (seen.has(r.url)) continue
       seen.add(r.url)
+      if (!isHttpUrl(r.url)) continue
       try {
         if (onDomain(new URL(r.url).hostname, domain)) continue
       } catch {
@@ -768,14 +775,12 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
   let seq = 0
   let flagN = 0
   const nextFlagId = () => `${id}:F${flagN++}`
-  const ev = (step: AgentStep, message: string, extra: Partial<AgentEvent> = {}): AgentEvent => ({
-    verificationId: id,
-    seq: seq++,
-    at: new Date().toISOString(),
-    step,
-    message,
-    ...extra,
-  })
+  const ev = (step: AgentStep, message: string, extra: Partial<AgentEvent> = {}): AgentEvent => {
+    // Only http(s) URLs leave the agent (layers and flags are the same objects as in v, so v is scrubbed too).
+    if (extra.layer) scrubLayer(extra.layer)
+    if (extra.flag) scrubFlag(extra.flag)
+    return { verificationId: id, seq: seq++, at: new Date().toISOString(), step, message, ...extra }
+  }
   const syncEconomics = () => {
     v.economics = {
       keenableCalls: usage.keenableCalls,
@@ -787,7 +792,13 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
     }
   }
 
+  let charge: ChargeResult | undefined
   try {
+    // ---- charge first (brief section 7: "Balance 10 → 9" at 0:00); refunded below if the run ends in error ----
+    charge = opts.charge ?? (await reserveVerification(id, CREDITS_PER_VERIFICATION, opts.customerId))
+    v.creditsCharged = charge.charged
+    yield ev('charge', charge.message)
+
     // ---- history + extract ----
     const work: Work[] = []
     const pushLayer = (pages: Page[], facts: SiteFacts, quotes: Work['quotes']) => {
@@ -800,6 +811,7 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
         facts,
         flagIds: [],
       }
+      scrubLayer(layer)
       work.push({ layer, pages, quotes })
       v.layers.push(layer)
       return layer
@@ -941,29 +953,31 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
     yield ev('memo', v.memo)
     syncEconomics()
 
-    // ---- charge ----
-    try {
-      const ch = await chargeVerification(id, CREDITS_PER_VERIFICATION, opts.customerId)
-      v.creditsCharged = ch.charged
-      yield ev('charge', ch.message)
-    } catch (e) {
-      v.creditsCharged = 0
-      yield ev('charge', `Credits not charged: ${(e as Error).message}`)
-    }
-
     syncEconomics()
     v.status = 'done'
     v.completedAt = new Date().toISOString()
     const secs = ((Date.parse(v.completedAt) - requestedAt.getTime()) / 1000).toFixed(1)
     yield ev('done', `Done in ${secs} s: ${v.layers.length} layers, ${v.flags.length} flags, ${v.riskBand}. ${usage.summary()}; cost EUR ${v.economics.costEur.toFixed(3)}`)
-    return v
+    return scrubVerification(v)
   } catch (e) {
     syncEconomics()
     v.status = 'error'
     v.error = (e as Error).message
     v.completedAt = new Date().toISOString()
+    // A failed check costs nothing: give the credit back (idempotent on the run id).
+    if (charge) {
+      try {
+        const r = await refundVerification(id, charge.customerId)
+        if (r) {
+          v.creditsCharged = 0
+          yield ev('charge', r.message)
+        }
+      } catch (re) {
+        yield ev('charge', `Refund failed, credit still charged: ${(re as Error).message}`)
+      }
+    }
     yield ev('error', `Verification failed: ${v.error}`)
-    return v
+    return scrubVerification(v)
   }
 }
 

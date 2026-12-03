@@ -1,8 +1,10 @@
 // CLI: npx tsx server/cli.ts verify <domain> [--save] [--label legitimate|regulator_warning] [--customer <id>]
 // Prints AgentEvents line by line; --save writes data/cases/<id>.json (a frozen real run).
+// Charges `local-eval` by default (never blocked in dev), so CLI runs never touch the demo customer's balance.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Verification } from '../shared/contract.ts'
+import { EVAL_CUSTOMER_ID } from './credits.ts'
 import { loadEnv } from './env.ts'
 import { verify } from './pipeline.ts'
 
@@ -24,7 +26,7 @@ async function main(): Promise<number> {
     console.error(`unknown label ${label}`)
     return 2
   }
-  const gen = verify(domain, { label, customerId: arg('customer') })
+  const gen = verify(domain, { label, customerId: arg('customer') ?? EVAL_CUSTOMER_ID })
   let result: Verification
   for (;;) {
     const r = await gen.next()

@@ -28,10 +28,11 @@ interface RuntimeState {
   grantedCheckouts: Record<string, { customerId: string; at: string }>
   webhookEvents: Record<string, string> // event id -> processed at
   localLedger: LedgerEntry[]
+  creemCharges: Record<string, { customerId: string; credits: number; at: string; refundedAt?: string }> // run id -> CREEM debit
 }
 
 function load(): RuntimeState {
-  const empty: RuntimeState = { accounts: {}, grantedCheckouts: {}, webhookEvents: {}, localLedger: [] }
+  const empty: RuntimeState = { accounts: {}, grantedCheckouts: {}, webhookEvents: {}, localLedger: [], creemCharges: {} }
   if (!existsSync(stateFile)) return empty
   try {
     return { ...empty, ...JSON.parse(readFileSync(stateFile, 'utf8')) }
@@ -109,30 +110,112 @@ export interface ChargeResult {
   message: string
 }
 
-/** Debit credits for one verification; idempotent on verificationId. */
-export async function chargeVerification(verificationId: string, credits: number, customerId?: string): Promise<ChargeResult> {
-  const id = resolveCustomer(customerId)
-  if (isLocalCustomer(id)) {
-    const s = load()
-    ensureLocalAllowance(s, id)
-    const s2 = load()
-    if (!s2.localLedger.some((e) => e.customerId === id && e.ref === verificationId)) {
-      s2.localLedger.push({ at: new Date().toISOString(), customerId: id, delta: -credits, reason: 'verification', ref: verificationId })
-      save(s2)
-    }
-    const balance = localBalance(load(), id)
-    return {
-      ledger: 'local',
-      customerId: id,
-      charged: credits,
-      balance,
-      message: `Charged ${credits} credit on the local ledger (no CREEM customer set up yet); ${balance} left`,
-    }
+/** The evaluation runner's customer (evidence/: ~60 firms through POST /api/verify or the CLI). */
+export const EVAL_CUSTOMER_ID = 'local-eval'
+/**
+ * `local-eval` is never blocked outside production: the evaluation runs far more checks than one pack, and an
+ * evaluation that stops at credit 10 would record fake errors. Its debits are still written (balance goes negative),
+ * so the ledger shows what the evaluation used. Every other customer, `local-demo` included, is blocked at 0.
+ */
+const neverBlocked = (customerId: string): boolean => customerId === EVAL_CUSTOMER_ID && process.env.NODE_ENV !== 'production'
+
+export class InsufficientCreditsError extends Error {
+  constructor(
+    readonly customerId: string,
+    readonly balance: number,
+  ) {
+    super(`insufficient_credits: ${customerId} has ${balance} credit${balance === 1 ? '' : 's'}`)
   }
-  const acc = await accountFor(id)
-  await creem.debitAccount(acc, credits, verificationId, `verification ${verificationId}`)
-  const balance = await creem.accountBalance(acc)
-  return { ledger: 'creem', customerId: id, charged: credits, balance, message: `Charged ${credits} CREEM credit to ${id}; ${balance} left` }
+}
+
+// Check-then-debit must not interleave for one customer (parallel POSTs with 1 credit left): one queue per customer.
+const queues = new Map<string, Promise<unknown>>()
+function serialized<T>(customerId: string, fn: () => Promise<T>): Promise<T> {
+  const p = (queues.get(customerId) ?? Promise.resolve()).then(fn, fn)
+  const tail = p.catch(() => undefined)
+  queues.set(customerId, tail)
+  tail.then(() => {
+    if (queues.get(customerId) === tail) queues.delete(customerId)
+  })
+  return p
+}
+
+const refundRef = (runId: string) => `refund:${runId}`
+
+/** True when a run id was already charged or refunded on either ledger (a new run must take a fresh id). */
+export function runIdUsed(runId: string): boolean {
+  const s = load()
+  return !!s.creemCharges[runId] || s.localLedger.some((e) => e.ref === runId || e.ref === refundRef(runId))
+}
+
+/**
+ * Debit one verification at the START of a run; idempotent on the run id. Throws InsufficientCreditsError
+ * (before anything runs) when the customer cannot pay. Calls for one customer are serialized.
+ */
+export function reserveVerification(runId: string, credits: number, customerId?: string): Promise<ChargeResult> {
+  const id = resolveCustomer(customerId)
+  return serialized(id, async (): Promise<ChargeResult> => {
+    if (isLocalCustomer(id)) {
+      ensureLocalAllowance(load(), id)
+      const s = load()
+      const before = localBalance(s, id)
+      if (s.localLedger.some((e) => e.customerId === id && e.ref === runId)) {
+        return { ledger: 'local', customerId: id, charged: credits, balance: before, message: `Charged ${credits} credit (local ledger); balance ${before}` }
+      }
+      if (before < credits && !neverBlocked(id)) throw new InsufficientCreditsError(id, before)
+      s.localLedger.push({ at: new Date().toISOString(), customerId: id, delta: -credits, reason: 'verification', ref: runId })
+      save(s)
+      const balance = localBalance(load(), id)
+      return {
+        ledger: 'local',
+        customerId: id,
+        charged: credits,
+        balance,
+        message: `Charged ${credits} credit (local ledger, no CREEM customer yet): balance ${before} → ${balance}`,
+      }
+    }
+    const acc = await accountFor(id)
+    const before = await creem.accountBalance(acc)
+    if (load().creemCharges[runId]) {
+      return { ledger: 'creem', customerId: id, charged: credits, balance: before, message: `Charged ${credits} CREEM credit to ${id}; balance ${before}` }
+    }
+    if (before < credits) throw new InsufficientCreditsError(id, before)
+    await creem.debitAccount(acc, credits, runId, `verification ${runId}`)
+    const s = load()
+    s.creemCharges[runId] = { customerId: id, credits, at: new Date().toISOString() }
+    save(s)
+    const balance = await creem.accountBalance(acc)
+    return { ledger: 'creem', customerId: id, charged: credits, balance, message: `Charged ${credits} CREEM credit to ${id}: balance ${before} → ${balance}` }
+  })
+}
+
+/** Give back the credit of a run that ended in error; idempotent on the run id. Null when the run was never charged. */
+export function refundVerification(runId: string, customerId?: string): Promise<ChargeResult | null> {
+  const id = resolveCustomer(customerId)
+  return serialized(id, async (): Promise<ChargeResult | null> => {
+    if (isLocalCustomer(id)) {
+      const s = load()
+      const debit = s.localLedger.find((e) => e.customerId === id && e.ref === runId && e.delta < 0)
+      if (!debit) return null
+      if (!s.localLedger.some((e) => e.customerId === id && e.ref === refundRef(runId))) {
+        s.localLedger.push({ at: new Date().toISOString(), customerId: id, delta: -debit.delta, reason: 'refund: verification failed', ref: refundRef(runId) })
+        save(s)
+      }
+      const balance = localBalance(load(), id)
+      return { ledger: 'local', customerId: id, charged: 0, balance, message: `Refunded ${-debit.delta} credit (the check failed): balance ${balance}` }
+    }
+    const charge = load().creemCharges[runId]
+    if (!charge) return null
+    const acc = await accountFor(charge.customerId)
+    if (!charge.refundedAt) {
+      await creem.creditAccount(acc, charge.credits, `refund-${runId}`, `refund ${runId} (verification failed)`)
+      const s = load()
+      s.creemCharges[runId] = { ...charge, refundedAt: new Date().toISOString() }
+      save(s)
+    }
+    const balance = await creem.accountBalance(acc)
+    return { ledger: 'creem', customerId: charge.customerId, charged: 0, balance, message: `Refunded ${charge.credits} CREEM credit (the check failed): balance ${balance}` }
+  })
 }
 
 export async function ensureCreditPackProduct(): Promise<string> {

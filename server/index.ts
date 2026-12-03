@@ -8,9 +8,24 @@ import { join } from 'node:path'
 import { CREDITS_PER_VERIFICATION, type AgentEvent, type Verification } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
 import { detectHistorySource } from './clients/keenable.ts'
-import { ensureCreditPackProduct, getBalance, grantForCheckout, markWebhookEvent, resolveCustomer, runtimeState, isLocalCustomer, resetLocalCredits, LOCAL_CUSTOMER_ID } from './credits.ts'
+import {
+  ensureCreditPackProduct,
+  getBalance,
+  grantForCheckout,
+  InsufficientCreditsError,
+  markWebhookEvent,
+  refundVerification,
+  reserveVerification,
+  resolveCustomer,
+  runIdUsed,
+  runtimeState,
+  resetLocalCredits,
+  LOCAL_CUSTOMER_ID,
+  type ChargeResult,
+} from './credits.ts'
 import { envOptional, loadEnv } from './env.ts'
 import { makeId, normalizeDomain, verify } from './pipeline.ts'
+import { scrubVerification } from './sanitize.ts'
 
 loadEnv()
 const app = new Hono()
@@ -21,7 +36,7 @@ function loadCases(): Verification[] {
   if (!existsSync(casesDir)) return []
   return readdirSync(casesDir)
     .filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(readFileSync(join(casesDir, f), 'utf8')) as Verification)
+    .map((f) => scrubVerification(JSON.parse(readFileSync(join(casesDir, f), 'utf8')) as Verification))
 }
 
 // ---------- live runs (in memory) ----------
@@ -31,17 +46,30 @@ interface Run {
   events: AgentEvent[]
   listeners: Set<(e: AgentEvent | null) => void> // null = finished
   finished: boolean
+  finishedAt?: number
 }
 const runs = new Map<string, Run>()
 
-function startRun(url: string, customerId?: string): string {
-  const domain = normalizeDomain(url)
-  let id = makeId(domain)
-  for (let n = 2; runs.has(id); n++) id = `${makeId(domain)}_${n}`
+// Finished runs stay readable for 30 minutes (the screen that started them reads the result), then go; running ones stay.
+const RUN_TTL_MS = 30 * 60_000
+setInterval(() => {
+  const cutoff = Date.now() - RUN_TTL_MS
+  for (const [id, r] of runs) if (r.finished && (r.finishedAt ?? 0) < cutoff) runs.delete(id)
+}, 60_000).unref()
+
+/** Take a fresh run id synchronously (so parallel POSTs never share one, and never one already charged). */
+function claimRun(domain: string): { id: string; run: Run } {
+  const base = makeId(domain)
+  let id = base
+  for (let n = 2; runs.has(id) || runIdUsed(id); n++) id = `${base}_${n}`
   const run: Run = { events: [], listeners: new Set(), finished: false }
   runs.set(id, run)
+  return { id, run }
+}
+
+function startRun(id: string, run: Run, domain: string, customerId: string, charge: ChargeResult): void {
   ;(async () => {
-    const gen = verify(domain, { id, customerId, onStart: (v) => (run.verification = v) })
+    const gen = verify(domain, { id, customerId, charge, onStart: (v) => (run.verification = v) })
     for (;;) {
       const r = await gen.next()
       if (r.done) {
@@ -57,14 +85,17 @@ function startRun(url: string, customerId?: string): string {
       if (run.verification) {
         run.verification.status = 'error'
         run.verification.error = (e as Error).message
+        run.verification.creditsCharged = 0
       }
+      // idempotent: a no-op when the pipeline already refunded
+      return refundVerification(id, charge.customerId).catch((re) => console.error(`run ${id}: refund failed`, re))
     })
     .finally(() => {
       run.finished = true
+      run.finishedAt = Date.now()
       for (const l of run.listeners) l(null)
       run.listeners.clear()
     })
-  return id
 }
 
 // ---------- routes ----------
@@ -79,21 +110,27 @@ app.get('/api/cases/:id', (c) => {
 app.post('/api/verify', async (c) => {
   const body = await c.req.json<{ url?: string; customerId?: string }>().catch(() => ({}) as { url?: string; customerId?: string })
   if (!body.url) return c.json({ error: 'url is required' }, 400)
+  let domain: string
   try {
-    normalizeDomain(body.url)
+    domain = normalizeDomain(body.url)
   } catch {
     return c.json({ error: 'not a valid website' }, 400)
   }
   const customer = resolveCustomer(body.customerId)
-  if (!isLocalCustomer(customer)) {
-    // CREEM customers need credits up front; the local demo ledger never blocks.
-    const bal = await getBalance(customer).catch(() => undefined)
-    if (!bal) return c.json({ error: 'credits_unavailable', customerId: customer }, 503) // fail closed
-    if (bal.balance < CREDITS_PER_VERIFICATION) {
-      return c.json({ error: 'insufficient_credits', customerId: customer, balance: bal.balance }, 402)
-    }
+  // Debit before answering (brief section 7: balance 10 -> 9 at the start). Reservations per customer are serialized,
+  // so parallel POSTs with 1 credit left start one run and get 402 for the rest. Every customer is blocked at 0,
+  // local-demo included; only local-eval (the evaluation runner) is never blocked in dev (server/credits.ts).
+  const { id, run } = claimRun(domain)
+  let charge: ChargeResult
+  try {
+    charge = await reserveVerification(id, CREDITS_PER_VERIFICATION, customer)
+  } catch (e) {
+    runs.delete(id)
+    if (e instanceof InsufficientCreditsError) return c.json({ error: 'insufficient_credits', customerId: customer, balance: e.balance }, 402)
+    return c.json({ error: 'credits_unavailable', customerId: customer }, 503) // fail closed
   }
-  return c.json({ id: startRun(body.url, body.customerId) })
+  startRun(id, run, domain, customer, charge)
+  return c.json({ id })
 })
 
 app.get('/api/verify/:id', (c) => {
