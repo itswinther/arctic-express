@@ -49,3 +49,17 @@
 .opening-story .cta {
   margin-top: clamp(32px, 2.8vw, 56px);
 }
+
+/* Any website, from the main screen */
+.opening-check {
+  margin-top: clamp(28px, 2.6vw, 48px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+}
+.opening-check-label {
+  margin: 0;
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}

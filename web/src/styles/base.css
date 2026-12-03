@@ -211,6 +211,11 @@ input {
 .bar-link:hover {
   color: var(--text);
 }
+.wordmark-logo {
+  display: block;
+  height: calc(17 * var(--k));
+  width: auto;
+}
 .site-nav .bar-link {
   white-space: nowrap;
 }

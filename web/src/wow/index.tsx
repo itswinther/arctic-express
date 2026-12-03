@@ -199,8 +199,8 @@ export default function Wow() {
       <div className="wow-topshade" aria-hidden />
 
       <nav className="wow-nav" aria-label="Site">
-        <Link to="/" className="wow-wordmark" data-wow-back>
-          {BRAND}
+        <Link to="/" className="wow-wordmark" data-wow-back aria-label={`${BRAND}, back to start`}>
+          <img src="/brand/tervas-logo.png" alt={BRAND} />
         </Link>
         <Link to="/cases/new">Check a website</Link>
         <Link to="/wow" aria-current="page">

@@ -9,10 +9,12 @@ import { fmtCount } from '../lib/format'
 import { AboutData, VerificationAbout } from './AboutData'
 import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
+import { NewCheckForm, useCredits } from './NewCheck'
 import '../styles/opening.css'
 
 export default function Opening() {
   const [cases, setCases] = useState<Verification[] | null>(null)
+  const [balance] = useCredits('opening')
   useEffect(() => {
     // Start loading the wow screen's code now, so the click into it does not wait for the download (wow fix 6).
     const t = setTimeout(() => void import('../wow/index.tsx'), 800)
@@ -51,6 +53,10 @@ export default function Opening() {
             <Link className="cta" to={`/wow?case=${encodeURIComponent(story.caseId)}`} data-next>
               See its history <span className="arrow" aria-hidden>→</span>
             </Link>
+          </div>
+          <div className="opening-check arrive" style={{ '--delay': '0.7s' } as React.CSSProperties}>
+            <p className="opening-check-label">Or check any website</p>
+            <NewCheckForm balance={balance} />
           </div>
         </div>
       )}

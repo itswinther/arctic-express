@@ -9,7 +9,7 @@ export function TopBar({ children, left, caseId }: { children?: ReactNode; left?
     <header className="bar">
       <div className="bar-left">
         <Link to="/" className="wordmark" aria-label={`${BRAND}, back to start`}>
-          {BRAND}
+          <img src="/brand/tervas-logo.png" alt={BRAND} className="wordmark-logo" />
         </Link>
         <SiteNav caseId={caseId} />
         {left}
