@@ -88,8 +88,6 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 - 11:05 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
 - `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
 
-- Wow → Core (12:25): adverse-media flag titles read "Fraud allegation (site)" and some `detail` strings say "fraud" about named real companies (server/pipeline.ts:598). Brief rule: never call a named company fraud. Wow shows "Scam-watch mention" / "misconduct" for now; please change the wording at the source so Screens and the memo match.
-
 ## Next
 3. Wow lane (teammate): spike = one tree with rings from the fixture at 60 fps on the demo laptop, due 13:15 (M).
 4. Start the parallax orchestrator in a fresh session: `Read docs/parallax/orchestrator-prompt.md and follow it.` (screens: parallax-ui, logic + evaluation: parallax-logic; wow stays in the teammate's session) (S).
@@ -102,6 +100,7 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 - Wow → Lead/Screens (11:30): add a favicon (`web/public/favicon.ico` or a `<link rel=icon>` in `web/index.html`); the 404 fails the wow gate's "no console errors" check. → **Done 11:45 (inline SVG favicon in `web/index.html`).**
 - Wow → Lead (11:30): the wow gate needs Playwright, which is not in package.json (`npm i --no-save playwright@1.65.2` works meanwhile). → **Done 11:45: `playwright` 1.65.2 in devDependencies; run `npm install`.**
 - Wow → Core (11:30): `bash tools/smoke.sh` "Keenable fetch+schema" returns 400 invalid_json on macOS bash 3.2 (passes on the lead's machine), worth a look.
+- Wow → Core (12:25): adverse-media flag titles read "Fraud allegation (site)" and some `detail` strings say "fraud" about named real companies (server/pipeline.ts:598). Brief rule: never call a named company fraud. Wow shows "Scam-watch mention" / "misconduct" for now; please change the wording at the source so Screens and the memo match.
 
 ## Known issues
 - CREEM test store expires 2026-12-10; claim at creem.io/claim before the train hack if we make the top 40. Stay in test mode.
