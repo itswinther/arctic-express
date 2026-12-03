@@ -63,7 +63,11 @@
   opacity: 0.86;
 }
 .wow-nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.wow-nav a + a { color: var(--muted); }
+.wow-nav a { color: var(--muted); }
+.wow-nav a[aria-current='page'] { color: var(--text); }
+.wow-nav .wow-wordmark img { display: block; height: 17px; width: auto; }
+.wow-nav { align-items: center; }
+.wow-nav .wow-wordmark { color: var(--text); font-family: 'Inter Tight', Inter, sans-serif; font-weight: 800; letter-spacing: 0.02em; margin-right: 8px; }
 
 .wow-chapter {
   position: absolute;

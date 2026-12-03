@@ -549,12 +549,7 @@ export default function CaseView() {
 
   return (
     <main className={`case${isNew ? ' is-new' : ''}`}>
-      <TopBar
-        left={
-          <Link to="/" className="bar-link">
-            Back to start
-          </Link>
-        }
+      <TopBar caseId={v?.id}
       >
         <CreditsLine balance={shownBalance} />
         {!isNew && <NewCheckForm balance={shownBalance} key={`bar-${id}`} />}

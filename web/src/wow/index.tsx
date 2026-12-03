@@ -7,6 +7,8 @@ import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
+import { Link } from 'react-router-dom'
+import { BRAND } from '../app/brand'
 import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
@@ -196,11 +198,15 @@ export default function Wow() {
       <div className="wow-grid" aria-hidden />
       <div className="wow-topshade" aria-hidden />
 
-      <nav className="wow-nav">
-        <a href="/" data-wow-back>
-          Back
-        </a>
-        <a href="/proof">See the proof</a>
+      <nav className="wow-nav" aria-label="Site">
+        <Link to="/" className="wow-wordmark" data-wow-back aria-label={`${BRAND}, back to start`}>
+          <img src="/brand/tervas-logo.png" alt={BRAND} />
+        </Link>
+        <Link to="/cases/new">Check a website</Link>
+        <Link to="/wow" aria-current="page">
+          Tree view
+        </Link>
+        <Link to="/proof">Proof</Link>
       </nav>
 
       {model && (
