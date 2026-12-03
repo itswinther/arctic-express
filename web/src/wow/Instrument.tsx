@@ -147,7 +147,7 @@ export function Dust({ count = 380, size = [10, 6, 8] as [number, number, number
  * Drawn on a sky dome that follows the camera (no parallax, never clips), additive, below the bloom threshold,
  * desaturated teal fading to violet at the top of the curtain. Motion is a slow drift; still with reduced motion.
  */
-export function Aurora({ strength = 0.26, reducedMotion = false }: { strength?: number; reducedMotion?: boolean }) {
+export function Aurora({ strength = 0.2, reducedMotion = false }: { strength?: number; reducedMotion?: boolean }) {
   const mesh = useRef<THREE.Mesh>(null)
   const material = useMemo(
     () =>
@@ -181,11 +181,12 @@ void main() {
   float base = 0.06 + 0.03 * sin(az * 2.0 + t * 0.035) + 0.025 * (n1(az * 4.0 - t * 0.05) - 0.5);
   float above = el - base;
   // bright lower edge, long soft fade upwards, nothing below the edge
-  float curtain = smoothstep(-0.015, 0.02, above) * exp(-max(above, 0.0) / 0.11);
+  float curtain = smoothstep(-0.015, 0.02, above) * exp(-max(above, 0.0) / 0.075);
   // fine vertical rays that shimmer and drift
   float rays = 0.55 + 0.45 * n1(az * 38.0 + 3.0 * sin(az * 3.0 + t * 0.06) + t * 0.12);
   // only some stretches of the sky, so it never reads as a ring around the scene
-  float patches = smoothstep(0.35, 0.75, n1(az * 1.6 + t * 0.01 + 2.0));
+  // a few short, separate glows: only the peaks of a slow noise along the horizon
+  float patches = smoothstep(0.72, 0.95, n1(az * 3.2 + t * 0.01 + 2.0));
   float k = curtain * rays * patches * uStrength;
   vec3 teal = vec3(0.30, 0.95, 0.72);
   vec3 violet = vec3(0.55, 0.40, 0.95);
