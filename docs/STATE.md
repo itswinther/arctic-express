@@ -75,11 +75,11 @@ The company as a 3D rock core: one layer per web capture, seams for changes, eac
 Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
 
 ## Built and verified
+- 11:45 `bash tools/smoke.sh`: **PASS, 6 of 6**. Time Machine enabled on our org: holvi.com has 100+ captures; `collapse=month` gives 23 back to 2019-06-16 (kill test passed).
 - 11:25 scaffold: `npm run dev` serves the web shell (routes `/`, `/proof`, `/wow`, `/cases/:id`) and `/api/health`, `/api/cases`; `vite build` and `tsc --noEmit` pass.
 - `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
 
 ## Next
-1. Put a Time Machine-enabled Keenable key in `.env`, rerun `bash tools/smoke.sh` (kill test: >= 5 captures) (S).
 2. Core lane: first slice `POST /api/verify` end to end (Keenable history → extract → compare → Verda memo → CREEM credits), plus frozen cases in `data/cases/` (M).
 3. Wow lane (teammate): spike = the core sample from the fixture at 60 fps on the demo laptop, due 13:15 (M).
 4. Lead: `parallax-domain` research, references and checkpoint; brief by 12:45 (M).
@@ -87,5 +87,5 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 6. Real name (owner + team), then README at the end.
 
 ## Known issues
-- Keenable Time Machine: NOT enabled for our org (checked 10:45, "Feature not enabled"). Email support@keenable.ai / ask George. Workaround: `/v1/search` with `published_before/after` works today.
+- Keenable Time Machine `fetch` rejects `content.schema` ("not available on Time Machine yet"): extract facts from the markdown with Verda.
 - Keenable SELECT has no REST-with-key path (MCP or x402 only).
