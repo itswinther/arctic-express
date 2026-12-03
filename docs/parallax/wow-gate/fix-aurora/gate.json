@@ -2,10 +2,10 @@
   "url": "http://localhost:5173/wow?case=v_shumbazs.com_202612031019&gate=1",
   "viewport": "1440x900",
   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
-  "fps": 121,
-  "capFps": 120,
+  "fps": 122,
+  "capFps": 121,
   "headed": true,
-  "firstMotionMs": 1495,
+  "firstMotionMs": 1484,
   "scene": {
     "drawCalls": 1,
     "triangles": 1,
@@ -43,7 +43,7 @@
     {
       "name": "scene moves within 3000 ms",
       "pass": true,
-      "value": 1495,
+      "value": 1484,
       "note": "overlays are hidden and only frames after the loader is down count",
       "alwaysNote": false
     },
@@ -57,8 +57,8 @@
     {
       "name": "frame rate >= 50",
       "pass": true,
-      "value": 121,
-      "note": "cap here 120 fps; headed; ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+      "value": 122,
+      "note": "cap here 121 fps; headed; ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
       "alwaysNote": true
     },
     {

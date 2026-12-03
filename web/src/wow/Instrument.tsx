@@ -144,7 +144,7 @@ export function Dust({ count = 380, size = [10, 6, 8] as [number, number, number
 
 /**
  * A very faint aurora low in the night sky: background candy only, never competing with the tree or the scars.
- * Drawn on a sky dome that follows the camera (no parallax, never clips), additive, below the bloom threshold,
+ * Drawn on a sky dome centred on the camera and fixed in world directions (reads as infinitely far away), additive, below the bloom threshold,
  * desaturated teal fading to violet at the top of the curtain. Motion is a slow drift; still with reduced motion.
  */
 export function Aurora({ strength = 0.2, reducedMotion = false }: { strength?: number; reducedMotion?: boolean }) {
@@ -158,7 +158,7 @@ export function Aurora({ strength = 0.2, reducedMotion = false }: { strength?: n
         depthWrite: false,
         depthTest: false,
         blending: THREE.AdditiveBlending,
-        uniforms: { uTime: { value: 0 }, uStrength: { value: strength }, uPitch: { value: 0 } },
+        uniforms: { uTime: { value: 0 }, uStrength: { value: strength } },
         vertexShader: /* glsl */ `
 varying vec3 vDir;
 void main() {
@@ -168,17 +168,19 @@ void main() {
         fragmentShader: /* glsl */ `
 uniform float uTime;
 uniform float uStrength;
-uniform float uPitch; // the camera looks down: place the curtain relative to the view, not the true horizon
 varying vec3 vDir;
 float h(float n){ return fract(sin(n) * 43758.5453); }
 float n1(float x){ float i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f); return mix(h(i), h(i+1.0), f); }
 void main() {
   vec3 d = normalize(vDir);
-  float el = d.y - uPitch;
+  // Fixed in world directions, so it behaves as infinitely far away (the dome also follows the camera: no
+  // parallax). The camera always looks 13-22 degrees down, so the band sits just below the true horizon, where
+  // every view (overview, cut, compare) still sees it above the scene.
+  float el = d.y + 0.17;
   float az = atan(d.z, d.x);
   float t = uTime;
   // the curtain's lower edge waves slowly along the horizon
-  float base = 0.06 + 0.03 * sin(az * 2.0 + t * 0.035) + 0.025 * (n1(az * 4.0 - t * 0.05) - 0.5);
+  float base = 0.0 + 0.03 * sin(az * 2.0 + t * 0.035) + 0.025 * (n1(az * 4.0 - t * 0.05) - 0.5);
   float above = el - base;
   // bright lower edge, long soft fade upwards, nothing below the edge
   float curtain = smoothstep(-0.015, 0.02, above) * exp(-max(above, 0.0) / 0.075);
@@ -196,10 +198,8 @@ void main() {
       }),
     [strength],
   )
-  const fwd = useMemo(() => new THREE.Vector3(), [])
   useFrame((state) => {
     if (mesh.current) mesh.current.position.copy(state.camera.position)
-    material.uniforms.uPitch.value = state.camera.getWorldDirection(fwd).y
     if (!reducedMotion) material.uniforms.uTime.value = state.clock.elapsedTime
   })
   return (
