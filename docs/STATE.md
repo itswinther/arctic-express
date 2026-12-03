@@ -7,12 +7,12 @@ If this file and another document disagree, this file wins. Update it in the sam
 - Build with **Verda, CREEM and Keenable in one solution** (main track requires CREEM + Keenable; Verda also enters the Verda bounty).
 - "The solution should be very unique and **3D has to be a part of it**."
 - "The challenge doesn't necessarily have to be an agent for CREEM, it's a very open one."
-- Team of 3, coding is split. The owner's usage limit is close: **the main build is handed to a teammate**. Everything needed to continue lives in this file and `docs/research/`.
+- Team of 3, coding is split. The owner's usage limit is close: **the main build is handed to a teammate**. Everything needed to continue lives in this file and `docs/RESEARCH.md`.
 
 Judging criteria, word for word (main track, 20 each): Technical execution ("does it work, is the code solid?") · CREEM + Keenable integration ("are both tools central to the product?") · Business logic ("would someone pay for it, does the pricing make sense?") · Creativity ("how original is the idea?") · Demo ("does it run?").
 Event type: product-first with a stage pitch. Round 1 is 1:30 pitch+demo + 1:30 Q&A; finals are 2:30. Judges score the live presentation, not the video.
 
-Research: `docs/research/sponsors.md` (Keenable, CREEM, Verda facts with sources), `docs/research/3d.md` (3D on Verda, pending).
+Research: `docs/RESEARCH.md` (Keenable, CREEM, Verda and 3D facts with sources).
 
 ### What the sponsor said
 | What they said | Who, when | What it means for us |

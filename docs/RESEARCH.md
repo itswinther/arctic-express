@@ -51,7 +51,7 @@ Hackathon rule: main track = build with **both CREEM and Keenable**. Team choice
 | Promo `[promo code removed]` = €500 compute | hackathon brief |
 | Bounty needs: Verda runs the solution (not a side feature), documented process (idea → prototype, why each Verda product), summary link posted in their Discord | hackathon brief |
 
-GPU instances, serverless containers and open 3D models: see `docs/research/3d.md` (pending).
+GPU instances, serverless containers and open 3D models: see the 3D section below (pending).
 
 ## Landscape: what is not new
 
