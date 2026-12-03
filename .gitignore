@@ -20,3 +20,6 @@ docs/parallax/wow-gate/*/run.webm
 # OS
 .DS_Store
 Thumbs.db
+
+# Local run state (credits ledger, runs)
+data/runtime/

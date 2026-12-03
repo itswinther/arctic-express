@@ -77,6 +77,7 @@ The company as a 3D tree whose growth rings are its web history; scars mark chan
 Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing 3 / three 0.187 for 3D, Hono 4 API on Node (tsx), zustand, motion. One package at the root. `npm run dev` → http://localhost:5173 (API :8787 under `/api`). Lanes and folders: `CONTRACT.md`. Types: `shared/contract.ts`.
 
 ## Built and verified
+- 12:15 Core slice done: Keenable Time Machine history → Verda fact extraction → flags → adverse media (FCA pages) → Verda memo → CREEM credit debit (10 → 9 tested on the CREEM test API); full `Api` incl. SSE events; CLI `npx tsx server/cli.ts verify <domain> [--save --label <label>]`. Frozen cases in `data/cases/`: v_holvi.com_202612030936 (legitimate, 3 low, no_findings, 12.8 s), v_investprotrading.com_202612030937 (escalate, young site, 8.3 s), v_cryptobrokerscapital.com_202612030937 (escalate, 16.9 s), v_interactivecrypto.com_202612030937 (escalate, 18.9 s). Cost per check ~EUR 0.05–0.16 (Verda price per token is an assumed constant in `server/clients/usage.ts`). `bash verify.sh`: PASS (typecheck + smoke 7/7). Webhook fails closed (503 without secret, 401 bad signature, re-fetches the checkout from CREEM).
 - 11:50 parallax brief written: `docs/parallax/brief.md`, agents in `.claude/agents/`, orchestrator prompt `docs/parallax/orchestrator-prompt.md`. Screens and Wow lanes handed to the parallax build (Wow stays in the teammate's session; no lead workers on those lanes to stop). Fonts: Inter Tight 800–900 + Inter + JetBrains Mono (owner).
 - 11:30 Wow lane SPIKE: `/wow` renders the fixture company as a tree + ring cross-section (one ring per capture, flagged rings glow) at 120 fps headed (Apple M6, 1440x900); first motion 1.8 s. Gate 10/11: the only FAIL is a console 404 for `/favicon.ico` (not Wow lane, see Requests).
 - 11:15 `bash tools/smoke.sh`: **PASS, 6 of 6**. Time Machine enabled on our org: holvi.com has 100+ captures; `collapse=month` gives 23 back to 2019-06-16 (kill test passed).
@@ -84,7 +85,6 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 - `bash tools/smoke.sh` 11:10: 5 of 6 pass. Verda chat OK; Keenable search OK; Keenable fetch+schema OK (holvi.com → structured name + description); CREEM test product + checkout URL OK; **Keenable Time Machine 403 "Feature not enabled"** on our key.
 
 ## Next
-2. Core lane: first slice `POST /api/verify` end to end (Keenable history → extract → compare → Verda memo → CREEM credits), plus frozen cases in `data/cases/` (M).
 3. Wow lane (teammate): spike = one tree with rings from the fixture at 60 fps on the demo laptop, due 13:15 (M).
 4. Start the parallax orchestrator in a fresh session: `Read docs/parallax/orchestrator-prompt.md and follow it.` (screens: parallax-ui, logic + evaluation: parallax-logic; wow stays in the teammate's session) (S).
 5. Evidence: FCA warning list vs legitimate fintechs (M).
@@ -97,5 +97,7 @@ Vite 8 + React 19 + TypeScript 6, React Three Fiber 9 / drei 10 / postprocessing
 - Wow → Core (11:30): `bash tools/smoke.sh` "Keenable fetch+schema" returns 400 invalid_json on macOS bash 3.2 (passes on the lead's machine), worth a look.
 
 ## Known issues
+- No frozen case shows a business-line change yet (all three warned firms are young sites): the opening sentence uses the `young_site` form until the evaluation finds a business-change case. Keenable Monitors webhook is a stub. Set `CREEM_WEBHOOK_SECRET` to enable the webhook (otherwise 503; checkout confirm works without it).
+- Security (review 12:00): CREEM webhook must fail closed and re-fetch the checkout from CREEM (Core lane fixing). The API has no user auth: `customerId` comes from the request and a default demo customer is charged. Fine for the demo; a real product needs a session-bound customer.
 - Keenable Time Machine `fetch` rejects `content.schema` ("not available on Time Machine yet"): extract facts from the markdown with Verda.
 - Keenable SELECT has no REST-with-key path (MCP or x402 only).

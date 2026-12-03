@@ -38,6 +38,10 @@ check "Keenable fetch+schema ($SITE)" "$code" "$body" "d['results'][0].get('stru
 split "$(post "$KEENABLE_API_BASE/time-machine/versions" "{\"url\":\"$SITE\"}" -H "X-API-Key: $KEENABLE_API_KEY")"
 check "Keenable Time Machine versions >= 5 ($SITE)" "$code" "$body" "len(d.get('versions', d.get('results', [])))>=5" "f\"{len(d.get('versions', d.get('results', [])))} captures\""
 
+# 4b. Time Machine fetch as of a past date returns an archived copy (no schema: not supported on Time Machine)
+split "$(post "$KEENABLE_API_BASE/time-machine/fetch" "{\"urls\":[\"https://holvi.com/\"],\"as_of\":\"2020-06-01T00:00:00Z\",\"content\":{\"max_chars\":300}}" -H "X-API-Key: $KEENABLE_API_KEY")"
+check "Keenable Time Machine fetch as_of 2020-06-01" "$code" "$body" "d['results'][0]['status']=='ok'" "d['results'][0]['acquired_at']"
+
 # 5. CREEM: a credit-pack product and a checkout URL in the test store
 split "$(post "$CREEM_API_BASE/v1/products" '{"external_id":"smoke-credit-pack","name":"Verification credits (smoke test)","description":"Smoke test credit pack","price":300,"currency":"EUR","billing_type":"onetime"}' -H "x-api-key: $CREEM_API_KEY")"
 check "CREEM product" "$code" "$body" "d.get('id') or d.get('product',{}).get('id')" "d.get('id') or d.get('product',{}).get('id')"

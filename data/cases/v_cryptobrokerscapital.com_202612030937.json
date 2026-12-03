@@ -1,0 +1,182 @@
+{
+  "id": "v_cryptobrokerscapital.com_202612030937",
+  "domain": "cryptobrokerscapital.com",
+  "requestedAt": "2026-12-03T09:37:23.088Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:L0",
+      "capturedAt": "2026-08-31T19:28:15Z",
+      "url": "https://cryptobrokerscapital.com",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Crypto Brokers Capital Inc.",
+      "facts": {
+        "companyName": "Crypto Brokers Capital Inc.",
+        "businessDescription": "Access advanced trading tools for Forex, Cryptocurrencies, Commodities, Indices, and more with competitive spreads and lightning-fast execution.",
+        "businessCategory": "cfd trading broker",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_cryptobrokerscapital.com_202612030937:F0"
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:L1",
+      "capturedAt": "2026-09-14T11:01:16Z",
+      "url": "https://cryptobrokerscapital.com",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Crypto Brokers Capital Inc.",
+      "facts": {
+        "companyName": "Crypto Brokers Capital Inc.",
+        "businessDescription": "Crypto Brokers Capital Inc. has become one of the most reputable brokers in the industry, offering to traders CFDs across Forex, Equities, Commodities and Futures.",
+        "businessCategory": "cfd forex broker",
+        "address": "11 GRACE AVENUE, STE 108 GREAT NECK, NEW YORK, 11021",
+        "country": "United States",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:L2",
+      "capturedAt": "2026-10-22T17:42:16Z",
+      "url": "https://cryptobrokerscapital.com",
+      "title": "CFD Trading — Trading on Stocks, Gold, Oil, Indices | Crypto Brokers Capital Inc.",
+      "facts": {
+        "companyName": "Crypto Brokers Capital Inc.",
+        "businessDescription": "Crypto Brokers Capital Inc. has become one of the most reputable brokers in the industry, offering to traders CFDs across Forex, Equities, Commodities and Futures.",
+        "businessCategory": "cfd forex broker",
+        "address": "11 GRACE AVENUE, STE 108 GREAT NECK, NEW YORK, 11021",
+        "country": "United States",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": false,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_cryptobrokerscapital.com_202612030937:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F0",
+      "kind": "young_site",
+      "severity": "medium",
+      "at": "2026-08-31T19:28:15Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-08-31, 94 days ago.",
+      "sources": [
+        {
+          "url": "https://cryptobrokerscapital.com",
+          "capturedAt": "2026-08-31T19:28:15Z"
+        }
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-10-22T17:42:16Z",
+      "title": "Merchant policies missing",
+      "detail": "No Privacy Policy found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Privacy Policy",
+      "sources": [
+        {
+          "url": "https://cryptobrokerscapital.com",
+          "capturedAt": "2026-10-22T17:42:16Z"
+        }
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-09-29T07:07:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning about cryptobrokerscapital.com, matching company website",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/cryptobrokerscapitalcom",
+          "publishedAt": "2026-09-29T07:07:00Z",
+          "quote": "This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of scams."
+        }
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-19T17:52:36Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN entry reproducing FCA warning for cryptobrokerscapital.com",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?id=57401",
+          "quote": "| Warning ID: | 57401 | |---|---| | National Competent Authority (NCA): | United Kingdom - Financial Conduct Authority | | Date Published At NCA: | 2026-10-09 | | Date Published At IOSCO: | 2026-10-19 | | Last Updated: | 2026-10-19 | | NCA "
+        }
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-10T00:00:00Z",
+      "title": "Fraud allegation (forensicsourcegroup.com)",
+      "detail": "Scam-review site flags the domain as unauthorised citing FCA warning",
+      "sources": [
+        {
+          "url": "https://forensicsourcegroup.com/broker-review/cryptobrokerscapital-com-review",
+          "publishedAt": "2026-10-10T00:00:00Z",
+          "quote": "cryptobrokerscapital.com is not authorised and may be targeting people in the UK."
+        }
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-08T00:22:04Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Reproduces FCA warning for the exact domain",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings/cryptobrokerscapital-com-24",
+          "quote": "cryptobrokerscapital.com is not authorised or registered by the FCA."
+        }
+      ]
+    },
+    {
+      "id": "v_cryptobrokerscapital.com_202612030937:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-09-30T03:10:31Z",
+      "title": "Regulator warning reported (snyfer.com)",
+      "detail": "Security scanner reports FCA regulator warning for the domain",
+      "sources": [
+        {
+          "url": "https://snyfer.com/scan/cryptobrokerscapital.com",
+          "publishedAt": "2026-09-30T03:10:31Z",
+          "quote": "FCA (UK) published an investor warning for cryptobrokerscapital.com."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "Crypto Brokers Capital Inc. presents itself as a CFD broker at 11 Grace Avenue, Ste 108, Great Neck, New York, but the earliest archived capture of cryptobrokerscapital.com is 2026-08-31, making the site roughly three months old at review [v_cryptobrokerscapital.com_202612030937:F0]. The FCA issued a warning about the exact domain on 2026-09-29 [v_cryptobrokerscapital.com_202612030937:F2], which IOSCO's I-SCAN reproduced on 2026-11-19 [v_cryptobrokerscapital.com_202612030937:F3], and secondary sites echoed the warning between 2026-09-30 and 2026-11-08 [v_cryptobrokerscapital.com_202612030937:F5][v_cryptobrokerscapital.com_202612030937:F6], with one review site calling it unauthorised on 2026-10-10 [v_cryptobrokerscapital.com_202612030937:F4]. No Privacy Policy was found as of the 2026-10-22 capture [v_cryptobrokerscapital.com_202612030937:F1]. A human should verify the FCA warning directly and confirm whether the entity claims any licence, check the New York address against corporate registries, and review the site's terms and ownership disclosures before deciding next steps.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 12,
+    "verdaPromptTokens": 8400,
+    "verdaCompletionTokens": 1583,
+    "costEur": 0.0602,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "label": "regulator_warning",
+  "firstSeenAt": "2026-08-31T19:28:15Z",
+  "companyName": "Crypto Brokers Capital Inc.",
+  "completedAt": "2026-12-03T09:37:40.014Z"
+}

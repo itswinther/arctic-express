@@ -1,0 +1,206 @@
+{
+  "id": "v_investprotrading.com_202612030937",
+  "domain": "investprotrading.com",
+  "requestedAt": "2026-12-03T09:37:02.537Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_investprotrading.com_202612030937:L0",
+      "capturedAt": "2026-07-29T03:52:22Z",
+      "url": "https://investprotrading.com",
+      "title": "Invest Professional Trading",
+      "facts": {
+        "companyName": "Invest Professional Trading",
+        "businessDescription": "Invest Professional Trading is boldly charting a new path in a new frontier of finance, and helping investors of all types achieve their financial goals.",
+        "businessCategory": "digital asset investment",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_investprotrading.com_202612030937:F0"
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:L1",
+      "capturedAt": "2026-08-27T20:51:22Z",
+      "url": "https://investprotrading.com",
+      "title": "Invest Professional Trading",
+      "facts": {
+        "companyName": "Invest Professional Trading",
+        "businessDescription": "A blockchain investment firm and trading platform offering investing in stocks and cryptocurrencies as well as CFD trading, focused on expanding access to the digital asset ecosystem.",
+        "businessCategory": "crypto investment platform",
+        "address": "631 Olive St, Santa Barbara, California, 93101, United States",
+        "country": "United States",
+        "contactEmail": "info@investprotrading.com",
+        "teamMembers": [
+          "Person 5e69a9"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:L2",
+      "capturedAt": "2026-09-02T16:40:25Z",
+      "url": "https://investprotrading.com",
+      "title": "Invest Professional Trading",
+      "facts": {
+        "companyName": "Invest Professional Trading",
+        "businessDescription": "A blockchain investment firm and trading platform offering investing in stocks and cryptocurrencies as well as CFD trading, focused on expanding access to the digital asset ecosystem.",
+        "businessCategory": "crypto investment platform",
+        "address": "631 Olive St, Santa Barbara, California, 93101, United States",
+        "country": "United States",
+        "contactEmail": "info@investprotrading.com",
+        "teamMembers": [
+          "Person 5e69a9"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:L3",
+      "capturedAt": "2026-10-30T22:29:04Z",
+      "url": "https://investprotrading.com",
+      "title": "Invest Professional Trading",
+      "facts": {
+        "companyName": "Invest Professional Trading",
+        "businessDescription": "A blockchain investment firm and one of the largest institutional owners of cryptocurrencies, offering investing in stocks and cryptocurrencies as well as trading CFD with different underlying assets.",
+        "businessCategory": "blockchain investment firm",
+        "address": "631 Olive St, Santa Barbara, California, 93101, United States",
+        "country": "United States",
+        "contactEmail": "info@investprotrading.com",
+        "teamMembers": [
+          "Person 5e69a9"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_investprotrading.com_202612030937:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_investprotrading.com_202612030937:F0",
+      "kind": "young_site",
+      "severity": "medium",
+      "at": "2026-07-29T03:52:22Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-07-29, 127 days ago.",
+      "sources": [
+        {
+          "url": "https://investprotrading.com",
+          "capturedAt": "2026-07-29T03:52:22Z"
+        }
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-10-30T22:29:04Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms",
+      "sources": [
+        {
+          "url": "https://investprotrading.com",
+          "capturedAt": "2026-10-30T22:29:04Z"
+        }
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-08-26T08:50:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning about the exact firm and domain.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/invest-pro-trading-investprotradingcom",
+          "publishedAt": "2026-08-26T08:50:00Z",
+          "quote": "This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of scams. **This firm is not authorised by us** and may be targeting people in the UK. ## Unau"
+        }
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-22T12:01:34Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN record of FCA warning for same domain.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?id=56119",
+          "quote": "Unregistered/Unlicensed entity offering financial products or services"
+        }
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-07T17:23:55Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Republishes FCA warning for the exact firm.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings/invest-pro-trading-investprotrading-com-18",
+          "quote": "Invest Pro Trading / investprotrading.com is not authorised or registered by the FCA."
+        }
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-05T00:00:00Z",
+      "title": "Fraud allegation (tradersunion.com)",
+      "detail": "Scam-check site flags firm as blacklisted/unsafe.",
+      "sources": [
+        {
+          "url": "https://tradersunion.com/scam-or-safe/invest-pro-trading-review",
+          "publishedAt": "2026-11-05T00:00:00Z",
+          "quote": "According to the information released by the **[Financial Conduct Authority](https://www.fca.org.uk/news/warnings/invest-pro-trading-investprotradingcom)** (United Kingdom), **https://investprotrading.com** has been officially added to the "
+        }
+      ]
+    },
+    {
+      "id": "v_investprotrading.com_202612030937:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-08-28T11:22:22Z",
+      "title": "Fraud allegation (reviewingbroker.com)",
+      "detail": "Review site describes scam-like withdrawal blocking pattern.",
+      "sources": [
+        {
+          "url": "https://reviewingbroker.com/reviews/investprotrading",
+          "publishedAt": "2026-08-28T11:22:22Z",
+          "quote": "withdrawal requests trigger a sequence of compliance demands"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "KYB memo for Invest Professional Trading (investprotrading.com), prepared for human compliance review. The site presents itself as a blockchain investment firm and one of the largest institutional owners of cryptocurrencies, offering stock and crypto investing plus CFD trading, with a stated address of 631 Olive St, Santa Barbara, California 93101. The earliest archived capture is 2026-07-29, making the site roughly four months old at review time [v_investprotrading.com_202612030937:F0], and no Terms were found across archived policy URLs, the live homepage, or the newest capture dated 2026-10-30 [v_investprotrading.com_202612030937:F1]. The FCA published a warning about this exact firm and domain on 2026-08-26 [v_investprotrading.com_202612030937:F2], which IOSCO's I-SCAN recorded on 2026-11-22 [v_investprotrading.com_202612030937:F3] and fraudcenter.co.uk republished on 2026-11-07 [v_investprotrading.com_202612030937:F4]. Third-party review sites also flag the firm: tradersunion.com blacklisted it as unsafe on 2026-11-05 [v_investprotrading.com_202612030937:F5], and reviewingbroker.com described a scam-like withdrawal-blocking pattern on 2026-08-28 [v_investprotrading.com_202612030937:F6]. A human should next verify the FCA and IOSCO warning records directly, confirm whether the firm holds any registration or license for the stated US address, and determine whether the California address is a real operating presence or a mail drop.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 13,
+    "verdaPromptTokens": 8408,
+    "verdaCompletionTokens": 1674,
+    "costEur": 0.0715,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "label": "regulator_warning",
+  "firstSeenAt": "2026-07-29T03:52:22Z",
+  "companyName": "Invest Professional Trading",
+  "completedAt": "2026-12-03T09:37:10.835Z"
+}

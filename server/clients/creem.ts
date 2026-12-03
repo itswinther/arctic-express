@@ -1,0 +1,145 @@
+// Thin client for CREEM (test or live, by CREEM_API_BASE): products, checkouts, customer credits.
+import { env } from '../env.ts'
+
+export class CreemError extends Error {
+  constructor(
+    public status: number,
+    public body: any,
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
+  const base = env('CREEM_API_BASE', 'https://test-api.creem.io').replace(/\/$/, '')
+  const res = await fetch(`${base}${path}`, {
+    method,
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': env('CREEM_API_KEY'),
+      'user-agent': 'kyb-agent/0.1',
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  })
+  const text = await res.text()
+  let data: any
+  try {
+    data = text ? JSON.parse(text) : {}
+  } catch {
+    data = { message: text.slice(0, 200) }
+  }
+  if (!res.ok) {
+    const msg = Array.isArray(data?.message) ? data.message.join('; ') : (data?.message ?? data?.error ?? 'error')
+    throw new CreemError(res.status, data, `CREEM ${method} ${path} ${res.status}: ${msg}`)
+  }
+  return data as T
+}
+
+export interface Product {
+  id: string
+  name?: string
+  price?: number
+  currency?: string
+}
+
+export async function upsertProduct(p: {
+  external_id: string
+  name: string
+  description: string
+  price: number // cents
+  currency: 'EUR' | 'USD'
+  billing_type: 'onetime' | 'recurring'
+}): Promise<Product> {
+  const d = await call<any>('POST', '/v1/products', p)
+  return { ...d, id: d.id ?? d.product?.id }
+}
+
+export interface Checkout {
+  id: string
+  status?: 'pending' | 'processing' | 'completed' | 'expired' | string
+  checkout_url?: string
+  request_id?: string
+  customer?: string | { id: string; email?: string }
+  order?: { id?: string; customer?: string | null; status?: string }
+  metadata?: Record<string, unknown>
+}
+
+export async function createCheckout(c: {
+  product_id: string
+  success_url?: string
+  request_id?: string
+  units?: number
+  customer?: { id?: string; email?: string }
+  metadata?: Record<string, unknown>
+}): Promise<Checkout> {
+  return call<Checkout>('POST', '/v1/checkouts', c)
+}
+
+export async function getCheckout(checkoutId: string): Promise<Checkout> {
+  return call<Checkout>('GET', `/v1/checkouts?checkout_id=${encodeURIComponent(checkoutId)}`)
+}
+
+export function checkoutCustomerId(c: Checkout): string | undefined {
+  if (typeof c.customer === 'string') return c.customer
+  if (c.customer && typeof c.customer === 'object') return c.customer.id
+  if (c.order?.customer) return c.order.customer
+  return undefined
+}
+
+export interface CreditAccount {
+  id: string
+  customer_id: string
+  name?: string
+  unit_label?: string
+  status?: string
+}
+
+export async function createCreditAccount(customerId: string, name = 'verifications'): Promise<CreditAccount> {
+  return call<CreditAccount>('POST', '/v1/customer-credits/accounts', { customer_id: customerId, name, unit_label: 'credits' })
+}
+
+export async function listCreditAccounts(customerId: string): Promise<CreditAccount[]> {
+  const d = await call<any>('GET', `/v1/customer-credits/accounts?customer_id=${encodeURIComponent(customerId)}`)
+  return (d.items ?? d.data ?? (Array.isArray(d) ? d : [])) as CreditAccount[]
+}
+
+export async function getOrCreateCreditAccount(customerId: string, name = 'verifications'): Promise<CreditAccount> {
+  const existing = (await listCreditAccounts(customerId)).find((a) => a.name === name && a.status !== 'closed')
+  if (existing) return existing
+  try {
+    return await createCreditAccount(customerId, name)
+  } catch (e) {
+    // Race or unique-name conflict: list again
+    const again = (await listCreditAccounts(customerId)).find((a) => a.name === name)
+    if (again) return again
+    throw e
+  }
+}
+
+export interface CreditTransaction {
+  id: string
+  entries?: { side: 'credit' | 'debit'; amount: string; account_id: string }[]
+}
+
+export async function creditAccount(accountId: string, amount: number, idempotencyKey: string, reference?: string): Promise<CreditTransaction> {
+  return call<CreditTransaction>('POST', `/v1/customer-credits/accounts/${accountId}/credit`, {
+    amount: String(amount),
+    idempotency_key: idempotencyKey,
+    reference: reference ?? idempotencyKey,
+  })
+}
+
+export async function debitAccount(accountId: string, amount: number, idempotencyKey: string, reference?: string): Promise<CreditTransaction> {
+  return call<CreditTransaction>('POST', `/v1/customer-credits/accounts/${accountId}/debit`, {
+    amount: String(amount),
+    idempotency_key: idempotencyKey,
+    reference: reference ?? idempotencyKey,
+  })
+}
+
+export async function accountBalance(accountId: string): Promise<number> {
+  const d = await call<{ balance: string }>('GET', `/v1/customer-credits/accounts/${accountId}/balance`)
+  return Number(d.balance ?? 0)
+}

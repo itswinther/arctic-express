@@ -38,6 +38,8 @@ diagram_current() {
 }
 [ "${FINAL:-0}" = 1 ] && step "architecture diagram up to date" diagram_current
 
+step "typecheck" npx tsc --noEmit -p .
+
 # Every sponsor API the product depends on answers with real data (needs .env).
 step "sponsor APIs (tools/smoke.sh)" bash tools/smoke.sh
 

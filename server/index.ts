@@ -1,12 +1,21 @@
-// API entry. The Core lane owns server/**; this is the lead's stub so every lane can start.
+// API entry (Core lane). Serves the Api in shared/contract.ts under /api.
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
-import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { streamSSE } from 'hono/streaming'
+import { createHmac, timingSafeEqual } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Verification } from '../shared/contract.ts'
+import { CREDITS_PER_VERIFICATION, type AgentEvent, type Verification } from '../shared/contract.ts'
+import * as creem from './clients/creem.ts'
+import { detectHistorySource } from './clients/keenable.ts'
+import { ensureCreditPackProduct, getBalance, grantForCheckout, markWebhookEvent, resolveCustomer, runtimeState, LOCAL_CUSTOMER_ID } from './credits.ts'
+import { envOptional, loadEnv } from './env.ts'
+import { makeId, normalizeDomain, verify } from './pipeline.ts'
 
+loadEnv()
 const app = new Hono()
 const casesDir = join(process.cwd(), 'data', 'cases')
+const SUCCESS_URL = process.env.CREDITS_SUCCESS_URL ?? 'http://localhost:5173/credits/return'
 
 function loadCases(): Verification[] {
   if (!existsSync(casesDir)) return []
@@ -15,12 +24,193 @@ function loadCases(): Verification[] {
     .map((f) => JSON.parse(readFileSync(join(casesDir, f), 'utf8')) as Verification)
 }
 
-app.get('/api/health', (c) => c.json({ ok: true, historySource: 'search-fallback' }))
+// ---------- live runs (in memory) ----------
+
+interface Run {
+  verification?: Verification
+  events: AgentEvent[]
+  listeners: Set<(e: AgentEvent | null) => void> // null = finished
+  finished: boolean
+}
+const runs = new Map<string, Run>()
+
+function startRun(url: string, customerId?: string): string {
+  const domain = normalizeDomain(url)
+  let id = makeId(domain)
+  for (let n = 2; runs.has(id); n++) id = `${makeId(domain)}_${n}`
+  const run: Run = { events: [], listeners: new Set(), finished: false }
+  runs.set(id, run)
+  ;(async () => {
+    const gen = verify(domain, { id, customerId, onStart: (v) => (run.verification = v) })
+    for (;;) {
+      const r = await gen.next()
+      if (r.done) {
+        run.verification = r.value
+        break
+      }
+      run.events.push(r.value)
+      for (const l of run.listeners) l(r.value)
+    }
+  })()
+    .catch((e) => {
+      console.error(`run ${id} crashed`, e)
+      if (run.verification) {
+        run.verification.status = 'error'
+        run.verification.error = (e as Error).message
+      }
+    })
+    .finally(() => {
+      run.finished = true
+      for (const l of run.listeners) l(null)
+      run.listeners.clear()
+    })
+  return id
+}
+
+// ---------- routes ----------
+
+app.get('/api/health', async (c) => c.json({ ok: true as const, historySource: await detectHistorySource() }))
 app.get('/api/cases', (c) => c.json(loadCases()))
 app.get('/api/cases/:id', (c) => {
   const v = loadCases().find((x) => x.id === c.req.param('id'))
   return v ? c.json(v) : c.json({ error: 'not found' }, 404)
 })
 
+app.post('/api/verify', async (c) => {
+  const body = await c.req.json<{ url?: string; customerId?: string }>().catch(() => ({}) as { url?: string; customerId?: string })
+  if (!body.url) return c.json({ error: 'url is required' }, 400)
+  try {
+    normalizeDomain(body.url)
+  } catch {
+    return c.json({ error: 'not a valid website' }, 400)
+  }
+  const customer = resolveCustomer(body.customerId)
+  if (customer !== LOCAL_CUSTOMER_ID) {
+    // CREEM customers need credits up front; the local demo ledger never blocks.
+    const bal = await getBalance(customer).catch(() => undefined)
+    if (bal && bal.balance < CREDITS_PER_VERIFICATION) {
+      return c.json({ error: 'insufficient_credits', customerId: customer, balance: bal.balance }, 402)
+    }
+  }
+  return c.json({ id: startRun(body.url, body.customerId) })
+})
+
+app.get('/api/verify/:id', (c) => {
+  const id = c.req.param('id')
+  const run = runs.get(id)
+  if (run?.verification) return c.json(run.verification)
+  const v = loadCases().find((x) => x.id === id)
+  return v ? c.json(v) : c.json({ error: 'not found' }, 404)
+})
+
+app.get('/api/verify/:id/events', (c) => {
+  const run = runs.get(c.req.param('id'))
+  if (!run) return c.json({ error: 'not found' }, 404)
+  return streamSSE(c, async (stream) => {
+    const queue: (AgentEvent | null)[] = [...run.events]
+    let wake: (() => void) | undefined
+    const listener = (e: AgentEvent | null) => {
+      queue.push(e)
+      wake?.()
+    }
+    if (run.finished) queue.push(null)
+    else run.listeners.add(listener)
+    stream.onAbort(() => {
+      run.listeners.delete(listener)
+      listener(null)
+    })
+    for (;;) {
+      if (!queue.length) await new Promise<void>((r) => (wake = r))
+      wake = undefined
+      const e = queue.shift()
+      if (e === undefined) continue
+      if (e === null) {
+        await stream.writeSSE({ event: 'end', data: JSON.stringify({ id: c.req.param('id'), status: run.verification?.status }) })
+        break
+      }
+      await stream.writeSSE({ id: String(e.seq), data: JSON.stringify(e) })
+    }
+  })
+})
+
+app.get('/api/credits', async (c) => {
+  try {
+    return c.json(await getBalance(c.req.query('customerId')))
+  } catch (e) {
+    return c.json({ error: (e as Error).message }, 502)
+  }
+})
+
+app.post('/api/credits/checkout', async (c) => {
+  const body = await c.req.json<{ customerId?: string }>().catch(() => ({}) as { customerId?: string })
+  try {
+    const productId = await ensureCreditPackProduct()
+    const ch = await creem.createCheckout({
+      product_id: productId,
+      success_url: SUCCESS_URL,
+      request_id: `pack-${Date.now()}`,
+      ...(body.customerId?.startsWith('cust_') ? { customer: { id: body.customerId } } : {}),
+      metadata: body.customerId ? { customerId: body.customerId } : undefined,
+    })
+    if (!ch.checkout_url) throw new Error('CREEM returned no checkout_url')
+    return c.json({ checkoutUrl: ch.checkout_url })
+  } catch (e) {
+    return c.json({ error: (e as Error).message }, 502)
+  }
+})
+
+app.post('/api/credits/confirm', async (c) => {
+  const body = await c.req.json<{ checkoutId?: string }>().catch(() => ({}) as { checkoutId?: string })
+  if (!body.checkoutId) return c.json({ error: 'checkoutId is required' }, 400)
+  try {
+    const checkout = await creem.getCheckout(body.checkoutId)
+    if (checkout.status !== 'completed') return c.json({ error: `checkout is ${checkout.status}`, status: checkout.status }, 409)
+    return c.json(await grantForCheckout(checkout))
+  } catch (e) {
+    return c.json({ error: (e as Error).message }, 502)
+  }
+})
+
+app.post('/api/webhooks/creem', async (c) => {
+  const raw = await c.req.text()
+  // Fail closed: without a secret we cannot verify CREEM sent this.
+  const secret = envOptional('CREEM_WEBHOOK_SECRET')
+  if (!secret) return c.json({ error: 'webhook secret not configured' }, 503)
+  const sig = Buffer.from(c.req.header('creem-signature') ?? '', 'utf8')
+  const expected = Buffer.from(createHmac('sha256', secret).update(raw).digest('hex'), 'utf8')
+  if (sig.length !== expected.length || !timingSafeEqual(sig, expected)) return c.json({ error: 'bad signature' }, 401)
+  let event: any
+  try {
+    event = JSON.parse(raw)
+  } catch {
+    return c.json({ error: 'bad json' }, 400)
+  }
+  const eventId = String(event.id ?? '')
+  if (eventId && runtimeState().webhookEvents[eventId]) return c.json({ ok: true, duplicate: true })
+  try {
+    let result: Record<string, unknown> = { ok: true, ignored: event.eventType ?? 'unknown' }
+    if (event.eventType === 'checkout.completed' && typeof event.object?.id === 'string') {
+      // Never trust the body for amounts or customer: re-fetch the checkout from CREEM (same path as /confirm).
+      const checkout = await creem.getCheckout(event.object.id)
+      if (checkout.status !== 'completed') return c.json({ error: `checkout is ${checkout.status}` }, 409)
+      result = { ok: true, granted: await grantForCheckout(checkout) }
+    }
+    if (eventId) markWebhookEvent(eventId) // only after success, so CREEM's retry can complete a failed grant
+    return c.json(result)
+  } catch (e) {
+    return c.json({ error: (e as Error).message }, 500)
+  }
+})
+
+// Keenable Monitors (post-approval watching) are not wired yet; accept and log.
+app.post('/api/webhooks/keenable', async (c) => {
+  const raw = await c.req.text()
+  console.log(`keenable webhook: ${raw.slice(0, 200)}`)
+  return c.json({ ok: true })
+})
+
 const port = Number(process.env.PORT ?? 8787)
-serve({ fetch: app.fetch, port }, () => console.log(`api on http://localhost:${port}`))
+serve({ fetch: app.fetch, port }, () => {
+  console.log(`api on http://localhost:${port}`)
+  detectHistorySource().then((s) => console.log(`history source: ${s}`))
+})
