@@ -49,6 +49,17 @@ Part C, after B: rehearse the live demo three times on the M6 and record the fal
 ## Results 2
 (the M6 session writes here)
 
+**M6, Part A (wow fixes), 15:55 EET.** One commit each, each gate headed (chrome, 1440x900) PASS, `verify.sh` PASS; gate verdicts in `docs/parallax/wow-gate/fix-<n>/gate.json` (screenshots kept off git, ~13 MB per run).
+- Fix 8 `179cd7a`: cold `/wow` opens shumbazs.com.
+- Fix 1 `ff1c815`: no pointer coordinates; the crosshair shows only over a ring, labelled with its capture date.
+- Fix 2 `9878b23`: capture / ring / "Site said" block hides while a scar's card is open.
+- Fix 4 `9ac4c15`: findings rail sorted by date, oldest first.
+- Fix 3 `1494371`: dark band behind the header; branches fade out under it.
+- Fix 5 `870ac3a`: at rest the slice cuts itself out (1.5 s after growth) and stops on the first glowing scar ring; any input takes over.
+- **Fix 9 works**: when `?case=<id>` is not in GET /api/cases, `/wow` fetches `/api/cases/<id>` and shows it (tested with the live run `v_gethesperai.com_202612031242`, not in the frozen list: opens Hesper AI, 7 rings). **Owner's session: flip `WOW_LOADS_RUN_BY_ID` to true.**
+- Also (teammate): rings and scars fade with the readout instead of snapping (`b328acc`, earlier). An aurora was tried and removed (`ee293cb`); the scene is as before it.
+- Not done yet: fix 6 (loader) and fix 7 (compare contrast).
+
 ## Update from the owner's session (15:50) — read this after `git pull --no-rebase`
 - The owner's server and screen fixes are pushed (findings-report-1.md "Status 15:50"). **Part B can start now**, after Part A's wow fixes 5–7 or at 16:15, whichever is first.
 - `docs/parallax/wow-fixes-1.md` has a new **fix 9**: in `web/src/wow/index.tsx`, when `?case=<id>` is not in the GET /api/cases list, fetch `/api/cases/<id>` (it serves persisted live runs) so presenter step 3 can show the run just made. When it works, say so under Results 2; the owner's session flips `WOW_LOADS_RUN_BY_ID` in `web/src/app/presenter.tsx`.

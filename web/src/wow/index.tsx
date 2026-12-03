@@ -26,10 +26,23 @@ function useCases(): Verification[] | null {
   const [cases, setCases] = useState<Verification[] | null>(null)
   useEffect(() => {
     let alive = true
+    const want = new URLSearchParams(location.search).get('case')
+    // A live run made a moment ago (presenter step 2) is not in the frozen list: fetch it by id and add it.
+    const byId = (id: string): Promise<Verification | null> =>
+      fetch(`/api/cases/${encodeURIComponent(id)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
     fetch('/api/cases')
       .then((r) => (r.ok ? r.json() : []))
       .catch(() => [])
-      .then((list: Verification[]) => alive && setCases(Array.isArray(list) && list.length ? list : fixtureCases))
+      .then(async (list: Verification[]) => {
+        let all = Array.isArray(list) ? list : []
+        if (want && !all.some((c) => c.id === want || c.domain === want)) {
+          const run = await byId(want)
+          if (run && Array.isArray(run.layers)) all = [...all, run]
+        }
+        if (alive) setCases(all.length ? all : fixtureCases)
+      })
     return () => void (alive = false)
   }, [])
   return cases
