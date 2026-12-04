@@ -31,10 +31,11 @@ const ITEMS: { to: string; label: string; end?: boolean }[] = [
   { to: '/', label: 'Check a business', end: true },
   { to: '/wow', label: 'Tree view' },
   { to: '/forest', label: 'Monitoring' },
+  { to: '/sweep', label: 'Sweep' },
   { to: '/pricing', label: 'Pricing' },
 ]
 
-/** The same four destinations on every page. "Check a business" is also current on /cases/new (the old check route). */
+/** The same five destinations on every page. "Check a business" is also current on /cases/new (the old check route). */
 export function SiteNav({ className = 'site-nav', onPick }: { className?: string; onPick?: () => void }) {
   const { pathname } = useLocation()
   const cls = (to: string) => ({ isActive }: { isActive: boolean }) =>

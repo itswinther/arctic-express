@@ -68,6 +68,12 @@ Every change since then: [`ground-hack...main`](https://github.com/itswinther/ar
 
 Only what is live or on `main`, newest first. A line is added when it ships, never before.
 
+- **Navigation a first-time visitor understands** (from a visitor's feedback): the same five items on every page, Check a business · Tree view · Monitoring · Sweep · Pricing, behind a Menu button on a phone; Terms and Privacy in the footer; "How well it works" links to the proof. Plain `/wow` opens a "Search a business" box over the tree (`GET /api/cases/search`: public cases plus only the buyer's own checks). Checked at 1440×900 and 390×844: home → check a business → price without touching the URL bar. (`90a8f76`, `3bb0287`)
+- **A second regulator: FIN-FSA (Finanssivalvonta).** Every check reads FIN-FSA's warning list (275 entries, 90 naming a website), and Finnish firms are looked up in its register of 1,050 supervised entities (business ID, check digit verified). A list that cannot be read is recorded as not checked, never as "not on the list". Live smoke on 3 Finnish firms: both warned firms Escalate with the FIN-FSA warning dated, the licensed one reads authorised ([`evidence/fi-smoke-202612040925.json`](evidence/fi-smoke-202612040925.json)); 45 labelled Finnish firms are ready for the next evaluation ([`data/labelled/firms-fi.json`](data/labelled/firms-fi.json)). (`90a8f76`)
+- **An audit trail an auditor can check:** every finished check gets a SHA-256 fingerprint of everything shown on it; each decision stores the fingerprint it was made against, in a history that is only ever added to; `GET /api/verify/:id/audit` says whether the case still matches. Shown in the ⓘ panel and on the printed record. (`90a8f76`)
+- **The deliverable, before you buy:** [`/sweep/sample`](https://tervas.app/sweep/sample) is a Portfolio Sweep report built from our 63 evaluated firms (37 Escalate, 8 Review, 18 nothing above low), with a memo per firm and a CSV. The Sweep page now leads with what the risk team gets, the price sits with the button. Every case prints as an A4 record for the file. (`90a8f76`)
+- **Accounts, rung 3** (mik): an `/account` page with checks left, invoices through the CREEM billing portal, my checks; email-link sign-in built (off until a mail key is set). (`16d79a4`, `a609b69`)
+- **Monitoring live on real data** (mik): watch a merchant → an alert arrives over the live stream → a new scar on its tree, with the 72-hour clock. The forest hands over to a company's tree view and back. (`64e64cb`, `dc9bacb`, `c62a62a`, `a3c5530`)
 - **Payments are live (CREEM live mode).** The 5 free checks shared by every visitor are gone: a visitor signs in with Google and gets one free check, then buys 20 checks for €30, a €9 founder pre-check, or the Portfolio Sweep (all + VAT). One switch (`CREEM_MODE`) moves between test and live keys, and refuses a test key in live mode. (`a5b0d93`)
 - **Portfolio Sweep, €375:** up to 250 of a buyer's business customers checked in 48 hours, a ranked report (Escalate, Review, nothing above low), a memo per flagged business, a 30-minute walkthrough, and 30 days of free monitoring for the Escalate cases. Behind it, **batch checks**: paste or upload up to 250 domains, de-duplicated, 3 at a time, refunded when a check fails, a CSV out. Pages `/sweep` and `/batch`. (`a5b0d93`)
 - **Accounts:** Sign in with Google creates the buyer's CREEM customer; a buyer sees only their own checks; the example cases are read-only; running a check or reading a balance needs an account. (`b308cd8`, `f56838c`)
@@ -191,12 +197,15 @@ npm run demo         # or: build the app and serve it from the API on :8787
 
 | URL | What |
 | --- | --- |
-| `/` | Opening: the strongest real case, in one sentence |
-| `/proof` | The evaluation: escalated, warned vs licensed |
-| `/wow` | The 3D tree rings (`C` compares with a clean company) |
-| `/cases/new` | The working view: run a live check |
+| `/` | Check a business (the check box) and the strongest real case as an example |
+| `/cases/:id` | The working view: a check's findings, memo, decision, print for the file (`/cases/new` still works) |
+| `/wow` | Tree view: search a business; `/wow?case=<id>` opens that company's 3D rings (`C` compares with a licensed firm) |
+| `/forest` | Monitoring: every checked company as a tree, watched merchants and their alerts |
+| `/sweep`, `/sweep/sample` | The Portfolio Sweep and a sample report |
+| `/pricing`, `/account`, `/signin` | Plans and packs (CREEM), the buyer's account, sign-in |
+| `/proof` | How well it works: the evaluation, warned vs licensed |
 | `/?present` | Presenter mode: `N` for the next step, `L` for the line to say |
-| `/pricing`, `/terms`, `/privacy` | Price list (CREEM as merchant of record), terms, privacy |
+| `/terms`, `/privacy` | Terms and privacy (footer) |
 
 **No key needed to open the screens:** they read the frozen cases in `data/cases/`. Keys matter only for new checks:
 
@@ -255,7 +264,7 @@ We'd rather be precise than impressive.
 - **The labels are public:** 33 firms from the UK FCA warning list (the 30 newest warnings plus 3 earlier ones) and 30 licensed fintechs named before any run. The warned firms' sites were mostly days old, which makes them easy; the control set of 20 young legitimate firms tests that: 4 of 20 reach Escalate on site age alone. A brand-new site goes to a person; the agent never declines anyone.
 - **Escalate leans on adverse media:** without it, 17 of 33 warned firms reach Escalate (any finding stays 32 of 33). We show both.
 - **A person decides:** the agent sets a risk band (No findings, Review, Escalate) and writes a memo; Approve and Reject are the analyst's buttons, and the screen says so.
-- **Not validated:** precision on a customer's real applications (our pilot offer, `docs/PRICING.md`), non-UK regulators beyond the register lookup, and sites with no archived captures (reported as "no history", never as clean).
+- **Not validated:** precision on a customer's real applications (our pilot offer, `docs/PRICING.md`), regulators beyond the UK FCA and the Finnish FIN-FSA (FIN-FSA so far on a 3-firm live smoke, a full evaluation run is next), and sites with no archived captures (reported as "no history", never as clean).
 - **CREEM is in live mode** since the train round; only sales to outsiders after 08:20 on 2026-12-04 are counted, from the CREEM API. Monitoring usage is metered for pack customers and invoiced only on the Platform plan.
 - **Security items** ([`security-pass-1.md`](docs/parallax/security-pass-1.md)): the shared public customer is gone (accounts, private decisions, read-only examples). Still open: the CREEM webhook carries no timestamp (replays are de-duplicated); anyone can trigger Check now on a watched domain (rate-capped).
 
