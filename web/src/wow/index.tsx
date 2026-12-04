@@ -31,11 +31,18 @@ function useCases(): Verification[] | null {
     void loadScene() // fetch three.js and the scene in parallel with the case data
     let alive = true
     const want = new URLSearchParams(location.search).get('case')
-    // A live run made a moment ago (presenter step 2) is not in the frozen list: fetch it by id and add it.
-    const byId = (id: string): Promise<Verification | null> =>
-      fetch(`/api/cases/${encodeURIComponent(id)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)
+    // A firm not in the frozen list: first its static full run (/wow/runs/<id>.json, the 63 evaluated firms), then the
+    // API (a live run made a moment ago, presenter step 2). Vite and the SPA answer a missing static file with 200
+    // text/html, so only a JSON body with layers counts.
+    const asRun = (r: Response) =>
+      r.ok && (r.headers.get('content-type') ?? '').includes('json')
+        ? r.json().then((v: Verification) => (v && typeof v.id === 'string' && Array.isArray(v.layers) && Array.isArray(v.flags) ? v : null))
+        : null
+    const byId = async (id: string): Promise<Verification | null> => {
+      const safe = /^[\w.:-]+$/.test(id)
+      const run = safe ? await fetch(`/wow/runs/${encodeURIComponent(id)}.json`).then(asRun).catch(() => null) : null
+      return run ?? fetch(`/api/cases/${encodeURIComponent(id)}`).then(asRun).catch(() => null)
+    }
     fetch('/api/cases')
       .then((r) => (r.ok ? r.json() : []))
       .catch(() => [])
@@ -129,6 +136,43 @@ function easeScrollTo(target: number, from: number, delayMs: number, durationMs:
   return () => cancelAnimationFrame(raf)
 }
 
+const PLAY_FULL = new URLSearchParams(location.search).get('play') === 'full'
+const FROM_FOREST = new URLSearchParams(location.search).get('from') === 'forest'
+const RING_MS = 500
+
+/** ?play=full (Enter on a tree in the forest): once grown, cut the slice, then run the readout ring by ring from the
+ *  oldest to the newest (~0.5 s a ring; each scar ring lights as the readout passes it), ending on the newest ring with
+ *  the findings rail in view. Like easeScrollTo, any scroll, key, scar click or compare takes over. */
+function playLog(model: TreeModel, from: number, delayMs: number, cutMs: number, reducedMotion: boolean): () => void {
+  const n = model.rings.length
+  const end = CUT_PX + Math.max(n - 1, 0) * RING_PX + 1
+  if (reducedMotion) {
+    useWow.setState({ scroll: end })
+    return () => {}
+  }
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+  let last = useWow.getState().scroll
+  let raf = 0
+  const step = () => {
+    const st = useWow.getState()
+    if (st.scroll !== last || st.compare || st.selected) return // the viewer took over
+    const t = performance.now() - from - delayMs
+    if (t >= 0) {
+      // Cut first (eased), then one ring per RING_MS; each ring's step lands just inside it so the readout reads it.
+      const ringT = t - cutMs
+      const want = ringT < 0 ? (CUT_PX + 1) * ease(t / cutMs) : Math.min(CUT_PX + 1 + Math.floor(ringT / RING_MS + 1) * RING_PX, end)
+      if (want !== last) {
+        last = want
+        useWow.setState({ scroll: want })
+      }
+      if (want >= end && ringT >= 0) return
+    }
+    raf = requestAnimationFrame(step)
+  }
+  raf = requestAnimationFrame(step)
+  return () => cancelAnimationFrame(raf)
+}
+
 /** At rest the story shows its scar (critic run 1): once the tree has grown, the slice cuts itself out (1.5 s) and the
  *  readout stops on the first glowing scar ring. On compare (C), once the clean tree has grown, both slices cut out with
  *  every ring shown: the story's scars glow beside the clean company's calm grey rings (critic: compare made no
@@ -140,6 +184,7 @@ function useAutoCut(model: TreeModel | null, reducedMotion: boolean) {
     if (!model || !readyAt || useWow.getState().scroll !== 0) return
     const GROWN_MS = 3200
     const DURATION_MS = reducedMotion ? 0 : 1500
+    if (!compare && PLAY_FULL) return playLog(model, readyAt, reducedMotion ? 0 : GROWN_MS, DURATION_MS, reducedMotion)
     if (compare) return easeScrollTo(CUT_PX + model.rings.length * RING_PX, performance.now(), reducedMotion ? 0 : GROWN_MS, DURATION_MS)
     const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
     if (scar < 0) return
@@ -181,7 +226,12 @@ export default function Wow() {
       <div className="wow-topshade" aria-hidden />
 
       <nav className="wow-nav" aria-label="Site">
-        <Link to="/" className="wow-wordmark" data-wow-back aria-label={`${BRAND}, back to start`}>
+        {FROM_FOREST && (
+          <Link to="/forest" className="wow-back" data-wow-back>
+            ← Forest
+          </Link>
+        )}
+        <Link to="/" className="wow-wordmark" data-wow-back={FROM_FOREST ? undefined : true} aria-label={`${BRAND}, back to start`}>
           <img src="/brand/tervas-logo.png" alt={BRAND} />
         </Link>
         <Link to="/cases/new">Check a website</Link>

@@ -1,0 +1,222 @@
+{
+  "id": "v_swan.io_202612031112",
+  "domain": "swan.io",
+  "requestedAt": "2026-12-03T11:12:13.210Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_swan.io_202612031112:L0",
+      "capturedAt": "2019-03-25T20:29:57Z",
+      "url": "https://swan.io",
+      "title": "Simple banking API to issue cards, wallets, and IBANs",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Simple banking API to issue cards, wallets, and IBANs on the fly.",
+        "businessCategory": "banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L1",
+      "capturedAt": "2021-05-14T22:54:02Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Use Swan's APIs to embed white-labeled banking features like accounts, cards, and IBANs into your workflows and UX.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L2",
+      "capturedAt": "2022-05-20T16:33:05Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Use Swan's APIs to embed white-labeled banking features like accounts, cards, and IBANs into your workflows and UX.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L3",
+      "capturedAt": "2022-08-14T22:19:13Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "The easiest way to embed banking features into your product via simple APIs, letting European companies integrate accounts, cards, and IBANs into their own product.",
+        "businessCategory": "embedded finance platform",
+        "teamMembers": [
+          "Person 3a7b21",
+          "Person 4f374d"
+        ]
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L4",
+      "capturedAt": "2025-02-12T00:57:42Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Use Swan's APIs to embed white-labeled banking features like accounts, cards, and payments into your workflows and UX.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L5",
+      "capturedAt": "2025-06-18T21:18:06Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate banking services (accounts, cards and payments) into their own product via simple APIs.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L6",
+      "capturedAt": "2026-01-15T15:23:35Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate banking services (accounts, cards and payments) into their own product via simple APIs.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L7",
+      "capturedAt": "2026-03-10T10:31:19Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate accounts, cards and payments via simple APIs.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L8",
+      "capturedAt": "2026-06-30T14:40:18Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate banking services (accounts, cards and payments) into their own product via simple APIs.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L9",
+      "capturedAt": "2026-07-30T16:28:18Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate banking services (accounts, cards and payments) into their own product via simple APIs.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L10",
+      "capturedAt": "2026-09-27T17:48:48Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate accounts, cards and payments via simple APIs.",
+        "businessCategory": "embedded banking platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_swan.io_202612031112:L11",
+      "capturedAt": "2026-11-30T13:39:49Z",
+      "url": "https://swan.io",
+      "title": "Swan: The easiest way to embed banking features into your product",
+      "facts": {
+        "companyName": "Swan",
+        "businessDescription": "Swan is the easiest way to embed banking features into your product, letting European companies integrate banking services (accounts, cards and payments) into their own product via simple APIs.",
+        "businessCategory": "embedded banking api",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_swan.io_202612031112:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-21T10:37:23Z",
+      "title": "Customer complaints (listings.ratex42.com)",
+      "detail": "About swan.io; customer complaints of blocked accounts and scam claims",
+      "sources": [
+        {
+          "url": "https://listings.ratex42.com/radar/swan",
+          "publishedAt": "2026-10-21T10:37:23Z",
+          "quote": "Some reviews describe accounts blocked or suspended without explanation, and some call the company a scam."
+        }
+      ]
+    },
+    {
+      "id": "v_swan.io_202612031112:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-09-28T16:19:44Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "swan.io Trustpilot reviews; company response to complaints about account closures",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/swan.io?page=3",
+          "publishedAt": "2026-09-28T16:19:44Z",
+          "quote": "Reviews will not impact decisions related to account approval, rejection, or closure"
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Swan (swan.io), a company describing itself as a provider of embedded banking APIs for European firms, with no address shown on the current site. The rule-based risk band is no_findings, but two low-severity adverse media flags exist: customer complaints about blocked accounts and scam claims reported on 2026-10-21 [v_swan.io_202612031112:F0], and Trustpilot reviews dated 2026-09-28 concerning account closures and the company's responses [v_swan.io_202612031112:F1]. Site history is documented through 12 archived captures spanning 2019-03-25 to 2026-11-30, which may help confirm continuity of the business description. The case data does not show that identity, ownership, or address verification checks were completed, so those should not be treated as clear. A human should review the two complaint sources directly, confirm the company's legal entity and registered address through official registries, and assess whether the account-closure complaints indicate a pattern relevant to the risk decision.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 19727,
+    "verdaCompletionTokens": 2712,
+    "costEur": 0.1654,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2019-03-25T20:29:57Z",
+  "companyName": "Swan",
+  "completedAt": "2026-12-03T11:13:10.621Z",
+  "label": "legitimate"
+}

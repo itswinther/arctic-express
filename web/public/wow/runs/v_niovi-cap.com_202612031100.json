@@ -1,0 +1,154 @@
+{
+  "id": "v_niovi-cap.com_202612031100",
+  "domain": "niovi-cap.com",
+  "requestedAt": "2026-12-03T11:00:20.104Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_niovi-cap.com_202612031100:L0",
+      "capturedAt": "2026-12-03T11:00:21.855Z",
+      "url": "https://niovi-cap.com/",
+      "title": "A clearer way to run every client touchpoint",
+      "facts": {
+        "companyName": "Niovi Cap",
+        "businessDescription": "Niovi Cap brings onboarding, account actions, live updates, and support flows into one streamlined workspace.",
+        "businessCategory": "connected service workspace",
+        "address": "niovi-cap.com",
+        "contactEmail": "support@niovi-cap.com",
+        "teamMembers": [],
+        "country": "united states",
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_niovi-cap.com_202612031100:F0",
+        "v_niovi-cap.com_202612031100:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_niovi-cap.com_202612031100:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T11:00:21.855Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://niovi-cap.com/",
+          "capturedAt": "2026-12-03T11:00:21.855Z"
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031100:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:00:21.855Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://niovi-cap.com/",
+          "capturedAt": "2026-12-03T11:00:21.855Z"
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031100:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-02-12T10:34:36Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning naming Niovi Cap / niovi-cap.com as unauthorised",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/niovi-cap-niovi-capcom",
+          "publishedAt": "2026-02-12T10:34:36Z",
+          "quote": "This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of scams. **This firm is not authorised by us** and may be targeting people in the UK. ## What"
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031100:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T02:11:46Z",
+      "title": "Fraud allegation (fraudcenter.co.uk)",
+      "detail": "Scam-watch site lists the firm citing FCA warning",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk",
+          "quote": "### [Niovi Cap / niovi-cap.com](https://www.fraudcenter.co.uk/warnings/niovi-cap-niovi-cap-com-9) - Updated - Phone published - Website published Website published by the FCA: niovi-cap.com Telephone numbers published by the FCA: 0203996063"
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031100:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T06:33:10Z",
+      "title": "Regulator warning reported (forexrev.com)",
+      "detail": "Regulator warning coverage naming niovi-cap.com",
+      "sources": [
+        {
+          "url": "https://forexrev.com/regulator-warnings-amf-bcsc-asc-december-3-2026",
+          "publishedAt": "2026-12-03T06:33:10Z",
+          "quote": "The UK's FCA noted that this firm may be providing or promoting financial services without authorisation."
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031100:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:04:17Z",
+      "title": "Fraud allegation (scamadviser.com)",
+      "detail": "Scam-check site flags niovi-cap.com as possibly scam",
+      "sources": [
+        {
+          "url": "https://scamadviser.com/check-website/niovi-cap.com",
+          "quote": "It is therefore best to check this website thoroughly to make sure the website was not set-up by a scammer."
+        }
+      ]
+    },
+    {
+      "id": "v_niovi-cap.com_202612031100:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-03T11:58:34Z",
+      "title": "Fraud allegation (asksilver.com)",
+      "detail": "Safety-check site rates niovi-cap.com low trust, cites FCA warning",
+      "sources": [
+        {
+          "url": "https://asksilver.com/check/niovi-cap.com",
+          "publishedAt": "2026-10-03T11:58:34Z",
+          "quote": "has a very low trust score This suggests it may not be a safe or reliable platform to use."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The file for Niovi Cap (niovi-cap.com) carries an escalate risk band driven mainly by a UK FCA warning dated 2026-02-12 naming the firm and domain as unauthorised [v_niovi-cap.com_202612031100:F2], with follow-on fraud-allegation and warning coverage from fraudcenter.co.uk and scamadviser.com on 2026-12-03 [v_niovi-cap.com_202612031100:F3][v_niovi-cap.com_202612031100:F5], asksilver.com on 2026-10-03 [v_niovi-cap.com_202612031100:F6], and forexrev.com on 2026-12-03 [v_niovi-cap.com_202612031100:F4]. No dated domain history was found before 2026-12-03, so the no-history check is incomplete rather than clear [v_niovi-cap.com_202612031100:F0], and no Terms, Privacy Policy, or visible pricing was located, leaving the policies check also incomplete [v_niovi-cap.com_202612031100:F1]. A human should verify the FCA warning directly against the register, confirm whether the entity claims any authorisation or registration, and check corporate registry filings for the named operators. The officer should also review the site's onboarding and account-action flows for what customer funds or data they involve, and decide whether the missing policies and history can be resolved before any further step.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3479,
+    "verdaCompletionTokens": 1043,
+    "costEur": 0.0655,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T11:00:21.855Z",
+  "companyName": "Niovi Cap",
+  "completedAt": "2026-12-03T11:00:54.585Z",
+  "label": "regulator_warning"
+}

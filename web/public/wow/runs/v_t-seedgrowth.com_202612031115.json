@@ -1,0 +1,166 @@
+{
+  "id": "v_t-seedgrowth.com_202612031115",
+  "domain": "t-seedgrowth.com",
+  "requestedAt": "2026-12-03T11:15:28.249Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_t-seedgrowth.com_202612031115:L0",
+      "capturedAt": "2025-02-01T12:54:20Z",
+      "url": "https://t-seedgrowth.com/tsg.pdf",
+      "facts": {
+        "companyName": "Trust Seed Growth",
+        "businessDescription": "Trust Seed Growth is a dynamic group whose focus is to provide our clients with the best possible service; we apply a systematic and quantitative approach to investment management, with the aim of generating high-quality and diversifying profits for our clients.",
+        "businessCategory": "investment management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:L1",
+      "capturedAt": "2026-11-14T08:56:05Z",
+      "url": "https://t-seedgrowth.com",
+      "title": "Best Asset and Investment Company",
+      "facts": {
+        "companyName": "Trust Seed Growth",
+        "businessDescription": "A dynamic group whose main focus is to provide clients with the best possible service, applying a systematic and quantitative approach to investment management.",
+        "businessCategory": "investment management",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:L2",
+      "capturedAt": "2026-12-03T11:15:32.266Z",
+      "url": "https://t-seedgrowth.com/",
+      "title": "Best Asset and Investment Company",
+      "facts": {
+        "companyName": "Trust Seed Growth",
+        "businessDescription": "Trust Seed Growth is a dynamic group whose main focus is to provide our clients with the best possible service, We apply a systematic and quantitative approach to investment management, with the aim of generating high-quality and diversifying profits for our clients.",
+        "businessCategory": "investment management",
+        "address": "United Kingdom",
+        "country": "United Kingdom",
+        "contactEmail": "support@t-seedgrowth.com",
+        "teamMembers": [
+          "Person 503acb"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_t-seedgrowth.com_202612031115:F0"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_t-seedgrowth.com_202612031115:F0",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:15:32.266Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://t-seedgrowth.com/",
+          "capturedAt": "2026-12-03T11:15:32.266Z"
+        }
+      ]
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:F1",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for exact firm",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [t-seedgrowth.com / Trust Seed Growth (new)](https://fca.org.uk/news/warnings/t-seedgrowthcom-trust-seed-growth) | 26/11/2026 | Thu, 26/11/2026 - 13:23 |"
+        }
+      ]
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:F2",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for exact domain and name",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA published and the dates, and ### [t-seedgrowth.com / Trust Seed Growth](https://www.fraudcenter.co.uk/"
+        }
+      ]
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-28T06:44:24Z",
+      "title": "Regulator warning reported (forexrev.com)",
+      "detail": "News report of FCA warning for exact firm",
+      "sources": [
+        {
+          "url": "https://forexrev.com/regulator-warnings-fca-fsma-asc-november-28-2026",
+          "publishedAt": "2026-11-28T06:44:24Z",
+          "quote": "The British FCA added t-seedgrowth.com, operating as Trust Seed Growth, to its warning list."
+        }
+      ]
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:06:01Z",
+      "title": "Regulator warning reported (due-diligence-hub.com)",
+      "detail": "FCA unauthorized firm notice for exact domain and name",
+      "sources": [
+        {
+          "url": "https://due-diligence-hub.com/public/en/news/rss?categories%5B0%5D=Warnings&categories%5B10%5D=Stock%20Markets&categories%5B11%5D=Financial%20Innovation&categories%5B12%5D=Technology%20%26%20Trends&categories%5B13%5D=Politics&categories%5B14%5D=Misc&categories%5B15%5D=Sector%20Watch&categories%5B16%5D=Infographics&categories%5B17%5D=EU&categories%5B1%5D=Authorities&categories%5B2%5D=Trends%20%26%20Innovation&categories%5B3%5D=Regulation&categories%5B4%5D=Trading&categories%5B5%5D=Financial%20Markets&categories%5B6%5D=FX&categories%5B7%5D=Technology&categories%5B8%5D=Stock%20Market&categories%5B9%5D=Sports&display=grid&page=1&sub_cat=3",
+          "quote": "t-seedgrowth.com / Trust Seed Growth (new) UnauthorizedThis firm may be providing or promoting financial services or products without our permission."
+        }
+      ]
+    },
+    {
+      "id": "v_t-seedgrowth.com_202612031115:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "FCA warning syndicated for exact firm",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_tseedgrowthcom_Trust_Seed_Growth_FCA_Financial_Condu",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (t-seedgrowth.com / Trust Seed Growth) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The file for Trust Seed Growth (t-seedgrowth.com, United Kingdom) carries a rule-based risk band of escalate, driven mainly by a HIGH adverse-media flag for an FCA warning-list entry naming the exact firm, dated 2026-11-30 [v_t-seedgrowth.com_202612031115:F1]. Four further adverse-media flags report the same or related FCA warning for the exact firm and domain between 2026-11-26 and 2026-12-03 [v_t-seedgrowth.com_202612031115:F2] [v_t-seedgrowth.com_202612031115:F3] [v_t-seedgrowth.com_202612031115:F4] [v_t-seedgrowth.com_202612031115:F5], and a MEDIUM flag records that no Terms, Privacy Policy or visible pricing was found as of 2026-12-03 [v_t-seedgrowth.com_202612031115:F0]. The site describes a systematic, quantitative investment-management approach, and the history source is dated pages from web search with no archived snapshots, three captures spanning 2025-02-01 to 2026-12-03. A human should verify the FCA warning directly on the regulator's own site against the exact firm name and domain, check whether the firm claims any authorization or registration, and confirm corporate registration details and the identity of the principals. Ownership and control, director and UBO checks, and any independent verification of the investment claims were not completed in this review and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 14,
+    "timeMachineCalls": 15,
+    "verdaPromptTokens": 5532,
+    "verdaCompletionTokens": 1299,
+    "costEur": 0.0739,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2025-02-01T12:54:20Z",
+  "companyName": "Trust Seed Growth",
+  "completedAt": "2026-12-03T11:15:47.063Z",
+  "label": "regulator_warning"
+}

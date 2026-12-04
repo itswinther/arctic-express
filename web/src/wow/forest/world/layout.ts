@@ -78,6 +78,10 @@ export function liveRingAt(d: TreeDims, k: number): RingMark {
   return { y, r: d.trunkRadius * taper(y / d.trunkHeight), severity: null }
 }
 
+/** Grove ellipse: a little deeper than wide, so the forest fits the strip the HUD leaves free and uses its height. */
+const GX = 0.95
+const GZ = 1.1
+
 const EVALUATED: TreeGroup[] = ['young_licensed', 'licensed', 'warned']
 
 /** Scatter trees in an ellipse around (cx, cz) without overlaps, seeded by each domain. */
@@ -94,8 +98,8 @@ function grove(items: TreeDims[], cx: number, cz: number, out: Placed[], delayBa
       if (attempt && attempt % 40 === 0) R *= 1.08
       const a = rand() * Math.PI * 2
       const rr = Math.sqrt(rand()) * R
-      const x = cx + Math.cos(a) * rr * 1.25
-      const z = cz + Math.sin(a) * rr * 0.8
+      const x = cx + Math.cos(a) * rr * GX
+      const z = cz + Math.sin(a) * rr * GZ
       const ok = [...out, ...local].every((o) => Math.hypot(o.x - x, o.z - z) > (o.crownRadius + d.crownRadius) * 0.85 + 0.25)
       if (ok) placed = { ...d, x, z, delay: delayBase + rand() * 0.3 }
     }
@@ -147,10 +151,10 @@ export function layoutForest(input: ForestTree[]): ForestLayout {
   const rOf = (xs: TreeDims[]) => Math.sqrt(xs.reduce((s, d) => s + Math.PI * (d.crownRadius * 0.9 + 0.35) ** 2, 0) / Math.PI) * 1.35 + 0.6
   const rl = rOf(left)
   const rr = rOf(right)
-  const back = lastCase - (of('case').length ? 3.2 : 0) - Math.max(rl, rr) * 0.8
+  const back = lastCase - (of('case').length ? 3.2 : 0) - Math.max(rl, rr) * GZ
   if (left.length && right.length) {
-    grove(left, -(rl * 1.25 + 0.7), back, out, 0.25)
-    grove(right, rr * 1.25 + 0.7, back, out, 0.3)
+    grove(left, -(rl * GX + 0.5), back, out, 0.25)
+    grove(right, rr * GX + 0.5, back, out, 0.3)
   } else grove(left.length ? left : right, 0, back, out, 0.25)
   // Any group not in GROUP_ORDER (future values) still gets a place, far back.
   const known = new Set(out.map((p) => p.tree.domain))

@@ -1,0 +1,155 @@
+{
+  "id": "v_assetoracapital.com_202612031115",
+  "domain": "assetoracapital.com",
+  "requestedAt": "2026-12-03T11:15:16.132Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_assetoracapital.com_202612031115:L0",
+      "capturedAt": "2026-12-03T11:15:16.709Z",
+      "url": "https://assetoracapital.com/",
+      "title": "HOME | Assetoracapital",
+      "facts": {
+        "companyName": "Assetoracapital",
+        "businessDescription": "We are involved in, Financial Market Trading business and other fantastic ventures.",
+        "businessCategory": "financial investment",
+        "address": "20 Ashburnham Rd, Bedford MK40 1DS, UK",
+        "country": "UK",
+        "contactEmail": "support@Assetoracapital.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_assetoracapital.com_202612031115:F0",
+        "v_assetoracapital.com_202612031115:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_assetoracapital.com_202612031115:F0",
+      "kind": "no_history",
+      "severity": "medium",
+      "at": "2026-12-03T11:15:16.709Z",
+      "title": "No dated history",
+      "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+      "sources": [
+        {
+          "url": "https://assetoracapital.com/",
+          "capturedAt": "2026-12-03T11:15:16.709Z"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031115:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:15:16.709Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://assetoracapital.com/",
+          "capturedAt": "2026-12-03T11:15:16.709Z"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031115:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for exact domain.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [assetoracapital.com / Assetoracapital (updated)](https://fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital) | 26/11/2026 | Thu, 26/11/2026 - 10:41 |"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031115:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO alert network entry citing FCA warning.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "assetoracapital.com / Assetoracapital www.assetoracapital.com [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031115:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T02:35:56Z",
+      "title": "Regulator warning reported (trademirage.com)",
+      "detail": "Same domain; reports FCA warning listing.",
+      "sources": [
+        {
+          "url": "https://trademirage.com/category/regulator-warnings/page/7",
+          "publishedAt": "2026-12-02T02:35:56Z",
+          "quote": "Assetoracapital.com was put on the FCA Warning List on 26 Nov 2026."
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031115:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "FCA warning naming exact domain and firm.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_assetoracapitalcom_Assetoracapital_FCA_Financial_Con",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (assetoracapital.com / Assetoracapital) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_assetoracapital.com_202612031115:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2020-02-02T16:16:55Z",
+      "title": "Regulator warning reported (scamnewschannel.com)",
+      "detail": "Scam list entry citing FCA warning for exact domain.",
+      "sources": [
+        {
+          "url": "https://scamnewschannel.com/updated-crypto-scam-list-2020",
+          "publishedAt": "2020-02-02T16:16:55Z",
+          "quote": "- Assetoracapital (assetoracapital.com). [FCA warning](https://www.fca.org.uk/news/warnings/assetoracapitalcom-assetoracapital) the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/), and the [SEC](https://www.sec.gov/tcr) or [CFTC]"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website assetoracapital.com presents itself as a financial market trading business at 20 Ashburnham Rd, Bedford MK40 1DS, UK, but no dated history was found before 2026-12-03, the only capture date [v_assetoracapital.com_202612031115:F0], and no Terms, Privacy Policy, or visible pricing were located [v_assetoracapital.com_202612031115:F1]. The most significant items are regulator warnings naming the exact domain: an FCA warning-list entry dated 2026-11-30 [v_assetoracapital.com_202612031115:F2], an IOSCO alert citing the FCA warning dated 2026-12-01 [v_assetoracapital.com_202612031115:F3], and secondary reports on 2026-12-02 [v_assetoracapital.com_202612031115:F4], 2026-11-26 [v_assetoracapital.com_202612031115:F5], and 2020-02-02 [v_assetoracapital.com_202612031115:F6]. The rule-based band is escalate. A human should verify the FCA and IOSCO entries directly, confirm whether the firm is authorized or connected to any registered entity, and check the Bedford address and corporate registration; ownership and identity checks were not completed in this review and should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3746,
+    "verdaCompletionTokens": 1022,
+    "costEur": 0.0656,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-12-03T11:15:16.709Z",
+  "companyName": "Assetoracapital",
+  "completedAt": "2026-12-03T11:15:27.686Z",
+  "label": "regulator_warning"
+}

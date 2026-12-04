@@ -1,0 +1,169 @@
+{
+  "id": "v_captalassets.com_202612031101",
+  "domain": "captalassets.com",
+  "requestedAt": "2026-12-03T11:01:58.742Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_captalassets.com_202612031101:L0",
+      "capturedAt": "2026-11-27T11:44:50Z",
+      "url": "https://captalassets.com",
+      "title": "Providing Private, Corporate, and Institutional Clients with Personalized Wealth Management",
+      "facts": {
+        "companyName": "Captal-asset.com",
+        "businessDescription": "A cryptocurrency trading and investments service company founded by professional brokerage traders.",
+        "businessCategory": "crypto trading investments",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_captalassets.com_202612031101:F0"
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:L1",
+      "capturedAt": "2026-12-03T11:02:02.350Z",
+      "url": "https://captalassets.com/",
+      "title": "Providing Private, Corporate, and Institutional Clients with Personalized Wealth Management",
+      "facts": {
+        "companyName": "Captal-asset.com",
+        "businessDescription": "Captal-asset.com is a cryptocurrency trading and investments service company founded by professional brokerage traders who have been working in stock market for more than 10 years licensed under Finra and Sipc.",
+        "businessCategory": "cryptocurrency trading and investments",
+        "address": "Finra",
+        "country": "United States",
+        "contactEmail": "support@captal-asset.com",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_captalassets.com_202612031101:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_captalassets.com_202612031101:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-11-27T11:44:50Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-11-27, 6 days ago.",
+      "sources": [
+        {
+          "url": "https://captalassets.com",
+          "capturedAt": "2026-11-27T11:44:50Z"
+        }
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:02:02.350Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://captalassets.com/",
+          "capturedAt": "2026-12-03T11:02:02.350Z"
+        }
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-26T09:35:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning page for captalassets.com, the company's website.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/captalassetscom",
+          "publishedAt": "2026-11-26T09:35:00Z",
+          "quote": "authorised or registered by us to carry out or promote financial services in the UK. **This firm is not authorised by us** and may be targeting people in the UK. ## What this means for you If you deal with this firm, you won't have access t"
+        }
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-10T01:34:53Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN warning matching the company name and website.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?id=46433",
+          "quote": "| 2026-10-27 | | NCA URL: | [https://www.fma.govt.nz/library/warnings-and-alerts/fake-investment-platforms-2/](https://www.fma.govt.nz/library/warnings-and-alerts/fake-investment-platforms-2/) | | Commercial Name: | Capital Asset | | URL: |"
+        }
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-29T09:43:56Z",
+      "title": "Fraud allegation (youtube.com)",
+      "detail": "Scam-review video about captalassets.com raising fraud red flags.",
+      "sources": [
+        {
+          "url": "https://youtube.com/watch?v=tYRnnOu91EE",
+          "publishedAt": "2026-11-29T09:43:56Z",
+          "quote": "Fraudulent investment platforms commonly use unexpected verification charges, or account activation fees to extract further payments."
+        }
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-06-06T10:01:46Z",
+      "title": "Fraud allegation (mtiexpert.com)",
+      "detail": "Scam-watch site states the firm is a fake broker/platform.",
+      "sources": [
+        {
+          "url": "https://mtiexpert.com/captal-assets-com",
+          "publishedAt": "2025-06-06T10:01:46Z",
+          "quote": "Capital Asset has been flagged as a fake broker/platform by IOSCO I-SCAN (New Zealand – Financial Markets Authority)."
+        }
+      ]
+    },
+    {
+      "id": "v_captalassets.com_202612031101:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-08-21T20:15:31Z",
+      "title": "Fraud allegation (cryptoandcode.com)",
+      "detail": "Forensic review describing the firm as a scam operation.",
+      "sources": [
+        {
+          "url": "https://cryptoandcode.com/capital-asset",
+          "publishedAt": "2025-08-21T20:15:31Z",
+          "quote": "## Regulator Warning and Reported Activity Capital Asset has been flagged as a fake [broker](https://medium.com/search?q=Capital%20Asset)/platform by IOSCO I-SCAN (New Zealand – Financial Markets Authority). reported 2025-12-02. Jurisdictio"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website captalassets.com presents itself as a cryptocurrency trading and investment firm claiming Finra and Sipc licensing, but the earliest web capture is dated 2026-11-27, making the site only six days old at review time [v_captalassets.com_202612031101:F0]. No Terms, Privacy Policy, or visible pricing were found on the archived policy URLs, live homepage, or newest capture [v_captalassets.com_202612031101:F1]. Regulator warnings exist from the FCA dated 2026-11-26 [v_captalassets.com_202612031101:F2] and from IOSCO I-SCAN dated 2026-11-10 [v_captalassets.com_202612031101:F3], and additional fraud allegations appear in a YouTube review dated 2026-11-29 [v_captalassets.com_202612031101:F4], on mtiexpert.com dated 2025-06-06 [v_captalassets.com_202612031101:F5], and on cryptoandcode.com dated 2025-08-21 [v_captalassets.com_202612031101:F6]. The rule-based risk band is escalate, and the claimed Finra/Sipc licensing has not been independently verified against regulator registries, so that check remains incomplete and should not be treated as clear. A human reviewer should next confirm the FCA and IOSCO warning details directly, verify any Finra/Sipc registration claims with the regulators, and reconcile the company name \"Captal-asset.com\" against the domain captalassets.com before deciding how to proceed.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 14,
+    "timeMachineCalls": 15,
+    "verdaPromptTokens": 4123,
+    "verdaCompletionTokens": 1312,
+    "costEur": 0.0735,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-11-27T11:44:50Z",
+  "companyName": "Captal-asset.com",
+  "completedAt": "2026-12-03T11:02:22.170Z",
+  "label": "regulator_warning"
+}

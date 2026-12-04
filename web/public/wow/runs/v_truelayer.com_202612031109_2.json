@@ -1,0 +1,263 @@
+{
+  "id": "v_truelayer.com_202612031109_2",
+  "domain": "truelayer.com",
+  "requestedAt": "2026-12-03T11:09:42.098Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_truelayer.com_202612031109_2:L0",
+      "capturedAt": "2017-02-19T23:31:46Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer | Simple Bank APIs",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Build financial apps that connect to bank data, verify accounts, and access transactions in real-time.",
+        "businessCategory": "bank api platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L1",
+      "capturedAt": "2018-08-20T09:11:55Z",
+      "url": "https://truelayer.com",
+      "title": "Powering the new era of financial innovation",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Build applications that securely access data and initiate payments in real time.",
+        "businessCategory": "open banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L2",
+      "capturedAt": "2019-09-23T09:44:27Z",
+      "url": "https://truelayer.com",
+      "title": "Powering the new era of financial innovation",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Simple Bank APIs to build applications that securely access data and initiate payments in real time.",
+        "businessCategory": "open banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L3",
+      "capturedAt": "2020-07-08T03:23:58Z",
+      "url": "https://truelayer.com",
+      "title": "Powering the new era of financial innovation",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "A unified, secure API platform providing Open Banking data and payment APIs to connect apps to banks and neobanks in Europe.",
+        "businessCategory": "open banking api",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L4",
+      "capturedAt": "2021-04-11T08:03:09Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer | Opening up Finance",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "TrueLayer provides open banking APIs and a platform through which businesses and consumers access financial data and make payments.",
+        "businessCategory": "open banking api",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L5",
+      "capturedAt": "2022-01-27T09:11:15Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer | Opening up Finance",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Easily integrate next-generation payments and financial data into any app.",
+        "businessCategory": "open banking platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L6",
+      "capturedAt": "2024-04-14T15:53:43Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer: TrueLayer - Europe's leading open banking platform",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Open banking payments network connecting banks, people and brands across the UK and Europe.",
+        "businessCategory": "open banking payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L7",
+      "capturedAt": "2025-07-10T11:02:58Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer - Europe's leading open banking platform",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Europe's leading open banking platform, leading the Pay by Bank revolution for merchants.",
+        "businessCategory": "open banking payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L8",
+      "capturedAt": "2026-01-17T20:16:32Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer - Europe's leading open banking platform",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Europe's leading open banking platform, leading the Pay by Bank revolution for merchants.",
+        "businessCategory": "open banking payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L9",
+      "capturedAt": "2026-04-20T08:48:00Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer - Europe's leading open banking platform",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Europe's leading open banking platform, leading the Pay by Bank revolution for merchants.",
+        "businessCategory": "open banking payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L10",
+      "capturedAt": "2026-08-31T15:19:20Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer - Europe's leading open banking platform",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Europe's leading open banking platform, leading the Pay by Bank revolution with a payments network.",
+        "businessCategory": "open banking payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:L11",
+      "capturedAt": "2026-11-30T01:37:20Z",
+      "url": "https://truelayer.com",
+      "title": "TrueLayer - Europe's leading open banking platform",
+      "facts": {
+        "companyName": "TrueLayer",
+        "businessDescription": "Europe's leading open banking platform, leading the Pay by Bank revolution with a payments network fit for the future.",
+        "businessCategory": "open banking payments",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_truelayer.com_202612031109_2:F0",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-06-01T01:42:40Z",
+      "title": "Fraud allegation (scamadviser.com)",
+      "detail": "Scamadviser flags truelayer.com as high-risk/suspicious",
+      "sources": [
+        {
+          "url": "https://scamadviser.com/check-website/truelayer.com",
+          "quote": "We identified keywords that indicate that the company may offer very high-risk financial services"
+        }
+      ]
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:F1",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-14T00:00:00Z",
+      "title": "Fraud allegation (safentrusted.com)",
+      "detail": "Scam-watch site rates truelayer.com suspicious",
+      "sources": [
+        {
+          "url": "https://safentrusted.com/is-truelayer--com-safe",
+          "publishedAt": "2026-10-14T00:00:00Z",
+          "quote": "### Is truelayer.com a Scam? Our security analysis shows truelayer.com has a **Suspicious** trust status with 85.5/100 domain score. We continuously monitor for phishing, malware, and fraudulent activities. age** — older domains are general"
+        }
+      ]
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:F2",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-10-04T03:41:53Z",
+      "title": "Fraud allegation (scamdoc.com)",
+      "detail": "Scamdoc flags truelayer.com as suspect domain",
+      "sources": [
+        {
+          "url": "https://scamdoc.com/view/1524795",
+          "quote": "security protocol has been **detected** on this website. Be careful, this indicator is not always synonymous with security! [](https://info.scamdoc.com/en/scoring-criteria/https/) --- - The domain name of this site is very old: this is a g"
+        }
+      ]
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-07T10:42:21Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaint about TrueLayer software glitches",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/truelayer.com",
+          "publishedAt": "2026-11-07T10:42:21Z",
+          "quote": "Their software works but always glitches on iPhone. Loops on both banks and just gives waiting screens on both sides."
+        }
+      ]
+    },
+    {
+      "id": "v_truelayer.com_202612031109_2:F4",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-02T16:24:00Z",
+      "title": "Customer complaints (paymentreview.com)",
+      "detail": "Review site noting customer complaints about TrueLayer",
+      "sources": [
+        {
+          "url": "https://paymentreview.com/reviews/truelayer",
+          "publishedAt": "2026-11-02T16:24:00Z",
+          "quote": "A few business applicants complain of unexplained rejections."
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "This memo covers TrueLayer (truelayer.com), whose current site describes it as a European open banking platform and shows no business address. The rule-based risk band is review, and the adverse media checks returned five flags: three MEDIUM fraud-allegation items from scam-watch sites dated 2026-06-01 [v_truelayer.com_202612031109_2:F0], 2026-10-14 [v_truelayer.com_202612031109_2:F1] and 2026-10-04 [v_truelayer.com_202612031109_2:F2], plus two LOW customer-complaint items dated 2026-11-07 [v_truelayer.com_202612031109_2:F3] and 2026-11-02 [v_truelayer.com_202612031109_2:F4]. History was drawn from 12 archived captures spanning 2017-02-19 to 2026-11-30, but the case data does not show that any identity, ownership, address or registry checks were completed, so those should not be treated as clear. A human should next verify the legal entity and registration details, confirm a registered address, and assess the substance of the three scam-watch allegations, since such sites often score domains automatically rather than from verified incidents. The two complaint items should also be reviewed to see whether they reflect service issues or anything more serious.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 12520,
+    "verdaCompletionTokens": 1859,
+    "costEur": 0.1622,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2017-02-19T23:31:46Z",
+  "companyName": "TrueLayer",
+  "completedAt": "2026-12-03T11:10:11.781Z",
+  "label": "legitimate"
+}

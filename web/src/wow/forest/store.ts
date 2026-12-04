@@ -14,6 +14,10 @@ type ForestState = {
   arrived: string | null
   /** Set by WORLD once the trees stand (after its grow-in); INTERACTION hides the loading state. */
   readyAt: number | null
+  /** Keyboard / list cursor (arrow keys, sidebar hover): WORLD highlights that tree and keeps it in view, no fly-in. */
+  focus: string | null
+  /** Set (by either lane) to enter that tree's rings: INTERACTION navigates to /wow?case=<id>&play=full&from=forest. */
+  openRequest: string | null
   placements: Record<string, TreePlacement>
   /** Pushed by INTERACTION as alerts arrive; WORLD grows each one on its tree. */
   liveScars: LiveScar[]
@@ -21,6 +25,8 @@ type ForestState = {
   select: (domain: string | null) => void
   arrive: (domain: string | null) => void
   setReady: () => void
+  setFocus: (domain: string | null) => void
+  requestOpen: (domain: string | null) => void
   setPlacements: (p: Record<string, TreePlacement>) => void
   addLiveScar: (s: LiveScar) => void
 }
@@ -30,12 +36,16 @@ export const useForest = create<ForestState>((set) => ({
   selected: null,
   arrived: null,
   readyAt: null,
+  focus: null,
+  openRequest: null,
   placements: {},
   liveScars: [],
   setHover: (hover) => set({ hover }),
   select: (selected) => set({ selected, arrived: null }),
   arrive: (arrived) => set({ arrived }),
   setReady: () => set((s) => (s.readyAt ? s : { readyAt: performance.now() })),
+  setFocus: (focus) => set({ focus }),
+  requestOpen: (openRequest) => set({ openRequest }),
   setPlacements: (placements) => set({ placements }),
   addLiveScar: (s) => set((st) => (st.liveScars.some((x) => x.alertId === s.alertId) ? st : { liveScars: [...st.liveScars, s] })),
 }))

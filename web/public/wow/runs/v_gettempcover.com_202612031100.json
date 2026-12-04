@@ -1,0 +1,175 @@
+{
+  "id": "v_gettempcover.com_202612031100",
+  "domain": "gettempcover.com",
+  "requestedAt": "2026-12-03T11:00:20.069Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_gettempcover.com_202612031100:L0",
+      "capturedAt": "2026-07-28T00:01:17Z",
+      "url": "https://gettempcover.com",
+      "title": "GetTempCover | Temporary Car Insurance UK",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary car insurance made simple, with flexible short-term cover from 1 day to 28 days.",
+        "businessCategory": "temporary car insurance",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_gettempcover.com_202612031100:F0"
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:L1",
+      "capturedAt": "2026-08-11T15:32:17Z",
+      "url": "https://gettempcover.com",
+      "title": "We'll Be Back Soon | GetTempCover",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary vehicle cover when you need it, with documents delivered electronically once arranged.",
+        "businessCategory": "temporary vehicle insurance",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:L2",
+      "capturedAt": "2026-09-22T22:51:16Z",
+      "url": "https://gettempcover.com",
+      "title": "GetTempCover | Temporary Car Insurance UK",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "Temporary car insurance offering flexible short-term cover from 1 day to 28 days, with quotes in minutes and instant documents by email.",
+        "businessCategory": "temporary car insurance",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:L3",
+      "capturedAt": "2026-10-25T10:35:17Z",
+      "url": "https://gettempcover.com",
+      "title": "We'll Be Back Soon | GetTempCover",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessDescription": "A website that provides new quotes, currently taking a short break from new quotes while making improvements behind the scenes.",
+        "businessCategory": "insurance quotes",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:L4",
+      "capturedAt": "2026-11-27T20:55:17Z",
+      "url": "https://gettempcover.com",
+      "title": "We'll be back | GetTempCover",
+      "facts": {
+        "companyName": "GetTempCover",
+        "businessCategory": "temporary car insurance",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_gettempcover.com_202612031100:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_gettempcover.com_202612031100:F0",
+      "kind": "young_site",
+      "severity": "medium",
+      "at": "2026-07-28T00:01:17Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-07-28, 128 days ago.",
+      "sources": [
+        {
+          "url": "https://gettempcover.com",
+          "capturedAt": "2026-07-28T00:01:17Z"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-11-27T20:55:17Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://gettempcover.com",
+          "capturedAt": "2026-11-27T20:55:17Z"
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-02-12T10:18:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning page naming GetTempCover as unauthorised.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/gettempcover",
+          "publishedAt": "2026-02-12T10:18:16Z",
+          "quote": "This firm may be providing or promoting financial services or products without our permission. You should avoid dealing with this firm and beware of scams."
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:01:52Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "Reproduces FCA warning about GetTempCover.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings/gettempcover-12",
+          "quote": "The Financial Conduct Authority has published a warning about this name."
+        }
+      ]
+    },
+    {
+      "id": "v_gettempcover.com_202612031100:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:01:22Z",
+      "title": "Fraud allegation (scamadviser.com)",
+      "detail": "Scamadviser flags gettempcover.com as possible scam.",
+      "sources": [
+        {
+          "url": "https://scamadviser.com/check-website/gettempcover.com",
+          "quote": "In summary, the website might be a scam as we found several negative indicators for"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo covers GetTempCover (gettempcover.com), where the rule-based risk band is escalate. The earliest archived capture is dated 2026-07-28, making the site young [v_gettempcover.com_202612031100:F0], and as of the 2026-11-27 capture no Terms, Privacy Policy, or visible pricing were found [v_gettempcover.com_202612031100:F1]. Most seriously, an FCA warning page dated 2026-02-12 names GetTempCover as unauthorised [v_gettempcover.com_202612031100:F2]; this is reproduced by a fraud center report dated 2026-12-03 [v_gettempcover.com_202612031100:F3], and a Scamadviser check on the same date flags the site as a possible scam [v_gettempcover.com_202612031100:F4]. The site currently shows no address, so the operating entity and its registration details remain unidentified. A human should verify the FCA warning directly on the regulator's site, confirm whether any corporate registration exists for the named entity, and check whether the site has since added policies or contact details. Note that no ownership, address, or corporate registry checks were completed, so those areas should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 19,
+    "verdaPromptTokens": 6268,
+    "verdaCompletionTokens": 1593,
+    "costEur": 0.0447,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-07-28T00:01:17Z",
+  "companyName": "GetTempCover",
+  "completedAt": "2026-12-03T11:00:31.736Z",
+  "label": "regulator_warning"
+}

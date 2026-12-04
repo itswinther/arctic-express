@@ -32,7 +32,7 @@ uniform vec2 uFog;
 attribute float aTree;
 varying float vDepth;
 varying vec4 vState;
-// Row 0: growth, hover, ring detail; row 1: base x, base z.
+// Row 0: growth, hover, ring detail, dim (others step back while one tree is selected); row 1: base x, base z.
 vec3 grow(vec3 wp) {
   vState = texelFetch(uState, ivec2(int(aTree + 0.5), 0), 0);
   vec4 b = texelFetch(uState, ivec2(int(aTree + 0.5), 1), 0);
@@ -89,7 +89,7 @@ void main() {
   vec3 fill = vec3(0.016, 0.017, 0.02) * (0.55 + 0.9 * vShade);
   float hov = vState.g;
   vec3 col = mix(fill, uLine, wire * (0.2 + 0.4 * hov) + 0.02 * hov);
-  col = mix(col, uGround, fogF());
+  col = mix(col, uGround, max(fogF(), vState.a * 0.85));
   gl_FragColor = vec4(col, 1.0);
   ${out}
 }`,
@@ -108,7 +108,7 @@ void main() {
 }`,
     /* glsl */ `${fragHead}
 void main() {
-  float a = (0.42 + 0.4 * vState.g) * vState.b * (1.0 - fogF());
+  float a = (0.42 + 0.4 * vState.g) * vState.b * (1.0 - fogF()) * (1.0 - vState.a);
   if (a < 0.01) discard;
   gl_FragColor = vec4(uLine * 0.8, a);
   ${out}
@@ -144,7 +144,7 @@ void main() {
   vec3 col = vColor * mix(1.0, uBloom, step(1.2, max(vColor.r, max(vColor.g, vColor.b)))) * vPulse * (1.0 + 0.35 * vState.g);
   // Capped: very bright values shift hue under the film-grain blend.
   col = min(col, vec3(3.0));
-  col = mix(col, uGround, fogF() * 0.7);
+  col = mix(col, uGround, max(fogF() * 0.7, vState.a * 0.6));
   gl_FragColor = vec4(col * vShow, 1.0);
   ${out}
 }`,
@@ -160,7 +160,7 @@ export function branchMaterial(shared: Shared) {
 void main() { gl_Position = project(grow((modelMatrix * vec4(position, 1.0)).xyz)); }`,
     /* glsl */ `${fragHead}
 void main() {
-  float a = (0.26 + 0.4 * vState.g) * (1.0 - fogF());
+  float a = (0.26 + 0.4 * vState.g) * (1.0 - fogF()) * (1.0 - 0.85 * vState.a);
   gl_FragColor = vec4(uLine, a);
   ${out}
 }`,
@@ -211,7 +211,7 @@ void main() {
 varying float vShade;
 void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
-  float a = (1.0 - smoothstep(0.35, 1.0, d)) * vShade * (0.62 + 0.3 * vState.g) * (1.0 - fogF());
+  float a = (1.0 - smoothstep(0.35, 1.0, d)) * vShade * (0.62 + 0.3 * vState.g) * (1.0 - fogF()) * (1.0 - 0.85 * vState.a);
   if (a < 0.01) discard;
   gl_FragColor = vec4(vec3(0.85, 0.84, 0.82), a);
   ${out}

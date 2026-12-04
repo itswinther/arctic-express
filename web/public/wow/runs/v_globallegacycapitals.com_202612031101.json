@@ -1,0 +1,120 @@
+{
+  "id": "v_globallegacycapitals.com_202612031101",
+  "domain": "globallegacycapitals.com",
+  "requestedAt": "2026-12-03T11:01:12.483Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [],
+  "flags": [
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F0",
+      "kind": "no_history",
+      "severity": "high",
+      "at": "2026-12-03T11:01:17.048Z",
+      "title": "No web history",
+      "detail": "No dated capture of this website was found in the web index.",
+      "sources": []
+    },
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:01:17.842Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://globallegacycapitals.com/"
+        }
+      ]
+    },
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-20T15:07:19Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning listing for the exact domain.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/press-releases/finfluencers-charged-promoting-unauthorised-trading-scheme",
+          "publishedAt": "2026-11-20T15:07:19Z",
+          "quote": "Warnings [globallegacycapitals.com (new)](https://fca.org.uk/news/warnings/globallegacycapitalscom) Published: 27/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-02T15:04:00Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert referencing FCA warning for the domain.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan",
+          "quote": "globallegacycapitals.com www.globallegacycapitals.com [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T14:36:42Z",
+      "title": "Regulator warning reported (trademirage.com)",
+      "detail": "Review article reporting FCA warning on the exact domain.",
+      "sources": [
+        {
+          "url": "https://trademirage.com/globallegacycapitals-com-review",
+          "publishedAt": "2026-11-30T14:36:42Z",
+          "quote": "**Globallegacycapitals.com** presented itself as Global Legacy Capitals, a firm inviting visitors to “Invest in a Professional, and Reliable Company”. On 27 November 2026 the UK [FCA](https://www.fca.org.uk/news/warnings/globallegacycapital"
+        }
+      ]
+    },
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for the exact domain.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA published and the dates, and we link to the FCA page so you can read the original. ### [globallegacyca"
+        }
+      ]
+    },
+    {
+      "id": "v_globallegacycapitals.com_202612031101:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-01T04:39:04Z",
+      "title": "Regulator warning reported (regmonitoring.com)",
+      "detail": "Regulatory monitoring of FCA unauthorised warning for the domain.",
+      "sources": [
+        {
+          "url": "https://regmonitoring.com",
+          "publishedAt": "2026-12-01T04:39:04Z",
+          "quote": "### [ globallegacycapitals.com (new) ](https://regmonitoring.com/updates/fca-globallegacycapitals-com-new-3a08b6) UnauthorizedThis firm may be providing or promoting financial services or products without our permission. You should avoid de"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website globallegacycapitals.com shows no company name or address, and no dated web capture of the site was found, which is flagged as no history [v_globallegacycapitals.com_202612031101:F0]. No Terms, Privacy Policy, or visible pricing were found on the site as of 2026-12-03 [v_globallegacycapitals.com_202612031101:F1]. A UK FCA warning listing for the exact domain was recorded on 2026-11-20 [v_globallegacycapitals.com_202612031101:F2], and an IOSCO I-SCAN alert referencing that FCA warning was recorded on 2026-12-02 [v_globallegacycapitals.com_202612031101:F3]; further regulator-warning reports on the exact domain were logged on 2026-11-30, 2026-12-01, and 2026-12-02 [v_globallegacycapitals.com_202612031101:F4][v_globallegacycapitals.com_202612031101:F5][v_globallegacycapitals.com_202612031101:F6]. Ownership, registration, and identity checks were not completed in this review, so they should not be treated as clear. A human should verify the FCA and IOSCO warning entries directly against the official registers, confirm the domain's ownership and any corporate registration, and check whether the site has since added policy pages or contact details.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3224,
+    "verdaCompletionTokens": 1068,
+    "costEur": 0.0655,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "completedAt": "2026-12-03T11:01:22.836Z",
+  "label": "regulator_warning"
+}

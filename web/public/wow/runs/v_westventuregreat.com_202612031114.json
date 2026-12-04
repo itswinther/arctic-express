@@ -1,0 +1,173 @@
+{
+  "id": "v_westventuregreat.com_202612031114",
+  "domain": "westventuregreat.com",
+  "requestedAt": "2026-12-03T11:14:57.932Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [
+    {
+      "id": "v_westventuregreat.com_202612031114:L0",
+      "capturedAt": "2026-11-15T19:31:50Z",
+      "url": "https://westventuregreat.com",
+      "title": "Modern Investment Solutions.",
+      "facts": {
+        "companyName": "westventuregreat.com",
+        "businessDescription": "A reliable and diversified investment provider to financial market professionals, offering trading strategies across equity, fixed-income markets, CFDs, ETFs, forex, binary options and cryptocurrency trading.",
+        "businessCategory": "investment platform",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_westventuregreat.com_202612031114:F0"
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:L1",
+      "capturedAt": "2026-12-03T11:15:02.973Z",
+      "url": "https://westventuregreat.com/",
+      "title": "Modern Investment Solutions.",
+      "facts": {
+        "companyName": "westventuregreat.com",
+        "businessDescription": "westventuregreat.com is a reliable and diversified investment provider to financial market professionals.",
+        "businessCategory": "investment provider",
+        "address": "First Floor Front, 36 Gerrard Street, London, United Kingdom, W1D 5QA",
+        "country": "United Kingdom",
+        "teamMembers": [
+          "Person 0a73d2",
+          "Person 00cbda",
+          "Person 91c77f",
+          "Person 714709"
+        ],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_westventuregreat.com_202612031114:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_westventuregreat.com_202612031114:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-11-15T19:31:50Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-11-15, 18 days ago.",
+      "sources": [
+        {
+          "url": "https://westventuregreat.com",
+          "capturedAt": "2026-11-15T19:31:50Z"
+        }
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:15:02.973Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://westventuregreat.com/",
+          "capturedAt": "2026-12-03T11:15:02.973Z"
+        }
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-26T09:46:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning page for westventuregreat.com, an unauthorised firm.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/westventuregreatcom",
+          "publishedAt": "2026-11-26T09:46:00Z",
+          "quote": "If you deal with this firm, you won't have access to the [Financial Ombudsman Service](https://www.financial-ombudsman.org.uk/) if you want to complain. You also won't be protected by the [Financial Services Compensation Scheme (FSCS)](http"
+        }
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert referencing the FCA warning for this domain.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "Westventuregreat.com www.westventuregreat.com [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T02:35:56Z",
+      "title": "Fraud allegation (trademirage.com)",
+      "detail": "Scam-watch review calling the site a scam and citing FCA warning.",
+      "sources": [
+        {
+          "url": "https://trademirage.com/category/regulator-warnings/page/7",
+          "publishedAt": "2026-12-02T02:35:56Z",
+          "quote": "Westventuregreat.com went on the FCA Warning List on 26 Nov 2026. The 67-day-old site pays fixed daily returns of 5 to 13 percent from a Gerrard St address."
+        }
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News item republishing the FCA warning about this domain.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_Westventuregreatcom_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (Westventuregreat.com) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_westventuregreat.com_202612031114:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-09-22T19:45:50Z",
+      "title": "Fraud allegation (scambuster.fr)",
+      "detail": "Scambuster labels the exact domain a fraudulent scam site.",
+      "sources": [
+        {
+          "url": "https://scambuster.fr/arnaque-westventuregreat-com-20260922194550",
+          "publishedAt": "2026-09-22T19:45:50Z",
+          "quote": "Le domaine westventuregreat.com a été identifié comme un site d'arnaque par nos systèmes de détection automatisée."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website westventuregreat.com presents itself as a diversified investment provider at a London address, but the earliest web capture is 2026-11-15, making the site only 18 days old as of 2026-12-03 [v_westventuregreat.com_202612031114:F0]. No Terms, Privacy Policy, or visible pricing were found on the site as of 2026-12-03 [v_westventuregreat.com_202612031114:F1]. The FCA published a warning on 2026-11-26 naming westventuregreat.com as an unauthorised firm [v_westventuregreat.com_202612031114:F2], and IOSCO issued an I-SCAN alert referencing that warning on 2026-12-01 [v_westventuregreat.com_202612031114:F3]; the FCA warning was also republished by a news outlet on 2026-11-26 [v_westventuregreat.com_202612031114:F5]. Third-party scam-watch sites have labelled the domain fraudulent, one on 2026-09-22 [v_westventuregreat.com_202612031114:F6] and another on 2026-12-02 citing the FCA warning [v_westventuregreat.com_202612031114:F4]. A human should verify the FCA and IOSCO alerts directly, confirm whether the company claims any registration or authorisation, and check the stated London address and any corporate registry filings; note that no archived snapshots exist beyond the two recent captures, so the site's earlier history could not be reviewed.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 15,
+    "verdaPromptTokens": 4544,
+    "verdaCompletionTokens": 1164,
+    "costEur": 0.0697,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-11-15T19:31:50Z",
+  "companyName": "westventuregreat.com",
+  "completedAt": "2026-12-03T11:15:33.665Z",
+  "label": "regulator_warning"
+}

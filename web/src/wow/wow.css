@@ -442,3 +442,11 @@
     padding: 18px var(--m) 20px;
   }
 }
+
+/* ?from=forest: the way back to the forest leads the nav. */
+.wow-nav a.wow-back { color: var(--text); padding: 4px 10px; margin-right: 4px; border: 1px solid var(--line); border-radius: 999px; }
+@media (max-width: 640px) {
+  /* One row on a phone: the current page's own link goes (the page title says where you are). */
+  .wow-nav a[aria-current='page'] { display: none; }
+  .wow-nav a.wow-back { padding: 3px 9px; }
+}

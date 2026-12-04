@@ -1,0 +1,119 @@
+{
+  "id": "v_congloballimited.com_202612031101",
+  "domain": "congloballimited.com",
+  "requestedAt": "2026-12-03T11:01:28.611Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [],
+  "flags": [
+    {
+      "id": "v_congloballimited.com_202612031101:F0",
+      "kind": "no_history",
+      "severity": "high",
+      "at": "2026-12-03T11:01:33.376Z",
+      "title": "No web history",
+      "detail": "No dated capture of this website was found in the web index.",
+      "sources": []
+    },
+    {
+      "id": "v_congloballimited.com_202612031101:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:01:35.210Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://congloballimited.com/"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031101:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-02T15:04:00Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert sourced from FCA warning",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan",
+          "quote": "Congloballimited.com / Con Global www.congloballimited.com [United Kingdom - Financial Conduct Authority]"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031101:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-30T16:05:16Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for the firm",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary",
+          "publishedAt": "2026-11-30T16:05:16Z",
+          "quote": "| [Congloballimited.com / Con Global (new)](https://fca.org.uk/news/warnings/congloballimitedcom-con-global) | 27/11/2026 | Fri, 27/11/2026 - 13:45 |"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031101:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T16:36:49Z",
+      "title": "Regulator warning reported (trademirage.com)",
+      "detail": "Review cites FCA warning against congloballimited.com",
+      "sources": [
+        {
+          "url": "https://trademirage.com/congloballimited-com-review",
+          "publishedAt": "2026-11-30T16:36:49Z",
+          "quote": "This firm is not authorised by us and may be targeting people in the UK."
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031101:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA warning list entry for the firm",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA published and the dates, and we link to the FCA page so you can ### [Congloballimited.com / Con Global"
+        }
+      ]
+    },
+    {
+      "id": "v_congloballimited.com_202612031101:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-03T10:06:01Z",
+      "title": "Regulator warning reported (due-diligence-hub.com)",
+      "detail": "Reproduces FCA unauthorised-firm warning naming the firm",
+      "sources": [
+        {
+          "url": "https://due-diligence-hub.com/public/en/news/rss?categories%5B0%5D=Warnings&categories%5B10%5D=Stock%20Markets&categories%5B11%5D=Financial%20Innovation&categories%5B12%5D=Technology%20%26%20Trends&categories%5B13%5D=Politics&categories%5B14%5D=Misc&categories%5B15%5D=Sector%20Watch&categories%5B16%5D=Infographics&categories%5B17%5D=EU&categories%5B1%5D=Authorities&categories%5B2%5D=Trends%20%26%20Innovation&categories%5B3%5D=Regulation&categories%5B4%5D=Trading&categories%5B5%5D=Financial%20Markets&categories%5B6%5D=FX&categories%5B7%5D=Technology&categories%5B8%5D=Stock%20Market&categories%5B9%5D=Sports&display=grid&page=1&sub_cat=3",
+          "quote": "This firm is not authorised by us and may be targeting people in the UK."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo concerns congloballimited.com, where the rule-based risk band is escalate. No web history was found: no dated capture of the site exists in the web index [v_congloballimited.com_202612031101:F0], and the site currently shows no company address and no identifiable company name. Merchant policies are missing, with no Terms, Privacy Policy, or visible pricing found on the live homepage or newest capture as of 2026-12-03 [v_congloballimited.com_202612031101:F1]. Adverse media checks returned regulator warnings: an IOSCO I-SCAN alert sourced from an FCA warning dated 2026-12-02 [v_congloballimited.com_202612031101:F2], an FCA warning list entry dated 2026-11-30 [v_congloballimited.com_202612031101:F3], and further reports citing the FCA warning from trademirage.com on 2026-11-30 [v_congloballimited.com_202612031101:F4], fraudcenter.co.uk on 2026-12-02 [v_congloballimited.com_202612031101:F5], and due-diligence-hub.com on 2026-12-03 [v_congloballimited.com_202612031101:F6]. A human should next verify the FCA and IOSCO warning entries directly against the firm's identifiers, confirm the legal entity and any registered address, and establish whether the site is genuinely connected to the named business. Ownership and identity checks were not completed, so they should not be treated as clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3976,
+    "verdaCompletionTokens": 1142,
+    "costEur": 0.0658,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "completedAt": "2026-12-03T11:01:44.241Z",
+  "label": "regulator_warning"
+}

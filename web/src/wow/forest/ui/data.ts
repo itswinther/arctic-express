@@ -49,6 +49,14 @@ async function getJson(url: string, signal: AbortSignal): Promise<unknown> {
   }
 }
 
+/** Set while the hook is mounted: lets the HUD move a tree to Watching after POST /api/monitors answered 200. */
+let watchSink: ((domain: string, since: string) => void) | null = null
+
+/** Move a tree to the Watching row locally (monitor.since = since) and make sure the alert stream is open. */
+export function markWatched(domain: string, since = new Date().toISOString()) {
+  watchSink?.(domain, since)
+}
+
 /** Upsert by id, newest first. */
 function upsert(list: WatchAlert[], a: WatchAlert): WatchAlert[] {
   const rest = list.filter((x) => x.id !== a.id)
@@ -111,6 +119,18 @@ export function useForestData(): ForestData {
       }
     }
 
+    watchSink = (domain, since) => {
+      if (!alive) return
+      setData((d) => ({
+        ...d,
+        forest: {
+          ...d.forest,
+          trees: d.forest.trees.map((t) => (t.domain === domain ? { ...t, group: 'watching', monitor: { since, openAlerts: 0 } } : t)),
+        },
+      }))
+      if (!es) connect()
+    }
+
     getJson('/api/forest', ctl.signal).then((f) => {
       if (alive && isForest(f)) setData((d) => ({ ...d, forest: f, source: 'api' }))
     })
@@ -150,6 +170,7 @@ export function useForestData(): ForestData {
       clearTimeout(retryTimer)
       clearTimeout(testTimer)
       es?.close()
+      watchSink = null
     }
   }, [])
 

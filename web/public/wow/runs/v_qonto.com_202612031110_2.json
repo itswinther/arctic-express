@@ -1,0 +1,221 @@
+{
+  "id": "v_qonto.com_202612031110_2",
+  "domain": "qonto.com",
+  "requestedAt": "2026-12-03T11:10:34.611Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_qonto.com_202612031110_2:L0",
+      "capturedAt": "2026-02-28T17:01:48Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "The business account that gets jobs done, letting you manage all your finances from your Qonto business account.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L1",
+      "capturedAt": "2026-03-22T18:25:20Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "The business account that gets jobs done, letting you manage all your finances from your Qonto business account.",
+        "businessCategory": "business banking",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L2",
+      "capturedAt": "2026-04-22T21:17:19Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Qonto is a French company headquartered in Paris offering an all-in-one business account to manage all your finances.",
+        "businessCategory": "business banking",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L3",
+      "capturedAt": "2026-05-30T20:31:19Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Qonto is a French company headquartered in Paris offering an all-in-one business account for finance management and company creation.",
+        "businessCategory": "business banking",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L4",
+      "capturedAt": "2026-06-29T14:02:23Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Qonto is a French company headquartered in Paris offering an all-in-one business account for finance management and company creation.",
+        "businessCategory": "business banking fintech",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L5",
+      "capturedAt": "2026-07-30T09:43:19Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Qonto is a French company headquartered in Paris offering an all-in-one business account for finance management and company creation.",
+        "businessCategory": "business banking",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L6",
+      "capturedAt": "2026-08-01T14:40:22Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Qonto is a French company headquartered in Paris offering an all-in-one business account to manage all your finances.",
+        "businessCategory": "business banking",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L7",
+      "capturedAt": "2026-09-30T15:45:34Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Qonto is a French company headquartered in Paris offering a business account with finance management, company creation, payments, cards, and credit solutions.",
+        "businessCategory": "business banking",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L8",
+      "capturedAt": "2026-10-31T09:00:34Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Manage all your finances from your Qonto business account.",
+        "businessCategory": "business finance management",
+        "address": "Paris, France",
+        "country": "France",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:L9",
+      "capturedAt": "2026-11-29T20:50:33Z",
+      "url": "https://qonto.com",
+      "title": "Manage all your finances from your Qonto business account",
+      "facts": {
+        "companyName": "Qonto",
+        "businessDescription": "Business banking that connects all your numbers, with a business account, finance management, and company creation.",
+        "businessCategory": "business banking",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_qonto.com_202612031110_2:F0",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-04-02T23:54:17Z",
+      "title": "Customer complaints (reddit.com)",
+      "detail": "Reddit user reports frozen account and stuck business funds",
+      "sources": [
+        {
+          "url": "https://reddit.com/r/Startup_eu/comments/1saxvfg/anybody_else_using_qonto",
+          "publishedAt": "2026-04-02T23:54:17Z",
+          "quote": "Stay away from them. The account is good when it functions, but due to bad communication on their part I was sent a form to fill out with no deadline or warning that it was important, then 2 days later my account was frozen."
+        }
+      ]
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-10-16T09:03:43Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot review alleging account closure and poor service",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/qonto.com",
+          "publishedAt": "2026-10-16T09:03:43Z",
+          "quote": "Business account closed without notice or stated reason, and inadequate customer service."
+        }
+      ]
+    },
+    {
+      "id": "v_qonto.com_202612031110_2:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-27T02:03:58Z",
+      "title": "Customer complaints (g2.com)",
+      "detail": "G2 reviewer alleges unjustified fees and lack of transparency",
+      "sources": [
+        {
+          "url": "https://g2.com/products/qonto/reviews",
+          "quote": "Avoid Qonto and choose a provider that values transparency and accountability."
+        }
+      ]
+    }
+  ],
+  "riskBand": "no_findings",
+  "memo": "This memo covers Qonto (qonto.com), a business banking and finance management provider; the current site text describes business accounts, finance management, and company creation but shows no registered address. The rule-based risk band is no_findings, with three low-severity adverse media flags: a Reddit complaint about a frozen account and stuck business funds dated 2026-04-02 [v_qonto.com_202612031110_2:F0], a Trustpilot review alleging account closure and poor service dated 2026-10-16 [v_qonto.com_202612031110_2:F1], and a G2 review alleging unjustified fees and lack of transparency dated 2026-11-27 [v_qonto.com_202612031110_2:F2]. The history source is 10 archived captures of the site from 2026-02-28 to 2026-11-29, which supports continuity of the web presence but not corporate identity. The case data does not show that identity, ownership, address, or registry checks were completed, so those should not be treated as clear. A human should verify the legal entity and registration details against an official registry, confirm the operating address, and review the three complaint sources to judge whether they reflect a pattern.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 24,
+    "verdaPromptTokens": 9912,
+    "verdaCompletionTokens": 2276,
+    "costEur": 0.0652,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-02-28T17:01:48Z",
+  "companyName": "Qonto",
+  "completedAt": "2026-12-03T11:11:15.890Z",
+  "label": "legitimate"
+}

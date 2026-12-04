@@ -1,0 +1,250 @@
+{
+  "id": "v_ebury.com_202612031110",
+  "domain": "ebury.com",
+  "requestedAt": "2026-12-03T11:10:06.341Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_ebury.com_202612031110:L0",
+      "capturedAt": "2016-02-06T13:11:20Z",
+      "url": "https://ebury.com",
+      "title": "Ebury UK",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "A FinTech business offering international payments in 140+ currencies, foreign exchange exposure management, overseas collections and import finance for businesses.",
+        "businessCategory": "international payments fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L1",
+      "capturedAt": "2016-05-30T04:49:29Z",
+      "url": "https://ebury.com",
+      "title": "Ebury UK",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Currency risk management and international payments services, including access to 140+ currencies and up to £1m revolving credit, helping businesses trade globally.",
+        "businessCategory": "currency & payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L2",
+      "capturedAt": "2016-10-22T06:59:19Z",
+      "url": "https://ebury.com",
+      "title": "Ebury UK",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Make international payments in over 130 currencies including many emerging markets",
+        "businessCategory": "international payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L3",
+      "capturedAt": "2019-11-12T11:46:29Z",
+      "url": "https://ebury.com",
+      "title": "Ebury UK – What borders?",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "FX risk management, trade finance, collections, currency accounts and international payments in 100+ currencies for businesses.",
+        "businessCategory": "fx and payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L4",
+      "capturedAt": "2020-05-28T20:37:37Z",
+      "url": "https://ebury.com",
+      "title": "Ebury UK | Financial solutions to simplify international trade",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Financial solutions to simplify international trade, including FX risk management, trade finance, currency accounts and international payments.",
+        "businessCategory": "financial services",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L5",
+      "capturedAt": "2023-02-05T19:35:06Z",
+      "url": "https://ebury.com",
+      "title": "Ebury UK | Financial solutions to simplify international trade",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Ebury provides financial solutions to simplify international trade, including FX risk management, trade finance, currency accounts and international payments.",
+        "businessCategory": "financial services",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L6",
+      "capturedAt": "2023-09-23T07:14:26Z",
+      "url": "https://ebury.com",
+      "title": "Ebury | Global business made easy",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Payments and collections, FX risk management and business lending to help businesses trade and thrive globally.",
+        "businessCategory": "financial services",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L7",
+      "capturedAt": "2025-05-21T01:39:41Z",
+      "url": "https://ebury.com",
+      "title": "Ebury | Your all-in-one platform for cross-border trade",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "An all-in-one platform for cross-border trade offering payments, currency risk management, credit lines, and global accounts.",
+        "businessCategory": "cross-border payments fintech",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L8",
+      "capturedAt": "2026-03-11T14:49:30Z",
+      "url": "https://ebury.com",
+      "title": "Ebury | Global Growth, Unlocked",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Everything you need to grow globally in a single platform.",
+        "businessCategory": "global payments platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L9",
+      "capturedAt": "2026-07-30T21:44:31Z",
+      "url": "https://ebury.com",
+      "title": "Ebury | Global Growth, Unlocked",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Global accounts built for ambitious businesses: everything you need to grow globally in a single platform.",
+        "businessCategory": "global payments platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L10",
+      "capturedAt": "2026-09-30T15:20:45Z",
+      "url": "https://ebury.com",
+      "title": "Ebury | Global Growth, Unlocked",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "One platform for global payments and FX: multi-currency accounts, hedging, financing, and APIs.",
+        "businessCategory": "global payments and fx",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_ebury.com_202612031110:L11",
+      "capturedAt": "2026-11-30T00:42:46Z",
+      "url": "https://ebury.com",
+      "title": "Ebury | Global Growth, Unlocked",
+      "facts": {
+        "companyName": "Ebury",
+        "businessDescription": "Simplify international payments, manage currency risk and access working capital when you need it – all from one platform.",
+        "businessCategory": "global payments and fx",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_ebury.com_202612031110:F0",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-07-28T00:00:00Z",
+      "title": "Fraud allegation (sgk-ev.de)",
+      "detail": "German consumer protection group alleges Ebury is investment fraud",
+      "sources": [
+        {
+          "url": "https://sgk-ev.de/faelle-sgk/ebury-anlagebetrug-erfahrungen-bewertungen-nicht-serioes.html",
+          "publishedAt": "2026-07-28T00:00:00Z",
+          "quote": "Ebury lockt über die Plattform ebury.com mit professionell wirkendem Online-Trading, realisiert aber gnadenlosen Anlagebetrug: Einzahlungen verschwinden, Auszahlungen werden blockiert"
+        }
+      ]
+    },
+    {
+      "id": "v_ebury.com_202612031110:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-02-04T09:41:51Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot customer complaint about Ebury being locked into a deal",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/ebury.com?page=3",
+          "publishedAt": "2026-02-04T09:41:51Z",
+          "quote": "Ebury handcuff you into multimillion dollar currency deals from a simple telephone conversation and then send you a copy of the ‘legally binding conversation’. Then no comms. In 32 years in business, I have never mis-trusted a company more than Ebury."
+        }
+      ]
+    },
+    {
+      "id": "v_ebury.com_202612031110:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-12T07:07:45Z",
+      "title": "Customer complaints (fxcanary.com)",
+      "detail": "Review site quoting customers unable to withdraw funds",
+      "sources": [
+        {
+          "url": "https://fxcanary.com/broker/ebury/is-it-safe",
+          "quote": "of deeply negative reviews point to concrete problems. One client reported, “I have tried to get my money from Ebury for 6 weeks now. They keep say it’s a review. […] They still keep my funds and that cause damage of my business.” Another c"
+        }
+      ]
+    },
+    {
+      "id": "v_ebury.com_202612031110:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-11-15T00:00:00Z",
+      "title": "Customer complaints (raqma.ai)",
+      "detail": "Provider review page summarizing customer complaints about Ebury",
+      "sources": [
+        {
+          "url": "https://raqma.ai/en/providers/ebury",
+          "publishedAt": "2026-11-15T00:00:00Z",
+          "quote": "Recurring complaint themes we could verify: discretionary margin calls on forwards, close-out and termination without notice."
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "The website currently presents Ebury as a platform for international payments, currency risk management and working capital, with no address shown, and archived captures span 2016-02-06 to 2026-11-30. The rule-based risk band is review. Adverse media includes a medium-severity fraud allegation from a German consumer protection group dated 2026-07-28 [v_ebury.com_202612031110:F0], plus lower-severity customer complaint items dated 2026-02-04 [v_ebury.com_202612031110:F1], 2026-11-12 [v_ebury.com_202612031110:F2] and 2026-11-15 [v_ebury.com_202612031110:F3]. A human should check the substance and status of the German fraud allegation, whether it concerns the Ebury entity itself or an impersonator, and corroborate the complaint patterns across the cited review sites. Identity, registration and address verification were not completed on the available data, so these remain open rather than clear, and the missing registered address should be obtained and matched to corporate records.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 3367,
+    "verdaCompletionTokens": 1144,
+    "costEur": 0.1586,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2016-02-06T13:11:20Z",
+  "companyName": "Ebury",
+  "completedAt": "2026-12-03T11:10:24.088Z",
+  "label": "legitimate"
+}
