@@ -73,7 +73,7 @@ export function DegreeDial({ radius, y = 0.02, opacity = 0.5 }: { radius: number
     }
     for (let d = 0; d < 360; d += 10) {
       const a = (d / 180) * Math.PI
-      const len = d % 30 === 0 ? 0.12 : 0.05
+      const len = (d % 30 === 0 ? 0.12 : 0.05) * Math.min(1, radius / 1.1)
       pts.push(Math.cos(a) * radius, 0, Math.sin(a) * radius, Math.cos(a) * (radius + len), 0, Math.sin(a) * (radius + len))
     }
     const g = new THREE.BufferGeometry()
@@ -87,12 +87,12 @@ export function DegreeDial({ radius, y = 0.02, opacity = 0.5 }: { radius: number
       </lineSegments>
       {Array.from({ length: 12 }, (_, i) => {
         const a = (i * 30 * Math.PI) / 180
-        const r = radius + 0.26
+        const r = radius + 0.26 * Math.min(1, radius / 1.1)
         return (
           <Text
             key={i}
             font={monoFont}
-            fontSize={0.085}
+            fontSize={Math.min(0.085, radius * 0.077)}
             position={[Math.cos(a) * r, 0.002, Math.sin(a) * r]}
             rotation={[-Math.PI / 2, 0, 0]}
             anchorX="center"

@@ -12,6 +12,9 @@ export type Shared = {
   uGround: { value: THREE.Color }
   uLine: { value: THREE.Color }
   uPx: { value: number }
+  /** Hand-over to the single tree view: 0..1 dissolve of every tree except uLeaveTree. */
+  uLeave: { value: number }
+  uLeaveTree: { value: number }
 }
 
 export function makeShared(state: THREE.DataTexture): Shared {
@@ -22,6 +25,8 @@ export function makeShared(state: THREE.DataTexture): Shared {
     uGround: { value: new THREE.Color(C.ground) },
     uLine: { value: new THREE.Color(C.text) },
     uPx: { value: 450 },
+    uLeave: { value: 0 },
+    uLeaveTree: { value: -1 },
   }
 }
 
@@ -29,16 +34,21 @@ const head = /* glsl */ `
 uniform sampler2D uState;
 uniform float uNow;
 uniform vec2 uFog;
+uniform float uLeave;
+uniform float uLeaveTree;
 attribute float aTree;
 varying float vDepth;
 varying vec4 vState;
+varying float vGone;
 // Row 0: growth, hover, ring detail, dim (others step back while one tree is selected); row 1: base x, base z.
 vec3 grow(vec3 wp) {
   vState = texelFetch(uState, ivec2(int(aTree + 0.5), 0), 0);
   vec4 b = texelFetch(uState, ivec2(int(aTree + 0.5), 1), 0);
   float g = vState.r;
-  wp.y *= g;
-  wp.xz = b.xy + (wp.xz - b.xy) * mix(0.25, 1.0, g);
+  // Leaving: the other trees sink and draw in as they dissolve.
+  vGone = abs(aTree - uLeaveTree) > 0.5 ? uLeave : 0.0;
+  wp.y *= g * (1.0 - 0.3 * vGone);
+  wp.xz = b.xy + (wp.xz - b.xy) * mix(0.25, 1.0, g) * (1.0 - 0.3 * vGone);
   return wp;
 }
 vec4 project(vec3 wp) {
@@ -54,6 +64,10 @@ uniform vec3 uLine;
 uniform float uNow;
 varying float vDepth;
 varying vec4 vState;
+varying float vGone;
+// Dithered dissolve: fragments drop out in noise order as vGone rises, so crowns break up into points.
+float dhash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+void dissolve() { if (vGone > 0.0 && dhash(floor(gl_FragCoord.xy)) < vGone * 1.02) discard; }
 float fogF() { return smoothstep(uFog.x, uFog.y, vDepth); }
 float gridLine(float x) { float w = fwidth(x) * 1.1; return 1.0 - smoothstep(0.0, w, abs(fract(x - 0.5) - 0.5)); }`
 
@@ -62,7 +76,13 @@ const out = /* glsl */ `
 #include <colorspace_fragment>`
 
 function mat(name: string, shared: Shared, vertexShader: string, fragmentShader: string, extra: Partial<THREE.ShaderMaterialParameters> = {}) {
-  const m = new THREE.ShaderMaterial({ name, uniforms: shared as unknown as Record<string, THREE.IUniform>, vertexShader, fragmentShader, ...extra })
+  const m = new THREE.ShaderMaterial({
+    name,
+    uniforms: shared as unknown as Record<string, THREE.IUniform>,
+    vertexShader,
+    fragmentShader: fragmentShader.replace('void main() {', 'void main() {\n  dissolve();'),
+    ...extra,
+  })
   return m
 }
 
@@ -181,10 +201,11 @@ void main() { vAlert = aAlert; gl_Position = project(grow((modelMatrix * vec4(po
 uniform vec3 uAccent;
 uniform float uMotion;
 varying float vAlert;
+uniform float uLeave;
 void main() {
   float pulse = mix(0.55, 0.5 + 0.5 * sin(uNow * 2.4), uMotion);
   vec3 col = mix(uLine, uAccent * 1.15, vAlert * (0.35 + 0.5 * pulse));
-  float a = (0.62 + 0.3 * vState.g + vAlert * 0.25 * pulse) * (1.0 - fogF());
+  float a = (0.62 + 0.3 * vState.g + vAlert * 0.25 * pulse) * (1.0 - fogF()) * (1.0 - uLeave);
   gl_FragColor = vec4(col, a);
   ${out}
 }`,

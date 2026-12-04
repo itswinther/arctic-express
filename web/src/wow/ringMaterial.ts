@@ -133,6 +133,8 @@ if (rr > BARK) {
     ringEmit = max(ringEmit, tint * grown * pick * band * (0.72 + 0.28 * n) * (0.92 + 0.08 * sin(uTime * 1.6)));
   }
 }
+// The bark line: a thin light edge so the slice reads as a flat disc, not a dark ball (mik: saplings).
+col = mix(col, uLine * 0.35, 1.0 - smoothstep(0.0, fwidth(rr) * 1.5, abs(rr - BARK)));
 diffuseColor.rgb = col;`,
       )
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = ringEmit;')

@@ -97,7 +97,7 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
     const t = st.readyAt ? (performance.now() - st.readyAt) / 1000 : 0
     cutP.current = reducedMotion ? cutOf(st.scroll) : THREE.MathUtils.damp(cutP.current, cutOf(st.scroll), 3.2, dt)
     const p = ease(cutP.current)
-    const intro = reducedMotion ? 1 : ease(t / 4)
+    const intro = reducedMotion || st.instant ? 1 : ease(t / 4)
 
     const v = st.compare && views.compare ? views.compare : views
     const focus = new THREE.Vector3().lerpVectors(v.overview.focus, v.cut.focus, p)

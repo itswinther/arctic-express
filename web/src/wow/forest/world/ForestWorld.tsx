@@ -2,7 +2,7 @@
 // scars where its site changed (high = accent, medium = amber, low = a quiet grey line). Watched merchants stand
 // in front, open cases next, evaluated firms in groves behind. Live scars grow as new glowing rings on top.
 // Values, never verdicts: trees differ only in size and scars.
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Billboard, OrbitControls, Text } from '@react-three/drei'
@@ -23,6 +23,16 @@ const FOV = 32
 const HOME_AZ = PIN_AZ
 const HOME_POLAR = 1.12
 const GROW_S = 1.1
+const FLY_S = 1.4
+const LEAVE_FADE_S = 0.7
+const LEAVE_CAM_S = 0.9
+/** When this module's forest mounted: a `leaving` older than that is stale (the user came back), never dissolve on it. */
+let mountedAt = 0
+/** The hand-over in progress, if it started after this mount. */
+function activeLeaving() {
+  const l = useForest.getState().leaving
+  return l && l.at >= mountedAt ? l : null
+}
 
 const ease = (x: number) => {
   const t = Math.min(Math.max(x, 0), 1)
@@ -82,6 +92,15 @@ function treePose(layout: ForestLayout, domain: string): Pose | null {
   return { target: new THREE.Vector3(t.x, t.height * 0.5, t.z), r, theta: HOME_AZ, phi: 1.1 }
 }
 
+/** Hand-over pose, close to /wow's opening: the tree centred, from slightly above, its height ~58 % of the view. */
+function handoverPose(layout: ForestLayout, domain: string): Pose | null {
+  const t = layout.byDomain.get(domain)
+  if (!t) return null
+  const vf = THREE.MathUtils.degToRad(FOV) / 2
+  const r = Math.max(t.height / (0.58 * 2 * Math.tan(vf)), 3)
+  return { target: new THREE.Vector3(t.x, t.height * 0.46, t.z), r, theta: HOME_AZ + 0.32, phi: 1.3 }
+}
+
 type Ctl = THREE.EventDispatcher<{ start: object; end: object }> & { target: THREE.Vector3; enabled: boolean; maxDistance: number }
 
 /** Opening move, damped orbit with limits, idle drift, fly-to on select (then arrive), fly home on deselect. */
@@ -94,14 +113,9 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
   const free = area.frac
   const shift = area.shift
   const home = useMemo(() => homePose(layout, aspect, free), [layout, aspect, free])
-  // Shift the picture left so its centre sits in the middle of the area left of the alert rail.
-  useEffect(() => {
-    const f = shift
-    const vf = THREE.MathUtils.degToRad(camera.fov) / 2
-    // three shifts the frustum by near * filmOffset / filmWidth; we want f of the frustum width.
-    camera.filmOffset = f * 2 * Math.tan(vf) * camera.aspect * camera.getFilmWidth()
-    camera.updateProjectionMatrix()
-  }, [camera, shift, aspect])
+  // Shift the picture so its centre sits in the middle of the area the HUD leaves free; during the hand-over the
+  // shift eases out with the camera so the tree ends centred, like /wow.
+  const filmFor = (f: number) => f * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect * camera.getFilmWidth()
   const fly = useRef<{ from: Pose; to: Pose; start: number; dur: number; done?: () => void } | null>(null)
   const lastInput = useRef(-1e9)
   const started = useRef(false)
@@ -155,10 +169,11 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
         if (s.selected && s.selected === prev.selected && prev.arrived && !s.arrived && !fly.current) return s.arrive(s.selected)
         if (s.selected === prev.selected) return
         const domain = s.selected
-        if (!domain) return flyTo(home, 1.2)
+        if (activeLeaving()) return
+        if (!domain) return flyTo(home, FLY_S)
         const pose = treePose(layout, domain)
         if (!pose) return
-        flyTo(pose, 1.2, () => {
+        flyTo(pose, FLY_S, () => {
           if (useForest.getState().selected === domain) useForest.getState().arrive(domain)
         })
       }),
@@ -166,8 +181,27 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
     [layout, home, reducedMotion],
   )
 
+  // Hand-over: ease from wherever the camera is to the /wow-like pose; input stays off from here on.
+  useEffect(
+    () =>
+      useForest.subscribe((s, prev) => {
+        if (!s.leaving || s.leaving === prev.leaving) return
+        const pose = handoverPose(layout, s.leaving.domain)
+        if (pose) flyTo(pose, LEAVE_CAM_S)
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [layout, reducedMotion],
+  )
+
   useFrame((state, dt) => {
     if (!controls) return
+    const leaving = activeLeaving()
+    const wantFilm = filmFor(leaving ? 0 : shift)
+    const film = leaving && !reducedMotion ? THREE.MathUtils.lerp(filmFor(shift), 0, ease((performance.now() - leaving.at) / (LEAVE_CAM_S * 1000))) : wantFilm
+    if (Math.abs(camera.filmOffset - film) > 1e-4) {
+      camera.filmOffset = film
+      camera.updateProjectionMatrix()
+    }
     if (!started.current) {
       started.current = true
       // Opening move: from high and to the side, settling on the whole forest in ~3 s.
@@ -191,13 +225,14 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
       })
       if (p >= 1) {
         fly.current = null
-        controls.enabled = true
+        controls.enabled = !leaving
         lastInput.current = performance.now()
         f.done?.()
       }
       return
     }
-    controls.enabled = true
+    controls.enabled = !leaving
+    if (leaving) return
     const st = useForest.getState()
     // Focus (arrow keys, sidebar): pan target and camera together until the tree is well inside the view.
     const ft = st.focus && !st.selected ? layout.byDomain.get(st.focus) : undefined
@@ -354,13 +389,14 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
       el.style.cursor = i >= 0 ? 'pointer' : 'grab'
     }
     const move = (e: PointerEvent) => {
+      if (activeLeaving()) return
       if (e.buttons && down) return setHover(-1)
       setHover(hit(e), e)
     }
     const leave = () => setHover(-1)
     const pdown = (e: PointerEvent) => (down = [e.clientX, e.clientY])
     const up = (e: PointerEvent) => {
-      if (!down) return
+      if (!down || activeLeaving()) return (down = null)
       const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1])
       down = null
       if (moved > 6) return
@@ -373,6 +409,7 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
       if (e.pointerType !== 'mouse') setHover(-1)
     }
     const dbl = (e: MouseEvent) => {
+      if (activeLeaving()) return
       const i = hit(e)
       if (i >= 0) useForest.getState().requestOpen(layout.trees[i].tree.domain)
     }
@@ -404,6 +441,11 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
     if (t0.current === null) t0.current = now
     const t = (now - t0.current) / 1000
     shared.uNow.value = now / 1000
+    // Hand-over: every other tree dissolves over ~0.7 s (also under reduced motion: a fade, not a camera move).
+    const leaving = activeLeaving()
+    const li = leaving ? layout.trees.findIndex((p) => p.tree.domain === leaving.domain) : -1
+    shared.uLeaveTree.value = li
+    shared.uLeave.value = leaving ? ease((now - leaving.at) / (LEAVE_FADE_S * 1000)) : 0
     shared.uPx.value = (gl.domElement.height || 900) / 2 / Math.tan(THREE.MathUtils.degToRad(FOV) / 2)
     shared.uFog.value.set(homeR * 1.05, homeR * 2.3)
 
@@ -504,7 +546,7 @@ function FocusRing({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
       m.position.set(t.x, 0.05, t.z)
       m.scale.set(R, 1, R)
     }
-    const want = t ? 0.9 : 0
+    const want = t && !activeLeaving() ? 0.9 : 0
     mat.opacity = reducedMotion ? want : mat.opacity + (want - mat.opacity) * (1 - Math.exp(-10 * dt))
     m.visible = mat.opacity > 0.01
   })
@@ -538,7 +580,7 @@ function GroupLabels({ layout }: { layout: ForestLayout }) {
   const v = useMemo(() => new THREE.Vector3(), [])
   useFrame(({ camera, size }) => {
     if (!group.current) return
-    group.current.visible = !useForest.getState().selected
+    group.current.visible = !useForest.getState().selected && !activeLeaving()
     // Constant size on screen (fontSize 1, scaled by distance): readable at every distance and angle.
     const cam = camera as THREE.PerspectiveCamera
     const perPx = (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2)) / Math.max(size.height, 1)
@@ -587,6 +629,8 @@ function Post() {
 
 export default function ForestWorld(props: ForestWorldProps) {
   const high = props.quality === 'high'
+  // A fresh mount (also coming back from /wow) never inherits a dissolve from an earlier hand-over.
+  useState(() => (mountedAt = performance.now()))
   return (
     <Canvas
       style={{ position: 'absolute', inset: 0 }}

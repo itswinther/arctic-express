@@ -63,11 +63,16 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
   const sorted = [...layers].sort((a, b) => Date.parse(a.capturedAt) - Date.parse(b.capturedAt)).slice(-MAX_RINGS)
   const flagById = new Map(v.flags.map((f) => [f.id, f]))
   const endOfAll = Date.parse(v.completedAt ?? v.requestedAt)
-  const t0 = sorted.length ? Date.parse(sorted[0].capturedAt) : endOfAll
+  const first = sorted.length ? Date.parse(sorted[0].capturedAt) : endOfAll
   const live = layers !== v.layers
   const last = sorted.length ? Date.parse(sorted[sorted.length - 1].capturedAt) : endOfAll
+  const t0first = first
   // A live run only knows the captures read so far: the tree is as old as they are, plus a sliver for the newest ring.
-  const t1 = live ? last + Math.max((last - t0) * 0.04, 7 * 24 * 3600 * 1000) : Math.max(endOfAll, last)
+  const t1 = live ? last + Math.max((last - t0first) * 0.04, 7 * 24 * 3600 * 1000) : Math.max(endOfAll, last)
+  // A history shorter than ~2 months (a site first captured days ago) would crush every line and scar into the pith:
+  // the face then spans the last 60 days, so its capture(s) and scars sit out towards the bark where they can be seen.
+  const MIN_SPAN = 60 * 24 * 3600 * 1000
+  const t0 = Math.min(first, t1 - MIN_SPAN)
   const span = Math.max(t1 - t0, 1)
   // A thin pith so the first ring is visible even on a one-capture site.
   const PITH = 0.04
@@ -91,7 +96,7 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
   }
 
   const years: YearMark[] = []
-  const y0 = new Date(t0).getUTCFullYear() + 1
+  const y0 = new Date(t0first).getUTCFullYear() + 1
   const y1 = new Date(t1).getUTCFullYear()
   for (let y = y0; y <= y1; y++) years.push({ year: y, radius: toR(Date.UTC(y, 0, 1)) })
 
@@ -99,7 +104,7 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
     id: v.id,
     name: v.companyName ?? sorted[sorted.length - 1]?.facts.companyName ?? v.domain,
     domain: v.domain,
-    ageYears: sorted.length ? (t1 - t0) / YEAR_MS : 0,
+    ageYears: sorted.length ? (t1 - first) / YEAR_MS : 0,
     rings,
     years,
     flagCount: rings.reduce((n, r) => n + r.flags.length, 0),

@@ -13,6 +13,8 @@ type WowState = {
   ringCount: number
   readyAt: number | null
   compare: boolean
+  /** Arrived from the forest's hand-over: the tree is already grown and the camera starts at its overview pose. */
+  instant: boolean
   setHover: (r: RingRef | null) => void
   select: (r: RingRef | null) => void
   addScroll: (dy: number) => void
@@ -29,6 +31,7 @@ export const useWow = create<WowState>((set) => ({
   ringCount: 0,
   readyAt: null,
   compare: false,
+  instant: false,
   setHover: (hover) => set({ hover }),
   select: (selected) => set({ selected }),
   addScroll: (dy) =>
