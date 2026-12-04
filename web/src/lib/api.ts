@@ -1,5 +1,6 @@
 // Typed client for the API in shared/contract.ts (`Api`), plus the live-run hook.
 // Every call returns a Result: a failure comes back as { ok: false, error }, never as a normal-looking answer.
+import { useSession } from '../screens/session'
 import { useEffect, useRef, useState } from 'react'
 import {
   CREDITS_PER_VERIFICATION,
@@ -100,8 +101,18 @@ export async function getCase(id: string): Promise<Result<Verification>> {
 
 export const getVerification = (id: string) => call<Verification>(`/api/verify/${encodeURIComponent(id)}`)
 
-export const getCredits = (customerId?: string) =>
-  call<CreditBalance>(`/api/credits${customerId ? `?customerId=${encodeURIComponent(customerId)}` : ''}`)
+/** On the public site a balance needs a signed-in account (server/ownership.ts answers 401). Ask only when signed in,
+ *  so a first-time visitor's console stays free of 401s; locally (the operator's ledger) always ask. */
+let sessionOnce: Promise<void> | null = null
+const isLocalHost = () => typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+export const getCredits = async (customerId?: string): Promise<Result<CreditBalance>> => {
+  if (!isLocalHost()) {
+    const s = useSession.getState()
+    if (!s.loaded) await (sessionOnce ??= s.refresh())
+    if (!useSession.getState().me) return { ok: false, error: { kind: 'bad_request', status: 401, message: 'sign_in_required' } }
+  }
+  return call<CreditBalance>(`/api/credits${customerId ? `?customerId=${encodeURIComponent(customerId)}` : ''}`)
+}
 
 /**
  * Start a live check (1 credit), paid from this browser's own balance (every visitor starts at 0 and buys checks).

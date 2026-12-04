@@ -58,6 +58,7 @@ export function GoogleButton({ size = 'medium', compact = false, onDone }: { siz
           })
           initializedFor = clientId
         }
+        ref.current.replaceChildren() // a re-run (deps change, StrictMode) must not leave a second button behind
         google.accounts.id.renderButton(ref.current, {
           type: compact ? 'icon' : 'standard', // icon only in a narrow top bar (phones)
           theme: 'filled_black',
