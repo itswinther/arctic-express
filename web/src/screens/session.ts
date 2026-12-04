@@ -1,0 +1,70 @@
+// Who is signed in (GET /api/me), shared by the top bar, the account page and the buy flow. An account is a CREEM
+// customer; the server keeps it in a signed httpOnly cookie, so the browser only ever asks /api/me.
+import { create } from 'zustand'
+
+export interface Me {
+  email: string | null
+  customerId: string
+  balance: number | null
+}
+
+interface SessionState {
+  me: Me | null
+  loaded: boolean
+  googleClientId: string | null
+  welcomeChecks: number
+  refresh: () => Promise<void>
+  signInWithGoogle: (credential: string) => Promise<{ ok: boolean; welcomed?: number; error?: string }>
+  signOut: () => Promise<void>
+}
+
+async function getJson<T>(path: string, init?: RequestInit): Promise<T | null> {
+  try {
+    const r = await fetch(path, { credentials: 'same-origin', ...init })
+    return r.ok ? ((await r.json()) as T) : null
+  } catch {
+    return null
+  }
+}
+
+let configLoaded = false
+
+export const useSession = create<SessionState>((set, get) => ({
+  me: null,
+  loaded: false,
+  googleClientId: null,
+  welcomeChecks: 10,
+  refresh: async () => {
+    if (!configLoaded) {
+      configLoaded = true
+      const cfg = await getJson<{ googleClientId: string | null; welcomeChecks: number }>('/api/auth/config')
+      if (cfg) set({ googleClientId: cfg.googleClientId, welcomeChecks: cfg.welcomeChecks })
+    }
+    const me = await getJson<Me | null>('/api/me')
+    set({ me, loaded: true })
+  },
+  signInWithGoogle: async (credential) => {
+    try {
+      const r = await fetch('/api/auth/google', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ credential }),
+      })
+      const d = (await r.json().catch(() => ({}))) as Me & { welcomed?: number; error?: string }
+      if (!r.ok) return { ok: false, error: d.error ?? `HTTP ${r.status}` }
+      set({ me: { email: d.email, customerId: d.customerId, balance: d.balance }, loaded: true })
+      window.dispatchEvent(new Event('tervas:credits')) // screens that show a balance read it again
+      return { ok: true, welcomed: d.welcomed }
+    } catch (e) {
+      return { ok: false, error: (e as Error).message }
+    }
+  },
+  signOut: async () => {
+    await getJson('/api/auth/logout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+    ;(window as any).google?.accounts?.id?.disableAutoSelect?.()
+    set({ me: null })
+    window.dispatchEvent(new Event('tervas:credits'))
+    void get().refresh()
+  },
+}))
