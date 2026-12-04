@@ -1,8 +1,8 @@
-// Credits line + "New check" field (brief section 5): "19 CREEM credits · €1.50 per check · Buy [20] for €30 + VAT", "Run check (1 credit)",
+// Credits line + "New check" field (brief section 5): "19 CREEM credits · €1.50 per check · Buy 20 for €30 + VAT", "Run check (1 credit)",
 // and when the balance is empty the button becomes "Buy 20 checks · €30 + VAT" (CREEM checkout; the number is the buyer's choice).
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
+import { Link, useNavigate } from 'react-router-dom'
+import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, PORTFOLIO_SWEEP } from '../../../shared/contract'
 import { getCredits, startCheckout, startVerify } from '../lib/api'
 import { fmtCount, fmtEur } from '../lib/format'
 
@@ -18,11 +18,11 @@ export function useCredits(refreshKey: unknown) {
   return [balance, setBalance] as const
 }
 
-/** "20 CREEM credits · €1.50 per check" and the CREEM checkout one click away: "Buy [n] for €… + VAT" (finding #1). */
+/** "20 CREEM credits · €1.50 per check" and the CREEM checkout one click away: "Buy 20 for €30 + VAT" (finding #1). */
 export function CreditsLine({ balance }: { balance: number | null }) {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [n, setN] = useState(CREDIT_PURCHASE.defaultCredits)
+  const n = CREDIT_PURCHASE.defaultCredits // any other number: the box on /pricing
   if (balance === null) return null
   const buy = async () => {
     setBusy(true)
@@ -30,14 +30,13 @@ export function CreditsLine({ balance }: { balance: number | null }) {
     setBusy(false)
   }
   return (
-    <span className="credits num" data-credits>
+    <span className="credits num" data-credits data-empty={balance < CREDITS_PER_VERIFICATION || undefined}>
       <span>
         {fmtCount(Math.max(0, balance), 'CREEM credit')} · {fmtEur(PER_CHECK)} per check
       </span>
       <button type="button" className="credits-buy" onClick={() => void buy()} disabled={busy} aria-busy={busy} data-buy-pack>
         {busy ? 'Opening CREEM…' : `Buy ${fmtCount(n)} for ${fmtEur(n * PER_CHECK)} + VAT`}
       </button>
-      <CreditCount value={n} onChange={setN} />
       {error && (
         <span className="credits-error" role="alert">
           {error}
@@ -53,10 +52,11 @@ export function rateLimitedLine(retryAfterS?: number): string {
   return `Too many new checks from this connection. Try again in ${min} min.`
 }
 
-/** How many checks to buy (CREDIT_PURCHASE range); CREEM adds VAT on top at checkout. */
-export function CreditCount({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+/** How many checks to buy (CREDIT_PURCHASE range); CREEM adds VAT on top at checkout. With `label`, the box carries a
+ *  visible label above it (the pricing page); without, its label is for screen readers only. */
+export function CreditCount({ value, onChange, label }: { value: number; onChange: (n: number) => void; label?: string }) {
   const { minCredits: lo, maxCredits: hi } = CREDIT_PURCHASE
-  return (
+  const input = (
     <input
       className="credits-count num"
       type="number"
@@ -64,10 +64,17 @@ export function CreditCount({ value, onChange }: { value: number; onChange: (n: 
       max={hi}
       step={1}
       value={value}
-      aria-label={`Checks to buy (${lo}-${hi})`}
+      aria-label={label ? undefined : `Checks to buy (${lo}-${hi})`}
       onChange={(e) => onChange(Math.min(hi, Math.max(lo, Math.round(Number(e.target.value) || lo))))}
       data-buy-count
     />
+  )
+  if (!label) return input
+  return (
+    <label className="count-field">
+      <span className="count-label">{label}</span>
+      {input}
+    </label>
   )
 }
 
@@ -150,9 +157,15 @@ export function NewCheckForm({
           disabled={busy}
         />
         {empty ? (
-          <button type="submit" className="newcheck-btn is-buy" data-buy>
-            Buy {fmtCount(CREDIT_PURCHASE.defaultCredits, 'check')} · {fmtEur(CREDIT_PURCHASE.defaultCredits * PER_CHECK)} + VAT
-          </button>
+          <>
+            <button type="submit" className="newcheck-btn is-buy" data-buy>
+              Buy {fmtCount(CREDIT_PURCHASE.defaultCredits, 'check')} · {fmtEur(CREDIT_PURCHASE.defaultCredits * PER_CHECK)} + VAT
+            </button>
+            {/* Every visitor starts at 0 credits: the pack, and for a whole book of merchants the Sweep, one quiet link. */}
+            <Link className="newcheck-sweep" to="/sweep" data-sweep>
+              Checking a whole portfolio? {PORTFOLIO_SWEEP.name} · {fmtEur(PORTFOLIO_SWEEP.priceEur)}
+            </Link>
+          </>
         ) : (
           <button type="submit" className="newcheck-btn" disabled={busy} data-run>
             {busy ? 'Starting…' : `Run check (${fmtCount(CREDITS_PER_VERIFICATION, 'credit')})`}

@@ -1,5 +1,5 @@
 // Thin client for Verda Inference (OpenAI-compatible chat completions).
-import { env } from '../env.ts'
+import { env, envOptional } from '../env.ts'
 import { RateLimiter, retryAfterMs, retryStats, sleep } from './ratelimit.ts'
 import { loadVerdaPrices, Usage } from './usage.ts'
 
@@ -8,10 +8,15 @@ export interface ChatMessage {
   content: string
 }
 
+/** Which judgement a call makes. memo, changes and relevance can run on their own model (VERDA_MODEL_<STEP>). */
+export type VerdaStep = 'facts' | 'changes' | 'gloss' | 'relevance' | 'register' | 'memo' | 'monitor'
+
 export interface ChatOptions {
   json?: boolean
   maxTokens?: number
   temperature?: number
+  /** Picks the model (verdaModelFor) and labels the tokens in Usage. Absent: VERDA_MODEL, counted as 'other'. */
+  step?: VerdaStep
 }
 
 const TIMEOUT_MS = 60_000
@@ -54,16 +59,39 @@ export function verdaModel(): string {
   return env('VERDA_MODEL', 'deepseek-4-1-flash-1017')
 }
 
+/** Per-step model override; each falls back to VERDA_MODEL. Only these three steps can be switched (evidence/model-ab-*.json). */
+export const STEP_MODEL_ENV = { memo: 'VERDA_MODEL_MEMO', changes: 'VERDA_MODEL_CHANGES', relevance: 'VERDA_MODEL_RELEVANCE' } as const
+
+export function verdaModelFor(step?: VerdaStep): string {
+  const key = step && (STEP_MODEL_ENV as Record<string, string>)[step]
+  return (key && envOptional(key)) || verdaModel()
+}
+
+/** Models that think before answering (reasoning_content; checked with one-token calls 2026-12-04). Their reasoning counts
+ *  against max_tokens: at our budgets (memo 500) they returned an empty or cut answer, so they get reasoning_effort
+ *  (VERDA_REASONING_EFFORT, default low) and REASONING_HEADROOM more tokens. */
+export const REASONING_MODELS = new Set(['glm-5-4', 'kimi-k3-1-pro'])
+export const REASONING_HEADROOM = 2000
+
+/** The request body for one call (exported for the unit test). */
+export function chatBody(messages: ChatMessage[], opts: ChatOptions = {}): Record<string, unknown> {
+  const model = verdaModelFor(opts.step)
+  const reasoning = REASONING_MODELS.has(model)
+  const body: Record<string, unknown> = {
+    model,
+    messages,
+    max_tokens: (opts.maxTokens ?? 1200) + (reasoning ? REASONING_HEADROOM : 0),
+    temperature: opts.temperature ?? 0.1,
+  }
+  if (reasoning) body.reasoning_effort = env('VERDA_REASONING_EFFORT', 'low')
+  if (opts.json) body.response_format = { type: 'json_object' }
+  return body
+}
+
 export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usage?: Usage): Promise<string> {
   const base = env('VERDA_INFERENCE_BASE', 'https://inference.verda.com/v1').replace(/\/$/, '')
   void loadVerdaPrices() // once per process, never throws; the cost uses the assumed constant until it lands
-  const body: Record<string, unknown> = {
-    model: verdaModel(),
-    messages,
-    max_tokens: opts.maxTokens ?? 1200,
-    temperature: opts.temperature ?? 0.1,
-  }
-  if (opts.json) body.response_format = { type: 'json_object' }
+  const body = chatBody(messages, opts)
 
   // 429: wait as long as Retry-After says (plus jitter); 5xx, timeouts and network errors: exponential backoff.
   // Up to 6 retries within ~75 s of waiting (a full rate-limit window and more); anything else (4xx) fails at once.
@@ -74,9 +102,11 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
     let is429 = false
     try {
       const q0 = Date.now()
+      let t0 = q0
       await verdaLimiter.acquire(q0 + Math.max(0, VERDA_MAX_TOTAL_WAIT_MS - waited))
       waited += Date.now() - q0
       if (usage) usage.verdaCalls++
+      t0 = Date.now()
       const res = await fetch(`${base}/chat/completions`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', Authorization: `Bearer ${env('VERDA_INFERENCE_API_KEY')}` },
@@ -87,13 +117,16 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}, usag
       observeRateHeaders(res.headers)
       if (res.ok) {
         const d = JSON.parse(text)
-        if (usage) {
-          usage.verdaModel = String(body.model)
-          usage.verdaPromptTokens += d.usage?.prompt_tokens ?? 0
-          usage.verdaCachedPromptTokens += d.usage?.prompt_tokens_details?.cached_tokens ?? 0
-          usage.verdaCompletionTokens += d.usage?.completion_tokens ?? 0
-        }
-        return String(d.choices?.[0]?.message?.content ?? '')
+        usage?.addVerda(String(body.model), opts.step ?? 'other', {
+          prompt: d.usage?.prompt_tokens ?? 0,
+          cached: d.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+          completion: d.usage?.completion_tokens ?? 0,
+          ms: Date.now() - t0,
+        })
+        const content = String(d.choices?.[0]?.message?.content ?? '')
+        // A reasoning model that spent the whole budget thinking answers "" with finish_reason length: a failure, never an empty memo.
+        if (!content.trim() && d.choices?.[0]?.finish_reason === 'length') throw new Error(`Verda ${body.model}: no answer within ${body.max_tokens} tokens (finish_reason length)`)
+        return content
       }
       err = new Error(`Verda ${res.status}: ${text.slice(0, 200)}`)
       if (res.status !== 429 && res.status < 500) throw err

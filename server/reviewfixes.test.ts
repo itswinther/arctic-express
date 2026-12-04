@@ -119,12 +119,13 @@ const cookieOf = (setCookie: string) => setCookie.split(';')[0]
   const pub = await req('/api/credits', PUBLIC)
   assert.equal(pub.status, 200)
   const pb = (await pub.json()) as any
-  assert.equal(pb.customerId, 'local-public')
-  assert.equal(pb.balance, credits.PUBLIC_ALLOWANCE_CHECKS, 'starts with the public allowance')
+  // train round: each browser has its own free checks (local-public-<visitor id>), not one shared counter
+  assert.match(pb.customerId, /^local-public-[A-Za-z0-9_-]{22}$/)
+  assert.equal(pb.balance, credits.FREE_CHECKS_PER_VISITOR, "starts with this browser's free checks")
   const loc = (await (await req('/api/credits', LOCAL)).json()) as any
   assert.equal(loc.customerId, 'cust_buyer1', 'local demo unchanged: the last CREEM buyer')
   assert.equal(loc.balance, 7)
-  ok(`S1: public requests resolve to local-public (${credits.PUBLIC_ALLOWANCE_CHECKS} checks), never the last CREEM buyer; local unchanged`)
+  ok(`S1: public requests resolve to this browser's local-public-<id> (${credits.FREE_CHECKS_PER_VISITOR} checks), never the last CREEM buyer; local unchanged`)
 }
 
 // ---------- S2 ----------

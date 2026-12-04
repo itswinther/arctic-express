@@ -1,0 +1,458 @@
+/* /pilot (sales page, phone first) and /batch, /batch/:id (paste box and review queue). Base tokens only. */
+
+/* ---------- /pilot ---------- */
+.pilot {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(168 * var(--k)) var(--margin) var(--s12);
+}
+.pilot-body {
+  max-width: calc(1200 * var(--k));
+}
+.pilot-h {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(44px, 7vw, 128px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.pilot-lines {
+  list-style: none;
+  margin: var(--s8) 0 0;
+  padding: 0;
+  max-width: calc(640 * var(--k));
+  counter-reset: pilot;
+}
+.pilot-lines li {
+  counter-increment: pilot;
+  display: grid;
+  grid-template-columns: calc(40 * var(--k)) 1fr;
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+  font-size: calc(20 * var(--k));
+  line-height: calc(30 * var(--k));
+}
+.pilot-lines li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pilot-lines li::before {
+  content: counter(pilot);
+  font-family: var(--mono);
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+  padding-top: calc(3 * var(--k));
+}
+.pilot-buy {
+  margin-top: var(--s6);
+}
+.pilot-cta:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.pilot-quiet {
+  margin: var(--s3) 0 0;
+  font-size: calc(15 * var(--k));
+  color: var(--muted);
+}
+.pilot-quiet a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.pilot-error {
+  margin: var(--s2) 0 0;
+  font-size: calc(15 * var(--k));
+  color: var(--accent);
+}
+
+/* ---------- /batch and /batch/:id ---------- */
+.batch {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(152 * var(--k)) var(--margin) var(--s12);
+}
+.batch-h {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(44px, 4.4vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.batch-balance {
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.batch-new {
+  max-width: calc(720 * var(--k));
+}
+.batch-label {
+  display: block;
+  margin: var(--s5) 0 var(--s1);
+  font-size: calc(15 * var(--k));
+  color: var(--muted);
+}
+.batch-paste {
+  display: block;
+  width: 100%;
+  min-height: calc(240 * var(--k));
+  padding: var(--s2);
+  border: 1px solid var(--line-strong);
+  border-radius: calc(12 * var(--k));
+  background: var(--raise);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: calc(15 * var(--k));
+  line-height: calc(24 * var(--k));
+  resize: vertical;
+}
+.batch-paste:focus {
+  outline: none;
+  border-color: var(--text);
+}
+.batch-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.batch-cost {
+  margin: 0;
+  font-size: calc(18 * var(--k));
+}
+.batch-cost-eur {
+  color: var(--muted);
+}
+.batch .cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.batch-note {
+  margin: var(--s3) 0 0;
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.batch-note a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.batch-error {
+  margin: var(--s2) 0 0;
+  font-size: calc(15 * var(--k));
+  color: var(--accent);
+}
+.batch-rejected {
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.batch-rejected .mono {
+  color: var(--text);
+  margin-right: var(--s1);
+}
+
+/* the queue */
+.batch-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.batch-progress {
+  margin: var(--s1) 0 0;
+  font-size: calc(16 * var(--k));
+  color: var(--muted);
+}
+.batch-csv {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: calc(15 * var(--k));
+  text-decoration: none;
+}
+.batch-csv:hover {
+  border-color: var(--text);
+}
+.batch-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+  margin: var(--s5) 0 var(--s4);
+}
+.batch-count {
+  margin: 0;
+}
+.batch-count dt {
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.batch-count dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: calc(40 * var(--k));
+  line-height: 1.1;
+}
+.batch-count.is-escalate dd {
+  color: var(--accent);
+}
+.batch-count.is-review dd {
+  color: var(--review);
+}
+
+.batch-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.batch-row {
+  border-bottom: 1px solid var(--line);
+}
+.batch-row-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) calc(128 * var(--k)) minmax(0, 4fr) calc(48 * var(--k));
+  align-items: baseline;
+  gap: var(--s3);
+  min-height: 56px;
+  padding: var(--s2) 0;
+  text-decoration: none;
+  font-size: calc(16 * var(--k));
+}
+a.batch-row-link:hover {
+  background: var(--raise);
+}
+.batch-domain {
+  font-family: var(--mono);
+  font-size: calc(15 * var(--k));
+  overflow-wrap: anywhere;
+}
+.batch-band {
+  font-weight: 600;
+  color: var(--muted);
+}
+.batch-band.is-escalate {
+  color: var(--accent);
+}
+.batch-band.is-review {
+  color: var(--review);
+}
+.batch-band.is-no_findings {
+  color: var(--text);
+}
+.batch-finding {
+  color: var(--text);
+}
+.batch-row.is-incomplete .batch-finding,
+.batch-row.is-pending .batch-finding {
+  color: var(--muted);
+}
+.batch-date {
+  margin-left: var(--s1);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.batch-open {
+  justify-self: end;
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+a.batch-row-link:hover .batch-open {
+  color: var(--text);
+}
+
+/* phones: under the two-row top bar (mobile.css), one column per row */
+@media (max-width: 900px) {
+  .pilot,
+  .batch {
+    padding-top: calc(var(--barh, 100px) + 32px);
+  }
+}
+@media (max-width: 560px) {
+  .pilot-h {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+  .pilot-lines li {
+    grid-template-columns: 32px 1fr;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .pilot-lines li::before {
+    font-size: 14px;
+  }
+  .pilot-cta {
+    width: 100%;
+    justify-content: center;
+    font-size: 17px;
+  }
+  .pilot-quiet {
+    font-size: 15px;
+  }
+  .batch-paste {
+    font-size: 16px;
+  }
+  .batch-run .cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .batch-counts {
+    gap: 20px 28px;
+  }
+  .batch-count dt {
+    font-size: 13px;
+  }
+  .batch-count dd {
+    font-size: 32px;
+  }
+  .batch-row-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'domain band' 'finding finding';
+    row-gap: 4px;
+    font-size: 15px;
+  }
+  .batch-domain {
+    grid-area: domain;
+    font-size: 15px;
+  }
+  .batch-band {
+    grid-area: band;
+  }
+  .batch-finding {
+    grid-area: finding;
+  }
+  .batch-open {
+    display: none;
+  }
+  .batch-progress,
+  .batch-note,
+  .batch-error {
+    font-size: 15px;
+  }
+}
+
+/* the quiet pilot line on /pricing (Legal.tsx) */
+.legal-pilot {
+  margin-top: var(--s4);
+}
+.legal-pilot a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+/* No findings: only low-severity notes, shown quietly */
+.batch-row.is-no_findings .batch-finding {
+  color: var(--muted);
+}
+
+/* phones: with Pilot and Batch the site nav can be wider than the screen; it scrolls sideways inside itself, never the page */
+@media (max-width: 560px) {
+  .bar .site-nav {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bar .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .bar .site-nav .bar-link {
+    flex-shrink: 0;
+  }
+}
+
+/* Portfolio Sweep: the sub-line, the quiet pack button, the free-monitoring line on Escalate rows */
+.pilot-sub {
+  margin: var(--s4) 0 0;
+  max-width: calc(720 * var(--k));
+  font-size: calc(22 * var(--k));
+  line-height: calc(32 * var(--k));
+  color: var(--muted);
+}
+.pilot-link {
+  display: inline;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pilot-link:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.batch-free {
+  display: block;
+  margin-top: 2px;
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .pilot-sub {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .pilot-quiet {
+    line-height: 26px;
+  }
+  .batch-free {
+    font-size: 14px;
+  }
+}
+
+/* Sweep page density: the buy button within the first screen at 1440x900 and close to it at 390x844 */
+.pilot {
+  padding-top: calc(136 * var(--k));
+}
+.pilot-sub {
+  margin-top: var(--s3);
+}
+.pilot-lines {
+  margin-top: var(--s5);
+}
+.pilot-lines li {
+  padding: calc(12 * var(--k)) 0;
+  font-size: calc(18 * var(--k));
+  line-height: calc(27 * var(--k));
+}
+.pilot-buy {
+  margin-top: var(--s4);
+}
+@media (max-width: 900px) {
+  .pilot {
+    padding-top: calc(var(--barh, 100px) + 20px);
+  }
+}
+@media (max-width: 560px) {
+  .pilot-h {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+  .pilot-sub {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .pilot-lines {
+    margin-top: 20px;
+  }
+  .pilot-lines li {
+    padding: 10px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .pilot-buy {
+    margin-top: 24px;
+  }
+}

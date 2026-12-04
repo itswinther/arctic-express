@@ -5,6 +5,8 @@ import {
   CREDITS_PER_VERIFICATION,
   type AgentEvent,
   type AgentStep,
+  type Batch,
+  type BatchCreated,
   type CaseDecision,
   type CreditBalance,
   type DecisionKind,
@@ -100,7 +102,7 @@ export const getCredits = (customerId?: string) =>
   call<CreditBalance>(`/api/credits${customerId ? `?customerId=${encodeURIComponent(customerId)}` : ''}`)
 
 /**
- * Start a live check (1 credit). Without customerId the server's demo customer pays.
+ * Start a live check (1 credit), paid from this browser's own balance (every visitor starts at 0 and buys checks).
  * Out of credits → { ok: false, error: { kind: 'insufficient_credits', balance } } (server 402; local-demo is blocked at 0 too).
  */
 export function startVerify(url: string, customerId?: string): Promise<Result<{ id: string }>> {
@@ -310,3 +312,38 @@ export function useRun(id: string | null | undefined): RunState {
 function addStep(reached: AgentStep[], step: AgentStep): AgentStep[] {
   return reached.includes(step) ? reached : [...reached, step]
 }
+
+// ---------- Portfolio Sweep and batch checks (server/batch.ts) ----------
+
+/** Portfolio Sweep (PORTFOLIO_SWEEP): CREEM checkout URL; the caller redirects to it. */
+export const startSweepCheckout = () => call<{ checkoutUrl: string }>('/api/sweep/checkout', { method: 'POST', body: {} })
+
+/** POST /api/batch. A 400 or 402 comes back with the server's details (rejected inputs, credits missing). */
+export type BatchStartError = ApiError & { rejected?: BatchCreated['rejected']; needed?: number; missing?: number }
+export async function startBatch(domains: string[]): Promise<{ ok: true; data: BatchCreated } | { ok: false; error: BatchStartError }> {
+  let res: Response
+  try {
+    res = await fetch('/api/batch', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ domains }) })
+  } catch (e) {
+    return { ok: false, error: { kind: 'network', message: `The API did not answer (${(e as Error).message})` } }
+  }
+  const json: any = await res.json().catch(() => undefined)
+  if (res.ok && json) return { ok: true, data: json as BatchCreated }
+  const code = typeof json?.error === 'string' ? json.error : undefined
+  return {
+    ok: false,
+    error: {
+      kind: res.ok ? 'upstream' : kindFor(res.status, code),
+      status: res.status,
+      message: code ?? `HTTP ${res.status}`,
+      balance: typeof json?.balance === 'number' ? json.balance : undefined,
+      retryAfterS: Number(res.headers.get('retry-after')) || undefined,
+      rejected: Array.isArray(json?.rejected) ? json.rejected : undefined,
+      needed: typeof json?.needed === 'number' ? json.needed : undefined,
+      missing: typeof json?.missing === 'number' ? json.missing : undefined,
+    },
+  }
+}
+
+export const getBatch = (id: string) => call<Batch>(`/api/batch/${encodeURIComponent(id)}`)
+export const batchCsvUrl = (id: string) => `/api/batch/${encodeURIComponent(id)}.csv`

@@ -134,11 +134,25 @@ function SourceLink({ url, date }: { url: string; date?: string }) {
 
 /** A capture of the company's site (finding #4). Time Machine is an API, so there is no archive page to link: the
  *  capture's own stored text is shown under its date, and the only link is the site as it is today, labelled so. */
-const captureText = (layer?: Layer) => (layer ? [layer.title, layer.facts.businessDescription].filter((x, i, a): x is string => !!x && a.indexOf(x) === i) : [])
+const uniq = (xs: (string | undefined)[]) => xs.filter((x, i, a): x is string => !!x?.trim() && a.indexOf(x) === i)
+/** What the capture said. A non-English site: the English gloss first, the site's own words (and its page title) under it,
+ *  quietly. Captures frozen before the gloss existed have no `businessDescriptionOriginal` and show their text as before. */
+function captureText(layer?: Layer): { said: string[]; original: string[] } {
+  if (!layer) return { said: [], original: [] }
+  const { businessDescription: desc, businessDescriptionOriginal: orig } = layer.facts
+  if (orig && orig !== desc) return { said: uniq([desc]), original: uniq([orig, layer.title]) }
+  return { said: uniq([layer.title, desc]), original: [] }
+}
+
+const flat = (l: Layer) => {
+  const t = captureText(l)
+  return [...t.said, ...t.original].join(' | ')
+}
+const sameText = (a: Layer, b: Layer) => flat(a) === flat(b)
 
 function CaptureSource({ url, date, layer, same }: { url: string; date?: string; layer?: Layer; same?: boolean }) {
   const href = safeHref(url)
-  const said = same ? [] : captureText(layer)
+  const { said, original } = same ? { said: [], original: [] } : captureText(layer)
   return (
     <li className="about-source is-capture">
       {date && <span className="about-date num">{fmtDate(date)}</span>}
@@ -147,6 +161,13 @@ function CaptureSource({ url, date, layer, same }: { url: string; date?: string;
         {said.length > 0 && (
           <p className="about-capture-text">
             {said.map((t, i) => (
+              <span key={i}>{t}</span>
+            ))}
+          </p>
+        )}
+        {original.length > 0 && (
+          <p className="about-capture-text is-original" aria-label="The site's own words">
+            {original.map((t, i) => (
               <span key={i}>{t}</span>
             ))}
           </p>
@@ -419,7 +440,7 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
       <AboutSection title={`Captures read (${fmtCount(v.layers.length, 'capture')})`}>
         <ul className="about-sources">
           {v.layers.map((l, i) => (
-            <CaptureSource key={l.id} url={l.url} date={l.capturedAt} layer={l} same={i > 0 && captureText(l).join() === captureText(v.layers[i - 1]).join()} />
+            <CaptureSource key={l.id} url={l.url} date={l.capturedAt} layer={l} same={i > 0 && sameText(l, v.layers[i - 1])} />
           ))}
         </ul>
       </AboutSection>

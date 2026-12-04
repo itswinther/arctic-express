@@ -11,7 +11,7 @@ import type { Context } from 'hono'
 import { MONITORING_PRICE_EUR, type CreditBalance, type MerchantMonitor, type MonitoringUsage } from '../shared/contract.ts'
 import { CreemError } from './clients/creem.ts'
 import { getBalance, isLocalCustomer, LedgerUnreadableError, resolveCustomer, runtimeState } from './credits.ts'
-import { env } from './env.ts'
+import { creemConfig } from './env.ts'
 
 export const METER_EXTERNAL_ID = 'tervas-monitored-merchants'
 export const METER_EVENT_NAME = 'merchant.monitored'
@@ -85,12 +85,12 @@ function locked<T>(fn: () => Promise<T>): Promise<T> {
 
 // ---------- CREEM meters and usage events ----------
 
-const creemBase = () => env('CREEM_API_BASE', 'https://test-api.creem.io').replace(/\/$/, '')
+const creemBase = () => creemConfig().base // per CREEM_MODE (server/env.ts); cached ids below are keyed by it
 
 async function creem<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<{ status: number; data: T }> {
   const res = await fetch(`${creemBase()}${path}`, {
     method,
-    headers: { 'content-type': 'application/json', 'x-api-key': env('CREEM_API_KEY'), 'user-agent': 'kyb-agent/0.1' },
+    headers: { 'content-type': 'application/json', 'x-api-key': creemConfig().apiKey, 'user-agent': 'kyb-agent/0.1' },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(30_000),
   })

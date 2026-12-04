@@ -63,7 +63,8 @@ export function makeRouteLimits(now: () => number = Date.now): RouteLimit[] {
   return [
     { name: 'decision', method: 'POST', path: /^\/api\/verify\/[^/]+\/decision$/, limiter: L(20, 10 * MIN, 200, 10 * MIN) },
     { name: 'verify', method: 'POST', path: /^\/api\/verify$/, limiter: L(10, 10 * MIN, 100, 10 * MIN) },
-    { name: 'checkout', method: 'POST', path: /^\/api\/credits\/checkout$/, limiter: L(5, 10 * MIN, 50, 10 * MIN) },
+    { name: 'checkout', method: 'POST', path: /^\/api\/(credits|precheck|pilot|sweep)\/checkout$/, limiter: L(5, 10 * MIN, 50, 10 * MIN) },
+    { name: 'batch', method: 'POST', path: /^\/api\/batch$/, limiter: L(5, 10 * MIN, 50, 10 * MIN) },
     { name: 'confirm', method: 'POST', path: /^\/api\/credits\/confirm$/, limiter: L(10, 10 * MIN, 100, 10 * MIN) },
     { name: 'monitor', method: 'POST', path: /^\/api\/monitors(\/[^/]+\/check)?$/, limiter: L(10, 10 * MIN, 100, 10 * MIN) },
     { name: 'webhook', method: 'POST', path: /^\/api\/webhooks\/(keenable|creem)$/, limiter: L(300, MIN, 1000, MIN) },

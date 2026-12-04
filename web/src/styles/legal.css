@@ -59,10 +59,54 @@
 
 .legal-buy {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--s2);
   margin-top: var(--s5);
+}
+.legal-buy .legal-note {
+  flex-basis: 100%;
+}
+/* The quantity box, labelled, the same height as the button beside it. */
+.count-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.legal-buy .credits-count {
+  width: calc(112 * var(--k));
+  height: calc(56 * var(--k));
+  margin: 0;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: calc(17 * var(--k));
+  color: var(--text);
+  opacity: 1;
+  transition: border-color 0.2s;
+}
+.legal-buy .credits-count:focus {
+  outline: none;
+  border-color: var(--text);
+}
+
+/* Pricing: the price and the buy box on the left, the units and plans on the right (fills the page at 1440). */
+.legal-split {
+  display: grid;
+  grid-template-columns: minmax(0, calc(640 * var(--k))) minmax(0, calc(600 * var(--k)));
+  justify-content: space-between;
+  column-gap: var(--s12);
+  align-items: start;
+}
+.legal-aside > .legal-h2:first-child {
+  margin-top: calc(14 * var(--k)); /* the first row label sits level with the headline's cap height */
+}
+@media (max-width: 1099px) {
+  .legal-split {
+    display: block;
+  }
 }
 .legal-note {
   font-size: calc(14 * var(--k));

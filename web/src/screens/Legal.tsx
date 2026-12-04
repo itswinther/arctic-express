@@ -2,7 +2,7 @@
 // shared/contract.ts (what the app charges) and docs/PRICING.md (packs and plans priced but not sold in the app yet).
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../shared/contract'
+import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR, PORTFOLIO_SWEEP } from '../../../shared/contract'
 import { BRAND, pageTitle } from '../app/brand'
 import { fmtCount, fmtEur } from '../lib/format'
 import { buyPack, CreditCount } from './NewCheck'
@@ -11,7 +11,7 @@ import '../styles/legal.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
 
-function Page({ title, screen, children }: { title: ReactNode; screen: string; children: ReactNode }) {
+function Page({ title, screen, children, aside }: { title: ReactNode; screen: string; children: ReactNode; aside?: ReactNode }) {
   useEffect(() => {
     document.title = pageTitle(screen)
     window.scrollTo(0, 0)
@@ -27,10 +27,13 @@ function Page({ title, screen, children }: { title: ReactNode; screen: string; c
           ))}
         </nav>
       </TopBar>
-      <article className="legal-body">
-        <h1 className="legal-h">{title}</h1>
-        {children}
-      </article>
+      <div className={aside ? 'legal-split' : undefined}>
+        <article className="legal-body">
+          <h1 className="legal-h">{title}</h1>
+          {children}
+        </article>
+        {aside && <aside className="legal-aside">{aside}</aside>}
+      </div>
     </main>
   )
 }
@@ -48,13 +51,50 @@ export function Pricing() {
   const [error, setError] = useState<string | null>(null)
   const [n, setN] = useState(CREDIT_PURCHASE.defaultCredits)
   return (
-    <Page screen="Pricing" title={`${fmtEur(PER_CHECK)} a check.`}>
+    <Page
+      screen="Pricing"
+      title={`${fmtEur(PER_CHECK)} a check.`}
+      aside={
+        <>
+          <h2 className="legal-h2">Two units</h2>
+          <dl className="legal-rows">
+            <div>
+              <dt>Check</dt>
+              <dd className="num">{fmtEur(PER_CHECK)}</dd>
+              <dd className="legal-row-note">One business reviewed once: {fmtCount(CREDITS_PER_VERIFICATION, 'prepaid CREEM credit')}</dd>
+            </div>
+            <div>
+              <dt>Monitoring</dt>
+              <dd className="num">{fmtEur(MONITORING_PRICE_EUR)} / merchant / month</dd>
+              <dd className="legal-row-note">An approved merchant&rsquo;s site, watched by Keenable Monitors; CREEM usage meter</dd>
+            </div>
+          </dl>
+
+          <h2 className="legal-h2">Packs and plans</h2>
+          <dl className="legal-rows">
+            {PACKS.map((p) => (
+              <div key={p.name}>
+                <dt>{p.name}</dt>
+                <dd className="num">{p.price}</dd>
+                <dd className="legal-row-note">
+                  <span className="num">{p.what}</span> · {p.note}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="legal-text">
+            Today the app sells checks one by one ({CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits} at a time, VAT added at checkout); the other packs and plans are priced, not yet on sale. Credits are
+            valid for 12 months. A check that fails on our side gives its credit back.
+          </p>
+        </>
+      }
+    >
       <p className="legal-lead">
         For risk teams at payment providers, merchants of record and neobanks. A check replaces the manual review of a
         merchant&rsquo;s web history, minutes of analyst time per business, with a dated, sourced memo. A person still decides.
       </p>
       <div className="legal-buy">
-        <CreditCount value={n} onChange={setN} />
+        <CreditCount value={n} onChange={setN} label="Checks" />
         <button type="button" className="cta" onClick={() => void buyPack(setError, n)} data-buy>
           Buy {fmtCount(n, 'check')} · {fmtEur(n * PER_CHECK)} + VAT
         </button>
@@ -65,36 +105,8 @@ export function Pricing() {
           </p>
         )}
       </div>
-
-      <h2 className="legal-h2">Two units</h2>
-      <dl className="legal-rows">
-        <div>
-          <dt>Check</dt>
-          <dd className="num">{fmtEur(PER_CHECK)}</dd>
-          <dd className="legal-row-note">One business reviewed once: {fmtCount(CREDITS_PER_VERIFICATION, 'prepaid CREEM credit')}</dd>
-        </div>
-        <div>
-          <dt>Monitoring</dt>
-          <dd className="num">{fmtEur(MONITORING_PRICE_EUR)} / merchant / month</dd>
-          <dd className="legal-row-note">An approved merchant&rsquo;s site, watched by Keenable Monitors; CREEM usage meter</dd>
-        </div>
-      </dl>
-
-      <h2 className="legal-h2">Packs and plans</h2>
-      <dl className="legal-rows">
-        {PACKS.map((p) => (
-          <div key={p.name}>
-            <dt>{p.name}</dt>
-            <dd className="num">{p.price}</dd>
-            <dd className="legal-row-note">
-              <span className="num">{p.what}</span> · {p.note}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="legal-text">
-        Today the app sells checks one by one ({CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits} at a time, VAT added at checkout); the other packs and plans are priced, not yet on sale. Credits are
-        valid for 12 months. A check that fails on our side gives its credit back.
+      <p className="legal-text legal-pilot">
+        A whole customer book at once? <Link to="/sweep">{PORTFOLIO_SWEEP.name} · {fmtEur(PORTFOLIO_SWEEP.priceEur)}</Link>
       </p>
     </Page>
   )

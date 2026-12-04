@@ -1,8 +1,9 @@
 // Credits: CREEM customer-credits accounts, plus a local ledger in data/runtime/ when no CREEM customer exists yet.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { CREDIT_PACK, CREDITS_PER_VERIFICATION, type CreditBalance } from '../shared/contract.ts'
+import { CREDIT_PACK, CREDITS_PER_VERIFICATION, PORTFOLIO_SWEEP, type CreditBalance } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
+import type { CreemMode } from './env.ts'
 
 const runtimeDir = join(process.cwd(), 'data', 'runtime')
 const stateFile = join(runtimeDir, 'credits.json')
@@ -10,8 +11,9 @@ const stateFile = join(runtimeDir, 'credits.json')
 export const LOCAL_CUSTOMER_ID = 'local-demo'
 /** The customer of every public request (through the tunnel) that names no customer and holds no buyer cookie (S1). */
 export const PUBLIC_CUSTOMER_ID = 'local-public'
-/** Checks the public demo customer starts with (and gets back on a reset). */
-export const PUBLIC_ALLOWANCE_CHECKS = 5
+/** Checks the public demo customer starts with (and gets back on a reset). 0 since the owner's 2026-12-04 10:00 call:
+ *  "remove the free checks from the site": every public check needs a paid CREEM credit. */
+export const PUBLIC_ALLOWANCE_CHECKS = 0
 /** Customers on the local ledger (no CREEM account): the demo customer and e.g. `local-eval` for the evaluation run. */
 export const isLocalCustomer = (id: string): boolean => id.startsWith('local-')
 export const CREDIT_PACK_EXTERNAL_ID = `credit-pack-${CREDIT_PACK.credits}`
@@ -27,7 +29,15 @@ interface LedgerEntry {
 
 interface RuntimeState {
   productId?: string
-  productKey?: string // `${CREDIT_PACK_EXTERNAL_ID}-<price in cents>c` the cached productId belongs to
+  productKey?: string // `<mode>:credit-unit-<price in cents>c-ex`: the cached productId is valid only for that mode and price
+  precheckProductId?: string
+  precheckProductKey?: string // `<mode>:founder-precheck-<price in cents>c`
+  /** Buyers of the founder pre-check: their case gets the founder view (docs/PRICING.md). customerId -> purchase. */
+  founders?: Record<string, { checkoutId: string; at: string; mode: CreemMode }>
+  sweepProductId?: string
+  sweepProductKey?: string // `<mode>:portfolio-sweep-<price in cents>c`
+  /** Portfolio Sweep buyers (batch endpoint and monitoring read this). customerId -> purchase; credits = sweep credits granted. */
+  sweeps?: Record<string, { checkoutId: string; at: string; mode: CreemMode; credits: number }>
   defaultCustomerId?: string // the last customer who bought a pack through CREEM
   accounts: Record<string, string> // customerId -> CREEM credit account id
   grantedCheckouts: Record<string, { customerId: string; at: string }>
@@ -113,17 +123,26 @@ export async function getBalance(customerId?: string): Promise<CreditBalance & {
 
 /** Starting credits of a local-ledger customer: one pack, or PUBLIC_ALLOWANCE_CHECKS checks for the public demo customer. */
 export function localAllowance(customerId: string): number {
+  if (isPublicVisitor(customerId)) return FREE_CHECKS_PER_VISITOR * CREDITS_PER_VERIFICATION
   return customerId === PUBLIC_CUSTOMER_ID ? PUBLIC_ALLOWANCE_CHECKS * CREDITS_PER_VERIFICATION : CREDIT_PACK.credits
 }
 
+// ---- per-browser free checks (train round 2026-12-04; set up in server/visitor.ts and server/public.ts) ----
+/** Free checks each public browser starts with, on its own ledger customer `local-public-<visitor id>`: none (owner
+ *  2026-12-04 10:00). The per-browser customer stays so a balance is never shared between visitors. */
+export const FREE_CHECKS_PER_VISITOR = 0
+export const PUBLIC_VISITOR_PREFIX = `${PUBLIC_CUSTOMER_ID}-`
+export const isPublicVisitor = (customerId: string): boolean => customerId.startsWith(PUBLIC_VISITOR_PREFIX)
+
 /** The local demo customer starts with one pack's worth of credits so the demo runs before a CREEM purchase. */
 function ensureLocalAllowance(s: RuntimeState, customerId: string): void {
+  if (localAllowance(customerId) === 0) return // public visitors: no free checks, and no ledger line per visitor
   if (s.localLedger.some((e) => e.customerId === customerId && e.ref === 'local-allowance')) return
   s.localLedger.push({
     at: new Date().toISOString(),
     customerId,
     delta: localAllowance(customerId),
-    reason: customerId === PUBLIC_CUSTOMER_ID ? 'public demo allowance' : 'local demo allowance (no CREEM customer yet)',
+    reason: isPublicVisitor(customerId) ? 'free checks for this browser' : customerId === PUBLIC_CUSTOMER_ID ? 'public demo allowance' : 'local demo allowance (no CREEM customer yet)',
     ref: 'local-allowance',
   })
   save(s)
@@ -257,15 +276,19 @@ export class NotCreditPackError extends Error {
   }
 }
 
+/** Cache key of a CREEM product: mode first, so a test-mode product id is never sent to the live API (or back). */
+export const productCacheKey = (mode: CreemMode, externalId: string): string => `${mode}:${externalId}`
+
 export async function ensureCreditPackProduct(): Promise<string> {
-  // The CREEM product is keyed by pack size AND price, so changing CREDIT_PACK in shared/contract.ts
-  // creates (or reuses) the matching product instead of charging the old price from a cached id.
+  // The CREEM product is keyed by mode, pack size AND price, so changing CREDIT_PACK in shared/contract.ts or
+  // switching CREEM_MODE creates (or reuses) the matching product instead of charging from a cached id.
   // One product = one credit at the per-check price, VAT on top; the buyer picks the number of credits (checkout units).
-  const key = `credit-unit-${Math.round((CREDIT_PACK.priceEur / CREDIT_PACK.credits) * 100)}c-ex`
+  const externalId = `credit-unit-${Math.round((CREDIT_PACK.priceEur / CREDIT_PACK.credits) * 100)}c-ex`
+  const key = productCacheKey(creem.currentMode(), externalId)
   const s = load()
   if (s.productId && s.productKey === key) return s.productId
   const p = await creem.upsertProduct({
-    external_id: key,
+    external_id: externalId,
     name: 'Business verification credit',
     description: 'One business verification: web history, change flags, adverse media and an analyst memo',
     price: Math.round((CREDIT_PACK.priceEur / CREDIT_PACK.credits) * 100),
@@ -281,20 +304,116 @@ export async function ensureCreditPackProduct(): Promise<string> {
   return p.id
 }
 
-/** Grant one credit pack for a completed checkout; idempotent on checkout id (locally and via CREEM idempotency_key). */
+/**
+ * Founder pre-check (docs/PRICING.md: EUR 9 one-off): one check of the founder's own domain before they apply to a
+ * platform. Grants FOUNDER_PRECHECK.credits credit and marks the buyer as a founder (isFounder), so their case can
+ * open in the founder view.
+ */
+// PARALLAX-QUESTION: PRICING.md says "EUR 9 one-off" without saying whether VAT is included; kept the same convention
+// as the credit product (tax_mode exclusive, VAT added on top by CREEM).
+export const FOUNDER_PRECHECK = { priceEur: 9, credits: 1 } as const
+export const FOUNDER_PRECHECK_EXTERNAL_ID = `founder-precheck-${FOUNDER_PRECHECK.priceEur * 100}c`
+
+export async function ensurePrecheckProduct(): Promise<string> {
+  const key = productCacheKey(creem.currentMode(), FOUNDER_PRECHECK_EXTERNAL_ID)
+  const s = load()
+  if (s.precheckProductId && s.precheckProductKey === key) return s.precheckProductId
+  const p = await creem.upsertProduct({
+    external_id: FOUNDER_PRECHECK_EXTERNAL_ID,
+    name: 'Founder pre-check',
+    description: 'One check of your own business website before you apply to a payment platform: web history, change flags, adverse media',
+    price: FOUNDER_PRECHECK.priceEur * 100,
+    currency: 'EUR',
+    billing_type: 'onetime',
+    tax_mode: 'exclusive',
+    tax_category: 'saas',
+  })
+  const s2 = load()
+  s2.precheckProductId = p.id
+  s2.precheckProductKey = key
+  save(s2)
+  return p.id
+}
+
+export const PORTFOLIO_SWEEP_EXTERNAL_ID = `portfolio-sweep-${PORTFOLIO_SWEEP.priceEur * 100}c`
+
+/** Portfolio Sweep (shared/contract.ts PORTFOLIO_SWEEP, EUR 375 one-off): 250 sweep credits plus the buyer's sweep flag. */
+// PARALLAX-QUESTION: VAT handling not stated for EUR 375; same convention as the other products (exclusive, VAT on top).
+export async function ensureSweepProduct(): Promise<string> {
+  const key = productCacheKey(creem.currentMode(), PORTFOLIO_SWEEP_EXTERNAL_ID)
+  const s = load()
+  if (s.sweepProductId && s.sweepProductKey === key) return s.sweepProductId
+  const p = await creem.upsertProduct({
+    external_id: PORTFOLIO_SWEEP_EXTERNAL_ID,
+    name: PORTFOLIO_SWEEP.name,
+    description: PORTFOLIO_SWEEP.includes.join('. ') + '.',
+    price: PORTFOLIO_SWEEP.priceEur * 100,
+    currency: 'EUR',
+    billing_type: 'onetime',
+    tax_mode: 'exclusive',
+    tax_category: 'saas',
+  })
+  const s2 = load()
+  s2.sweepProductId = p.id
+  s2.sweepProductKey = key
+  save(s2)
+  return p.id
+}
+
+export interface SweepPurchase {
+  checkoutId: string
+  at: string
+  mode: CreemMode
+  credits: number
+}
+/** The Portfolio Sweep purchase of this customer, or null (batch endpoint and monitoring check this). */
+export function sweepOf(customerId: string): SweepPurchase | null {
+  return load().sweeps?.[customerId] ?? null
+}
+export const isSweep = (customerId: string): boolean => sweepOf(customerId) !== null
+
+/** True when this customer bought the founder pre-check (their case gets the founder view). */
+export function isFounder(customerId: string): boolean {
+  return !!load().founders?.[customerId]
+}
+
+/**
+ * Grant credits for a completed checkout; idempotent on checkout id (locally and via CREEM idempotency_key).
+* The credit product grants one credit per unit; the founder pre-check grants FOUNDER_PRECHECK.credits and the founder
+ * flag; the Portfolio Sweep grants PORTFOLIO_SWEEP.credits sweep credits and the sweep flag; any other product grants nothing (NotCreditPackError, S4).
+ */
 export async function grantForCheckout(checkout: creem.Checkout): Promise<CreditBalance> {
   if (checkout.status !== 'completed') throw new Error(`Checkout ${checkout.id} is ${checkout.status ?? 'unknown'}, not completed`)
   const customerId = creem.checkoutCustomerId(checkout)
   if (!customerId) throw new Error(`Checkout ${checkout.id} has no customer`)
-  // Only the current credit product grants credits, one credit per unit bought (S4).
   const productId = creem.checkoutProductId(checkout)
-  if (!productId || productId !== (await ensureCreditPackProduct())) throw new NotCreditPackError(checkout.id, productId)
-  const units = Math.max(1, Math.floor(Number((checkout as any).units ?? 1) || 1))
+  if (!productId) throw new NotCreditPackError(checkout.id, productId)
+  let credits: number
+  let reference: string
+  let founder = false
+  let sweep = false
+  if (productId === (await ensureCreditPackProduct())) {
+    credits = Math.max(1, Math.floor(Number((checkout as any).units ?? 1) || 1))
+    reference = `credit pack ${checkout.id}`
+  } else if (productId === (await ensurePrecheckProduct())) {
+    credits = FOUNDER_PRECHECK.credits // one domain, whatever units the checkout says
+    reference = `founder pre-check ${checkout.id}`
+    founder = true
+  } else if (productId === (await ensureSweepProduct())) {
+    credits = PORTFOLIO_SWEEP.credits
+    reference = `portfolio sweep ${checkout.id}` // CREEM ledger reference marks these credits as sweep credits
+    sweep = true
+  } else {
+    throw new NotCreditPackError(checkout.id, productId)
+  }
   const acc = await accountFor(customerId)
-  await creem.creditAccount(acc, units, `checkout-${checkout.id}`, `credit pack ${checkout.id}`)
+  await creem.creditAccount(acc, credits, `checkout-${checkout.id}`, reference)
   const s = load()
   s.grantedCheckouts[checkout.id] = s.grantedCheckouts[checkout.id] ?? { customerId, at: new Date().toISOString() }
   s.defaultCustomerId = customerId
+  if (sweep && !s.sweeps?.[customerId])
+    s.sweeps = { ...s.sweeps, [customerId]: { checkoutId: checkout.id, at: new Date().toISOString(), mode: creem.currentMode(), credits } }
+  if (founder) s.founders = { ...s.founders, [customerId]: s.founders?.[customerId] ?? { checkoutId: checkout.id, at: new Date().toISOString(), mode: creem.currentMode() } }
   save(s)
   return { customerId, balance: await creem.accountBalance(acc) }
 }

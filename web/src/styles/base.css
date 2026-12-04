@@ -218,6 +218,8 @@ input {
 }
 .site-nav .bar-link {
   white-space: nowrap;
+  min-width: 44px; /* "Proof" is narrower than a 44 px target */
+  justify-content: center;
 }
 .site-nav {
   display: flex;

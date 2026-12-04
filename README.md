@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/media/tervas-logo.webp" width="360" alt="Tervas logo" /></p>
 
 <p align="center">
-  <b>Built for the main track (CREEM + Keenable) and the Verda bounty @ Arctic Express Ground Hack, Espoo</b><br/>
-  <sub>2026-12-03 · built in one day · a team of three, with Claude Code agents</sub>
+  <b>Arctic Express train round, 2026-12-04: Technical improvement · Product maturity · Sales</b><br/>
+  <sub>First built in one day at the Ground Hack, Espoo, 2026-12-03 (main track CREEM + Keenable, Verda bounty) · a team of three, with Claude Code agents</sub>
 </p>
 
 <p align="center">
@@ -53,7 +53,31 @@ the agent never does. After approval, Keenable Monitors watch the site and flag 
 | Monitoring after approval: a watched demo merchant turns into a crypto business | **3 of 3** rounds recorded the change within 8 s of the flip (1 via the signed webhook, 2 via Check now); no webhook refused | [`evidence/monitor-live-202612031409.json`](evidence/monitor-live-202612031409.json), `evidence/run-monitor-live.sh` |
 | Our cost per check (Keenable + Verda) | €0.12 mean, €0.21 max, vs €1.50 price | [`docs/VERDA.md`](docs/VERDA.md), `evidence/runs/` |
 
-## ▍For the judges
+## ▍For the jury: train round (2026-12-04)
+
+The starting point is our Thursday submission, tagged [`ground-hack`](https://github.com/itswinther/arctic-express/tree/ground-hack).
+Every change since then: [`ground-hack...main`](https://github.com/itswinther/arctic-express/compare/ground-hack...main).
+
+| Criterion, as written | Where to see it | Evidence |
+| --- | --- | --- |
+| Technical improvement (10): how much better did the project get since the Ground Hack? | [Shipped since the Ground Hack](#shipped-since-the-ground-hack), below; each line names its commit | the [compare view](https://github.com/itswinther/arctic-express/compare/ground-hack...main); `bash verify.sh` |
+| Product maturity (10): how good is it now? | [tervas.app](https://tervas.app) on a laptop or a phone: run a check, read the case, buy checks through CREEM | judge and critic reports in [`docs/parallax/`](docs/parallax/) (the ones dated 2026-12-04 list what they found and what we fixed) |
+| Sales (10): any impressive feats on the commercial side? | [Sales today](#sales-today), below | the CREEM ledger in `evidence/sales-*.json`, written from the CREEM API |
+
+### Shipped since the Ground Hack
+
+Only what is live or on `main`, newest first. A line is added when it ships, never before.
+
+- **The jury's starting point is tagged** `ground-hack` (`7da51be`, GitHub `main` at Thursday's deadline), so every claim below can be checked against it.
+- **A cold judge and an informed critic** re-tested the live site on 2026-12-04; their findings drive today's fixes ([`docs/parallax/checkpoint.md`](docs/parallax/checkpoint.md), "Revision 2026-12-04").
+
+### Sales today
+
+Counted from the CREEM API by `evidence/sales.ts`, only payments after the train left (08:20 EET), only buyers outside our
+team, other hackers, staff and sponsors, as the rules say. The newest `evidence/sales-*.json` is the number we report.
+
+<details>
+<summary><b>Ground Hack criteria (Thursday, 2026-12-03), kept for reference</b></summary>
 
 | Criterion, as written | Where to see it | Evidence |
 | --- | --- | --- |
@@ -64,7 +88,9 @@ the agent never does. After approval, Keenable Monitors watch the site and flag 
 | Demo (20): does it run? | [tervas.app](https://tervas.app) live; `/?present` walks the pitch one key per step; frozen real cases open every screen without a live call (the fallback) | `data/cases/`; 33 of 33 vs 4 of 30 [`evidence/eval-202612031100.json`](evidence/eval-202612031100.json); repeat runs [`evidence/repeat-202612031243.json`](evidence/repeat-202612031243.json) |
 | Verda bounty | Every judgement step is a Verda Inference call: per-capture facts, what changed, adverse media, register lookup, memo, monitor changes | [`docs/VERDA.md`](docs/VERDA.md) (steps, 9,398 / 1,929 tokens per check, under a cent of Verda per check) |
 
-## ▍New since the first write-up
+</details>
+
+## ▍New since the first write-up (Ground Hack day)
 
 - **Public site [tervas.app](https://tervas.app):** anyone can run a check; 5 free checks are shared by all visitors, then a CREEM test checkout sells 20 checks for €30. `PUBLIC_SITE=off` in `.env` closes it within seconds, no restart. Pages `/pricing`, `/terms`, `/privacy`.
 - **Streamed progress:** each step of a live check appears as it finishes (server-sent events). **Decisions saved on the server:** Approve, Request info, Escalate to EDD, Reject are stored per check.

@@ -1,6 +1,7 @@
 // Proof that a browser bought through CREEM (finding S2). /api/credits/confirm, through the tunnel, sets a signed
 // httpOnly cookie binding the buyer's cust_ id; public requests naming a cust_ id (or resolving to one) need it.
 // The HMAC key is TERVAS_COOKIE_SECRET when set, else a random secret generated once in data/runtime/ (gitignored).
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -110,4 +111,62 @@ export function checkoutBoundToBrowser(requestId: string | undefined, cookieHead
   const a = Buffer.from(mine)
   const b = Buffer.from(requestId)
   return a.length === b.length && timingSafeEqual(a, b)
+}
+
+// ---------- per-browser visitor (train round 2026-12-04) ----------
+// Every browser on the public site gets its own signed, httpOnly visitor id. It scopes the free checks (each browser
+// its own local-public-<id> ledger customer) and the analyst decisions (a browser sees only the decisions it made).
+// The id is set by server/visitor.ts and read in this request's AsyncLocalStorage context, so route code keeps its shape.
+export const VISITOR_COOKIE = 'tervas_visitor'
+const VISITOR_MAX_AGE_S = 365 * 24 * 3600
+const VISITOR_ID = /^[A-Za-z0-9_-]{22}$/
+const signVisitor = (id: string): string => createHmac('sha256', cookieSecret()).update(`visitor:${id}`).digest('base64url')
+
+export function newVisitorId(): string {
+  return randomBytes(16).toString('base64url') // 22 characters
+}
+
+export function visitorCookie(id: string): string {
+  if (!VISITOR_ID.test(id)) throw new Error('not a visitor id')
+  return `${VISITOR_COOKIE}=${id}.${signVisitor(id)}; Path=/; Max-Age=${VISITOR_MAX_AGE_S}; HttpOnly; Secure; SameSite=Lax`
+}
+
+/** The visitor id this browser's signed cookie carries, or undefined (absent, malformed or a bad signature). */
+export function visitorFromCookie(cookieHeader: string | undefined): string | undefined {
+  if (!cookieHeader) return undefined
+  for (const part of cookieHeader.split(';')) {
+    const i = part.indexOf('=')
+    if (i < 0 || part.slice(0, i).trim() !== VISITOR_COOKIE) continue
+    const value = part.slice(i + 1).trim()
+    const dot = value.lastIndexOf('.')
+    if (dot < 0) return undefined
+    const id = value.slice(0, dot)
+    if (!VISITOR_ID.test(id)) return undefined
+    const got = Buffer.from(value.slice(dot + 1), 'utf8')
+    const want = Buffer.from(signVisitor(id), 'utf8')
+    return got.length === want.length && timingSafeEqual(got, want) ? id : undefined
+  }
+  return undefined
+}
+
+/** One public request (through the tunnel): this browser's visitor id and, when proven, its CREEM buyer. */
+export interface VisitorSession {
+  visitor: string
+  buyer?: string
+}
+const sessions = new AsyncLocalStorage<VisitorSession>()
+
+export function withVisitorSession<T>(s: VisitorSession, fn: () => T): T {
+  return sessions.run(s, fn)
+}
+
+/** The public visitor of the request being handled; undefined for local requests (and outside a request). */
+export function currentVisitorSession(): VisitorSession | undefined {
+  return sessions.getStore()
+}
+
+/** Who owns a decision made in this request: the proven CREEM buyer, else this browser; undefined = local operator. */
+export function decisionOwner(): string | undefined {
+  const s = sessions.getStore()
+  return s ? (s.buyer ? `buyer:${s.buyer}` : `visitor:${s.visitor}`) : undefined
 }

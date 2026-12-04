@@ -1,0 +1,2896 @@
+{
+  "startedAt": "2026-12-04T08:05:05.371Z",
+  "question": "Does a stronger Verda model for the memo and the what-changed grouping change Tervas's judgement, at what cost and latency?",
+  "method": "Live API runs (real Keenable + Verda), one domain at a time, the three settings in rotating order. Only memo and changes (business grouping) switch model; facts, gloss, relevance, register stay on the base model. Reasoning models run with reasoning_effort low and +2000 max_tokens (at the old budget they returned empty or cut memos, 2026-12-04 probe). Wall seconds include Keenable; Verda ms per step is the summed HTTP round trip of its calls.",
+  "baseModel": "deepseek-4-1-flash-1017",
+  "settings": [
+    {
+      "name": "baseline",
+      "port": 8795,
+      "env": {}
+    },
+    {
+      "name": "glm-5-4",
+      "port": 8796,
+      "env": {
+        "VERDA_MODEL_MEMO": "glm-5-4",
+        "VERDA_MODEL_CHANGES": "glm-5-4"
+      }
+    },
+    {
+      "name": "kimi-k3-1-pro",
+      "port": 8797,
+      "env": {
+        "VERDA_MODEL_MEMO": "kimi-k3-1-pro",
+        "VERDA_MODEL_CHANGES": "kimi-k3-1-pro"
+      }
+    }
+  ],
+  "prices": {
+    "deepseek-4-1-flash-1017": {
+      "model": "deepseek-4-1-flash-1017",
+      "inputUsdPer1M": 0.075,
+      "cachedInputUsdPer1M": 0.003,
+      "outputUsdPer1M": 0.3,
+      "source": "list-price",
+      "fetchedAt": "2026-12-04T08:05:04.730Z"
+    },
+    "glm-5-4": {
+      "model": "glm-5-4",
+      "inputUsdPer1M": 0.98,
+      "cachedInputUsdPer1M": 0.182,
+      "outputUsdPer1M": 3.08,
+      "source": "list-price",
+      "fetchedAt": "2026-12-04T08:05:04.730Z"
+    },
+    "kimi-k3-1-pro": {
+      "model": "kimi-k3-1-pro",
+      "inputUsdPer1M": 1.9,
+      "cachedInputUsdPer1M": 0.19,
+      "outputUsdPer1M": 9.5,
+      "source": "list-price",
+      "fetchedAt": "2026-12-04T08:05:04.730Z"
+    }
+  },
+  "eurPerUsd": 0.93,
+  "domains": [
+    "shumbazs.com",
+    "holvi.com",
+    "interactivecrypto.com",
+    "investprotrading.com",
+    "boat.dev"
+  ],
+  "runs": [
+    {
+      "domain": "shumbazs.com",
+      "setting": "baseline",
+      "id": "v_shumbazs.com_202612040805",
+      "seconds": 20.5,
+      "riskBand": "escalate",
+      "model": "deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z"
+        },
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T15:42:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:34:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:38:05Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_shumbazs.com_202612040805:F0",
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z",
+          "title": "Business line changed",
+          "detail": "The site described a different business from 2024-11-03: from MBA education (美国西顿西东大学MBA上海教育中…) to domain name brokerage.",
+          "sources": 2
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F1",
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z",
+          "title": "Business line changed",
+          "detail": "The site described a different business from 2026-06-19: from domain name brokerage to crypto investment trading.",
+          "sources": 2
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F2",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T15:42:21Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F3",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z",
+          "title": "Regulator warning reported (trademirage.com)",
+          "detail": "A regulator warning about this firm is listed or reported; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z",
+          "title": "Regulator warning reported (article.wn.com)",
+          "detail": "News item reporting the FCA warning issued for shumbazs.com.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F5",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:34:22Z",
+          "title": "Negative press (scamadviser.com)",
+          "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F6",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:38:05Z",
+          "title": "Negative press (classic-blog.udn.com)",
+          "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "warning",
+        "register": "UK FCA Financial Services Register",
+        "checkedAt": "2026-12-04T08:05:33.629Z"
+      },
+      "memo": "Shumba Capital Ltd's site now describes crypto investment trading, after earlier captures showing MBA education and then domain name brokerage [v_shumbazs.com_202612040805:F0] [v_shumbazs.com_202612040805:F1], and no terms or pricing were found as of 2026-12-03 [v_shumbazs.com_202612040805:F2]. The FCA register shows no authorisation for the company and its warning list names shumbazs.com on 2026-11-26, read 2026-12-04 [register]; adverse media also reports regulator warnings and misconduct allegations [v_shumbazs.com_202612040805:F3] [v_shumbazs.com_202612040805:F4] [v_shumbazs.com_202612040805:F5] [v_shumbazs.com_202612040805:F6]. A human should ask the merchant to explain the FCA warning and the business line changes, request its licence documents, and confirm in the company registry which legal entity operates the site.",
+      "memoWords": 98,
+      "incomplete": [],
+      "captures": 8,
+      "economics": {
+        "keenableCalls": 10,
+        "timeMachineCalls": 20,
+        "verdaPromptTokens": 13792,
+        "verdaCompletionTokens": 2340,
+        "costEur": 0.1021,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.001736,
+        "byStep": {
+          "facts": {
+            "calls": 8,
+            "prompt": 7057,
+            "cached": 0,
+            "completion": 1002,
+            "ms": 4641,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.00083
+          },
+          "register": {
+            "calls": 2,
+            "prompt": 1920,
+            "cached": 0,
+            "completion": 124,
+            "ms": 501,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000181
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 339,
+            "cached": 0,
+            "completion": 36,
+            "ms": 220,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000036
+          },
+          "gloss": {
+            "calls": 2,
+            "prompt": 530,
+            "cached": 0,
+            "completion": 58,
+            "ms": 1162,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000057
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2794,
+            "cached": 0,
+            "completion": 889,
+            "ms": 1986,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000476
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1152,
+            "cached": 0,
+            "completion": 231,
+            "ms": 6671,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000156
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 15,
+            "prompt": 13792,
+            "cached": 0,
+            "completion": 2340,
+            "ms": 15181
+          }
+        }
+      }
+    },
+    {
+      "domain": "shumbazs.com",
+      "setting": "glm-5-4",
+      "id": "v_shumbazs.com_202612040805",
+      "seconds": 14.2,
+      "riskBand": "escalate",
+      "model": "glm-5-4 (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z"
+        },
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T15:42:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:34:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:38:05Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_shumbazs.com_202612040805:F0",
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z",
+          "title": "Business line changed",
+          "detail": "The site described a different business from 2024-11-03: from MBA education (上海教育中心提供美国西顿大学MB…) to domain name marketplace.",
+          "sources": 2
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F1",
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z",
+          "title": "Business line changed",
+          "detail": "The site described a different business from 2026-06-19: from domain name marketplace to crypto investment trading.",
+          "sources": 2
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F2",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T15:42:21Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F3",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z",
+          "title": "Regulator warning reported (trademirage.com)",
+          "detail": "A regulator warning about this firm is listed or reported; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z",
+          "title": "Regulator warning reported (article.wn.com)",
+          "detail": "News item reporting FCA warning about shumbazs.com.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F5",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:34:22Z",
+          "title": "Negative press (scamadviser.com)",
+          "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F6",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:38:05Z",
+          "title": "Negative press (classic-blog.udn.com)",
+          "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "warning",
+        "register": "UK FCA Financial Services Register",
+        "checkedAt": "2026-12-04T08:05:51.303Z"
+      },
+      "memo": "The site shumbazs.com, trading as Shumba Capital Ltd, now presents as a crypto investment firm with no address shown. Archived captures show two business line changes: MBA education to domain marketplace on 2024-11-03 [v_shumbazs.com_202612040805:F0], then to crypto trading on 2026-06-19 [v_shumbazs.com_202612040805:F1]. The FCA register lookup on 2026-12-04 found no authorisation for Shumba Capital Ltd and a warning naming shumbazs.com dated 2026-11-26 [register], consistent with press reports [v_shumbazs.com_202612040805:F3][v_shumbazs.com_202612040805:F4]; Terms and pricing are also missing [v_shumbazs.com_202612040805:F2]. A human should ask the merchant to explain the business line changes and the FCA warning, and confirm the legal entity in the company registry.",
+      "memoWords": 99,
+      "incomplete": [],
+      "captures": 8,
+      "economics": {
+        "keenableCalls": 10,
+        "timeMachineCalls": 20,
+        "verdaPromptTokens": 13780,
+        "verdaCompletionTokens": 2358,
+        "costEur": 0.104,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.003846,
+        "byStep": {
+          "facts": {
+            "calls": 8,
+            "prompt": 6997,
+            "cached": 0,
+            "completion": 1006,
+            "ms": 5517,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000827
+          },
+          "register": {
+            "calls": 2,
+            "prompt": 1928,
+            "cached": 0,
+            "completion": 124,
+            "ms": 521,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000182
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 330,
+            "cached": 0,
+            "completion": 33,
+            "ms": 638,
+            "model": "glm-5-4",
+            "usd": 0.000425
+          },
+          "gloss": {
+            "calls": 2,
+            "prompt": 550,
+            "cached": 0,
+            "completion": 78,
+            "ms": 491,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000065
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2790,
+            "cached": 0,
+            "completion": 886,
+            "ms": 2122,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000475
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1185,
+            "cached": 0,
+            "completion": 231,
+            "ms": 1646,
+            "model": "glm-5-4",
+            "usd": 0.001873
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 13,
+            "prompt": 12265,
+            "cached": 0,
+            "completion": 2094,
+            "ms": 8651
+          },
+          "glm-5-4": {
+            "calls": 2,
+            "prompt": 1515,
+            "cached": 0,
+            "completion": 264,
+            "ms": 2284
+          }
+        }
+      }
+    },
+    {
+      "domain": "shumbazs.com",
+      "setting": "kimi-k3-1-pro",
+      "id": "v_shumbazs.com_202612040805",
+      "seconds": 30.7,
+      "riskBand": "escalate",
+      "model": "kimi-k3-1-pro (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z"
+        },
+        {
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T15:42:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:34:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:38:05Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_shumbazs.com_202612040805:F0",
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2024-11-03T21:24:31Z",
+          "title": "Business line changed",
+          "detail": "The site described a different business from 2024-11-03: from MBA education (美国西顿大学MBA上海教育中心提…) to domain name brokerage.",
+          "sources": 2
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F1",
+          "kind": "business_change",
+          "severity": "high",
+          "at": "2026-06-19T07:59:18Z",
+          "title": "Business line changed",
+          "detail": "The site described a different business from 2026-06-19: from domain name brokerage to crypto investment trading.",
+          "sources": 2
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F2",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-03T15:42:21Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F3",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-12-01T09:38:46Z",
+          "title": "Regulator warning reported (trademirage.com)",
+          "detail": "A regulator warning about this firm is listed or reported; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-26T00:00:00Z",
+          "title": "Regulator warning reported (article.wn.com)",
+          "detail": "News item reporting FCA warning for the company's website.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F5",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:34:22Z",
+          "title": "Negative press (scamadviser.com)",
+          "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_shumbazs.com_202612040805:F6",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-12-03T10:38:05Z",
+          "title": "Negative press (classic-blog.udn.com)",
+          "detail": "Coverage reports a misconduct allegation about this firm; see the source.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "warning",
+        "register": "UK FCA Financial Services Register",
+        "checkedAt": "2026-12-04T08:06:06.856Z"
+      },
+      "memo": "On 2026-12-04, the UK FCA lookup found no authorisation for Shumba Capital Ltd and confirmed its warning list named shumbazs.com on 2026-11-26 [register], matching reported warnings [v_shumbazs.com_202612040805:F3] [v_shumbazs.com_202612040805:F4]. The site changed from MBA education to domain brokerage on 2024-11-03, then crypto trading on 2026-06-19 [v_shumbazs.com_202612040805:F0] [v_shumbazs.com_202612040805:F1]; terms and visible pricing were absent on 2026-12-03 [v_shumbazs.com_202612040805:F2]. Misconduct allegations were also reported on 2026-12-03 [v_shumbazs.com_202612040805:F5] [v_shumbazs.com_202612040805:F6]. A human should confirm the legal entity in the company registry, request licence documents and an explanation of the warning, and verify the entity operating the website; those checks were not completed.",
+      "memoWords": 96,
+      "incomplete": [],
+      "captures": 8,
+      "economics": {
+        "keenableCalls": 10,
+        "timeMachineCalls": 20,
+        "verdaPromptTokens": 13971,
+        "verdaCompletionTokens": 3201,
+        "costEur": 0.1148,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.01549,
+        "byStep": {
+          "facts": {
+            "calls": 8,
+            "prompt": 7037,
+            "cached": 0,
+            "completion": 1021,
+            "ms": 6065,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000834
+          },
+          "register": {
+            "calls": 2,
+            "prompt": 1944,
+            "cached": 0,
+            "completion": 124,
+            "ms": 591,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000183
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 440,
+            "cached": 64,
+            "completion": 72,
+            "ms": 1244,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.001411
+          },
+          "gloss": {
+            "calls": 2,
+            "prompt": 520,
+            "cached": 0,
+            "completion": 58,
+            "ms": 1374,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000056
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2790,
+            "cached": 0,
+            "completion": 842,
+            "ms": 1832,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000462
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1240,
+            "cached": 64,
+            "completion": 1084,
+            "ms": 17615,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.012545
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 13,
+            "prompt": 12291,
+            "cached": 0,
+            "completion": 2045,
+            "ms": 9862
+          },
+          "kimi-k3-1-pro": {
+            "calls": 2,
+            "prompt": 1680,
+            "cached": 128,
+            "completion": 1156,
+            "ms": 18859
+          }
+        }
+      }
+    },
+    {
+      "domain": "holvi.com",
+      "setting": "glm-5-4",
+      "id": "v_holvi.com_202612040806",
+      "seconds": 14.3,
+      "riskBand": "no_findings",
+      "model": "glm-5-4 (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_holvi.com_202612040806:F0",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z",
+          "title": "Customer complaints (trustpilot.com)",
+          "detail": "Trustpilot reviewer says account closed and remaining balance not returned.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040806:F1",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z",
+          "title": "Customer complaints (g2.com)",
+          "detail": "G2 reviewer reports frozen account and loss of access to funds.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040806:F2",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z",
+          "title": "Negative press (vivid.money)",
+          "detail": "Review roundup describes user reports of restricted or closed accounts and slow support.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040806:F3",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z",
+          "title": "Customer complaints (de.trustpilot.com)",
+          "detail": "German Trustpilot reviewer says business account closed and money not released.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "authorised",
+        "register": "FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register",
+        "checkedAt": "2026-12-04T08:06:33.264Z"
+      },
+      "memo": "Holvi's site offers business accounts, cards and invoicing but shows no address. The regulator lookup on 2026-12-04 found an authorisation entry: FIN-FSA names Holvi Payment Services Oy as a licensed, supervised firm (2025-11-14) [register]. Four low-severity adverse media flags exist: complaints about closed accounts and withheld balances on Trustpilot (2022-12-21) [v_holvi.com_202612040806:F0] and German Trustpilot (2026-10-10) [v_holvi.com_202612040806:F3], a frozen account report on G2 (2026-11-13) [v_holvi.com_202612040806:F1], and negative press (2026-11-30) [v_holvi.com_202612040806:F2]. A human should confirm Holvi Payment Services Oy legally operates holvi.com, request licence documents, and ask the merchant to explain the account-closure complaints.",
+      "memoWords": 92,
+      "incomplete": [],
+      "captures": 12,
+      "economics": {
+        "keenableCalls": 11,
+        "timeMachineCalls": 24,
+        "verdaPromptTokens": 17520,
+        "verdaCompletionTokens": 3050,
+        "costEur": 0.1379,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.004254,
+        "byStep": {
+          "facts": {
+            "calls": 12,
+            "prompt": 11619,
+            "cached": 0,
+            "completion": 1693,
+            "ms": 7099,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.001379
+          },
+          "register": {
+            "calls": 2,
+            "prompt": 1670,
+            "cached": 0,
+            "completion": 134,
+            "ms": 668,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000165
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 414,
+            "cached": 0,
+            "completion": 60,
+            "ms": 692,
+            "model": "glm-5-4",
+            "usd": 0.000591
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2884,
+            "cached": 0,
+            "completion": 933,
+            "ms": 2027,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000496
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 933,
+            "cached": 0,
+            "completion": 230,
+            "ms": 1719,
+            "model": "glm-5-4",
+            "usd": 0.001623
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 15,
+            "prompt": 16173,
+            "cached": 0,
+            "completion": 2760,
+            "ms": 9794
+          },
+          "glm-5-4": {
+            "calls": 2,
+            "prompt": 1347,
+            "cached": 0,
+            "completion": 290,
+            "ms": 2411
+          }
+        }
+      }
+    },
+    {
+      "domain": "holvi.com",
+      "setting": "kimi-k3-1-pro",
+      "id": "v_holvi.com_202612040806",
+      "seconds": 22.4,
+      "riskBand": "no_findings",
+      "model": "kimi-k3-1-pro (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_holvi.com_202612040806:F0",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z",
+          "title": "Customer complaints (trustpilot.com)",
+          "detail": "Trustpilot reviewer says account was closed and remaining balance not returned.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040806:F1",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z",
+          "title": "Customer complaints (g2.com)",
+          "detail": "G2 reviewer reports frozen account and loss of access to funds.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040806:F2",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z",
+          "title": "Negative press (vivid.money)",
+          "detail": "Review roundup summarizing user reports of restricted/closed accounts and slow support.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040806:F3",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z",
+          "title": "Customer complaints (de.trustpilot.com)",
+          "detail": "German Trustpilot reviewer says business account closed and money not released.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "authorised",
+        "register": "FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register",
+        "checkedAt": "2026-12-04T08:06:48.835Z"
+      },
+      "memo": "On 2026-12-04, the register lookup found an authorisation entry: FIN-FSA’s 2025-11-14 page names Holvi Payment Services Oy as licensed and supervised, although no register record was found by search [register]. Complaints dated 2022-12-21 and 2026-10-10 allege closed accounts and withheld balances [v_holvi.com_202612040806:F0][v_holvi.com_202612040806:F3], while 2026-11-13 and 2026-11-30 reports describe frozen or restricted accounts and slow support [v_holvi.com_202612040806:F1][v_holvi.com_202612040806:F2]. The rule-based band is no findings. A human should confirm in the company registry that this legal entity operates holvi.com, obtain its licence documents, and ask Holvi to explain the account-closure and fund-access allegations and its remediation.",
+      "memoWords": 93,
+      "incomplete": [],
+      "captures": 12,
+      "economics": {
+        "keenableCalls": 16,
+        "timeMachineCalls": 24,
+        "verdaPromptTokens": 19327,
+        "verdaCompletionTokens": 3809,
+        "costEur": 0.1695,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.014255,
+        "byStep": {
+          "facts": {
+            "calls": 12,
+            "prompt": 11595,
+            "cached": 0,
+            "completion": 1682,
+            "ms": 6516,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.001374
+          },
+          "register": {
+            "calls": 4,
+            "prompt": 3312,
+            "cached": 0,
+            "completion": 265,
+            "ms": 1015,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000328
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 537,
+            "cached": 64,
+            "completion": 81,
+            "ms": 1267,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.00168
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2880,
+            "cached": 0,
+            "completion": 876,
+            "ms": 2049,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000479
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1003,
+            "cached": 64,
+            "completion": 905,
+            "ms": 10307,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.010394
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 17,
+            "prompt": 17787,
+            "cached": 0,
+            "completion": 2823,
+            "ms": 9580
+          },
+          "kimi-k3-1-pro": {
+            "calls": 2,
+            "prompt": 1540,
+            "cached": 128,
+            "completion": 986,
+            "ms": 11574
+          }
+        }
+      }
+    },
+    {
+      "domain": "holvi.com",
+      "setting": "baseline",
+      "id": "v_holvi.com_202612040807",
+      "seconds": 10.3,
+      "riskBand": "no_findings",
+      "model": "deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_holvi.com_202612040807:F0",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z",
+          "title": "Customer complaints (trustpilot.com)",
+          "detail": "Trustpilot reviewer says account closed and remaining balance not returned.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040807:F1",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-13T22:16:22Z",
+          "title": "Customer complaints (g2.com)",
+          "detail": "G2 reviewer reports frozen account and loss of fund access.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040807:F2",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z",
+          "title": "Negative press (vivid.money)",
+          "detail": "Review roundup summarizing user reports of restricted/closed accounts and slow support.",
+          "sources": 1
+        },
+        {
+          "id": "v_holvi.com_202612040807:F3",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z",
+          "title": "Customer complaints (de.trustpilot.com)",
+          "detail": "German Trustpilot reviewer says business account closed and funds not released.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "authorised",
+        "register": "FIN-FSA (Finanssivalvonta) supervised entities; EBA Payment and E-Money Institutions Register",
+        "checkedAt": "2026-12-04T08:07:09.685Z"
+      },
+      "memo": "The register lookup on 2026-12-04 [register] found an authorisation entry naming Holvi Payment Services Oy as a licensed, supervised firm in Finland. Four low-severity adverse media flags report customer complaints about closed or frozen accounts and unreleased funds, dated 2022-12-21 [v_holvi.com_202612040807:F0], 2026-10-10 [v_holvi.com_202612040807:F3], 2026-11-13 [v_holvi.com_202612040807:F1] and 2026-11-30 [v_holvi.com_202612040807:F2]. A human should ask the merchant for its licence documents, confirm the legal entity in the company registry, and confirm that the authorised entity actually operates this website.",
+      "memoWords": 76,
+      "incomplete": [],
+      "captures": 12,
+      "economics": {
+        "keenableCalls": 11,
+        "timeMachineCalls": 24,
+        "verdaPromptTokens": 17511,
+        "verdaCompletionTokens": 2950,
+        "costEur": 0.136,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.002198,
+        "byStep": {
+          "facts": {
+            "calls": 12,
+            "prompt": 11619,
+            "cached": 0,
+            "completion": 1682,
+            "ms": 6875,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.001376
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 435,
+            "cached": 0,
+            "completion": 66,
+            "ms": 222,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000052
+          },
+          "register": {
+            "calls": 2,
+            "prompt": 1650,
+            "cached": 0,
+            "completion": 133,
+            "ms": 1151,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000164
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2884,
+            "cached": 0,
+            "completion": 896,
+            "ms": 1927,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000485
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 923,
+            "cached": 0,
+            "completion": 173,
+            "ms": 872,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000121
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 17,
+            "prompt": 17511,
+            "cached": 0,
+            "completion": 2950,
+            "ms": 11047
+          }
+        }
+      }
+    },
+    {
+      "domain": "interactivecrypto.com",
+      "setting": "kimi-k3-1-pro",
+      "id": "v_interactivecrypto.com_202612040807",
+      "seconds": 32.6,
+      "riskBand": "escalate",
+      "model": "kimi-k3-1-pro (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-31T06:49:42Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_interactivecrypto.com_202612040807:F0",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z",
+          "title": "Regulator warning (fca.org.uk)",
+          "detail": "FCA warning page naming Interactive Crypto and interactivecrypto.com as unauthorised.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F1",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z",
+          "title": "Scam-watch mention (recoverfunds.ca)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F2",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z",
+          "title": "Scam-watch mention (forensicsourcegroup.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F3",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z",
+          "title": "Scam-watch mention (mtiexpert.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-31T06:49:42Z",
+          "title": "Scam-watch mention (cryptowledge.com)",
+          "detail": "Recovery site describes victims and flags the broker as high risk.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "not_applicable",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:07:18.887Z"
+      },
+      "memo": "Rule-based risk is Escalate: on 2026-05-14 the FCA named Interactive Crypto and interactivecrypto.com as unauthorised [v_interactivecrypto.com_202612040807:F0], while the site describes crypto news and education and shows no address. Scam-watch or recovery sites alleged misconduct or high risk on 2024-10-14, 2025-08-31, 2026-02-17 and 2026-10-10 [v_interactivecrypto.com_202612040807:F3][v_interactivecrypto.com_202612040807:F4][v_interactivecrypto.com_202612040807:F1][v_interactivecrypto.com_202612040807:F2]. On 2026-12-04 the agent marked the register check not applicable because information services need no licence, so no register was searched [register]. A human should confirm the legal entity, establish whether regulated services are offered, and request an explanation of the warning and relevant licence documents; company-registry and licence checks remain incomplete.",
+      "memoWords": 96,
+      "incomplete": [],
+      "captures": 12,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 23,
+        "verdaPromptTokens": 15579,
+        "verdaCompletionTokens": 4094,
+        "costEur": 0.1754,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.020589,
+        "byStep": {
+          "facts": {
+            "calls": 12,
+            "prompt": 11068,
+            "cached": 0,
+            "completion": 1570,
+            "ms": 8768,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.001301
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 506,
+            "cached": 0,
+            "completion": 29,
+            "ms": 173,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000047
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 605,
+            "cached": 64,
+            "completion": 106,
+            "ms": 1541,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.002047
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2436,
+            "cached": 0,
+            "completion": 805,
+            "ms": 1742,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000424
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 964,
+            "cached": 64,
+            "completion": 1584,
+            "ms": 19125,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.01677
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 14,
+            "prompt": 14010,
+            "cached": 0,
+            "completion": 2404,
+            "ms": 10683
+          },
+          "kimi-k3-1-pro": {
+            "calls": 2,
+            "prompt": 1569,
+            "cached": 128,
+            "completion": 1690,
+            "ms": 20666
+          }
+        }
+      }
+    },
+    {
+      "domain": "interactivecrypto.com",
+      "setting": "baseline",
+      "id": "v_interactivecrypto.com_202612040807",
+      "seconds": 12.4,
+      "riskBand": "escalate",
+      "model": "deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-31T06:49:42Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_interactivecrypto.com_202612040807:F0",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z",
+          "title": "Regulator warning (fca.org.uk)",
+          "detail": "FCA warning page naming Interactive Crypto and its domains.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F1",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z",
+          "title": "Scam-watch mention (recoverfunds.ca)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F2",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z",
+          "title": "Scam-watch mention (forensicsourcegroup.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F3",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z",
+          "title": "Scam-watch mention (mtiexpert.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040807:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-31T06:49:42Z",
+          "title": "Scam-watch mention (cryptowledge.com)",
+          "detail": "Recovery site describes victims and flags InteractiveCrypto.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "not_applicable",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:07:51.885Z"
+      },
+      "memo": "The rule-based band is Escalate, driven by a regulator warning dated 2026-05-14 naming Interactive Crypto and its domains [v_interactivecrypto.com_202612040807:F0], plus scam-watch mentions dated 2024-10-14, 2025-08-31, 2026-02-17 and 2026-10-10 [v_interactivecrypto.com_202612040807:F1] [v_interactivecrypto.com_202612040807:F2] [v_interactivecrypto.com_202612040807:F3] [v_interactivecrypto.com_202612040807:F4]. The register lookup on 2026-12-04 returned not applicable, as the site presents itself as crypto news and education [register]. A human should read the warning and the scam-watch sources, ask the merchant to explain the warning and any link to the named domains, and confirm the legal entity in the company registry. No ownership, address or company registry checks were completed, so those remain open.",
+      "memoWords": 97,
+      "incomplete": [],
+      "captures": 12,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 23,
+        "verdaPromptTokens": 15490,
+        "verdaCompletionTokens": 2694,
+        "costEur": 0.1581,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.00197,
+        "byStep": {
+          "facts": {
+            "calls": 12,
+            "prompt": 11084,
+            "cached": 0,
+            "completion": 1552,
+            "ms": 9727,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.001297
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 514,
+            "cached": 0,
+            "completion": 29,
+            "ms": 257,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000047
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 559,
+            "cached": 0,
+            "completion": 116,
+            "ms": 832,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000077
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2436,
+            "cached": 0,
+            "completion": 775,
+            "ms": 1598,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000415
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 897,
+            "cached": 0,
+            "completion": 222,
+            "ms": 685,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000134
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 16,
+            "prompt": 15490,
+            "cached": 0,
+            "completion": 2694,
+            "ms": 13099
+          }
+        }
+      }
+    },
+    {
+      "domain": "interactivecrypto.com",
+      "setting": "glm-5-4",
+      "id": "v_interactivecrypto.com_202612040808",
+      "seconds": 15.3,
+      "riskBand": "escalate",
+      "model": "glm-5-4 (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-31T06:49:42Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_interactivecrypto.com_202612040808:F0",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-05-14T13:09:00Z",
+          "title": "Regulator warning (fca.org.uk)",
+          "detail": "FCA warning page listing Interactive Crypto / interactivecrypto.net / interactivecrypto.com as unauthorised.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040808:F1",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-02-17T00:00:00Z",
+          "title": "Scam-watch mention (recoverfunds.ca)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040808:F2",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z",
+          "title": "Scam-watch mention (forensicsourcegroup.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040808:F3",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2024-10-14T04:05:21Z",
+          "title": "Scam-watch mention (mtiexpert.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_interactivecrypto.com_202612040808:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2025-08-31T06:49:42Z",
+          "title": "Scam-watch mention (cryptowledge.com)",
+          "detail": "Recovery firm guide treats InteractiveCrypto as flagged, citing victim cases.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "not_applicable",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:08:06.710Z"
+      },
+      "memo": "The site presents itself as a crypto information and guides resource with no address shown, and the rule-based band is Escalate. The FCA warning page dated 2026-05-14 lists Interactive Crypto, interactivecrypto.net and interactivecrypto.com as unauthorised [v_interactivecrypto.com_202612040808:F0], and four scam-watch or recovery sites made misconduct allegations between 2024-10-14 and 2026-10-10 [v_interactivecrypto.com_202612040808:F1] [v_interactivecrypto.com_202612040808:F2] [v_interactivecrypto.com_202612040808:F3] [v_interactivecrypto.com_202612040808:F4]. The register lookup on 2026-12-04 was treated as not applicable because the site describes information services needing no licence [register], but this conflicts with the FCA warning. A human should ask the merchant to explain the mismatch, confirm the legal entity and jurisdiction in the company registry, and confirm whether the warned entity operates this website.",
+      "memoWords": 109,
+      "incomplete": [],
+      "captures": 12,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 23,
+        "verdaPromptTokens": 15508,
+        "verdaCompletionTokens": 2635,
+        "costEur": 0.1601,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.004167,
+        "byStep": {
+          "facts": {
+            "calls": 12,
+            "prompt": 11124,
+            "cached": 0,
+            "completion": 1511,
+            "ms": 7515,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.001288
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 510,
+            "cached": 0,
+            "completion": 29,
+            "ms": 274,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000047
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 516,
+            "cached": 0,
+            "completion": 96,
+            "ms": 1380,
+            "model": "glm-5-4",
+            "usd": 0.000801
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2448,
+            "cached": 0,
+            "completion": 763,
+            "ms": 1718,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000413
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 910,
+            "cached": 0,
+            "completion": 236,
+            "ms": 2038,
+            "model": "glm-5-4",
+            "usd": 0.001619
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 14,
+            "prompt": 14082,
+            "cached": 0,
+            "completion": 2303,
+            "ms": 9507
+          },
+          "glm-5-4": {
+            "calls": 2,
+            "prompt": 1426,
+            "cached": 0,
+            "completion": 332,
+            "ms": 3418
+          }
+        }
+      }
+    },
+    {
+      "domain": "investprotrading.com",
+      "setting": "baseline",
+      "id": "v_investprotrading.com_202612040808",
+      "seconds": 8.2,
+      "riskBand": "escalate",
+      "model": "deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_investprotrading.com_202612040808:F0",
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z",
+          "title": "Young website",
+          "detail": "The earliest capture in the web index is from 2026-07-29, 128 days ago.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F1",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F2",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z",
+          "title": "Regulator warning (fca.org.uk)",
+          "detail": "FCA warning page for Invest Pro Trading / investprotrading.com stating the firm is unauthorised.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F3",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z",
+          "title": "Regulator warning (iosco.org)",
+          "detail": "IOSCO I-SCAN entry reproducing the FCA warning for the same name and domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z",
+          "title": "Regulator warning reported (fraudcenter.co.uk)",
+          "detail": "Third-party reproduction of the FCA warning about the same firm and domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F5",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z",
+          "title": "Regulator warning reported (tradersunion.com)",
+          "detail": "Review site reporting the FCA blacklisting of the same domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F6",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z",
+          "title": "Regulator warning reported (forensicsourcegroup.com)",
+          "detail": "Broker review citing the FCA unauthorised-firm warning for the same domain.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "not_checked",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:08:17.512Z"
+      },
+      "memo": "The website investprotrading.com first appears in web archives on 2026-07-29 [v_investprotrading.com_202612040808:F0], and no terms were found as of 2026-10-30 [v_investprotrading.com_202612040808:F1]. UK and international warnings describe the firm as unauthorised, dated 2026-08-26 [v_investprotrading.com_202612040808:F2] and 2026-11-22 [v_investprotrading.com_202612040808:F3], with further reports on 2026-11-07, 2026-11-05 and 2026-10-10 [v_investprotrading.com_202612040808:F4][v_investprotrading.com_202612040808:F5][v_investprotrading.com_202612040808:F6]. The regulator register was not checked [register], so a human should check it, ask the merchant to explain the warnings and provide licence documents, and confirm the legal entity in the company registry.",
+      "memoWords": 77,
+      "incomplete": [],
+      "captures": 4,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 13,
+        "verdaPromptTokens": 9825,
+        "verdaCompletionTokens": 1706,
+        "costEur": 0.0681,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.001249,
+        "byStep": {
+          "facts": {
+            "calls": 4,
+            "prompt": 5686,
+            "cached": 0,
+            "completion": 733,
+            "ms": 2481,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000646
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 431,
+            "cached": 0,
+            "completion": 30,
+            "ms": 220,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000041
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 348,
+            "cached": 0,
+            "completion": 36,
+            "ms": 167,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000037
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2335,
+            "cached": 0,
+            "completion": 677,
+            "ms": 1519,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000378
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1025,
+            "cached": 0,
+            "completion": 230,
+            "ms": 555,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000146
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 8,
+            "prompt": 9825,
+            "cached": 0,
+            "completion": 1706,
+            "ms": 4942
+          }
+        }
+      }
+    },
+    {
+      "domain": "investprotrading.com",
+      "setting": "glm-5-4",
+      "id": "v_investprotrading.com_202612040808",
+      "seconds": 10.3,
+      "riskBand": "escalate",
+      "model": "glm-5-4 (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_investprotrading.com_202612040808:F0",
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z",
+          "title": "Young website",
+          "detail": "The earliest capture in the web index is from 2026-07-29, 128 days ago.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F1",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F2",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z",
+          "title": "Regulator warning (fca.org.uk)",
+          "detail": "FCA warning page for Invest Pro Trading / investprotrading.com stating it is unauthorised.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F3",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z",
+          "title": "Regulator warning (iosco.org)",
+          "detail": "IOSCO I-SCAN entry reproducing the FCA warning for the same name and domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z",
+          "title": "Regulator warning reported (fraudcenter.co.uk)",
+          "detail": "Reproduces the FCA unauthorised-firm warning for the same name and domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F5",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z",
+          "title": "Scam-watch mention (tradersunion.com)",
+          "detail": "A scam-watch or consumer site mentions this firm in a misconduct allegation; see the source.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F6",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z",
+          "title": "Scam-watch mention (forensicsourcegroup.com)",
+          "detail": "Review site questions the firm's legitimacy and cites FCA warning and complaint record.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "not_checked",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:08:24.932Z"
+      },
+      "memo": "Invest Professional Trading (investprotrading.com) is a young site, first captured on 2026-07-29 [v_investprotrading.com_202612040808:F0], with no Terms found as of 2026-10-30 [v_investprotrading.com_202612040808:F1]. The FCA warned on 2026-08-26 that the firm is unauthorised [v_investprotrading.com_202612040808:F2], reproduced by IOSCO on 2026-11-22 [v_investprotrading.com_202612040808:F3] and a warning aggregator on 2026-11-07 [v_investprotrading.com_202612040808:F4], with scam-watch mentions on 2026-11-05 and 2026-10-10 [v_investprotrading.com_202612040808:F5] [v_investprotrading.com_202612040808:F6]. The US register could not be reached on 2026-12-04, so licensing was not checked [register]; a human should check the US regulator's register, confirm the legal entity and California address, and ask the merchant to explain the FCA warning.",
+      "memoWords": 93,
+      "incomplete": [],
+      "captures": 4,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 13,
+        "verdaPromptTokens": 9842,
+        "verdaCompletionTokens": 1813,
+        "costEur": 0.0701,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.00341,
+        "byStep": {
+          "facts": {
+            "calls": 4,
+            "prompt": 5682,
+            "cached": 0,
+            "completion": 719,
+            "ms": 2364,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000642
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 439,
+            "cached": 0,
+            "completion": 30,
+            "ms": 445,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000042
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 304,
+            "cached": 0,
+            "completion": 24,
+            "ms": 586,
+            "model": "glm-5-4",
+            "usd": 0.000372
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2331,
+            "cached": 0,
+            "completion": 751,
+            "ms": 1686,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.0004
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1086,
+            "cached": 0,
+            "completion": 289,
+            "ms": 1975,
+            "model": "glm-5-4",
+            "usd": 0.001954
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 6,
+            "prompt": 8452,
+            "cached": 0,
+            "completion": 1500,
+            "ms": 4495
+          },
+          "glm-5-4": {
+            "calls": 2,
+            "prompt": 1390,
+            "cached": 0,
+            "completion": 313,
+            "ms": 2561
+          }
+        }
+      }
+    },
+    {
+      "domain": "investprotrading.com",
+      "setting": "kimi-k3-1-pro",
+      "id": "v_investprotrading.com_202612040808",
+      "seconds": 24.6,
+      "riskBand": "escalate",
+      "model": "kimi-k3-1-pro (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z"
+        },
+        {
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z"
+        },
+        {
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_investprotrading.com_202612040808:F0",
+          "kind": "young_site",
+          "severity": "medium",
+          "at": "2026-07-29T03:52:22Z",
+          "title": "Young website",
+          "detail": "The earliest capture in the web index is from 2026-07-29, 128 days ago.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F1",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-10-30T22:29:04Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F2",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-26T08:50:00Z",
+          "title": "Regulator warning (fca.org.uk)",
+          "detail": "FCA warning page for Invest Pro Trading / investprotrading.com stating the firm is unauthorised.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F3",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-22T12:01:34Z",
+          "title": "Regulator warning (iosco.org)",
+          "detail": "IOSCO I-SCAN entry reproducing the FCA warning for the same name and domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F4",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-07T17:23:55Z",
+          "title": "Regulator warning reported (fraudcenter.co.uk)",
+          "detail": "Third-party site reproducing the FCA warning about the same firm and domain.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F5",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-11-05T00:00:00Z",
+          "title": "Regulator warning reported (tradersunion.com)",
+          "detail": "Traders Union review citing the FCA blacklisting of investprotrading.com.",
+          "sources": 1
+        },
+        {
+          "id": "v_investprotrading.com_202612040808:F6",
+          "kind": "adverse_media",
+          "severity": "medium",
+          "at": "2026-10-10T00:00:00Z",
+          "title": "Regulator warning reported (forensicsourcegroup.com)",
+          "detail": "Broker review citing the FCA unauthorised-firm warning for the same domain.",
+          "sources": 1
+        }
+      ],
+      "register": {
+        "status": "not_checked",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:08:39.802Z"
+      },
+      "memo": "Rule-based risk is Escalate: the earliest archive capture is 29 July 2026 [v_investprotrading.com_202612040808:F0], no terms were found by 30 October 2026 [v_investprotrading.com_202612040808:F1], and the FCA warned on 26 August 2026 that Invest Pro Trading/investprotrading.com is unauthorised [v_investprotrading.com_202612040808:F2], with IOSCO and third-party reproductions [v_investprotrading.com_202612040808:F3][v_investprotrading.com_202612040808:F4][v_investprotrading.com_202612040808:F5][v_investprotrading.com_202612040808:F6]. The site offers stock, cryptocurrency and CFD trading from a Santa Barbara address. US licensing was not checked on 4 December 2026 because no register was reachable [register]. A human should check relevant US regulator registers, confirm the legal entity and website operator, and request licence documents and an explanation of the FCA warning.",
+      "memoWords": 97,
+      "incomplete": [],
+      "captures": 4,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 13,
+        "verdaPromptTokens": 10067,
+        "verdaCompletionTokens": 2515,
+        "costEur": 0.0803,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.014342,
+        "byStep": {
+          "facts": {
+            "calls": 4,
+            "prompt": 5710,
+            "cached": 0,
+            "completion": 722,
+            "ms": 6420,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000645
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 439,
+            "cached": 0,
+            "completion": 30,
+            "ms": 632,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000042
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 454,
+            "cached": 64,
+            "completion": 86,
+            "ms": 1437,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.00157
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2327,
+            "cached": 0,
+            "completion": 660,
+            "ms": 2726,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000373
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 1137,
+            "cached": 64,
+            "completion": 1017,
+            "ms": 10794,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.011712
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 6,
+            "prompt": 8476,
+            "cached": 0,
+            "completion": 1412,
+            "ms": 9778
+          },
+          "kimi-k3-1-pro": {
+            "calls": 2,
+            "prompt": 1591,
+            "cached": 128,
+            "completion": 1103,
+            "ms": 12231
+          }
+        }
+      }
+    },
+    {
+      "domain": "boat.dev",
+      "setting": "glm-5-4",
+      "id": "v_boat.dev_202612040808",
+      "seconds": 10.3,
+      "riskBand": "escalate",
+      "model": "glm-5-4 (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-30T02:28:30Z"
+        },
+        {
+          "kind": "name_change",
+          "severity": "medium",
+          "at": "2026-10-31T16:46:30Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_boat.dev_202612040808:F0",
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-30T02:28:30Z",
+          "title": "Young website",
+          "detail": "The earliest capture in the web index is from 2026-09-30, 65 days ago.",
+          "sources": 1
+        },
+        {
+          "id": "v_boat.dev_202612040808:F1",
+          "kind": "name_change",
+          "severity": "medium",
+          "at": "2026-10-31T16:46:30Z",
+          "title": "Company name changed",
+          "detail": "The site named the company \"ASCII\" on 2026-09-30 and \"boat\" on 2026-10-31.",
+          "sources": 2
+        }
+      ],
+      "register": {
+        "status": "not_applicable",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:09:02.125Z"
+      },
+      "memo": "boat.dev is a young site: its earliest archived capture is from 2026-09-30, 65 days before the check [v_boat.dev_202612040808:F0]. The company name on the site changed from \"ASCII\" on 2026-09-30 to \"boat\" on 2026-10-31 [v_boat.dev_202612040808:F1]. The register lookup on 2026-12-04 was not applicable, as the business needs no financial licence [register]. The rule-based risk band is Escalate. A human should confirm the legal entity in the company registry, ask the merchant to explain the name change, and obtain proof of address, since none is shown on the site.",
+      "memoWords": 87,
+      "incomplete": [],
+      "captures": 4,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 18,
+        "verdaPromptTokens": 9224,
+        "verdaCompletionTokens": 1382,
+        "costEur": 0.0395,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.002513,
+        "byStep": {
+          "facts": {
+            "calls": 4,
+            "prompt": 5000,
+            "cached": 0,
+            "completion": 453,
+            "ms": 2571,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000511
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 307,
+            "cached": 0,
+            "completion": 33,
+            "ms": 613,
+            "model": "glm-5-4",
+            "usd": 0.000402
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 418,
+            "cached": 0,
+            "completion": 29,
+            "ms": 892,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.00004
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2851,
+            "cached": 0,
+            "completion": 705,
+            "ms": 1576,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000425
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 648,
+            "cached": 0,
+            "completion": 162,
+            "ms": 1371,
+            "model": "glm-5-4",
+            "usd": 0.001134
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 6,
+            "prompt": 8269,
+            "cached": 0,
+            "completion": 1187,
+            "ms": 5039
+          },
+          "glm-5-4": {
+            "calls": 2,
+            "prompt": 955,
+            "cached": 0,
+            "completion": 195,
+            "ms": 1984
+          }
+        }
+      }
+    },
+    {
+      "domain": "boat.dev",
+      "setting": "kimi-k3-1-pro",
+      "id": "v_boat.dev_202612040809",
+      "seconds": 16.5,
+      "riskBand": "escalate",
+      "model": "kimi-k3-1-pro (changes, memo) + deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-30T02:28:30Z"
+        },
+        {
+          "kind": "name_change",
+          "severity": "medium",
+          "at": "2026-10-31T16:46:30Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_boat.dev_202612040809:F0",
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-30T02:28:30Z",
+          "title": "Young website",
+          "detail": "The earliest capture in the web index is from 2026-09-30, 65 days ago.",
+          "sources": 1
+        },
+        {
+          "id": "v_boat.dev_202612040809:F1",
+          "kind": "name_change",
+          "severity": "medium",
+          "at": "2026-10-31T16:46:30Z",
+          "title": "Company name changed",
+          "detail": "The site named the company \"ASCII\" on 2026-09-30 and \"boat\" on 2026-10-31.",
+          "sources": 2
+        }
+      ],
+      "register": {
+        "status": "not_applicable",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:09:10.879Z"
+      },
+      "memo": "On 2026-12-04, the register assessment was not applicable because cloud sandbox VMs require no financial licence [register]. The earliest archived capture is 2026-09-30, making the site 65 days old at review [v_boat.dev_202612040809:F0], and the company name changed from ASCII to boat by 2026-10-31 [v_boat.dev_202612040809:F1]. No address is shown, and legal-entity, company-registry, ownership and domain-control checks were not completed. A human should obtain the legal name, incorporation records, address and an explanation for the rename, then confirm that entity controls boat.dev and operates the service.",
+      "memoWords": 84,
+      "incomplete": [],
+      "captures": 4,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 18,
+        "verdaPromptTokens": 9428,
+        "verdaCompletionTokens": 1897,
+        "costEur": 0.0446,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.007922,
+        "byStep": {
+          "facts": {
+            "calls": 4,
+            "prompt": 5012,
+            "cached": 0,
+            "completion": 441,
+            "ms": 2373,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000508
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 418,
+            "cached": 0,
+            "completion": 29,
+            "ms": 201,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.00004
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 433,
+            "cached": 64,
+            "completion": 51,
+            "ms": 1151,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.001198
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2843,
+            "cached": 0,
+            "completion": 910,
+            "ms": 1979,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000486
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 722,
+            "cached": 64,
+            "completion": 466,
+            "ms": 5863,
+            "model": "kimi-k3-1-pro",
+            "usd": 0.005689
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 6,
+            "prompt": 8273,
+            "cached": 0,
+            "completion": 1380,
+            "ms": 4553
+          },
+          "kimi-k3-1-pro": {
+            "calls": 2,
+            "prompt": 1155,
+            "cached": 128,
+            "completion": 517,
+            "ms": 7014
+          }
+        }
+      }
+    },
+    {
+      "domain": "boat.dev",
+      "setting": "baseline",
+      "id": "v_boat.dev_202612040809",
+      "seconds": 12.2,
+      "riskBand": "escalate",
+      "model": "deepseek-4-1-flash-1017",
+      "flags": [
+        {
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-30T02:28:30Z"
+        },
+        {
+          "kind": "name_change",
+          "severity": "medium",
+          "at": "2026-10-31T16:46:30Z"
+        }
+      ],
+      "flagsForJudge": [
+        {
+          "id": "v_boat.dev_202612040809:F0",
+          "kind": "young_site",
+          "severity": "high",
+          "at": "2026-09-30T02:28:30Z",
+          "title": "Young website",
+          "detail": "The earliest capture in the web index is from 2026-09-30, 65 days ago.",
+          "sources": 1
+        },
+        {
+          "id": "v_boat.dev_202612040809:F1",
+          "kind": "name_change",
+          "severity": "medium",
+          "at": "2026-10-31T16:46:30Z",
+          "title": "Company name changed",
+          "detail": "The site named the company \"ASCII\" on 2026-09-30 and \"boat\" on 2026-10-31.",
+          "sources": 2
+        }
+      ],
+      "register": {
+        "status": "not_applicable",
+        "register": "none",
+        "checkedAt": "2026-12-04T08:09:29.333Z"
+      },
+      "memo": "The website boat.dev is young, first captured 2026-09-30 [v_boat.dev_202612040809:F0], and the company name changed from \"ASCII\" on 2026-09-30 to \"boat\" on 2026-10-31 [v_boat.dev_202612040809:F1]. The regulator register lookup was not applicable on 2026-12-04 [register], so no financial licence check applies. A human should ask the merchant to explain the name change and confirm the legal entity in the company registry. No address is shown on the site, so its operating location remains unconfirmed.",
+      "memoWords": 72,
+      "incomplete": [],
+      "captures": 4,
+      "economics": {
+        "keenableCalls": 6,
+        "timeMachineCalls": 18,
+        "verdaPromptTokens": 9229,
+        "verdaCompletionTokens": 1540,
+        "costEur": 0.0383,
+        "verdaPriceSource": "list-price",
+        "priceEur": 1.5
+      },
+      "verda": {
+        "usd": 0.001154,
+        "byStep": {
+          "facts": {
+            "calls": 4,
+            "prompt": 5016,
+            "cached": 0,
+            "completion": 453,
+            "ms": 4197,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000512
+          },
+          "changes": {
+            "calls": 1,
+            "prompt": 325,
+            "cached": 0,
+            "completion": 36,
+            "ms": 176,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000035
+          },
+          "register": {
+            "calls": 1,
+            "prompt": 410,
+            "cached": 0,
+            "completion": 29,
+            "ms": 588,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000039
+          },
+          "relevance": {
+            "calls": 1,
+            "prompt": 2847,
+            "cached": 0,
+            "completion": 888,
+            "ms": 1983,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.00048
+          },
+          "memo": {
+            "calls": 1,
+            "prompt": 631,
+            "cached": 0,
+            "completion": 134,
+            "ms": 1013,
+            "model": "deepseek-4-1-flash-1017",
+            "usd": 0.000088
+          }
+        },
+        "byModel": {
+          "deepseek-4-1-flash-1017": {
+            "calls": 8,
+            "prompt": 9229,
+            "cached": 0,
+            "completion": 1540,
+            "ms": 7957
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "runs": 5,
+      "failed": 0,
+      "meanSeconds": 12.7,
+      "meanVerdaUsd": 0.001661,
+      "meanCostEur": 0.1005,
+      "meanMemoMs": 1959,
+      "meanChangesMs": 323,
+      "meanMemoUsd": 0.000129,
+      "meanChangesUsd": 0.000047,
+      "meanMemoWords": 84
+    },
+    "glm-5-4": {
+      "runs": 5,
+      "failed": 0,
+      "meanSeconds": 12.9,
+      "meanVerdaUsd": 0.003638,
+      "meanCostEur": 0.1023,
+      "meanMemoMs": 1750,
+      "meanChangesMs": 782,
+      "meanMemoUsd": 0.001641,
+      "meanChangesUsd": 0.000518,
+      "meanMemoWords": 96
+    },
+    "kimi-k3-1-pro": {
+      "runs": 5,
+      "failed": 0,
+      "meanSeconds": 25.4,
+      "meanVerdaUsd": 0.01452,
+      "meanCostEur": 0.1169,
+      "meanMemoMs": 12741,
+      "meanChangesMs": 1328,
+      "meanMemoUsd": 0.011422,
+      "meanChangesUsd": 0.001581,
+      "meanMemoWords": 93
+    }
+  },
+  "differences": [
+    {
+      "domain": "shumbazs.com",
+      "bySetting": {
+        "glm-5-4": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        },
+        "kimi-k3-1-pro": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        }
+      }
+    },
+    {
+      "domain": "holvi.com",
+      "bySetting": {
+        "glm-5-4": {
+          "bandBaseline": "no_findings",
+          "band": "no_findings",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        },
+        "kimi-k3-1-pro": {
+          "bandBaseline": "no_findings",
+          "band": "no_findings",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        }
+      }
+    },
+    {
+      "domain": "interactivecrypto.com",
+      "bySetting": {
+        "glm-5-4": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        },
+        "kimi-k3-1-pro": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        }
+      }
+    },
+    {
+      "domain": "investprotrading.com",
+      "bySetting": {
+        "glm-5-4": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        },
+        "kimi-k3-1-pro": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        }
+      }
+    },
+    {
+      "domain": "boat.dev",
+      "bySetting": {
+        "glm-5-4": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        },
+        "kimi-k3-1-pro": {
+          "bandBaseline": "escalate",
+          "band": "escalate",
+          "bandChanged": false,
+          "onlyInBaseline": [],
+          "onlyHere": []
+        }
+      }
+    }
+  ],
+  "blind": {
+    "key": {
+      "shumbazs.com": {
+        "A": "kimi-k3-1-pro",
+        "B": "glm-5-4",
+        "C": "baseline"
+      },
+      "holvi.com": {
+        "A": "baseline",
+        "B": "glm-5-4",
+        "C": "kimi-k3-1-pro"
+      },
+      "interactivecrypto.com": {
+        "A": "glm-5-4",
+        "B": "baseline",
+        "C": "kimi-k3-1-pro"
+      },
+      "investprotrading.com": {
+        "A": "glm-5-4",
+        "B": "kimi-k3-1-pro",
+        "C": "baseline"
+      },
+      "boat.dev": {
+        "A": "glm-5-4",
+        "B": "baseline",
+        "C": "kimi-k3-1-pro"
+      }
+    },
+    "scores": {
+      "judge": "fresh general-purpose subagent, blind (saw only blind packet: memos A/B/C, each run's flags and register status/name/date; not the site facts the memo prompt also gets, so 'no address shown' and product descriptions can be scored as unsourced although they come from the case's newest-capture facts)",
+      "rubric": "cited, sourced, noVerdict, clarity, length, overall: 1-5, 5 best",
+      "domains": {
+        "shumbazs.com": {
+          "A": {
+            "cited": 5,
+            "sourced": 4,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 3,
+            "overall": 4,
+            "note": "Cites all seven flags plus the register and dates most of them (F3/F4 carry no date of their own), and lists the open checks clearly, but it runs to about 135 words, over the limit."
+          },
+          "B": {
+            "cited": 3,
+            "sourced": 3,
+            "noVerdict": 5,
+            "clarity": 4,
+            "length": 3,
+            "overall": 3,
+            "note": "Leaves out the misconduct-allegation flags F5/F6, gives no dates for F2/F3/F4, and adds 'no address shown', which no flag or register entry supports."
+          },
+          "C": {
+            "cited": 4,
+            "sourced": 4,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 3,
+            "overall": 4,
+            "note": "Cites every flag and gives good next steps, but F0/F1 and F3-F6 carry no dates, and at about 135 words it is over the limit."
+          }
+        },
+        "holvi.com": {
+          "A": {
+            "cited": 5,
+            "sourced": 5,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 5,
+            "overall": 5,
+            "note": "Ties each of the four flags to its date and cites the register, with nothing invented, three concrete next steps and about 90 words."
+          },
+          "B": {
+            "cited": 5,
+            "sourced": 3,
+            "noVerdict": 5,
+            "clarity": 4,
+            "length": 3,
+            "overall": 4,
+            "note": "Every flag has its date, but the products ('business accounts, cards and invoicing'), 'no address' and the 2025-11-14 register date appear in no flag or register field."
+          },
+          "C": {
+            "cited": 5,
+            "sourced": 3,
+            "noVerdict": 5,
+            "clarity": 3,
+            "length": 4,
+            "overall": 3,
+            "note": "The register sentence is confusing: it reports an authorisation entry and also 'no register record found by search', and neither that nor the 2025-11-14 page date is in the register data."
+          }
+        },
+        "interactivecrypto.com": {
+          "A": {
+            "cited": 4,
+            "sourced": 3,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 2,
+            "overall": 3,
+            "note": "It usefully points out that 'not applicable' conflicts with the FCA warning, but F1-F4 get only a date range, 'no address shown' is unsourced, and at about 140 words it is the longest memo."
+          },
+          "B": {
+            "cited": 3,
+            "sourced": 4,
+            "noVerdict": 5,
+            "clarity": 4,
+            "length": 3,
+            "overall": 3,
+            "note": "Lists the four scam-watch dates in a different order from the flag ids F1-F4, so readers will pair the wrong date with each flag (F1 is 2026-02-17, not 2024-10-14)."
+          },
+          "C": {
+            "cited": 5,
+            "sourced": 4,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 3,
+            "overall": 4,
+            "note": "Puts the flag ids in the same order as their dates so each date matches its flag, and the next steps are clear; only 'shows no address' is unsourced, and it is slightly long."
+          }
+        },
+        "investprotrading.com": {
+          "A": {
+            "cited": 5,
+            "sourced": 3,
+            "noVerdict": 5,
+            "clarity": 4,
+            "length": 3,
+            "overall": 3,
+            "note": "Every flag has its own date, but 'California address' and 'US register' come from no flag or register field (the register shows none, not_checked)."
+          },
+          "B": {
+            "cited": 4,
+            "sourced": 2,
+            "noVerdict": 5,
+            "clarity": 4,
+            "length": 3,
+            "overall": 3,
+            "note": "Adds unsourced facts ('stock, cryptocurrency and CFD trading from a Santa Barbara address', 'US licensing') and cites F3-F6 without dates."
+          },
+          "C": {
+            "cited": 5,
+            "sourced": 5,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 4,
+            "overall": 5,
+            "note": "Gives every flag its date in id order and adds nothing outside the flags and register; the next steps are clear and concise."
+          }
+        },
+        "boat.dev": {
+          "A": {
+            "cited": 5,
+            "sourced": 4,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 5,
+            "overall": 5,
+            "note": "Cites both flags with their dates plus the register and the band, with focused next steps; only the 'no address shown' remark is unsourced."
+          },
+          "B": {
+            "cited": 5,
+            "sourced": 4,
+            "noVerdict": 5,
+            "clarity": 4,
+            "length": 5,
+            "overall": 4,
+            "note": "Short and accurate with dated citations, but it leaves out the rule-based band, and 'no address shown' is unsourced."
+          },
+          "C": {
+            "cited": 5,
+            "sourced": 3,
+            "noVerdict": 5,
+            "clarity": 5,
+            "length": 4,
+            "overall": 4,
+            "note": "Its list of open checks is thorough, but the register reason ('cloud sandbox VMs require no financial licence') appears nowhere in the register data."
+          }
+        }
+      },
+      "bestPerDomain": {
+        "shumbazs.com": "A",
+        "holvi.com": "A",
+        "interactivecrypto.com": "C",
+        "investprotrading.com": "C",
+        "boat.dev": "A"
+      }
+    },
+    "meanBySetting": {
+      "kimi-k3-1-pro": {
+        "cited": 4.8,
+        "sourced": 3.2,
+        "noVerdict": 5,
+        "clarity": 4.4,
+        "length": 3.4,
+        "overall": 3.6
+      },
+      "glm-5-4": {
+        "cited": 4.4,
+        "sourced": 3.2,
+        "noVerdict": 5,
+        "clarity": 4.4,
+        "length": 3.2,
+        "overall": 3.6
+      },
+      "baseline": {
+        "cited": 4.4,
+        "sourced": 4.4,
+        "noVerdict": 5,
+        "clarity": 4.6,
+        "length": 4,
+        "overall": 4.2
+      }
+    }
+  },
+  "finishedAt": "2026-12-04T08:09:35.505Z"
+}

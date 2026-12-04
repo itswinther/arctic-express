@@ -61,6 +61,12 @@ step "unit: register lookup" npx tsx server/register.test.ts
 step "unit: logic fixes (progress, decisions, sources, English first)" npx tsx server/logicfixes.test.ts
 step "unit: review fixes (public customer, buyer cookie, .env switch, pack product, limiter deadline, ledger)" npx tsx server/reviewfixes.test.ts
 step "unit: security pass (rate limits, 413/415, field limits, headers, robots, SSRF, checkout binding)" npx tsx server/securitypass.test.ts
+step "unit: forest + watchlist (groups, rings, alerts, review, SSE)" npx tsx server/forest.test.ts
+step "unit: sales (CREEM live/test switch, mode-keyed products, founder pre-check, sales ledger)" npx tsx server/sales.test.ts
+step "unit: train fixes (adverse media about this firm, placeholder sites, memo words, gloss, per-browser decisions, no free checks)" npx tsx server/trainfixes.test.ts
+step "unit: batch checks (validation, dedupe, 250 cap, 402, refunds, buyer-only read, CSV)" npx tsx server/batch.test.ts
+step "unit: per-step Verda models (fallback, reasoning budget, cost per model, label)" npx tsx server/verdamodels.test.ts
+step "unit: sister sites (fingerprints, wallet/IBAN checks, linking, MinHash, roots, shared_operator flag)" npx tsx server/network.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
 
 # Every sponsor API the product depends on answers with real data (needs .env).
