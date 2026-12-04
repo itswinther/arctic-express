@@ -152,6 +152,14 @@ try {
   assert.equal(credits.isFounder('cust_p1'), false, 'a sweep is not a founder pre-check')
   console.log('ok  portfolio sweep: EUR 375 product, 250 sweep credits, sweep flag')
 
+  // ---- a granted checkout is never granted again (replayed confirm / webhook, even if CREEM's idempotency key expired) ----
+  const creditCallsBefore = calls.filter((c) => c.url.endsWith('/credit')).length
+  const again = await credits.grantForCheckout({ id: 'ch_sweep', status: 'completed', customer: 'cust_p1', product: { id: sweep }, units: 1 } as any)
+  assert.equal(calls.filter((c) => c.url.endsWith('/credit')).length, creditCallsBefore, 'no second credit call to CREEM')
+  assert.equal(again.customerId, 'cust_p1')
+  assert.equal((again as any).sweep, true, 'still reported as a sweep')
+  console.log('ok  a granted checkout is not granted twice')
+
   // ---- sales ledger ----
   const t = (id: string, iso: string, extra: Record<string, unknown> = {}) => ({
     id,

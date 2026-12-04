@@ -143,12 +143,36 @@ export function handleReview(c: Context) {
   return a ? c.json(a) : c.json({ error: 'not found' }, 404)
 }
 
+// Open SSE streams: at most SSE_PER_IP per visitor through the tunnel and SSE_TOTAL in all (each holds a socket).
+export const SSE_PER_IP = 3
+export const SSE_TOTAL = 200
+const sseOpen = new Map<string, number>()
+let sseTotal = 0
+
 export function handleWatchEvents(c: Context) {
+  const header = (n: string) => c.req.header(n)
+  const ip = viaTunnel(header) && !trustedIp(clientIp(c)) ? clientIp(c) : undefined
+  if (ip !== undefined && ((sseOpen.get(ip) ?? 0) >= SSE_PER_IP || sseTotal >= SSE_TOTAL)) return tooMany(c, 60)
+  if (ip !== undefined) {
+    sseOpen.set(ip, (sseOpen.get(ip) ?? 0) + 1)
+    sseTotal++
+  }
+  let released = false
+  const release = () => {
+    if (released || ip === undefined) return
+    released = true
+    const n = (sseOpen.get(ip) ?? 1) - 1
+    if (n > 0) sseOpen.set(ip, n)
+    else sseOpen.delete(ip)
+    sseTotal--
+  }
   return streamSSE(c, async (stream) => {
     const queue: WatchAlert[] = []
     let wake: (() => void) | undefined
     let closed = false
+    // Public stream: only showcase merchants, like GET /api/watchlist. A buyer's own watched merchants never go to other visitors.
     const off = onAlert((a) => {
+      if (!isShowcaseDomain(a.domain)) return
       queue.push(a)
       wake?.()
     })
@@ -159,6 +183,7 @@ export function handleWatchEvents(c: Context) {
       closed = true
       off()
       clearInterval(beat)
+      release()
       wake?.()
     })
     while (!closed) {
@@ -170,5 +195,6 @@ export function handleWatchEvents(c: Context) {
     }
     off()
     clearInterval(beat)
+    release()
   })
 }

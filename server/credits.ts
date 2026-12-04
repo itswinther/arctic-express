@@ -399,6 +399,13 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
   if (!customerId) throw new Error(`Checkout ${checkout.id} has no customer`)
   const productId = creem.checkoutProductId(checkout)
   if (!productId) throw new NotCreditPackError(checkout.id, productId)
+  // Already granted (webhook and return page both call this): don't call CREEM again, so a replayed confirm can never
+  // grant twice even after CREEM's idempotency_key has expired.
+  const done = load().grantedCheckouts[checkout.id]
+  if (done) {
+    const swept = load().sweeps?.[done.customerId]?.checkoutId === checkout.id
+    return { customerId: done.customerId, balance: await creem.accountBalance(await accountFor(done.customerId)), ...(swept ? { sweep: true } : {}) } as CreditBalance
+  }
   let credits: number
   let reference: string
   let founder = false

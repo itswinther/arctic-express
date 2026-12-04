@@ -12,6 +12,7 @@ import { MONITORING_PRICE_EUR, type CreditBalance, type MerchantMonitor, type Mo
 import { CreemError } from './clients/creem.ts'
 import { getBalance, isLocalCustomer, LedgerUnreadableError, resolveCustomer, runtimeState } from './credits.ts'
 import { creemConfig } from './env.ts'
+import { upstreamMessage } from './security.ts'
 
 export const METER_EXTERNAL_ID = 'tervas-monitored-merchants'
 export const METER_EVENT_NAME = 'merchant.monitored'
@@ -316,7 +317,7 @@ export async function handleGetCredits(c: Context, customerId?: string): Promise
     return c.json(body)
   } catch (e) {
     if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
-    return c.json({ error: (e as Error).message }, 502)
+    return c.json({ error: upstreamMessage(c, e) }, 502)
   }
 }
 

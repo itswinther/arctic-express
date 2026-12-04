@@ -617,8 +617,11 @@ if (distRoot) {
 
 // Tests import the app without listening (TERVAS_NO_LISTEN=1, server/reviewfixes.test.ts).
 export { app }
-if (process.env.TERVAS_NO_LISTEN !== '1') serve({ fetch: app.fetch, port }, () => {
-  console.log(`api on http://localhost:${port}`)
+// Loopback only by default: cloudflared reaches localhost:8787, and nothing else on the host's network can skip the tunnel's
+// checks (a request without Cloudflare headers counts as the local owner). TERVAS_HOST=0.0.0.0 opts back in (e.g. a container).
+const hostname = process.env.TERVAS_HOST || '127.0.0.1'
+if (process.env.TERVAS_NO_LISTEN !== '1') serve({ fetch: app.fetch, port, hostname }, () => {
+  console.log(`api on http://${hostname}:${port}`)
   detectHistorySource().then((s) => console.log(`history source: ${s}`))
   if (distRoot) console.log(`web app from ${distRoot}/`)
   loadVerdaPrices().then(() => {

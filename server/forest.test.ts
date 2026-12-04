@@ -190,5 +190,40 @@ await test('SSE: a new finding from monitors.ts reaches the stream as a WatchAle
   assert.equal(monitorEvents.listenerCount('finding'), 0)
 })
 
+await test('SSE: a buyer\'s private merchant never reaches the public stream; a showcase one does', async () => {
+  const ctrl = new AbortController()
+  const res = await app.request('/api/watchlist/events', { signal: ctrl.signal })
+  const reader = res.body!.getReader()
+  await new Promise((r) => setTimeout(r, 20))
+  const priv: Flag = { ...finding, id: 'v_some-buyers-merchant.com_202612041200:F1', at: '2026-12-04T11:00:00.000Z' }
+  monitorEvents.emit('finding', { ...monitor, domain: 'some-buyers-merchant.com', verificationId: 'v_some-buyers-merchant.com_202612041200', findings: [priv] }, priv)
+  const f3: Flag = { ...finding, id: `${CASE}:F${holvi.flags.length + 2}`, at: '2026-12-04T12:00:00.000Z' }
+  monitorEvents.emit('finding', { ...monitor, findings: [finding, f3] }, f3)
+  let text = ''
+  while (!text.includes('\n\n')) text += new TextDecoder().decode((await reader.read()).value)
+  ctrl.abort()
+  await reader.cancel().catch(() => undefined)
+  assert.ok(!text.includes('some-buyers-merchant.com'), 'private merchant leaked to the public stream')
+  const data = JSON.parse(text.split('\n').find((l) => l.startsWith('data: '))!.slice(6))
+  assert.equal(data.domain, 'holvi.com')
+})
+
+await test('SSE: at most SSE_PER_IP open streams per visitor through the tunnel', async () => {
+  const hdr = { 'cf-connecting-ip': '203.0.113.9', 'cf-ray': 'x' }
+  const ctrls = Array.from({ length: W.SSE_PER_IP }, () => new AbortController())
+  const open = await Promise.all(ctrls.map((c) => app.request('/api/watchlist/events', { signal: c.signal, headers: hdr })))
+  assert.ok(open.every((r) => r.status === 200))
+  const extra = await app.request('/api/watchlist/events', { headers: hdr })
+  assert.equal(extra.status, 429)
+  for (const c of ctrls) c.abort()
+  await Promise.all(open.map((r) => r.body?.cancel().catch(() => undefined)))
+  await new Promise((r) => setTimeout(r, 20))
+  const again = new AbortController()
+  const ok = await app.request('/api/watchlist/events', { signal: again.signal, headers: hdr })
+  assert.equal(ok.status, 200, 'slots are released when streams close')
+  again.abort()
+  await ok.body?.cancel().catch(() => undefined)
+})
+
 console.log(failed ? `FAIL ${failed}` : 'PASS')
 process.exit(failed ? 1 : 0)
