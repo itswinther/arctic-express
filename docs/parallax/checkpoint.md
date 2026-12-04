@@ -78,3 +78,30 @@ None of the shipped builds has a `zero` feature; domains and IDs use the mono fa
 - **Freeze times:** numbers, scoring and the idea freeze at 15:00; wow feature freeze 15:30; polish only after.
 - **Sponsor answers:** not yet; kept as open questions.
 - **Build run:** "I stay and look": UNATTENDED = no.
+
+## Revision 2026-12-04 08:50 EET: train round, 24 h extension (owner)
+Owner, in their words: "now we will unfreeze the code … have 24 hours to keep building on the same product … assume we can make it 3x better"; "before picking lets think of all the possible ways to make it better"; Mikael "should be in charge of what takes the most compute as he has M6"; criteria assumed the same; the app already runs on a Verda instance.
+
+Inputs this revision used (all run 2026-12-04 morning): cold judge run 3 and informed critic run 3 on live https://tervas.app (screens kept outside the repo); research on KYB buyers, on sponsor features we don't use, on 3D references, and on the other teams' entries. Sections it will change once the owner picks: 3 (judge path: case queue, watchlist), 7 (wow: scars at rest, compare, live growth, forest/roots), 8 (contract: declared-vs-observed input, new signals), 9 (lanes: Mikael = compute-heavy).
+
+### What the cold judge and the critic saw on the live site (fix first)
+- Live build is stale: `dist/index.html` 17:35, before 6dc0380 (header fix), so the case page is 1509 px wide at 1440.
+- example.com came back Review with a scam-watch mention and "no Terms, Privacy Policy"; memo prints raw `not_applicable` / `no_findings`.
+- Company name / Address read "Passed" while the memo says those checks were not completed.
+- The same finding shows two dates (list 2026-11-30, panel "2026-11-23, Ring 007"); ruler labels overlap and stop at 2025.
+- Wow: "C Compare" chip is not clickable; no scar visible at rest; stray "2018-06-22" labels; cold load ~11.7 s on this laptop.
+- Public state leaks: holvi.com shows an old Approve + "Watching since" to every visitor; one shared credit counter (98) moves with every visitor; "recorded" shown when not saved.
+- 2018 "Before" text still untranslated Chinese; captures cannot be opened.
+- Proof never answers "circular": 17/33 vs 2/30 without the regulator page and the young-control 4/20 live only in evidence/README.md.
+
+### Facts that change the plan
+- Event (Luma): the 40 teams "build on the train north, then pitch that evening" (Dec 4) at Kaamos Lodge; a cached snippet says Saturday. **Pitch time unconfirmed.** No criteria published.
+- Verda has its own €10,000 pool for the top 3 builds using Verda. Most teams use Verda inference only.
+- Nearest rivals: Elfred, LiveVerify, Truesale (Time Machine claim-vs-history checks). No other public entry does merchant KYB.
+- Mastercard: since 2026-07-24 acquirers must start investigating within 72 h when a merchant-monitoring provider flags a merchant (solidgate.com/blog/mastercard-scam-merchant-monitoring, truebiz.io/blog/mastercard-mmsp).
+- CREEM publishes its own account-review checklist and prohibited/restricted product lists (docs.creem.io/merchant-of-record/account-reviews/account-reviews.md); CREEM Agentic Marketplace lets agents buy credit packs straight into the CREEM credit account (docs.creem.io/features/agentic-marketplace.md, invite only).
+- ~65,000 expired domains are re-registered per day, 76 % live within 7 days (Infoblox via thehackernews.com, 2026-08): the shumbazs.com pattern.
+- Shared analytics / ad / payment IDs map scam-site networks (arxiv.org/pdf/2109.01527; NDSS 2025 ScamMagnifier).
+- Wow references: RepoVerse (repoverse.online, a repo as an R3F city, change markers visible at rest), Window to Mars (live line + stat tiles), Procedural Instanced Forest (three.js forum), SPUN mycelium map. No tree-ring site among 2025–2026 winners.
+
+### Idea list (proposed, not chosen): see the chat of 2026-12-04 and the Chosen block below once the owner picks
