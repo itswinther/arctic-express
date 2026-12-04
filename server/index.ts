@@ -40,6 +40,7 @@ import { loadVerdaPrices, verdaPrice } from './clients/usage.ts'
 import { verdaModel } from './clients/verda.ts'
 import { InvalidDomainError, makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
+import { accountRoutes } from './accounts.ts'
 
 loadEnv()
 const app = new Hono()
@@ -67,7 +68,8 @@ function requestCustomer(c: Context, explicit: unknown): string | null {
   if (typeof explicit === 'string' && explicit.length > ID_MAX) return null
   if (isTunnel(c)) return publicCustomerFor(explicit, cookieBuyer(c))
   if (explicit !== undefined && explicit !== null && explicit !== '' && typeof explicit !== 'string') return null
-  const id = (explicit as string | undefined) || undefined
+  // Locally a signed-in account (cookie) acts for itself too; requests without one behave as before.
+  const id = (explicit as string | undefined) || cookieBuyer(c) || undefined
   if (!requestCustomerAllowed(id)) return null
   return resolveCustomer(id)
 }
@@ -190,6 +192,8 @@ function startRun(id: string, run: Run, domain: string, customerId: string, char
 // ---------- routes ----------
 
 app.get('/api/health', async (c) => c.json({ ok: true as const, historySource: await detectHistorySource() }))
+// Accounts (server/accounts.ts): /api/me, /api/auth/google, /api/auth/logout, /api/auth/config.
+app.route('/api', accountRoutes)
 app.get('/api/cases', (c) => c.json(loadCases()))
 // Route params longer than any id or domain answer 400 before any lookup (A03).
 app.use('/api/cases/:id', async (c, next) => (c.req.param('id').length > ID_MAX ? c.json({ error: 'not a valid id' }, 400) : next()))
@@ -314,7 +318,7 @@ app.get('/api/verify/:id/events', (c) => {
 // Balance plus this month's monitoring usage (CREEM meter; lane B, server/billing.ts).
 // Through the tunnel: only this browser's own customer (local-public, or its cookie-proven CREEM buyer).
 app.get('/api/credits', (c) => {
-  if (!isTunnel(c)) return handleGetCredits(c)
+  if (!isTunnel(c)) return handleGetCredits(c, c.req.query('customerId') ? undefined : cookieBuyer(c))
   const id = publicCustomerFor(c.req.query('customerId'), cookieBuyer(c))
   if (!id) return c.json({ error: 'unknown customer' }, 403)
   return handleGetCredits(c, id)
@@ -338,12 +342,15 @@ app.post('/api/credits/checkout', async (c) => {
   if (!Number.isInteger(credits) || credits < CREDIT_PURCHASE.minCredits || credits > CREDIT_PURCHASE.maxCredits)
     return c.json({ error: `credits must be a whole number from ${CREDIT_PURCHASE.minCredits} to ${CREDIT_PURCHASE.maxCredits}` }, 400)
   // Through the tunnel: only this browser's own CREEM customer (cookie) is passed on; locally the body's, as before.
-  let buyer = body.customerId
+  let buyer = body.customerId ?? cookieBuyer(c) // locally: the signed-in account when the body names none
   if (buyer !== undefined && (typeof buyer !== 'string' || buyer.length > ID_MAX)) return c.json({ error: 'unknown customer' }, 403)
   // Through the tunnel the checkout is bound to this browser: a signed nonce cookie, sent back as CREEM's request_id.
   const nonce = isTunnel(c) ? newCheckoutNonce() : `pack-${Date.now()}`
   if (isTunnel(c)) {
-    const id = publicCustomerFor(body.customerId, cookieBuyer(c))
+    // Accounts: buying needs a signed-in account, so CREEM attaches the order and the credits to it (customer.id).
+    const signedIn = cookieBuyer(c)
+    if (!signedIn) return c.json({ error: 'sign_in_required' }, 401)
+    const id = publicCustomerFor(body.customerId, signedIn)
     if (!id) return c.json({ error: 'unknown customer' }, 403)
     buyer = id.startsWith('cust_') ? id : undefined
   }

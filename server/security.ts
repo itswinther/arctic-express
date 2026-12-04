@@ -65,6 +65,7 @@ export function makeRouteLimits(now: () => number = Date.now): RouteLimit[] {
     { name: 'verify', method: 'POST', path: /^\/api\/verify$/, limiter: L(10, 10 * MIN, 100, 10 * MIN) },
     { name: 'checkout', method: 'POST', path: /^\/api\/credits\/checkout$/, limiter: L(5, 10 * MIN, 50, 10 * MIN) },
     { name: 'confirm', method: 'POST', path: /^\/api\/credits\/confirm$/, limiter: L(10, 10 * MIN, 100, 10 * MIN) },
+    { name: 'auth', method: 'POST', path: /^\/api\/auth\/(google|start|logout)$/, limiter: L(10, 10 * MIN, 300, 10 * MIN) },
     { name: 'monitor', method: 'POST', path: /^\/api\/monitors(\/[^/]+\/check)?$/, limiter: L(10, 10 * MIN, 100, 10 * MIN) },
     { name: 'webhook', method: 'POST', path: /^\/api\/webhooks\/(keenable|creem)$/, limiter: L(300, MIN, 1000, MIN) },
     { name: 'events', method: 'GET', path: /^\/api\/verify\/[^/]+\/events$/, limiter: L(30, MIN, 600, MIN) },
@@ -108,11 +109,13 @@ export function tooMany(c: Context, retryAfterS: number) {
 export const CSP = [
   "default-src 'self'",
   // blob: for the wow screen's text worker (troika importScripts(blob:)); blob URLs can only be made by our own scripts.
-  "script-src 'self' blob:",
-  "style-src 'self' 'unsafe-inline'",
+  // Sign in with Google (server/accounts.ts): the GIS script, its button iframe, its stylesheet and its fetches.
+  "script-src 'self' blob: https://accounts.google.com/gsi/client",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' data: blob:",
+  "connect-src 'self' data: blob: https://accounts.google.com/gsi/",
+  "frame-src https://accounts.google.com/gsi/",
   "worker-src 'self' blob:",
   "media-src 'self' data: blob:",
   "object-src 'none'",
@@ -133,7 +136,8 @@ export const securityHeaders: MiddlewareHandler = async (c, next) => {
   h.set('X-Frame-Options', 'DENY')
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()')
-  h.set('Cross-Origin-Opener-Policy', 'same-origin')
+  // same-origin-allow-popups: the Google sign-in popup must be able to hand its token back to this page.
+  h.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
   h.set('Cross-Origin-Resource-Policy', 'same-origin')
   if (tunnel) h.set('Strict-Transport-Security', 'max-age=15552000; includeSubDomains')
   if (isApi) {

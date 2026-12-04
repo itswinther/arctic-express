@@ -32,6 +32,7 @@ Object.assign(process.env, {
 let checkout: Record<string, unknown> = {}
 let creemDown = false
 let lastRequestId: string | undefined
+let lastCheckoutCustomer: string | undefined
 globalThis.fetch = (async (input: any, init?: any) => {
   const u = new URL(String(input))
   const json = (status: number, d: unknown) => new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json' } })
@@ -41,6 +42,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
     if (u.pathname === '/v1/products') return json(201, { id: 'prod_pack_current' })
     if (u.pathname === '/v1/checkouts' && init?.method === 'POST') {
       lastRequestId = body.request_id
+      lastCheckoutCustomer = body.customer?.id
       return json(200, { id: 'ch_new', checkout_url: 'https://checkout.creem.fake/ch_new' })
     }
     if (u.pathname === '/v1/checkouts') return json(200, checkout)
@@ -60,7 +62,7 @@ writeFileSync(join(runtime, 'credits.json'), JSON.stringify({ accounts: {}, gran
 const { app } = await import('./index.ts')
 const sec = await import('./security.ts')
 const { normalizeDomain, InvalidDomainError } = await import('./pipeline.ts')
-const { checkoutCookie, checkoutBoundToBrowser } = await import('./session.ts')
+const { checkoutCookie, checkoutBoundToBrowser, buyerCookie } = await import('./session.ts')
 const { recordDecision } = await import('./decisions.ts')
 
 let n = 0
@@ -174,7 +176,7 @@ const req = (path: string, headers: Record<string, string>, init: { method?: str
     assert.equal(r.headers.get('x-frame-options'), 'DENY')
     assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
     assert.match(r.headers.get('permissions-policy') ?? '', /camera=\(\).*microphone=\(\).*geolocation=\(\)/)
-    assert.equal(r.headers.get('cross-origin-opener-policy'), 'same-origin')
+    assert.equal(r.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups') // Google sign-in popup
     assert.equal(r.headers.get('x-robots-tag'), 'noindex, nofollow')
   }
   assert.equal(api.headers.get('strict-transport-security'), 'max-age=15552000; includeSubDomains')
@@ -183,6 +185,8 @@ const req = (path: string, headers: Record<string, string>, init: { method?: str
   const csp = api.headers.get('content-security-policy')!
   for (const d of ["script-src 'self'", "object-src 'none'", "base-uri 'self'", "connect-src 'self'", "img-src 'self' data: blob:"]) assert.ok(csp.includes(d), d)
   assert.ok(!csp.includes('unsafe-eval'))
+  // Sign in with Google: only the GIS paths, nothing wider on accounts.google.com.
+  for (const d of ['script-src \'self\' blob: https://accounts.google.com/gsi/client;', 'frame-src https://accounts.google.com/gsi/;', 'https://accounts.google.com/gsi/style']) assert.ok(csp.includes(d), d)
   // headers also on refusals (403/429/413)
   const refused = await req('/api/credits/reset', pub(), { method: 'POST', body: {} })
   assert.equal(refused.status, 403)
@@ -211,7 +215,8 @@ const req = (path: string, headers: Record<string, string>, init: { method?: str
 // 7) upstream errors are generic through the tunnel, full locally
 {
   creemDown = true
-  const p = await req('/api/credits/checkout', pub(), { method: 'POST', body: {} })
+  const signedIn = buyerCookie('cust_bound1').split(';')[0]
+  const p = await req('/api/credits/checkout', { ...pub(), cookie: signedIn }, { method: 'POST', body: {} })
   assert.equal(p.status, 502)
   const pb = await p.text()
   assert.ok(!pb.includes('secret-path') && !pb.includes('creem.fake'), pb)
@@ -223,12 +228,17 @@ const req = (path: string, headers: Record<string, string>, init: { method?: str
 
 // 8) a public checkout is bound to the browser that started it
 {
-  const start = await req('/api/credits/checkout', pub(), { method: 'POST', body: {} })
+  // Accounts: a public checkout needs a signed-in account (signed buyer cookie); without one, 401 and no CREEM call.
+  const anon = await req('/api/credits/checkout', pub(), { method: 'POST', body: {} })
+  assert.equal(anon.status, 401)
+  assert.equal((await anon.json()).error, 'sign_in_required')
+  const start = await req('/api/credits/checkout', { ...pub(), cookie: buyerCookie('cust_bound1').split(';')[0] }, { method: 'POST', body: {} })
   assert.equal(start.status, 200)
   const setCookie = start.headers.get('set-cookie') ?? ''
   assert.match(setCookie, /^tervas_checkout=pack-pub-[a-f0-9]{32}\./)
   assert.match(setCookie, /HttpOnly; Secure; SameSite=Lax/)
   assert.match(lastRequestId ?? '', /^pack-pub-/)
+  assert.equal(lastCheckoutCustomer, 'cust_bound1', 'CREEM gets the signed-in customer.id')
   const mine = setCookie.split(';')[0]
   checkout = { id: 'ch_bound', status: 'completed', request_id: lastRequestId, customer: { id: 'cust_bound1' }, product: 'prod_pack_current', order: { id: 'ord_1' } }
   const stranger = await req('/api/credits/confirm', pub(), { method: 'POST', body: { checkoutId: 'ch_bound' } })

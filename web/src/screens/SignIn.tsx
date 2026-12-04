@@ -64,6 +64,7 @@ export function GoogleButton({ size = 'medium', onDone }: { size?: 'small' | 'me
           shape: 'pill',
           text: 'signin_with',
           logo_alignment: 'left',
+          locale: 'en',
         })
       })
       .catch(() => alive && setError('Google sign-in is blocked in this browser.'))

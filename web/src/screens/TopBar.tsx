@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { BRAND } from '../app/brand'
+import { AccountChip } from './SignIn'
 
 export function TopBar({ children, left, caseId }: { children?: ReactNode; left?: ReactNode; caseId?: string }) {
   return (
@@ -14,7 +15,10 @@ export function TopBar({ children, left, caseId }: { children?: ReactNode; left?
         <SiteNav caseId={caseId} />
         {left}
       </div>
-      <div className="bar-right">{children}</div>
+      <div className="bar-right">
+        {children}
+        <AccountChip />
+      </div>
     </header>
   )
 }

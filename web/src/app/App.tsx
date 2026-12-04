@@ -5,6 +5,7 @@ import Opening from '../screens/Opening'
 import Proof from '../screens/Proof'
 import CaseView from '../screens/CaseView'
 import CreditsReturn from '../screens/CreditsReturn'
+import SignInPage from '../screens/SignIn'
 import { Pricing, Privacy, Terms } from '../screens/Legal'
 import { AboutDataProvider } from '../screens/AboutData'
 import { PresenterProvider } from './presenter'
@@ -24,6 +25,7 @@ export function App() {
               <Route path="/cases/new" element={<CaseView />} />
               <Route path="/cases/:id" element={<CaseView />} />
               <Route path="/credits/return" element={<CreditsReturn />} />
+              <Route path="/signin" element={<SignInPage />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />

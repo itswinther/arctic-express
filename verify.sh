@@ -62,6 +62,7 @@ step "unit: logic fixes (progress, decisions, sources, English first)" npx tsx s
 step "unit: review fixes (public customer, buyer cookie, .env switch, pack product, limiter deadline, ledger)" npx tsx server/reviewfixes.test.ts
 step "unit: security pass (rate limits, 413/415, field limits, headers, robots, SSRF, checkout binding)" npx tsx server/securitypass.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
+step "unit: accounts (Google sign-in, CREEM customer, welcome credits once)" npx tsx server/accounts.test.ts
 
 # Every sponsor API the product depends on answers with real data (needs .env).
 step "sponsor APIs (tools/smoke.sh)" bash tools/smoke.sh
