@@ -13,6 +13,9 @@ import * as creem from './clients/creem.ts'
 import { getBalance } from './credits.ts'
 import { env, envOptional } from './env.ts'
 import { BUYER_COOKIE, buyerCookie, buyerFromCookie } from './session.ts'
+import { accessView, runsOf } from './ownership.ts'
+import { loadVerification } from './persist.ts'
+import { ID_MAX } from './security.ts'
 
 // ---------- settings ----------
 /** Free checks for every new verified email (mik's pricing sheet: 10-check free trial). WELCOME_CHECKS overrides. */
@@ -292,4 +295,32 @@ accountRoutes.post('/auth/google', async (c) => {
 accountRoutes.post('/auth/logout', (c) => {
   c.header('Set-Cookie', clearCookie)
   return c.json({ ok: true })
+})
+
+/** What this browser may do with a run (rung 2): example cases are read-only, other accounts' checks are 404. */
+accountRoutes.get('/access/:id', (c) => {
+  const id = c.req.param('id')
+  if (id.length > ID_MAX) return c.json({ error: 'not a valid id' }, 400)
+  const v = accessView(c, id)
+  return v.access === 'none' ? c.json({ error: 'not found' }, 404) : c.json(v)
+})
+
+/** The signed-in account's checks, newest first: domain, date, status and band (the account page lists them). */
+accountRoutes.get('/account/checks', (c) => {
+  const id = signedInCustomer(c)
+  if (!id) return c.json({ error: 'sign_in_required' }, 401)
+  return c.json(
+    runsOf(id)
+      .slice(0, 200)
+      .map(({ id: runId, at }) => {
+        const v = loadVerification(runId)
+        return {
+          id: runId,
+          domain: v?.domain ?? runId.replace(/^v_/, '').replace(/_\d{12}(?:_\d+)?$/, ''),
+          at: v?.requestedAt ?? at,
+          status: v?.status ?? 'running',
+          riskBand: v?.riskBand ?? null,
+        }
+      }),
+  )
 })

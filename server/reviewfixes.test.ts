@@ -5,7 +5,7 @@
 // R2 a long 429 never stalls the shared limiter, and acquire() has a deadline; R3 the ledger fails closed;
 // R4 approve finds a persisted run; R5 hosts a run id cannot hold are refused before any charge.
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -116,15 +116,14 @@ const cookieOf = (setCookie: string) => setCookie.split(';')[0]
   assert.equal(credits.resolveCustomer(), 'cust_buyer1', 'local requests still default to the last buyer')
   assert.equal(customerForVerification('v_unknown.com_202612031200', { publicRequest: true }), 'local-public')
   assert.equal(customerForVerification('v_unknown.com_202612031200'), 'cust_buyer1')
+  // Accounts rung 2: the shared local-public wallet is retired on the public site; signed out answers 401.
   const pub = await req('/api/credits', PUBLIC)
-  assert.equal(pub.status, 200)
-  const pb = (await pub.json()) as any
-  assert.equal(pb.customerId, 'local-public')
-  assert.equal(pb.balance, credits.PUBLIC_ALLOWANCE_CHECKS, 'starts with the public allowance')
+  assert.equal(pub.status, 401)
+  assert.equal(((await pub.json()) as any).error, 'sign_in_required')
   const loc = (await (await req('/api/credits', LOCAL)).json()) as any
   assert.equal(loc.customerId, 'cust_buyer1', 'local demo unchanged: the last CREEM buyer')
   assert.equal(loc.balance, 7)
-  ok(`S1: public requests resolve to local-public (${credits.PUBLIC_ALLOWANCE_CHECKS} checks), never the last CREEM buyer; local unchanged`)
+  ok('S1: public requests never resolve to the last CREEM buyer (signed out: 401, accounts rung 2); local unchanged')
 }
 
 // ---------- S2 ----------
@@ -164,9 +163,14 @@ const cookieOf = (setCookie: string) => setCookie.split(';')[0]
   const billing = { meter: 'creem', eventId: 'tervas-mon:cust_buyer1:shop.com:2026-12', at: '2026-12-03T10:00:00Z', priceEur: 0.5 }
   writeFileSync(
     process.env.MONITORS_STORE_FILE!,
-    JSON.stringify({ monitors: { 'shop.com': { monitor: { domain: 'shop.com', monitorId: 'mon_1', status: 'active', billing }, idempotencyKey: 'k', flagBase: 0, applied: [], context: {} } }, webhookIds: {}, pending: {} }),
+    JSON.stringify({ monitors: { 'shop.com': { monitor: { domain: 'shop.com', verificationId: 'v_shop.com_202612031000', monitorId: 'mon_1', status: 'active', billing }, idempotencyKey: 'k', flagBase: 0, applied: [], context: {} } }, webhookIds: {}, pending: {} }),
   )
-  const pm = (await (await req('/api/monitors/shop.com', PUBLIC)).json()) as any
+  // Accounts rung 2: a watched merchant is shown only to the account whose check it watches (ledger: who paid).
+  const led = JSON.parse(readFileSync(ledgerFile, 'utf8'))
+  led.creemCharges['v_shop.com_202612031000'] = { customerId: 'cust_buyer1', credits: 1, at: '2026-12-03T10:00:00Z' }
+  writeFileSync(ledgerFile, JSON.stringify(led))
+  assert.equal(await (await req('/api/monitors/shop.com', PUBLIC)).json(), null, 'a stranger sees no monitor')
+  const pm = (await (await req('/api/monitors/shop.com', PUBLIC, { cookie })).json()) as any
   assert.equal(pm.domain, 'shop.com')
   assert.equal(pm.billing, undefined)
   assert.equal(JSON.stringify(pm).includes('cust_'), false)
@@ -292,7 +296,7 @@ const cookieOf = (setCookie: string) => setCookie.split(';')[0]
   writeFileSync(ledgerFile, '{"localLedger": [ {"customerId": "local-de')
   await assert.rejects(credits.getBalance('local-demo'), credits.LedgerUnreadableError)
   assert.equal((await req('/api/credits', LOCAL)).status, 503)
-  assert.equal((await req('/api/credits', PUBLIC)).status, 503)
+  assert.equal((await req('/api/credits', PUBLIC, { cookie: buyerCookie('cust_buyer1').split(';')[0] })).status, 503)
   assert.equal((await req('/api/verify', LOCAL, { method: 'POST', body: { url: 'example.com' } })).status, 503)
   assert.equal((await req('/api/credits/reset', LOCAL, { method: 'POST', body: {} })).status, 503)
   assert.ok(existsSync(ledgerFile) && !/"local-allowance"/.test(String(await import('node:fs').then((fs) => fs.readFileSync(ledgerFile, 'utf8')))), 'the torn file was not overwritten with an empty ledger')
@@ -312,7 +316,7 @@ const cookieOf = (setCookie: string) => setCookie.split(';')[0]
     assert.throws(() => normalizeDomain(bad), InvalidDomainError, bad)
   }
   const before = (await credits.getBalance('local-public')).balance
-  const r = await req('/api/verify', PUBLIC, { method: 'POST', body: { url: 'http://[2001:db8::1]/' } })
+  const r = await req('/api/verify', PUBLIC, { method: 'POST', body: { url: 'http://[2001:db8::1]/' }, cookie: buyerCookie('cust_buyer1').split(';')[0] })
   assert.equal(r.status, 400)
   const body = (await r.json()) as any
   assert.equal(body.error, 'not a valid website')

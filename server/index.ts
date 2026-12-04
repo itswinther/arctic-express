@@ -41,6 +41,7 @@ import { verdaModel } from './clients/verda.ts'
 import { InvalidDomainError, makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
 import { accountRoutes } from './accounts.ts'
+import { ownershipGuard } from './ownership.ts'
 
 loadEnv()
 const app = new Hono()
@@ -106,6 +107,8 @@ app.use('*', async (c, next) => {
   }
   await next()
 })
+// Accounts rung 2 (server/ownership.ts): through the tunnel, my checks only; example cases read-only; sign-in to run.
+app.use('/api/*', ownershipGuard)
 const casesDir = join(process.cwd(), 'data', 'cases')
 const SUCCESS_URL = process.env.CREDITS_SUCCESS_URL ?? 'http://localhost:5173/credits/return'
 /** Through the tunnel, CREEM sends the buyer back to the public host they came from. */

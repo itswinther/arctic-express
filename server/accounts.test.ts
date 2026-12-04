@@ -3,7 +3,7 @@
 // the welcome credits once; plus /api/me and logout. Checkout and ownership tests join here as the rungs land.
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, sign as rsaSign } from 'node:crypto'
-import { mkdtempSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -18,7 +18,16 @@ Object.assign(process.env, {
   CREEM_API_BASE: 'http://creem.fake',
   CREEM_API_KEY: 'fake',
   GOOGLE_CLIENT_ID: CLIENT_ID,
+  TERVAS_ENV_FILE: join(dir, 'test.env'),
+  TERVAS_VERIFICATIONS_DIR: join(dir, 'verifications'),
+  MONITORS_STORE_FILE: join(dir, 'monitors.json'),
+  BILLING_STORE_FILE: join(dir, 'billing.json'),
+  KEENABLE_API_BASE: 'http://keenable.fake/v1',
+  KEENABLE_API_KEY: 'test',
+  VERDA_INFERENCE_BASE: 'http://verda.fake/v1',
+  VERDA_INFERENCE_API_KEY: 'test',
 })
+writeFileSync(join(dir, 'test.env'), 'PUBLIC_SITE=on\n')
 delete process.env.WELCOME_CHECKS
 
 // ---------- fakes: Google keys, CREEM customers + credits ----------
@@ -176,5 +185,68 @@ delete process.env.GOOGLE_CLIENT_ID
 assert.equal((await post('/api/auth/google', { credential: token() })).status, 401)
 process.env.GOOGLE_CLIENT_ID = CLIENT_ID
 ok('no GOOGLE_CLIENT_ID -> 401')
+
+// ---------- rung 2: my checks only (through the tunnel) ----------
+const { app: full } = await import('./index.ts')
+const { buyerCookie } = await import('./session.ts')
+const runV = (id: string, domain: string) => ({ id, domain, requestedAt: '2026-12-04T10:00:00Z', status: 'done', historySource: 'time_machine', layers: [], flags: [], riskBand: 'review', memo: '', model: 'm', economics: {}, creditsCharged: 1 })
+mkdirSync(join(dir, 'data', 'cases'), { recursive: true })
+writeFileSync(join(dir, 'data', 'cases', 'v_example.com_202612031000.json'), JSON.stringify(runV('v_example.com_202612031000', 'example.com')))
+mkdirSync(join(dir, 'verifications'), { recursive: true })
+const A_RUN = 'v_shop-a.com_202612041000'
+const EVAL_RUN = 'v_eval.com_202612031100'
+writeFileSync(join(dir, 'verifications', `${A_RUN}.json`), JSON.stringify(runV(A_RUN, 'shop-a.com')))
+writeFileSync(join(dir, 'verifications', `${EVAL_RUN}.json`), JSON.stringify(runV(EVAL_RUN, 'eval.com')))
+mkdirSync(join(dir, 'data', 'runtime'), { recursive: true })
+writeFileSync(
+  join(dir, 'data', 'runtime', 'credits.json'),
+  JSON.stringify({
+    accounts: {},
+    grantedCheckouts: {},
+    webhookEvents: {},
+    creemCharges: { [A_RUN]: { customerId: 'cust_aaaa1', credits: 1, at: '2026-12-04T10:00:00Z' } },
+    localLedger: [{ at: '2026-12-03T11:00:00Z', customerId: 'local-eval', delta: -1, reason: 'verification', ref: EVAL_RUN }],
+  }),
+)
+const PUB = { 'cf-ray': 'abc', 'cf-connecting-ip': '203.0.113.50', host: 'tervas.app' }
+const A = buyerCookie('cust_aaaa1').split(';')[0]
+const B = buyerCookie('cust_bbbb2').split(';')[0]
+const get = (path: string, cookie?: string, headers: Record<string, string> = PUB) => full.request(path, { headers: { ...headers, ...(cookie ? { cookie } : {}) } })
+const postF = (path: string, body: unknown, cookie?: string) =>
+  full.request(path, { method: 'POST', headers: { ...PUB, 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: JSON.stringify(body) })
+
+// 3. Signed out: running a check needs an account; example cases still open, read-only.
+const anonRun = await postF('/api/verify', { url: 'shop.com' })
+assert.equal(anonRun.status, 401)
+assert.equal(((await anonRun.json()) as any).error, 'sign_in_required')
+assert.equal((await get('/api/credits')).status, 401, 'no shared local-public wallet on the public site')
+assert.equal((await get('/api/cases')).status, 200)
+assert.equal((await get('/api/cases/v_example.com_202612031000')).status, 200)
+assert.equal((await get('/api/verify/v_example.com_202612031000')).status, 200)
+assert.equal(await (await get('/api/verify/v_example.com_202612031000/decision')).json(), null, 'no Approve shown on an example')
+assert.equal((await postF('/api/verify/v_example.com_202612031000/decision', { decision: 'approve' }, A)).status, 403, 'examples are read-only')
+assert.equal((await get(`/api/verify/${EVAL_RUN}`)).status, 200, 'evaluation runs are examples too (proof, forest)')
+assert.deepEqual(await (await get('/api/access/v_example.com_202612031000', A)).json(), { access: 'example', canDecide: false })
+ok('3: signed out -> POST /api/verify 401, /api/credits 401; example and evaluation cases open, read-only, no decision shown')
+
+// 4. Browser B can't see, approve or watch browser A's check (404, so its existence does not leak).
+for (const who of [B, undefined]) {
+  assert.equal((await get(`/api/verify/${A_RUN}`, who)).status, 404)
+  assert.equal((await get(`/api/cases/${A_RUN}`, who)).status, 404)
+  assert.equal((await get(`/api/verify/${A_RUN}/events`, who)).status, 404)
+  assert.equal((await get(`/api/verify/${A_RUN}/decision`, who)).status, 404)
+  assert.equal((await postF(`/api/verify/${A_RUN}/decision`, { decision: 'approve' }, who)).status, 404)
+  assert.equal((await postF('/api/monitors', { verificationId: A_RUN }, who)).status, 404)
+  assert.equal((await get(`/api/access/${A_RUN}`, who)).status, 404)
+}
+assert.equal((await get(`/api/verify/${A_RUN}`, A)).status, 200, 'the owner reads it')
+assert.equal((await get(`/api/verify/${A_RUN}/decision`, A)).status, 200)
+assert.deepEqual(await (await get(`/api/access/${A_RUN}`, A)).json(), { access: 'mine', canDecide: true })
+assert.equal((await get(`/api/verify/${A_RUN}`, undefined, { host: 'localhost:8787' })).status, 200, 'local requests unchanged')
+const listA = (await (await get('/api/account/checks', A)).json()) as any[]
+assert.deepEqual(listA.map((x) => [x.id, x.domain, x.status]), [[A_RUN, 'shop-a.com', 'done']])
+assert.deepEqual(await (await get('/api/account/checks', B)).json(), [])
+assert.equal((await get('/api/account/checks')).status, 401)
+ok("4: B and signed-out get 404 on A's check (read, events, decision, approve, watch); A reads it; my checks lists only mine")
 
 console.log(`PASS ${passed} accounts checks`)

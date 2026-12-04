@@ -1,5 +1,6 @@
 // Who is signed in (GET /api/me), shared by the top bar, the account page and the buy flow. An account is a CREEM
 // customer; the server keeps it in a signed httpOnly cookie, so the browser only ever asks /api/me.
+import { useEffect, useState } from 'react'
 import { create } from 'zustand'
 
 export interface Me {
@@ -68,3 +69,17 @@ export const useSession = create<SessionState>((set, get) => ({
     void get().refresh()
   },
 }))
+
+/** May this browser decide on (Approve, Reject, Watch) this check? Example cases and other accounts' checks: no.
+ *  Locally the server always says yes. null while unknown; if the call fails the buttons stay, as before accounts. */
+export function useCanDecide(id: string | undefined): boolean | null {
+  const [can, setCan] = useState<boolean | null>(null)
+  const me = useSession((s) => s.me)
+  useEffect(() => {
+    if (!id) return
+    let alive = true
+    getJson<{ canDecide: boolean }>(`/api/access/${encodeURIComponent(id)}`).then((r) => alive && setCan(r ? r.canDecide : true))
+    return () => void (alive = false)
+  }, [id, me?.customerId])
+  return can
+}

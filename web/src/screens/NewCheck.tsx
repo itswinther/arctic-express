@@ -113,6 +113,8 @@ export function NewCheckForm({
     if (r.ok) {
       onStarted?.()
       navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true, url: target.trim() } })
+    } else if (r.error.message === 'sign_in_required') {
+      navigate('/signin') // accounts: a check runs on your own account (free checks on the first sign-in)
     } else if (r.error.kind === 'insufficient_credits') {
       setError('No checks left on this account.')
     } else if (r.error.kind === 'rate_limited') {
