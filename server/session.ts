@@ -39,6 +39,8 @@ function cookieSecret(): Buffer {
 }
 
 const sign = (customerId: string): string => createHmac('sha256', cookieSecret()).update(`buyer:${customerId}`).digest('base64url')
+/** HMAC with the same secret for another purpose (accounts: email sign-in links); the purpose keeps signatures apart. */
+export const signFor = (purpose: string, value: string): string => createHmac('sha256', cookieSecret()).update(`${purpose}:${value}`).digest('base64url')
 
 /** The Set-Cookie header value that proves this browser is `customerId` (a CREEM cust_ id). */
 export function buyerCookie(customerId: string): string {
