@@ -14,6 +14,7 @@ import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
 import { usePresenter } from '../app/presenter'
 import { useMonitor, type MonitorState } from './monitor'
+import { useCanDecide } from './session'
 import '../styles/case.css'
 
 // The wow lane's tree (CONTRACT.md `CoreSample`). Its chunk is fetched while "New check" is on screen, so the tree's
@@ -307,6 +308,14 @@ function DecisionBox({ v, mon, decision: shown, setDecision }: { v: Verification
   )
 }
 
+/** Accounts: only the account that ran a check decides on it; example cases are read-only on the public site. */
+function DecisionGate({ v, mon, decision, setDecision }: { v: Verification; mon: MonitorState; decision: Shown | null; setDecision: (d: Shown | null) => void }) {
+  const canDecide = useCanDecide(v.id)
+  if (canDecide === null) return null
+  if (canDecide) return <DecisionBox v={v} mon={mon} decision={decision} setDecision={setDecision} />
+  return <p className="audit mono">Example case · read-only</p>
+}
+
 /** "Watching since <date>" and "Check now": one quiet line under the case facts. Details live in the ⓘ panel. */
 function WatchLine({ mon, mine }: { mon: MonitorState; mine: boolean }) {
   const m = mon.monitor!
@@ -467,7 +476,7 @@ function CaseBody({
         <aside className="case-side">
           {running && events && <LiveTree v={v} events={events} />}
           {/* Decision first (finding #6): the buttons stay above the fold at 1440 x 900; the memo follows. */}
-          {!running && <DecisionBox v={v} mon={mon} decision={decision} setDecision={setDecision} />}
+          {!running && <DecisionGate v={v} mon={mon} decision={decision} setDecision={setDecision} />}
           <section className="memo" aria-labelledby="memo-h">
             <h2 id="memo-h" className="case-h2">
               Memo
@@ -557,6 +566,7 @@ export default function CaseView() {
     if (!v) return
     const r = await startVerify(v.domain)
     if (r.ok) navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true } })
+    else if (r.error.message === 'sign_in_required') navigate('/signin')
     else setRetryNote(r.error.kind === 'rate_limited' ? rateLimitedLine(r.error.retryAfterS) : `The check did not start: ${r.error.message}`)
   }
 

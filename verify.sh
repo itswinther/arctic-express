@@ -68,6 +68,7 @@ step "unit: batch checks (validation, dedupe, 250 cap, 402, refunds, buyer-only 
 step "unit: per-step Verda models (fallback, reasoning budget, cost per model, label)" npx tsx server/verdamodels.test.ts
 step "unit: sister sites (fingerprints, wallet/IBAN checks, linking, MinHash, roots, shared_operator flag)" npx tsx server/network.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
+step "unit: accounts (Google sign-in, CREEM customer, welcome credits once)" npx tsx server/accounts.test.ts
 
 # Every sponsor API the product depends on answers with real data (needs .env).
 step "sponsor APIs (tools/smoke.sh)" bash tools/smoke.sh

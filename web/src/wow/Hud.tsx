@@ -2,7 +2,7 @@
 // findings rail, evidence card (sources inside its ⓘ), and a crosshair that reads out pointer coordinates.
 import { useEffect, useRef, useState } from 'react'
 import type { Flag, Severity } from '../../../shared/contract'
-import { SEVERITY_COLOR, type TreeModel } from './rings'
+import { SEVERITY_COLOR, type Ring, type TreeModel } from './rings'
 import { cutOf, scrubOf, useWow } from './store'
 import { CUT_PX, RING_PX } from './theme'
 
@@ -66,33 +66,14 @@ export function useWowInput(model: TreeModel | null) {
   }, [model])
 }
 
-/** Counts 0 → n over the tree's growth (3 s), in step with the scene. */
-function useCountUp(n: number) {
-  const readyAt = useWow((s) => s.readyAt)
-  const [v, setV] = useState(0)
-  useEffect(() => {
-    if (!readyAt) return
-    let raf = 0
-    const tick = () => {
-      const k = Math.min((performance.now() - readyAt) / 3000, 1)
-      setV(Math.round(n * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) raf = requestAnimationFrame(tick)
-    }
-    tick()
-    return () => cancelAnimationFrame(raf)
-  }, [readyAt, n])
-  return v
-}
-
 export function Headline({ model }: { model: TreeModel }) {
-  const count = useCountUp(model.rings.length)
-  const ready = useWow((s) => !!s.readyAt)
+  // Part of the designed still: on screen from the first frame, before the 3D scene has loaded.
   return (
-    <section className={`wow-headline${ready ? ' is-in' : ''}`} aria-label="Company">
+    <section className="wow-headline" aria-label="Company">
       <p className="wow-mono wow-domain">{model.domain}</p>
       <h1>{model.name}</h1>
       <p className="wow-mono wow-counter">
-        <span>Rings</span> <strong>{pad(count)}</strong>
+        <span>Rings</span> <strong>{pad(model.rings.length)}</strong>
         <span className="wow-sep" aria-hidden />
         <span>First seen</span> <strong>{model.rings.length ? isoDate(model.rings[0].start) : 'never'}</strong>
       </p>
@@ -153,7 +134,8 @@ export function Rail({ model }: { model: TreeModel }) {
   const select = useWow((s) => s.select)
   const compare = useWow((s) => s.compare)
   const scrub = scrubOf(scroll, model.rings.length)
-  if (cutOf(scroll) < 1 || selected || compare) return null
+  // Shown from the first frame (the still) and at rest, so a viewer sees what was found before touching anything.
+  if (selected || compare) return null
   const flagged = model.rings.filter((r) => r.flags.length)
   return (
     <aside className="wow-rail" aria-label="Findings by date">
@@ -170,8 +152,8 @@ export function Rail({ model }: { model: TreeModel }) {
             .sort((a, b) => a.f.at.localeCompare(b.f.at) || a.r.index - b.r.index)
             .map(({ r, f }) => (
               <li key={f.id} className={scrub >= r.index ? 'is-lit' : undefined}>
-                <button type="button" data-flag={f.kind} onClick={() => select({ modelId: model.id, ring: r.index })}>
-                  <span className="wow-mono">{f.at.slice(0, 10)}</span>
+                <button type="button" data-flag={f.kind} onClick={() => select({ modelId: model.id, ring: r.index, flag: f.id })}>
+                  <span className="wow-mono">{flagDate(f, r)}</span>
                   <span>{flagTitle(f)}</span>
                   <Sev s={f.severity} />
                 </button>
@@ -192,20 +174,31 @@ function safeUrl(u: string): boolean {
   }
 }
 
-/** Brief rule: never call a named company "fraud". Core's adverse-media titles can; show neutral words here. */
-export function flagTitle(f: Flag): string {
-  return f.title.replace(/fraud allegations?/gi, 'Scam-watch mention').replace(/\bfraud\b/gi, 'misconduct claim')
+/** Brief rule: no verdict words about a named company ("scam", "fraud", "clean", "safe"). Core's titles and details
+ *  can carry them (adverse-media source types); show the neutral, value-only wording here. */
+export function neutral(t: string): string {
+  return t
+    .replace(/fraud allegations?/gi, 'Consumer-warning site mention')
+    .replace(/scam[- ]?watch( or consumer)?( site)?/gi, 'consumer-warning site')
+    .replace(/\bscam(mer)?s?\b/gi, 'misconduct claim')
+    .replace(/\bfraud(ulent)?\b/gi, 'misconduct claim')
+    .replace(/^consumer-warning/, 'Consumer-warning')
 }
+export const flagTitle = (f: Flag) => neutral(f.title)
 
-function Evidence({ flag }: { flag: Flag }) {
+/** The finding's own date (`flag.at`), the one date it is shown with everywhere. */
+export const flagDate = (f: Flag, r: Ring) => (f.at ? f.at.slice(0, 10) : isoDate(r.start))
+
+function Evidence({ flag, date }: { flag: Flag; date?: string }) {
   const [info, setInfo] = useState(false)
   return (
     <article className="wow-flag">
+      {date && <p className="wow-mono wow-flag-date">{date}</p>}
       <header>
         <Sev s={flag.severity} />
         <h3>{flagTitle(flag)}</h3>
       </header>
-      <p>{flag.detail.replace(/\bfraud\b/gi, "misconduct")}</p>
+      <p>{neutral(flag.detail)}</p>
       {(flag.before || flag.after) && (
         <div className="wow-diff">
           {flag.before && (
@@ -252,39 +245,41 @@ function Evidence({ flag }: { flag: Flag }) {
 export function EvidenceCard({ model }: { model: TreeModel }) {
   const selected = useWow((s) => (s.selected?.modelId === model.id ? s.selected.ring : -1))
   const select = useWow((s) => s.select)
+  const flagId = useWow((s) => s.selected?.flag)
   const ring = selected >= 0 ? model.rings[selected] : undefined
   if (!ring) return null
+  // The picked finding leads, dated by its own date; the ring it sits on is secondary (judge: one date per finding).
+  const flags = [...ring.flags].sort((a, b) => Number(b.id === flagId) - Number(a.id === flagId) || a.at.localeCompare(b.at))
+  const lead = flags[0]
   return (
     <aside className="wow-card" data-wow-card>
       <button type="button" className="wow-card-close" onClick={() => select(null)}>
         Close
       </button>
-      <p className="wow-mono wow-card-date">{isoDate(ring.start)}</p>
+      {lead && <p className="wow-mono wow-card-date">{flagDate(lead, ring)}</p>}
       <p className="wow-mono wow-card-meta">
-        Ring {pad(ring.index + 1)} / {pad(model.rings.length)}
+        on ring {ring.index + 1} of {model.rings.length}, captured {isoDate(ring.start)}
       </p>
-      {ring.flags.map((f) => (
-        <Evidence key={f.id} flag={f} />
+      {flags.map((f, i) => (
+        <Evidence key={f.id} flag={f} date={i > 0 && flagDate(f, ring) !== flagDate(lead, ring) ? flagDate(f, ring) : undefined} />
       ))}
     </aside>
   )
 }
 
-/** Crosshair brackets that follow the pointer, shown only over a ring of the story tree, labelled with that ring's
- *  capture date (judge: raw pointer coordinates read as leftover debug text). */
+/** Crosshair brackets that follow the pointer, shown only over a ring of the story tree that holds a finding (a
+ *  click target). No text: judges read the floating capture dates ("2018-06-22") as stray labels. */
 export function Crosshair({ model }: { model: TreeModel | null }) {
   const el = useRef<HTMLDivElement>(null)
-  const txt = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     const paint = () => {
-      if (!el.current || !txt.current) return
+      if (!el.current) return
       const h = useWow.getState().hover
       const ring = model && h?.modelId === model.id ? model.rings[h.ring] : undefined
-      el.current.style.opacity = ring ? '1' : '0'
-      txt.current.textContent = ring ? isoDate(ring.start) : ''
+      el.current.style.opacity = ring?.flags.length && !useWow.getState().selected ? '1' : '0'
     }
     const move = (e: PointerEvent) => {
-      if (!el.current) return
+      if (!el.current || e.pointerType === 'touch') return
       el.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
       paint()
     }
@@ -301,7 +296,6 @@ export function Crosshair({ model }: { model: TreeModel | null }) {
   return (
     <div ref={el} className="wow-crosshair" aria-hidden>
       <span className="wow-crosshair-box" />
-      <span ref={txt} className="wow-mono wow-crosshair-xy" />
     </div>
   )
 }

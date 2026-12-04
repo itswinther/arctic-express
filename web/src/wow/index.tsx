@@ -9,24 +9,26 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import { Link } from 'react-router-dom'
 import { BRAND } from '../app/brand'
-import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Component, Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
 import { toTreeModel, type TreeModel } from './rings'
-import * as THREE from 'three'
-import { HOME_AZ, Specimen, specimenLayout, type Layout } from './Specimen'
-import { Stage, pickQuality } from './Stage'
 import { useReducedMotion } from './useReducedMotion'
 import { useWow } from './store'
 import { CUT_PX, RING_PX } from './theme'
 import { Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import './wow.css'
 
+// three.js and the scene load behind the designed still (headline and findings rail are plain DOM).
+const loadScene = () => import('./Scene')
+const Scene = lazy(loadScene)
+
 export { CoreSample } from './CoreSample'
 
 function useCases(): Verification[] | null {
   const [cases, setCases] = useState<Verification[] | null>(null)
   useEffect(() => {
+    void loadScene() // fetch three.js and the scene in parallel with the case data
     let alive = true
     const want = new URLSearchParams(location.search).get('case')
     // A live run made a moment ago (presenter step 2) is not in the frozen list: fetch it by id and add it.
@@ -61,33 +63,14 @@ function pickStory(cases: Verification[]): Verification {
   return cases.find((c) => c.id === id || c.domain === id) ?? hero ?? [...cases].sort((a, b) => score(b) - score(a))[0]
 }
 
-/** The legitimate company shown beside the story on `C`: the longest history with nothing above low. */
+/** The licensed reference company shown beside the story on `C`: the longest history with nothing above low. */
 function pickClean(cases: Verification[], story: Verification): Verification {
   const calm = cases.filter((c) => c.id !== story.id && !c.flags.some((f) => f.severity !== 'low'))
   return [...calm].sort((a, b) => b.layers.length - a.layers.length)[0] ?? cleanCase
 }
 
-/** Two trees side by side: the clean one to the left of the story, as seen from the home camera. */
-function compareLayout(story: Layout, clean: Layout) {
-  const right = new THREE.Vector3(Math.cos(HOME_AZ), 0, -Math.sin(HOME_AZ))
-  const gap = 0.55 * (Math.max(story.shape.height, 1.4) + Math.max(clean.shape.height, 1.4)) + 0.8
-  const offset = right.clone().multiplyScalar(-gap)
-  const H = Math.max(story.shape.height, clean.shape.height, 1.4)
-  const cleanOutside = clean.outside.clone().add(offset)
-  return {
-    offset: [offset.x, offset.y, offset.z] as [number, number, number],
-    views: {
-      overview: { focus: offset.clone().multiplyScalar(0.5).setY(H * 0.46), distance: Math.max(story.overview.distance, clean.overview.distance) + gap * 1.5 },
-      cut: {
-        focus: new THREE.Vector3().lerpVectors(story.outside, cleanOutside, 0.5),
-        distance: Math.max(story.cut.distance, clean.cut.distance) + cleanOutside.distanceTo(story.outside) * 1.05,
-      },
-    },
-  }
-}
-
-const tagOf = (m: { domain: string; rings: unknown[]; flagCount: number }, flags: { severity: string }[]) => {
-  const serious = flags.filter((f) => f.severity !== 'low').length
+const tagOf = (m: TreeModel, v: Verification) => {
+  const serious = v.flags.filter((f) => f.severity !== 'low').length
   return `${m.domain} · ${m.rings.length} rings · ${serious ? `${serious} findings` : 'nothing above low'}`
 }
 
@@ -168,33 +151,32 @@ export default function Wow() {
   const cases = useCases()
   const ready = useWow((s) => !!s.readyAt)
   const reducedMotion = useReducedMotion()
-  const quality = useMemo(pickQuality, [])
   const story = useMemo(() => (cases ? pickStory(cases) : null), [cases])
   const model = useMemo(() => (story ? toTreeModel(story) : null), [story])
-  const layout = useMemo(() => (model ? specimenLayout(model) : null), [model])
   const compare = useWow((s) => s.compare)
-  const clean = useMemo(() => (cases && story ? pickClean(cases, story) : null), [cases, story])
-  const cleanModel = useMemo(() => (clean ? toTreeModel(clean) : null), [clean])
-  const pair = useMemo(
-    () => (layout && cleanModel ? compareLayout(layout, specimenLayout(cleanModel)) : null),
-    [layout, cleanModel],
-  )
-  const views = useMemo(() => (layout ? { ...layout, compare: pair?.views } : null), [layout, pair])
+  const toggleCompare = useWow((s) => s.toggleCompare)
+  const reference = useMemo(() => (cases && story ? pickClean(cases, story) : null), [cases, story])
   useWowInput(model)
   useAutoCut(model, reducedMotion)
+  useEffect(() => {
+    if (model) performance.mark('wow:still')
+  }, [model])
+  useEffect(() => {
+    if (ready) performance.mark('wow:scene')
+  }, [ready])
 
   return (
     <div className="wow-root">
-      <SceneBoundary>
-        {model && views && story && (
-          <Stage views={views} quality={quality} reducedMotion={reducedMotion}>
-            <Specimen model={model} reducedMotion={reducedMotion} tag={compare ? tagOf(model, story.flags) : undefined} />
-            {compare && cleanModel && clean && pair && (
-              <Specimen key={cleanModel.id} model={cleanModel} position={pair.offset} primary={false} reducedMotion={reducedMotion} tag={tagOf(cleanModel, clean.flags)} />
-            )}
-          </Stage>
-        )}
-      </SceneBoundary>
+      <div className="wow-scene">
+        <SceneBoundary>
+          {model && story && (
+            <Suspense fallback={null}>
+              <Scene model={model} story={story} reference={reference} reducedMotion={reducedMotion} tagOf={tagOf} />
+            </Suspense>
+          )}
+        </SceneBoundary>
+        <Loading ready={ready && !!model} />
+      </div>
       <div className="wow-grid" aria-hidden />
       <div className="wow-topshade" aria-hidden />
 
@@ -209,26 +191,29 @@ export default function Wow() {
         <Link to="/proof">Proof</Link>
       </nav>
 
-      {model && (
-        <>
-          <Headline model={model} />
-          <Readout model={model} />
-          <Rail model={model} />
-          <EvidenceCard model={model} />
-        </>
-      )}
-
-      <div className="wow-hint" data-wow-hint>
-        <span>Scroll to cut</span>
-        <span>Drag to turn</span>
-        <span>Click a scar</span>
-        <span>
-          <kbd className="wow-mono">C</kbd> {compare ? 'Hide comparison' : 'Compare with a clean company'}
-        </span>
+      <div className="wow-dock">
+        {model && (
+          <>
+            <Headline model={model} />
+            <Readout model={model} />
+            <Rail model={model} />
+          </>
+        )}
+        <div className="wow-hint" data-wow-hint>
+          <span className="wow-hint-mouse">Scroll to cut</span>
+          <span className="wow-hint-mouse">Drag to turn</span>
+          <span className="wow-hint-touch">Drag to turn</span>
+          <span>{'ontouchstart' in window ? 'Tap' : 'Click'} a scar</span>
+          <button type="button" className="wow-hint-btn" aria-pressed={compare} onClick={toggleCompare}>
+            <kbd className="wow-mono">C</kbd>
+            <span className="wow-long">{compare ? 'Hide comparison' : 'Compare with a licensed firm'}</span>
+            <span className="wow-short">{compare ? 'Hide comparison' : 'Compare'}</span>
+          </button>
+        </div>
       </div>
+      {model && <EvidenceCard model={model} />}
 
       <Crosshair model={model} />
-      <Loading ready={ready && !!model} />
     </div>
   )
 }

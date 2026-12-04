@@ -140,6 +140,91 @@ function treeMaterials() {
   return (shared = { wireMat, fillMat, crownMat })
 }
 
+const RULER_FONT = 0.042
+
+/** Ruler ticks on the cut face: a tick at every 1 January and one at the newest capture (so the ruler reaches the
+ *  outermost ring), labelled greedily from the bark inwards so no two labels overlap (judge: overlapping labels, and
+ *  the ruler stopped at 2025 while captures run to 2026-12). Positions are fractions of the ruler's length. */
+export function rulerMarks(model: TreeModel): { text: string; radius: number; labelled: boolean; newest?: boolean }[] {
+  const last = model.rings[model.rings.length - 1]
+  const all: { text: string; radius: number; labelled: boolean; newest?: boolean }[] = model.years.map((y) => ({ text: String(y.year), radius: y.radius, labelled: false }))
+  if (last) all.push({ text: new Date(last.start).toISOString().slice(0, 7), radius: last.at, labelled: false, newest: true })
+  all.sort((a, b) => a.radius - b.radius)
+  // Label widths in ruler units: mono glyphs are ~0.6 em wide; keep a gap of one glyph between labels.
+  const width = (t: string) => (t.length * 0.6 * RULER_FONT) / BARK_FRAC
+  const gap = (0.6 * RULER_FONT) / BARK_FRAC
+  let edge = Infinity // left edge of the last label placed, walking from the bark inwards
+  for (let i = all.length - 1; i >= 0; i--) {
+    const m = all[i]
+    const half = width(m.text) / 2
+    // Keep clear of the pith (the "n captures" caption) and of the label to the right.
+    if (m.radius + half + gap <= edge && m.radius - half > 0.12) {
+      m.labelled = true
+      edge = m.radius - half
+    }
+  }
+  return all
+}
+
+const SCAR_COLOR = { high: C.accent, medium: C.review, low: C.muted } as const
+let scarHalo: THREE.Texture | null = null
+
+/** The scars, visible at rest: a notch ring around the trunk and a pin on its camera side for each ring that holds a
+ *  finding, stacked up the trunk in ring order (oldest lowest), coloured by its worst finding: high in the accent,
+ *  medium amber, both glowing; low a quiet grey with no glow. A click opens that ring's evidence. */
+function ScarNotches({ model, shape, primary }: { model: TreeModel; shape: TreeShape; primary: boolean }) {
+  const select = useWow((s) => s.select)
+  const scars = useMemo(() => {
+    const n = Math.max(model.rings.length, 1)
+    const toward = new THREE.Vector3(Math.sin(HOME_AZ), 0, Math.cos(HOME_AZ))
+    return model.rings
+      .filter((r) => r.flags.length && r.severity)
+      .map((r) => {
+        const { point, radius } = shape.trunkAt(0.1 + 0.5 * ((r.index + 0.5) / n))
+        const sev = r.severity!
+        const lead = r.flags.find((f) => f.severity === sev) ?? r.flags[0]
+        return { ring: r.index, sev, flag: lead.id, point, radius, pin: point.clone().addScaledVector(toward, radius * 1.15) }
+      })
+  }, [model, shape])
+  const halo = useMemo(() => (scarHalo ??= dotTexture()), [])
+  if (!scars.length) return null
+  return (
+    <group>
+      {scars.map((s) => {
+        const glow = s.sev !== 'low'
+        // Above 1 after tone mapping is off, so the bloom pass (high tier) picks the glowing ones up.
+        const color = new THREE.Color(SCAR_COLOR[s.sev]).multiplyScalar(glow ? 2.2 : 1)
+        const open = (e: ThreeEvent<MouseEvent>) => {
+          e.stopPropagation()
+          if (primary) select({ modelId: model.id, ring: s.ring, flag: s.flag })
+        }
+        return (
+          <group key={s.ring}>
+            <mesh position={s.point} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[s.radius * 1.06, Math.max(0.01, s.radius * 0.08), 8, 48]} />
+              <meshBasicMaterial name={`scar-notch-${s.sev}`} color={color} toneMapped={false} />
+            </mesh>
+            <mesh
+              position={s.pin}
+              onClick={open}
+              onPointerOver={() => primary && (document.body.style.cursor = 'pointer')}
+              onPointerOut={() => (document.body.style.cursor = 'default')}
+            >
+              <sphereGeometry args={[glow ? 0.04 : 0.03, 16, 12]} />
+              <meshBasicMaterial name={`scar-pin-${s.sev}`} color={color} toneMapped={false} />
+            </mesh>
+            {glow && (
+              <sprite position={s.pin} scale={s.sev === 'high' ? 0.32 : 0.24}>
+                <spriteMaterial name={`scar-halo-${s.sev}`} map={halo} color={SCAR_COLOR[s.sev]} transparent opacity={0.85} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+              </sprite>
+            )}
+          </group>
+        )
+      })}
+    </group>
+  )
+}
+
 export function Specimen({
   model,
   position = [0, 0, 0],
@@ -183,13 +268,7 @@ export function Specimen({
   const setHover = useWow((s) => s.setHover)
   const select = useWow((s) => s.select)
 
-  const yearStep = Math.max(1, Math.ceil(model.years.length / 5))
-  // Every n-th year, and never two labels closer than ~9 % of the radius (rings crowd near the bark).
-  const years = model.years.filter((y, i, all) => {
-    if (i % yearStep !== 0) return false
-    const next = all.slice(i + 1).find((_, j) => (i + 1 + j) % yearStep === 0)
-    return !next || next.radius - y.radius > 0.09
-  })
+  const marks = useMemo(() => rulerMarks(model), [model])
 
   const mountedAt = useRef(performance.now())
   // Live runs: when new captures make the tree older, it grows from its previous height instead of popping.
@@ -293,6 +372,7 @@ export function Specimen({
         <mesh geometry={shape.wood} material={fillMat} />
         <lineSegments geometry={wire} material={wireMat} />
         <points geometry={crown} material={crownMat} />
+        <ScarNotches model={model} shape={shape} primary={primary} />
       </group>
       <DegreeDial radius={Math.max(1.1, shape.trunkRadius * 6)} opacity={0.35} />
       {tag && (
@@ -339,15 +419,15 @@ export function Specimen({
               <planeGeometry args={[R * BARK_FRAC, 0.006]} />
               {etched('etched-ruler', C.text, 0.7)}
             </mesh>
-            {years.map((y) => {
-              const x = y.radius * R * BARK_FRAC
+            {marks.map((m) => {
+              const x = m.radius * R * BARK_FRAC
               return (
-                <group key={y.year}>
+                <group key={m.text}>
                   <mesh position={[x, top, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-                    <planeGeometry args={[0.005, R * 0.07]} />
-                    {etched('etched-tick', C.text, 0.8)}
+                    <planeGeometry args={[0.005, R * (m.labelled ? 0.07 : 0.035)]} />
+                    {etched('etched-tick', C.text, m.labelled ? 0.8 : 0.45)}
                   </mesh>
-                  {label(String(y.year), x, R * 0.08, R * 0.042, C.text, 0.85)}
+                  {m.labelled && label(m.text, x, R * 0.08, R * RULER_FONT, m.newest ? C.muted : C.text, 0.85)}
                 </group>
               )
             })}

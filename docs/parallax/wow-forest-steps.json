@@ -1,0 +1,19 @@
+[
+  { "do": "wait", "ms": 4000 },
+  { "do": "shot", "name": "01-forest" },
+  { "do": "drag", "from": [0.932, 0.138], "to": [0.45, 0.53] },
+  { "do": "wait", "ms": 500 },
+  { "do": "shot", "name": "02-hover-front-row" },
+  { "do": "click", "selector": ".forest-alert-main" },
+  { "do": "wait", "ms": 700 },
+  { "do": "shot", "name": "03-alert-fly-in" },
+  { "do": "key", "key": "Escape" },
+  { "do": "wait", "ms": 1500 },
+  { "do": "shot", "name": "04-back" },
+  { "do": "click", "selector": ".forest-info-wrap.is-page .forest-info" },
+  { "do": "wait", "ms": 500 },
+  { "do": "shot", "name": "05-about" },
+  { "do": "click", "selector": ".forest-info-wrap.is-page .forest-info" },
+  { "do": "wait", "ms": 500 },
+  { "do": "shot", "name": "06-end" }
+]

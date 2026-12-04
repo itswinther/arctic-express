@@ -270,28 +270,30 @@ const visitorOf = (r: Response) => {
   const a = visitorOf(first)
   const b = visitorOf(await req('/api/health', PUBLIC))
   assert.notEqual(a, b)
+  // example (frozen) cases are read-only on the public site (server/ownership.ts): a visitor cannot record a decision
   const posted = await req(path, PUBLIC, { method: 'POST', body: { decision: 'request_info' }, cookie: a })
-  assert.equal(posted.status, 200, await posted.clone().text())
-  assert.equal(((await posted.json()) as any).by, 'you')
-  assert.equal(((await (await req(path, PUBLIC, { cookie: a })).json()) as any).decision, 'request_info', 'browser A sees its own')
-  assert.equal(await (await req(path, PUBLIC, { cookie: b })).json(), null, "browser B never sees A's")
+  assert.equal(posted.status, 403, await posted.clone().text())
+  assert.equal(((await posted.json()) as any).error, 'read_only')
+  assert.equal(await (await req(path, PUBLIC, { cookie: a })).json(), null, 'nothing recorded for browser A')
+  assert.equal(await (await req(path, PUBLIC, { cookie: b })).json(), null, 'browser B sees nothing')
   assert.equal(((await (await req(path, LOCAL)).json()) as any).decision, 'approve', 'the local record is untouched')
   assert.equal(await (await req(path, PUBLIC, { cookie: 'tervas_visitor=AAAAAAAAAAAAAAAAAAAAAA.forged' })).json(), null, 'a forged cookie is a new browser')
-  ok('decisions: stored per browser; a visitor sees only its own, never the operator\'s or another visitor\'s (frozen cases included)')
+  ok("decisions: a visitor never sees the operator's decision; example cases are read-only publicly")
 
-  // no free checks on the public site (owner 10:00): each browser its own balance, 0 until it buys; verify -> 402
-  const ca = (await (await req('/api/credits', PUBLIC, { cookie: a })).json()) as any
-  const cb = (await (await req('/api/credits', PUBLIC, { cookie: b })).json()) as any
-  assert.notEqual(ca.customerId, cb.customerId)
+  // no free checks on the public site (owner 10:00): signed out -> 401 sign_in_required; no shared public balance
   assert.equal(credits.FREE_CHECKS_PER_VISITOR, 0)
   assert.equal(credits.PUBLIC_ALLOWANCE_CHECKS, 0)
-  assert.equal(ca.balance, 0)
+  const ca401 = await req('/api/credits', PUBLIC, { cookie: a })
+  assert.equal(ca401.status, 401)
+  assert.equal(((await ca401.json()) as any).error, 'sign_in_required')
   assert.equal((await credits.getBalance('local-public')).balance, 0, 'no shared public free balance')
   const before = ledgerText()
-  const v402 = await req('/api/verify', PUBLIC, { method: 'POST', body: { url: 'someshop.com' }, cookie: a })
-  assert.equal(v402.status, 402)
-  assert.equal(((await v402.json()) as any).error, 'insufficient_credits')
-  assert.equal(ledgerText(), before, 'nothing written for a visitor without credits')
+  const v401 = await req('/api/verify', PUBLIC, { method: 'POST', body: { url: 'someshop.com' }, cookie: a })
+  assert.equal(v401.status, 401)
+  assert.equal(((await v401.json()) as any).error, 'sign_in_required')
+  assert.equal(ledgerText(), before, 'nothing written for a signed-out visitor')
+  const cb = { customerId: `local-public-${/tervas_visitor=([^.]+)\./.exec(b)![1]}` }
+  const ca = { customerId: `local-public-${/tervas_visitor=([^.]+)\./.exec(a)![1]}` }
   // a browser may name its own ledger customer, never another's
   const va = /tervas_visitor=([^.]+)\./.exec(a)![1]
   withVisitorSession({ visitor: va }, () => {
@@ -301,12 +303,12 @@ const visitorOf = (r: Response) => {
     assert.equal(publicCustomerFor(undefined, 'cust_buyer9'), 'cust_buyer9', "a buyer's own purchased credits")
   })
   withVisitorSession({ visitor: newVisitorId() }, () => assert.equal(publicCustomerFor(ca.customerId), null))
-  assert.equal((await req(`/api/credits?customerId=${cb.customerId}`, PUBLIC, { cookie: a })).status, 403)
+  assert.equal((await req(`/api/credits?customerId=${cb.customerId}`, PUBLIC, { cookie: a })).status, 403, "another browser's ledger: refused")
   // rehearsals: the local ledger still resets locally, never through the tunnel
   assert.equal((await credits.getBalance('local-demo')).balance > 0, true)
   assert.equal((await req('/api/credits/reset', LOCAL, { method: 'POST', body: {} })).status, 200)
   assert.equal((await req('/api/credits/reset', PUBLIC, { method: 'POST', body: {} })).status, 403)
-  ok('no free checks: every browser starts at 0 and gets 402; balances per browser; buyer binding kept; local reset only locally')
+  ok('no free checks: signed-out browsers get 401, no shared balance; balances per browser; buyer binding kept; local reset only locally')
 }
 
 console.log(`PASS trainfixes (${n})`)

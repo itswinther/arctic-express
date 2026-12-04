@@ -1,0 +1,102 @@
+/* Accounts: the signed-in chip in the top bar, the Google button slot, the /signin and /account pages. */
+.signin-google {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.signin-google-slot {
+  display: inline-block;
+  min-height: 32px;
+  color-scheme: normal; /* Google's iframe draws its own colours */
+}
+.signin-error {
+  font-size: calc(13 * var(--k));
+  color: var(--review);
+}
+
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: calc(14 * var(--k));
+}
+.account-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: calc(44 * var(--k));
+  color: var(--text);
+  text-decoration: none;
+}
+.account-chip-email {
+  max-width: calc(220 * var(--k));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-chip-balance {
+  font-family: var(--mono);
+  font-size: calc(13 * var(--k));
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: calc(2 * var(--k)) var(--s1);
+}
+.account-chip-link:hover .account-chip-email {
+  text-decoration: underline;
+}
+.account-chip-out {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: calc(44 * var(--k));
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+.account-chip-out:hover {
+  color: var(--text);
+}
+
+.signin-page,
+.account-page {
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--ui);
+}
+.signin-page {
+  display: grid;
+  place-items: center;
+  padding: var(--s3);
+}
+.signin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+  max-width: 28rem;
+}
+.signin-back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+.signin-h {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+  margin: 0;
+}
+.signin-p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  .account-chip-email {
+    display: none;
+  }
+}

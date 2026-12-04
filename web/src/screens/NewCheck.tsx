@@ -12,8 +12,13 @@ export function useCredits(refreshKey: unknown) {
   const [balance, setBalance] = useState<number | null>(null)
   useEffect(() => {
     let alive = true
-    getCredits().then((r) => alive && r.ok && setBalance(r.data.balance))
-    return () => void (alive = false)
+    const load = () => getCredits().then((r) => alive && r.ok && setBalance(r.data.balance))
+    void load()
+    window.addEventListener('tervas:credits', load) // sign-in / sign-out changes whose credits these are
+    return () => {
+      alive = false
+      window.removeEventListener('tervas:credits', load)
+    }
   }, [refreshKey])
   return [balance, setBalance] as const
 }
@@ -80,6 +85,8 @@ export function CreditCount({ value, onChange, label }: { value: number; onChang
 
 export async function buyPack(setError: (s: string | null) => void, credits: number = CREDIT_PURCHASE.defaultCredits) {
   const r = await startCheckout(credits)
+  // Accounts: buying needs a signed-in account (server answers 401 sign_in_required on the public site).
+  if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign('/signin')
   if (r.ok) window.location.assign(r.data.checkoutUrl)
   else setError(`CREEM checkout did not open: ${r.error.message}`)
 }
@@ -113,6 +120,8 @@ export function NewCheckForm({
     if (r.ok) {
       onStarted?.()
       navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true, url: target.trim() } })
+    } else if (r.error.message === 'sign_in_required') {
+      navigate('/signin') // accounts: a check runs on your own account (free checks on the first sign-in)
     } else if (r.error.kind === 'insufficient_credits') {
       setError('No checks left on this account.')
     } else if (r.error.kind === 'rate_limited') {

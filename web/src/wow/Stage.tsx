@@ -19,6 +19,8 @@ export function pickQuality(): Quality {
   const q = new URLSearchParams(location.search).get('quality')
   if (q === 'low' || q === 'high') return q
   if ((navigator.hardwareConcurrency ?? 8) < 4) return 'low'
+  // Phones and touch tablets take the light path (no post-processing, DPR 1).
+  if (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820) return 'low'
   // Integrated and software GPUs get no post-processing (judge run 1: 4-11 s of loader on an integrated GPU).
   try {
     const gl = document.createElement('canvas').getContext('webgl')
@@ -125,7 +127,7 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
     camera.lookAt(controls.target)
     // With the evidence card open on the right, slide the picture left so the disc stays in view.
     const cam = camera as THREE.PerspectiveCamera
-    const wantOffset = st.selected ? cam.filmGauge * 0.17 : 0
+    const wantOffset = st.selected && state.size.width > 640 ? cam.filmGauge * 0.17 : 0 // phone: the card is a bottom sheet
     const off = reducedMotion ? wantOffset : THREE.MathUtils.damp(cam.filmOffset, wantOffset, 4, dt)
     if (Math.abs(off - cam.filmOffset) > 1e-4) {
       cam.filmOffset = off

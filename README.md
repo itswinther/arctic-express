@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://tervas.app"><b>Live: https://tervas.app</b></a> · 5 free checks shared by all visitors, then €1.50 per check + VAT through CREEM (test mode)<br/>
-  <sub>Try <a href="https://tervas.app/cases/new">a live check</a> · <a href="https://tervas.app/wow">the tree rings</a> · <a href="https://tervas.app/proof">the proof</a> · <a href="https://tervas.app/pricing">pricing</a></sub>
+  <a href="https://tervas.app"><b>Live: https://tervas.app</b></a> · sign in with Google, then €1.50 per check (20 for €30) or the €375 Portfolio Sweep, paid through CREEM (live)<br/>
+  <sub>Try <a href="https://tervas.app/cases/new">a live check</a> · <a href="https://tervas.app/wow">the tree rings</a> · <a href="https://tervas.app/proof">the proof</a> · <a href="https://tervas.app/pricing">pricing</a> · <a href="https://tervas.app/sweep">Portfolio Sweep</a></sub>
 </p>
 
 <p align="center">
@@ -62,12 +62,19 @@ Every change since then: [`ground-hack...main`](https://github.com/itswinther/ar
 | --- | --- | --- |
 | Technical improvement (10): how much better did the project get since the Ground Hack? | [Shipped since the Ground Hack](#shipped-since-the-ground-hack), below; each line names its commit | the [compare view](https://github.com/itswinther/arctic-express/compare/ground-hack...main); `bash verify.sh` |
 | Product maturity (10): how good is it now? | [tervas.app](https://tervas.app) on a laptop or a phone: run a check, read the case, buy checks through CREEM | judge and critic reports in [`docs/parallax/`](docs/parallax/) (the ones dated 2026-12-04 list what they found and what we fixed) |
-| Sales (10): any impressive feats on the commercial side? | [Sales today](#sales-today), below | the CREEM ledger in `evidence/sales-*.json`, written from the CREEM API |
+| Sales (10): any impressive feats on the commercial side? | [Sales today](#sales-today), below | the CREEM ledger in `evidence/sales-*.json`, written from the CREEM API by `npx tsx evidence/sales.ts --mode live` |
 
 ### Shipped since the Ground Hack
 
 Only what is live or on `main`, newest first. A line is added when it ships, never before.
 
+- **Payments are live (CREEM live mode).** The site no longer gives free checks: a buyer signs in, then buys 20 checks for €30, a €9 founder pre-check, or the Portfolio Sweep. One switch (`CREEM_MODE`) moves between test and live keys, and refuses a test key in live mode. (`a5b0d93`)
+- **Portfolio Sweep, €375:** up to 250 of a buyer's business customers checked in 48 hours, a ranked report (Escalate, Review, nothing above low), a memo per flagged business, a 30-minute walkthrough, and 30 days of free monitoring for the Escalate cases. Behind it, **batch checks**: paste or upload up to 250 domains, de-duplicated, 3 at a time, refunded when a check fails, a CSV out. Pages `/sweep` and `/batch`. (`a5b0d93`)
+- **Accounts:** Sign in with Google creates the buyer's CREEM customer; a buyer sees only their own checks; the example cases are read-only; running a check or reading a balance needs an account. (`b308cd8`, `f56838c`)
+- **The forest API:** every company we have checked as a tree of rings (frozen cases, the 63-firm evaluation, the young-firm control set), with the watched merchants and their alerts. An alert carries the 72-hour clock card schemes give a payment provider to act on a flagged merchant. Built from files only: `GET /api/forest`, `GET /api/watchlist`, a live alert stream and alert review; a buyer's own checks never reach the public forest. The 3D forest screen on top of it is in the wow lane. (`a5b0d93`, `d4fc8ca`)
+- **Fixes from the judge and critic re-test:** a parked or placeholder site now reads "No operating business on the site today" instead of nothing; adverse media must name the firm; check rows say "No change seen" or "Not checked", never a blank; non-English capture text gets an English gloss with the original kept; decisions are private per browser. The 3D tree rings got a clickable Compare, scars at rest and one date per finding. (`a5b0d93`, `d4fc8ca`)
+- **Phone layout:** every page fits at 390 px. (`a5b0d93`)
+- **More Verda where it helps:** each step can run its own model (`VERDA_MODEL_MEMO`, `_CHANGES`, `_RELEVANCE`); an A/B of stronger models on the same cases kept `deepseek-4-1-flash-1017` ([`evidence/model-ab-202612040805.json`](evidence/model-ab-202612040805.json)). A GPU embedding container on Verda (BGE-M3 on an L40S) backs a new **sister-site detector**: sites that share an operator's fingerprints become shared roots in the forest. On the evaluation set it linked 1 pair of FCA-warned sites and no licensed firm ([`evidence/network-202612040813.json`](evidence/network-202612040813.json)); it is off in checks until a person reviews more pairs. (`a5b0d93`)
 - **The jury's starting point is tagged** `ground-hack` (`7da51be`, GitHub `main` at Thursday's deadline), so every claim below can be checked against it.
 - **A cold judge and an informed critic** re-tested the live site on 2026-12-04; their findings drive today's fixes ([`docs/parallax/checkpoint.md`](docs/parallax/checkpoint.md), "Revision 2026-12-04").
 
@@ -92,7 +99,7 @@ team, other hackers, staff and sponsors, as the rules say. The newest `evidence/
 
 ## ▍New since the first write-up (Ground Hack day)
 
-- **Public site [tervas.app](https://tervas.app):** anyone can run a check; 5 free checks are shared by all visitors, then a CREEM test checkout sells 20 checks for €30. `PUBLIC_SITE=off` in `.env` closes it within seconds, no restart. Pages `/pricing`, `/terms`, `/privacy`.
+- **Public site [tervas.app](https://tervas.app):** on Ground Hack day anyone could run a check; 5 free checks were shared by all visitors, then a CREEM test checkout sold 20 checks for €30 (since the train round: sign-in and live payments, above). `PUBLIC_SITE=off` in `.env` closes it within seconds, no restart. Pages `/pricing`, `/terms`, `/privacy`.
 - **Streamed progress:** each step of a live check appears as it finishes (server-sent events). **Decisions saved on the server:** Approve, Request info, Escalate to EDD, Reject are stored per check.
 - **A baseline:** the obvious rule "escalate every site younger than 6 months" gets 29 of 33 warned, 0 of 30 licensed, 9 of 20 young legitimate, and misses the 4 warned firms on old domains ([`evidence/baseline-age.txt`](evidence/baseline-age.txt)).
 - **Prompt injection, measured:** 9 of 9 real Verda runs ignored planted instructions and kept the FCA warning ([`evidence/injection-202612031410.json`](evidence/injection-202612031410.json)).
@@ -244,20 +251,20 @@ arctic-express/
 
 We'd rather be precise than impressive.
 
-- **Real:** every check on screen and in `evidence/` was a live run against Keenable, Verda and CREEM (test mode). Nothing is synthetic; the 5 cases in `data/cases/` are frozen copies of real runs.
+- **Real:** every check on screen and in `evidence/` was a live run against Keenable, Verda and CREEM (test mode on Ground Hack day, live mode since the train round). Nothing is synthetic; the 5 cases in `data/cases/` are frozen copies of real runs.
 - **The labels are public:** 33 firms from the UK FCA warning list (the 30 newest warnings plus 3 earlier ones) and 30 licensed fintechs named before any run. The warned firms' sites were mostly days old, which makes them easy; the control set of 20 young legitimate firms tests that: 4 of 20 reach Escalate on site age alone. A brand-new site goes to a person; the agent never declines anyone.
 - **Escalate leans on adverse media:** without it, 17 of 33 warned firms reach Escalate (any finding stays 32 of 33). We show both.
 - **A person decides:** the agent sets a risk band (No findings, Review, Escalate) and writes a memo; Approve and Reject are the analyst's buttons, and the screen says so.
 - **Not validated:** precision on a customer's real applications (our pilot offer, `docs/PRICING.md`), non-UK regulators beyond the register lookup, and sites with no archived captures (reported as "no history", never as clean).
-- **CREEM is in test mode;** monitoring usage is metered for pack customers and invoiced only on the Platform plan.
-- **Security items listed, not fixed** ([`security-pass-1.md`](docs/parallax/security-pass-1.md)): the 5 free checks share one public customer, so a visitor could change a decision on another visitor's unpaid check; the CREEM webhook carries no timestamp (replays are de-duplicated); anyone can trigger Check now on a watched domain (rate-capped).
+- **CREEM is in live mode** since the train round; only sales to outsiders after 08:20 on 2026-12-04 are counted, from the CREEM API. Monitoring usage is metered for pack customers and invoiced only on the Platform plan.
+- **Security items** ([`security-pass-1.md`](docs/parallax/security-pass-1.md)): the shared public customer is gone (accounts, private decisions, read-only examples). Still open: the CREEM webhook carries no timestamp (replays are de-duplicated); anyone can trigger Check now on a watched domain (rate-capped).
 
 ## ▍Credits
 
 | | |
 | --- | --- |
 | Web history, search, fetch, monitoring | [Keenable](https://keenable.ai) (Time Machine, Search, Fetch, Monitors) |
-| Payments, credits, usage billing | [CREEM](https://creem.io) (test mode) |
+| Payments, credits, usage billing | [CREEM](https://creem.io) (live mode since 2026-12-04) |
 | Models | `deepseek-4-1-flash-1017` through [Verda Inference](https://verda.com) |
 | 3D | [three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs) (MIT) |
 | Labels | [UK FCA warning list](https://www.fca.org.uk/consumers/warning-list-unauthorised-firms), national regulators' registers |
