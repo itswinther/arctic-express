@@ -495,7 +495,9 @@ function CaseBody({
       )}
 
       <div className="case-grid">
-        <Checks rows={rows} live={running} layers={v.layers} />
+        {/* Critic 4: a check that could not run is a limit of the method, not a finding: off the list once the run is done,
+            counted under the band ("N of M not checked") and named with its reason behind the ⓘ entry. */}
+        <Checks rows={running ? rows : rows.filter((r) => r.word !== 'Not checked')} live={running} layers={v.layers} />
         <aside className="case-side">
           {running && events && <LiveTree v={v} events={events} />}
           {/* Decision first (finding #6): the buttons stay above the fold at 1440 x 900; the memo follows. */}
@@ -616,7 +618,11 @@ export default function CaseView() {
         <CreditsLine balance={shownBalance} />
         {v && (
           <AboutData entry={fmtCount(v.layers.length, 'capture')}>
-            <VerificationAbout v={v} monitor={mon.monitor} />
+            <VerificationAbout
+              v={v}
+              monitor={mon.monitor}
+              notChecked={status === 'running' ? [] : rows.filter((r) => r.word === 'Not checked').map((r) => ({ name: r.name, reason: r.message }))}
+            />
           </AboutData>
         )}
       </TopBar>

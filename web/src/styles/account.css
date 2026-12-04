@@ -153,11 +153,6 @@
   opacity: 0.5;
   cursor: default;
 }
-.plans-row[data-plan='team'] .plans-btn {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #120805;
-}
 
 .sweep {
   padding: var(--s3);

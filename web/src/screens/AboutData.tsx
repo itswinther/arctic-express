@@ -415,7 +415,16 @@ function monitoringLine(u: MonitoringUsage): string {
 }
 
 /** Everything behind the ⓘ for one verification: findings with their sources, captures, method, model, calls, cost vs price. */
-export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: MerchantMonitor | null }) {
+export function VerificationAbout({
+  v,
+  monitor,
+  notChecked = [],
+}: {
+  v: Verification
+  monitor?: MerchantMonitor | null
+  /** Checks that could not run on this site, with the reason (critic 4: off the list, named here). */
+  notChecked?: { name: string; reason: string }[]
+}) {
   const e = v.economics
   // Price shown is today's price per check from CREDIT_PACK (frozen cases stored the price of their day).
   const price = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
@@ -425,6 +434,18 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
   const usage = useMonitoringUsage()
   return (
     <>
+      {notChecked.length > 0 && (
+        <AboutSection title="Not checked">
+          <p className="about-text">The site gave nothing to compare for these checks, so they did not run. Check them in the company register.</p>
+          <div data-not-checked>
+            {notChecked.map((n) => (
+              <p key={n.name} className="about-text">
+                {n.name}: {n.reason}
+              </p>
+            ))}
+          </div>
+        </AboutSection>
+      )}
       <AboutSection title="Sources per finding">
         {findings.length === 0 && <p className="about-text">No findings in this check.</p>}
         <ol className="about-findings">
