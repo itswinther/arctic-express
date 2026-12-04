@@ -11,6 +11,7 @@ import { AboutDataProvider } from '../screens/AboutData'
 import { PresenterProvider } from './presenter'
 
 const Wow = lazy(() => import('../wow/index.tsx'))
+const Forest = lazy(() => import('../wow/forest/index.tsx'))
 
 export function App() {
   return (
@@ -22,6 +23,7 @@ export function App() {
               <Route path="/" element={<Opening />} />
               <Route path="/proof" element={<Proof />} />
               <Route path="/wow" element={<Wow />} />
+              <Route path="/forest" element={<Forest />} />
               <Route path="/cases/new" element={<CaseView />} />
               <Route path="/cases/:id" element={<CaseView />} />
               <Route path="/credits/return" element={<CreditsReturn />} />

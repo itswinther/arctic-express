@@ -18,6 +18,9 @@ type ForestState = {
   focus: string | null
   /** Set (by either lane) to enter that tree's rings: INTERACTION navigates to /wow?case=<id>&play=full&from=forest. */
   openRequest: string | null
+  /** Set by INTERACTION when the hand-over to the tree view starts (second Enter / Open rings / double-click):
+   *  WORLD dissolves every other tree and eases the camera to the hand-over pose; INTERACTION fades out and navigates. */
+  leaving: { domain: string; at: number } | null
   placements: Record<string, TreePlacement>
   /** Pushed by INTERACTION as alerts arrive; WORLD grows each one on its tree. */
   liveScars: LiveScar[]
@@ -27,6 +30,7 @@ type ForestState = {
   setReady: () => void
   setFocus: (domain: string | null) => void
   requestOpen: (domain: string | null) => void
+  setLeaving: (domain: string | null) => void
   setPlacements: (p: Record<string, TreePlacement>) => void
   addLiveScar: (s: LiveScar) => void
 }
@@ -38,6 +42,7 @@ export const useForest = create<ForestState>((set) => ({
   readyAt: null,
   focus: null,
   openRequest: null,
+  leaving: null,
   placements: {},
   liveScars: [],
   setHover: (hover) => set({ hover }),
@@ -46,6 +51,7 @@ export const useForest = create<ForestState>((set) => ({
   setReady: () => set((s) => (s.readyAt ? s : { readyAt: performance.now() })),
   setFocus: (focus) => set({ focus }),
   requestOpen: (openRequest) => set({ openRequest }),
+  setLeaving: (d) => set({ leaving: d ? { domain: d, at: performance.now() } : null }),
   setPlacements: (placements) => set({ placements }),
   addLiveScar: (s) => set((st) => (st.liveScars.some((x) => x.alertId === s.alertId) ? st : { liveScars: [...st.liveScars, s] })),
 }))
