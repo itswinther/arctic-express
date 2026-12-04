@@ -62,7 +62,7 @@ export function StandardPlans() {
     setBusy(null)
   }
   const rows: Row[] = [
-    ...(welcomeChecks > 0
+    ...(welcomeChecks > 0 && !me
       ? [
           {
             key: 'trial',
