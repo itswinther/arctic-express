@@ -12,10 +12,11 @@ import { TopBar } from '../screens/TopBar'
 import { Component, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
-import { toTreeModel, type TreeModel } from './rings'
+import { quietCheck, toTreeModel, type TreeModel } from './rings'
 import { useReducedMotion } from './useReducedMotion'
 import { takeHandover, useWow } from './store'
-import { CUT_PX, RING_PX } from './theme'
+import { CUE_DEFAULT, CUT_PX, RING_PX } from './theme'
+import { AboutData, AboutSection } from '../screens/AboutData'
 import { Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import { SearchBox } from './Search'
 import './wow.css'
@@ -271,6 +272,27 @@ function Veil({ ready, onGone }: { ready: boolean; onGone: () => void }) {
   return <div className={`wow-veil${ready ? ' is-out' : ''}`} aria-hidden />
 }
 
+/** With the cue switched on, the page's ⓘ says what the cue means and what it does not mean. */
+function CueAbout({ story, model }: { story: Verification; model: TreeModel }) {
+  const n = model.rings.length
+  return (
+    <AboutData entry={`${n} ${n === 1 ? 'capture' : 'captures'}`}>
+      <AboutSection title="The faint light under a tree">
+        <p>
+          {quietCheck(story)
+            ? `No findings above low · ${n} ${n === 1 ? 'capture' : 'captures'}.`
+            : 'Not shown for this company: the check has a finding above low, or it did not finish, or it has no captures.'}
+        </p>
+        <p>
+          It appears only when a finished, complete check of the company's web history found nothing above low. It is a
+          fact about this check, not an approval of the company: a person reviews the case and decides.
+        </p>
+        <p>It is never shown for a check that failed, is incomplete or has no captures.</p>
+      </AboutSection>
+    </AboutData>
+  )
+}
+
 /** One Wow per URL: a new ?case inside the SPA starts a fresh visit (shared scene state reset). */
 export default function WowRoute() {
   const { search } = useLocation()
@@ -306,6 +328,7 @@ function Wow() {
   // Bare /wow (no ?case): the example tree with a search box in place of the title, rail closed until asked.
   const bare = useState(() => !param('case'))[0]
   const [exampleOpen, setExampleOpen] = useState(false)
+  const cue = useState(() => CUE_DEFAULT || param('cue') === '1')[0]
   const [searching, setSearching] = useState(false)
   const cases = useCases()
   const ready = useWow((s) => !!s.readyAt)
@@ -330,7 +353,7 @@ function Wow() {
         <SceneBoundary>
           {model && story && (
             <Suspense fallback={null}>
-              <Scene model={model} story={story} reference={reference} reducedMotion={reducedMotion} tagOf={tagOf} />
+              <Scene model={model} story={story} reference={reference} reducedMotion={reducedMotion} tagOf={tagOf} cue={cue} />
             </Suspense>
           )}
         </SceneBoundary>
@@ -343,6 +366,7 @@ function Wow() {
       <div className="wow-bar" ref={barRef}>
         <TopBar
           caseId={story?.id}
+          children={cue && story && model ? <CueAbout story={story} model={model} /> : undefined}
           left={
             fromForest ? (
               <Link to="/forest" className="wow-back" data-wow-back onClick={backToForest}>
