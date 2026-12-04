@@ -81,6 +81,39 @@
   border-top: 1px solid var(--line);
   max-width: 44em;
 }
+/* "Example" tab: the example opens in place under the check box (owner 2026-12-04) */
+.home-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 calc(14 * var(--k));
+  margin-top: calc(-1 * var(--s3) - 1px); /* sits on the divider like a tab */
+  border: 1px solid var(--line);
+  border-top-color: transparent;
+  border-radius: 0 0 calc(10 * var(--k)) calc(10 * var(--k));
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: calc(14 * var(--k));
+  font-weight: 600;
+  cursor: pointer;
+}
+.home-tab:hover,
+.home-tab.is-open {
+  color: var(--text);
+}
+.home-tab-chev {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+.home-tab.is-open .home-tab-chev {
+  transform: rotate(180deg);
+}
+.home-example-body {
+  margin-top: var(--s2);
+}
 .home-example-text {
   margin: 0;
   font-size: clamp(18px, 1.4vw, 22px);

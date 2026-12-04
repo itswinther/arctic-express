@@ -15,6 +15,8 @@ export default function Opening() {
   const [cases, setCases] = useState<Verification[] | null>(null)
   const [balance] = useCredits('opening')
   const presenter = usePresenter()
+  // Owner 2026-12-04: the home page says what Tervas does first; the example waits behind an "Example" tab in the same spot.
+  const [showExample, setShowExample] = useState(false)
   useEffect(() => {
     // Start loading the wow screen's code now, so the click into it does not wait for the download (wow fix 6).
     const t = setTimeout(() => void import('../wow/index.tsx'), 800)
@@ -56,8 +58,8 @@ export default function Opening() {
         <div className="home">
           <h1 className="home-h arrive">Check any business by its web history</h1>
           <p className="home-sub arrive" style={{ '--delay': '0.15s' } as React.CSSProperties}>
-            Every archived capture of its website, read by an agent: what changed, when, and the source for each finding. €1.50 a
-            check, your first one free.
+            Before you onboard a business, see what it used to be. An agent reads every archived capture of its website: what
+            changed, when, and the source for each finding. €1.50 a check, your first one free.
           </p>
           <div className="home-check arrive" style={{ '--delay': '0.3s' } as React.CSSProperties}>
             <NewCheckForm balance={balance} size="large" />
@@ -67,13 +69,30 @@ export default function Opening() {
           </div>
           {story && (
             <div className="home-example arrive" style={{ '--delay': '0.45s' } as React.CSSProperties}>
-              <p className="home-example-text" data-opening-sentence>
-                {story.sentence}
-              </p>
-              <p className="home-example-meta num">{story.supportLine}</p>
-              <Link className="home-example-link" to={`/wow?case=${encodeURIComponent(story.caseId)}`} data-next>
-                See its history <span aria-hidden>→</span>
-              </Link>
+              <button
+                type="button"
+                className={`home-tab${showExample ? ' is-open' : ''}`}
+                aria-expanded={showExample}
+                aria-controls="home-example-body"
+                onClick={() => setShowExample((x) => !x)}
+                data-example-tab
+              >
+                Example
+                <svg className="home-tab-chev" viewBox="0 0 20 20" aria-hidden>
+                  <path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {showExample && (
+                <div id="home-example-body" className="home-example-body">
+                  <p className="home-example-text" data-opening-sentence>
+                    {story.sentence}
+                  </p>
+                  <p className="home-example-meta num">{story.supportLine}</p>
+                  <Link className="home-example-link" to={`/wow?case=${encodeURIComponent(story.caseId)}`} data-next>
+                    See its history <span aria-hidden>→</span>
+                  </Link>
+                </div>
+              )}
             </div>
           )}
         </div>

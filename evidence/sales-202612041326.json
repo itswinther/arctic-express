@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-04T13:26:02.136Z",
+  "mode": "live",
+  "since": "2026-12-04T06:20:00.000Z",
+  "source": "CREEM GET /v1/transactions/search",
+  "rows": [],
+  "excludedBeforeSince": 0,
+  "totals": {
+    "counted": {
+      "payments": 0,
+      "byCurrency": {}
+    },
+    "byClass": {
+      "outside": 0,
+      "team": 0,
+      "hacker": 0,
+      "staff": 0,
+      "sponsor": 0,
+      "unclassified": 0
+    },
+    "payments": 0
+  }
+}
