@@ -23,9 +23,15 @@ const easeInOut = (x: number) => {
 /** Direction from the tree towards the camera's home position (matches Stage's HOME_AZ). */
 export const HOME_AZ = 0.42
 
-export function cookieRadius(model: TreeModel) {
-  return 0.34 + 0.1 * Math.min(model.ageYears, 12)
+/** The cut disc's radius: a magnified cross-section for grown trees, but never more than ~5.6 trunk radii, so a
+ *  sapling's slice stays in proportion with its trunk (mik: a sapling's disc was a huge black ball). */
+export function cookieRadius(model: TreeModel, trunkRadius = Infinity) {
+  return Math.min(0.34 + 0.1 * Math.min(model.ageYears, 12), trunkRadius * 5.6)
 }
+
+/** Size of the whole scene around a tree, 1 for grown trees (unchanged framing) and down to 0.22 for a sapling: the
+ *  camera moves in instead of the tree being drawn bigger. */
+export const sceneScale = (shape: TreeShape) => Math.min(Math.max(shape.height / 3.2, 0.22), 1)
 
 export interface View {
   focus: THREE.Vector3
@@ -36,6 +42,8 @@ export interface Layout {
   shape: TreeShape
   R: number
   thickness: number
+  /** sceneScale: distances and offsets around the tree scale with it. */
+  k: number
   /** Disc centre inside the trunk (before the cut) and in front of the tree (after). */
   inside: THREE.Vector3
   outside: THREE.Vector3
@@ -45,18 +53,21 @@ export interface Layout {
 
 export function specimenLayout(model: TreeModel): Layout {
   const shape = growTree(model.ageYears, model.seed)
-  const R = cookieRadius(model)
+  const R = cookieRadius(model, shape.trunkRadius)
+  const k = sceneScale(shape)
   const toward = new THREE.Vector3(Math.sin(HOME_AZ), 0, Math.cos(HOME_AZ))
-  const outside = toward.multiplyScalar(shape.trunkRadius + R + 1.15).setY(Math.max(R + 0.5, 1.05))
-  const H = Math.max(shape.height, 1.4)
+  const outside = toward.multiplyScalar(shape.trunkRadius + R + 1.15 * k).setY(Math.max(R + 0.5 * k, 1.05 * k))
+  const H = Math.max(shape.height, 1.4 * k)
   return {
     shape,
     R,
-    thickness: 0.1 + R * 0.06,
+    // A flat slice: thickness in proportion to the radius (a fixed 0.1 made small discs read as balls).
+    thickness: R * 0.13,
+    k,
     inside: new THREE.Vector3(0, shape.cutHeight, 0),
     outside,
-    overview: { focus: new THREE.Vector3(0, H * 0.46, 0), distance: Math.max(7, H * 2.6) },
-    cut: { focus: outside.clone(), distance: R * 4.8 + 1.6 },
+    overview: { focus: new THREE.Vector3(0, H * 0.46, 0), distance: Math.max(7 * k, H * 2.6) },
+    cut: { focus: outside.clone(), distance: R * 4.8 + 1.6 * k },
   }
 }
 
@@ -192,8 +203,10 @@ function ScarNotches({ model, shape, primary }: { model: TreeModel; shape: TreeS
     <group>
       {scars.map((s) => {
         const glow = s.sev !== 'low'
-        // Above 1 after tone mapping is off, so the bloom pass (high tier) picks the glowing ones up.
-        const color = new THREE.Color(SCAR_COLOR[s.sev]).multiplyScalar(glow ? 2.2 : 1)
+        // Just above 1 with tone mapping off, so the bloom pass (high tier) picks the glowing ones up; kept low so a
+        // small mark stays crisp instead of blooming into a blob. Pin and halo scale with the trunk (saplings).
+        const color = new THREE.Color(SCAR_COLOR[s.sev]).multiplyScalar(glow ? 1.5 : 1)
+        const pin = Math.min(Math.max(s.radius * 0.22, 0.006), 0.04) * (glow ? 1 : 0.8)
         const open = (e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation()
           if (primary) select({ modelId: model.id, ring: s.ring, flag: s.flag })
@@ -201,7 +214,7 @@ function ScarNotches({ model, shape, primary }: { model: TreeModel; shape: TreeS
         return (
           <group key={s.ring}>
             <mesh position={s.point} rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[s.radius * 1.06, Math.max(0.01, s.radius * 0.08), 8, 48]} />
+              <torusGeometry args={[s.radius * 1.06, s.radius * 0.08, 8, 48]} />
               <meshBasicMaterial name={`scar-notch-${s.sev}`} color={color} toneMapped={false} />
             </mesh>
             <mesh
@@ -210,12 +223,12 @@ function ScarNotches({ model, shape, primary }: { model: TreeModel; shape: TreeS
               onPointerOver={() => primary && (document.body.style.cursor = 'pointer')}
               onPointerOut={() => (document.body.style.cursor = 'default')}
             >
-              <sphereGeometry args={[glow ? 0.04 : 0.03, 16, 12]} />
+              <sphereGeometry args={[pin, 16, 12]} />
               <meshBasicMaterial name={`scar-pin-${s.sev}`} color={color} toneMapped={false} />
             </mesh>
             {glow && (
-              <sprite position={s.pin} scale={s.sev === 'high' ? 0.32 : 0.24}>
-                <spriteMaterial name={`scar-halo-${s.sev}`} map={halo} color={SCAR_COLOR[s.sev]} transparent opacity={0.85} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+              <sprite position={s.pin} scale={pin * (s.sev === 'high' ? 7 : 5.5)}>
+                <spriteMaterial name={`scar-halo-${s.sev}`} map={halo} color={SCAR_COLOR[s.sev]} transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
               </sprite>
             )}
           </group>
@@ -245,12 +258,20 @@ export function Specimen({
 }) {
   const bark = useBark()
   const layout = useMemo(() => specimenLayout(model), [model])
-  const { shape, R, thickness } = layout
+  const { shape, R, thickness, k } = layout
   // The tree is drawn as an instrument would: a triangulated wireframe over a dark fill (hides the back lines)
   // and a crown of fine points. Only the cut log is solid.
   const wire = useMemo(() => woodWire(shape), [shape])
   const crown = useMemo(() => crownPoints(shape, model.seed), [shape, model.seed])
-  const { wireMat, fillMat, crownMat } = useMemo(treeMaterials, [])
+  const { wireMat, fillMat, crownMat: sharedCrown } = useMemo(treeMaterials, [])
+  // Crown points sized with the tree: a sapling seen close up keeps fine points, not big dots.
+  const crownMat = useMemo(() => {
+    if (layout.k >= 1) return sharedCrown
+    const m = sharedCrown.clone()
+    m.onBeforeCompile = sharedCrown.onBeforeCompile
+    m.size = sharedCrown.size * Math.max(layout.k, 0.3)
+    return m
+  }, [sharedCrown, layout.k])
   const { material: ringMat, uniforms } = useMemo(makeRingMaterial, [])
   useEffect(() => writeRings(uniforms, model), [uniforms, model])
 
@@ -286,7 +307,7 @@ export function Specimen({
     if (!st.readyAt) return
     const born = primary ? st.readyAt : Math.max(st.readyAt, mountedAt.current)
     const t = (performance.now() - born) / 1000 - startAt
-    let grow = reducedMotion ? 1 : easeOut(t / 3)
+    let grow = reducedMotion || st.instant ? 1 : easeOut(t / 3)
     const rs = reshape.current
     if (rs && !reducedMotion) grow *= THREE.MathUtils.lerp(rs.from, 1, easeOut((performance.now() - rs.at) / 1400))
     if (tree.current) tree.current.scale.setScalar(Math.max(grow, 0.0001))
@@ -314,7 +335,7 @@ export function Specimen({
     if (g) {
       g.visible = p > 0.005
       g.position.lerpVectors(layout.inside, layout.outside, p)
-      if (!reducedMotion) g.position.y += Math.sin(state.clock.elapsedTime * 0.8) * 0.03 * p
+      if (!reducedMotion) g.position.y += Math.sin(state.clock.elapsedTime * 0.8) * 0.03 * k * p
       // From a horizontal slice of the trunk to a face turned towards the camera, slightly angled to show depth.
       const world = new THREE.Vector3()
       g.getWorldPosition(world)
@@ -326,8 +347,8 @@ export function Specimen({
     }
     // The caption sits above the crown, then under the disc once it is cut out.
     if (tagAnchor.current) {
-      const above = Math.max(shape.height, 1.4) + 0.35
-      tagAnchor.current.position.set(layout.outside.x * p, THREE.MathUtils.lerp(above, layout.outside.y - R - 0.22, p), layout.outside.z * p)
+      const above = Math.max(shape.height, 1.4 * k) + 0.35 * k
+      tagAnchor.current.position.set(layout.outside.x * p, THREE.MathUtils.lerp(above, layout.outside.y - R - 0.22 * k, p), layout.outside.z * p)
     }
     // The etched ruler and year labels fade in once the slice is out.
     if (ruler.current) {
@@ -355,7 +376,7 @@ export function Specimen({
     return ringAt(model, rr / BARK_FRAC)
   }
 
-  const top = thickness / 2 + 0.0015
+  const top = thickness / 2 + Math.min(0.0015, R * 0.002)
   const etched = (name: string, color: string, opacity: number) => (
     <meshBasicMaterial name={name} color={color} transparent opacity={opacity} depthWrite={false} toneMapped={false} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} userData={{ baseOpacity: opacity }} />
   )
@@ -374,9 +395,9 @@ export function Specimen({
         <points geometry={crown} material={crownMat} />
         <ScarNotches model={model} shape={shape} primary={primary} />
       </group>
-      <DegreeDial radius={Math.max(1.1, shape.trunkRadius * 6)} opacity={0.35} />
+      <DegreeDial radius={Math.max(1.1 * k, shape.trunkRadius * 6)} opacity={0.35} />
       {tag && (
-        <group ref={tagAnchor} position={[0, Math.max(shape.height, 1.4) + 0.35, 0]}>
+        <group ref={tagAnchor} position={[0, Math.max(shape.height, 1.4 * k) + 0.35 * k, 0]}>
           <Html center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
             <p className="wow-tag wow-mono">{tag}</p>
           </Html>
@@ -416,7 +437,7 @@ export function Specimen({
           {/* A measuring ruler etched on the face: pith → bark, a tick and a year at each 1 January. */}
           <group ref={ruler} visible={false}>
             <mesh position={[(R * BARK_FRAC) / 2, top, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-              <planeGeometry args={[R * BARK_FRAC, 0.006]} />
+              <planeGeometry args={[R * BARK_FRAC, R * 0.0055]} />
               {etched('etched-ruler', C.text, 0.7)}
             </mesh>
             {marks.map((m) => {
@@ -424,7 +445,7 @@ export function Specimen({
               return (
                 <group key={m.text}>
                   <mesh position={[x, top, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-                    <planeGeometry args={[0.005, R * (m.labelled ? 0.07 : 0.035)]} />
+                    <planeGeometry args={[R * 0.0045, R * (m.labelled ? 0.07 : 0.035)]} />
                     {etched('etched-tick', C.text, m.labelled ? 0.8 : 0.45)}
                   </mesh>
                   {m.labelled && label(m.text, x, R * 0.08, R * RULER_FONT, m.newest ? C.muted : C.text, 0.85)}
@@ -432,10 +453,10 @@ export function Specimen({
               )
             })}
             <mesh ref={marker} position={[0, top + 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
-              <planeGeometry args={[0.012, R * 0.16]} />
+              <planeGeometry args={[R * 0.011, R * 0.16]} />
               {etched('readout-marker', C.text, 1)}
             </mesh>
-            {label(`${model.rings.length} captures`, R * 0.04, -R * 0.06, R * 0.03, C.muted, 0.9, 'left')}
+            {label(`${model.rings.length} ${model.rings.length === 1 ? 'capture' : 'captures'}`, R * 0.04, -R * 0.06, R * 0.03, C.muted, 0.9, 'left')}
           </group>
         </group>
       </group>

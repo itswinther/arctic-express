@@ -582,3 +582,31 @@
   .forest-sweep { margin-top: 6px; }
   .forest-pop { width: min(290px, calc(100vw - 48px)); }
 }
+
+/* Hand-over to the tree view: the HUD fades (300 ms), then a ground-coloured veil comes up (250 ms) and blocks input. */
+.forest-hud.is-leaving > :not(.forest-veil) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease !important;
+}
+.forest-hud.is-leaving * { pointer-events: none !important; }
+.forest-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0b0d10;
+  opacity: 0;
+  pointer-events: auto;
+  cursor: progress;
+  transition: opacity 0.25s ease;
+}
+.forest-veil.is-on { opacity: 1; }
+
+/* Shared site top bar over the scene: same position and size as on /proof (base.css .bar), made in-flow inside an
+   absolutely placed wrapper so the wrapper has a box (the gate reads data-wow-back on it). */
+.forest-topbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 6;
+}
+.forest-topbar .bar { position: relative; background: transparent; }

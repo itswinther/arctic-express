@@ -37,6 +37,9 @@ export function SiteNav({ caseId }: { caseId?: string }) {
       <NavLink to={caseId ? `/wow?case=${encodeURIComponent(caseId)}` : '/wow'} className={cls}>
         Tree view
       </NavLink>
+      <NavLink to="/forest" className={cls}>
+        Forest
+      </NavLink>
       <NavLink to="/proof" className={cls}>
         Proof
       </NavLink>

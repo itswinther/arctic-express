@@ -28,6 +28,8 @@ export function useWowInput(model: TreeModel | null) {
     // The evidence card keeps its own scrolling.
     const onWheel = (e: WheelEvent) => {
       if (e.target instanceof Element && e.target.closest('.wow-card')) return
+      const list = e.target instanceof Element ? e.target.closest('.wow-rail ol') : null
+      if (list && list.scrollHeight > list.clientHeight) return // a long findings list scrolls itself
       e.preventDefault()
       const px = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY
       st().addScroll(px)

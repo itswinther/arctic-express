@@ -1,11 +1,12 @@
 // INTERACTION lane: the DOM over the forest. Nav, headline, hover tooltip, legend, alert rail with the 72 h clock,
-// LIVE line, companies sidebar + keyboard, tree card (credit notice, watch), page ⓘ, loading state and control hint.
+// LIVE line, companies sidebar + keyboard, tree card (credit notice, watch), two-step open with the hand-over veil,
+// page ⓘ, loading state and control hint.
 // Values, never verdicts. Pointer events only on controls: the canvas underneath owns drag, hover and click.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../../../shared/contract'
 import type { ForestTree, Severity, TreeGroup, WatchAlert } from '../../../../../shared/contract'
-import { BRAND } from '../../../app/brand'
+import { TopBar } from '../../../screens/TopBar'
 import { useForest } from '../store'
 import type { ForestHudProps, LiveScar } from '../types'
 import { isAlert, markWatched } from './data'
@@ -221,7 +222,6 @@ const WATCH_PRICE = `€${MONITORING_PRICE_EUR.toFixed(2)}/month`
 
 function TreeCard({ tree, source }: { tree: ForestTree; source: 'api' | 'fixture' }) {
   const select = useForest((s) => s.select)
-  const requestOpen = useForest((s) => s.requestOpen)
   const live = useForest((s) => s.liveScars)
   const navigate = useNavigate()
   const [notice, setNotice] = useState(false)
@@ -284,7 +284,7 @@ function TreeCard({ tree, source }: { tree: ForestTree; source: 'api' | 'fixture
         <p className="forest-card-calm">No findings in {plural(tree.rings.length, 'capture')}.</p>
       )}
       <div className="forest-card-actions">
-        <button type="button" className="forest-btn is-primary" data-open-rings onClick={() => requestOpen(tree.domain)}>
+        <button type="button" className="forest-btn is-primary" data-open-rings onClick={() => advance(tree.domain)}>
           Open rings <kbd aria-hidden>↵</kbd>
         </button>
         <button type="button" className="forest-btn" data-check-again aria-expanded={notice} onClick={() => setNotice((v) => !v)}>
@@ -325,16 +325,119 @@ function TreeCard({ tree, source }: { tree: ForestTree; source: 'api' | 'fixture
   )
 }
 
-/** openRequest (Enter, double-click, "Open rings") → the tree view plays this saved run in full. No credit: saved runs. */
-function useOpenRequest(trees: Map<string, ForestTree>) {
-  const openRequest = useForest((s) => s.openRequest)
+/* ---------- Two-step open and the hand-over to the tree view ---------- */
+
+/** Enter, "Open rings", double-click: the first press selects (fly-in + card); pressed again on the selected tree it
+ *  hands over (WORLD dissolves the other trees, the veil comes up, /wow opens on that tree). */
+function advance(domain: string | null | undefined) {
+  if (!domain) return
+  const st = useForest.getState()
+  if (st.leaving) return
+  if (st.selected !== domain) {
+    st.setFocus(domain)
+    st.select(domain)
+  } else st.setLeaving(domain)
+}
+
+const SAVED_KEY = 'tervas.forest.selected'
+const readSaved = () => {
+  try {
+    return sessionStorage.getItem(SAVED_KEY)
+  } catch {
+    return null
+  }
+}
+const writeSaved = (d: string | null) => {
+  try {
+    if (d) sessionStorage.setItem(SAVED_KEY, d)
+    else sessionStorage.removeItem(SAVED_KEY)
+  } catch {
+    /* storage blocked: Back just opens the forest unselected */
+  }
+}
+
+/** Warm what /wow will read for this tree while the user looks at the card, so it is ready under the veil.
+ *  (The /wow chunk itself is not imported here: web/src/wow/index.tsx reads ?from= at module load.) */
+const warmed = new Set<string>()
+function prefetchCase(tree: ForestTree) {
+  if (warmed.has(tree.verificationId)) return
+  warmed.add(tree.verificationId)
+  // Warm the tree view's chunk too, so the hand-over lands on a ready page (it reads its URL params per mount).
+  void import('../../index.tsx').catch(() => {})
+  const evaluated = tree.group === 'warned' || tree.group === 'licensed' || tree.group === 'young_licensed'
+  const url = evaluated ? `/wow/runs/${encodeURIComponent(tree.verificationId)}.json` : '/api/cases'
+  fetch(url, { headers: { accept: 'application/json' } }).catch(() => undefined)
+}
+
+const LEAVE_VEIL_MS = 750
+const LEAVE_GO_MS = 1000
+
+function useHandOver(trees: Map<string, ForestTree>, ready: boolean, reducedMotion: boolean) {
   const navigate = useNavigate()
+  const leaving = useForest((s) => s.leaving)
+  const openRequest = useForest((s) => s.openRequest)
+  const selected = useForest((s) => s.selected)
+  const [veil, setVeil] = useState(false)
+  const saved = useRef<string | null>(null)
+
+  // Mount: clear a hand-over left from the last visit, remember the tree to restore, keep the selection in storage.
+  useEffect(() => {
+    const st = useForest.getState()
+    st.setLeaving(null)
+    st.requestOpen(null)
+    saved.current = readSaved()
+    if (st.selected) st.select(null)
+    const unsub = useForest.subscribe((s, p) => s.selected !== p.selected && writeSaved(s.selected))
+    return () => {
+      unsub()
+      useForest.getState().setLeaving(null)
+    }
+  }, [])
+
+  // Back from the tree view: the same tree selected, its card open (after the world stands, so it flies there).
+  useEffect(() => {
+    const d = saved.current
+    // The API's trees may arrive after the fixture: wait until the saved tree is in the forest.
+    if (!ready || !d || !trees.has(d)) return
+    saved.current = null
+    const t = window.setTimeout(() => {
+      const st = useForest.getState()
+      st.setFocus(d)
+      st.select(d)
+    }, 250)
+    return () => clearTimeout(t)
+  }, [ready, trees])
+
+  // Double-click in the world (openRequest) takes the same two steps.
   useEffect(() => {
     if (!openRequest) return
-    const tree = trees.get(openRequest)
     useForest.getState().requestOpen(null)
-    if (tree) navigate(`/wow?case=${encodeURIComponent(tree.verificationId)}&play=full&from=forest`)
-  }, [openRequest, trees, navigate])
+    advance(openRequest)
+  }, [openRequest])
+
+  useEffect(() => {
+    const t = selected ? trees.get(selected) : undefined
+    if (t) prefetchCase(t)
+  }, [selected, trees])
+
+  useEffect(() => {
+    if (!leaving) return setVeil(false)
+    const tree = trees.get(leaving.domain)
+    const veilAt = reducedMotion ? 0 : LEAVE_VEIL_MS
+    const goAt = reducedMotion ? 260 : LEAVE_GO_MS
+    const t1 = window.setTimeout(() => setVeil(true), veilAt)
+    const t2 = window.setTimeout(() => {
+      if (!tree) return useForest.getState().setLeaving(null)
+      writeSaved(tree.domain)
+      navigate(`/wow?case=${encodeURIComponent(tree.verificationId)}&from=forest`)
+    }, goAt)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+    }
+  }, [leaving, trees, navigate, reducedMotion])
+
+  return { leaving: !!leaving, veil }
 }
 
 /* ---------- Companies sidebar ---------- */
@@ -474,17 +577,22 @@ function Sidebar({ sections, phone, open, setOpen, filter, setFilter, total }: {
   )
 }
 
-/** ↑/↓ move focus through the sidebar order, ←/→ jump between groups, Enter opens, Esc deselects. */
+/** ↑/↓ move focus through the sidebar order, ←/→ jump between groups, Enter zooms in then opens, Esc deselects. */
 function useKeys(sections: Section[]) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
       const st0 = useForest.getState()
-      // Enter on a sidebar row opens that row's rings (a clicked row keeps keyboard focus; its native Enter only re-selected).
+      // The hand-over is one motion: no input until /wow opens.
+      if (st0.leaving) {
+        e.preventDefault()
+        return
+      }
+      // Enter on a sidebar row: first selects that tree, again hands over (a clicked row keeps keyboard focus).
       const row = t?.closest<HTMLElement>('[data-row]')
       if (e.key === 'Enter' && row?.dataset.row && !(e.metaKey || e.ctrlKey || e.altKey)) {
         e.preventDefault()
-        st0.requestOpen(row.dataset.row)
+        advance(row.dataset.row)
         return
       }
       // Enter in the filter box opens the focused tree, else the first match.
@@ -493,7 +601,7 @@ function useKeys(sections: Section[]) {
         const d = st0.focus ?? first ?? st0.selected
         if (d) {
           e.preventDefault()
-          st0.requestOpen(d)
+          advance(d)
         }
         return
       }
@@ -525,7 +633,7 @@ function useKeys(sections: Section[]) {
         const d = st.focus ?? st.selected
         if (d) {
           e.preventDefault()
-          st.requestOpen(d)
+          advance(d)
         }
       }
     }
@@ -628,7 +736,7 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
   const phone = usePhone()
   const ready = useHudReady()
   const trees = useMemo(() => new Map(data.forest.trees.map((t) => [t.domain, t])), [data.forest])
-  useOpenRequest(trees)
+  const handOver = useHandOver(trees, ready, reducedMotion)
   const selected = useForest((s) => s.selected)
   const card = selected ? trees.get(selected) ?? null : null
   const [filter, setFilter] = useState('')
@@ -657,19 +765,12 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
   const openAlerts = alerts.filter((a) => a.status === 'open').length
 
   return (
-    <div className={`forest-hud${reducedMotion ? ' is-still' : ''}${ready ? ' is-ready' : ''}`}>
+    <div className={`forest-hud${reducedMotion ? ' is-still' : ''}${ready ? ' is-ready' : ''}${handOver.leaving ? ' is-leaving' : ''}`}>
       <div className="forest-topshade" aria-hidden />
-      <nav className="forest-nav" aria-label="Site">
-        <Link to="/" className="forest-wordmark" data-wow-back aria-label={`${BRAND}, back to start`}>
-          <img src="/brand/tervas-logo.png" alt={BRAND} />
-        </Link>
-        <Link to="/cases/new">Check a website</Link>
-        <Link to="/wow">Tree view</Link>
-        <Link to="/forest" aria-current="page">
-          Forest
-        </Link>
-        <Link to="/proof">Proof</Link>
-      </nav>
+      {/* The site's shared top bar (Screens lane), held over the canvas; the wrapper carries the gate's way-back mark. */}
+      <div className="forest-topbar" data-wow-back>
+        <TopBar />
+      </div>
 
       <section className="forest-headline" aria-label="Forest">
         <h1>The forest</h1>
@@ -724,7 +825,7 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
             <span>Drag to turn</span>
             <span>Click a tree</span>
             <span>
-              <kbd>↑↓</kbd> choose · <kbd>Enter</kbd> open rings
+              <kbd>↑↓</kbd> choose · <kbd>Enter</kbd> zoom in · <kbd>Enter</kbd> again open
             </span>
           </>
         )}
@@ -734,6 +835,7 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
       {card && <TreeCard tree={card} source={data.source} />}
       <Tooltip trees={trees} />
       <Loading />
+      {handOver.leaving && <div className={`forest-veil${handOver.veil ? ' is-on' : ''}`} data-forest-veil aria-hidden />}
     </div>
   )
 }

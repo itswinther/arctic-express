@@ -7,9 +7,9 @@ import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
-import { Link } from 'react-router-dom'
-import { BRAND } from '../app/brand'
-import { Component, Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { TopBar } from '../screens/TopBar'
+import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
 import { toTreeModel, type TreeModel } from './rings'
@@ -136,8 +136,8 @@ function easeScrollTo(target: number, from: number, delayMs: number, durationMs:
   return () => cancelAnimationFrame(raf)
 }
 
-const PLAY_FULL = new URLSearchParams(location.search).get('play') === 'full'
-const FROM_FOREST = new URLSearchParams(location.search).get('from') === 'forest'
+// Read per visit, not at module load: the forest navigates here inside the SPA, after this module was loaded.
+const param = (k: string) => new URLSearchParams(location.search).get(k)
 const RING_MS = 500
 
 /** ?play=full (Enter on a tree in the forest): once grown, cut the slice, then run the readout ring by ring from the
@@ -177,22 +177,66 @@ function playLog(model: TreeModel, from: number, delayMs: number, cutMs: number,
  *  readout stops on the first glowing scar ring. On compare (C), once the clean tree has grown, both slices cut out with
  *  every ring shown: the story's scars glow beside the clean company's calm grey rings (critic: compare made no
  *  contrast). Any scroll, key, touch or scar click takes over. */
-function useAutoCut(model: TreeModel | null, reducedMotion: boolean) {
+function useAutoCut(model: TreeModel | null, reducedMotion: boolean, mode: 'cut' | 'full' | 'none') {
   const readyAt = useWow((s) => s.readyAt)
   const compare = useWow((s) => s.compare)
   useEffect(() => {
     if (!model || !readyAt || useWow.getState().scroll !== 0) return
+    if (mode === 'none' && !compare) return // the forest's hand-over: the viewer scrolls the log out
     const GROWN_MS = 3200
     const DURATION_MS = reducedMotion ? 0 : 1500
-    if (!compare && PLAY_FULL) return playLog(model, readyAt, reducedMotion ? 0 : GROWN_MS, DURATION_MS, reducedMotion)
+    if (!compare && mode === 'full') return playLog(model, readyAt, reducedMotion ? 0 : GROWN_MS, DURATION_MS, reducedMotion)
     if (compare) return easeScrollTo(CUT_PX + model.rings.length * RING_PX, performance.now(), reducedMotion ? 0 : GROWN_MS, DURATION_MS)
     const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
     if (scar < 0) return
     return easeScrollTo(CUT_PX + scar * RING_PX + 1, readyAt, GROWN_MS, DURATION_MS)
-  }, [model, readyAt, reducedMotion, compare])
+  }, [model, readyAt, reducedMotion, compare, mode])
 }
 
-export default function Wow() {
+/** The forest fades a full-screen veil in and navigates here; the same veil starts opaque and fades out (~350 ms)
+ *  once the first frame is drawn. Loader and grow-in are skipped (store.instant), so the tree is simply there. */
+function Veil({ ready, onGone }: { ready: boolean; onGone: () => void }) {
+  const [gone, setGone] = useState(false)
+  useEffect(() => {
+    if (!ready) return
+    const t = setTimeout(() => {
+      setGone(true)
+      onGone()
+    }, 380)
+    return () => clearTimeout(t)
+  }, [ready, onGone])
+  if (gone) return null
+  return <div className={`wow-veil${ready ? ' is-out' : ''}`} aria-hidden />
+}
+
+/** One Wow per URL: a new ?case inside the SPA starts a fresh visit (shared scene state reset). */
+export default function WowRoute() {
+  const { search } = useLocation()
+  return <Wow key={search} />
+}
+
+function Wow() {
+  const fromForest = useState(() => param('from') === 'forest')[0]
+  const mode = useState(() => (fromForest ? 'none' : param('play') === 'full' ? 'full' : 'cut'))[0] as 'cut' | 'full' | 'none'
+  // A fresh visit: the scene store outlives the page (SPA), so clear what the last visit left.
+  useState(() => useWow.setState({ scroll: 0, selected: null, hover: null, compare: false, readyAt: null, instant: fromForest }))
+  useEffect(() => () => useWow.setState({ instant: false }), [])
+  const navigate = useNavigate()
+  const [veilGone, setVeilGone] = useState(!fromForest)
+  const onVeilGone = useMemo(() => () => setVeilGone(true), [])
+  // "← Forest": back in history when the forest is the entry before this one (it restores its own state), else go there.
+  const backToForest = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    const idx = (history.state as { idx?: number } | null)?.idx ?? 0
+    if (idx > 0) navigate(-1)
+    else navigate('/forest')
+  }
+  // The way back for the gate and presenter: the wordmark (home), unless the forest's pill is there.
+  const barRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!fromForest) barRef.current?.querySelector('.wordmark')?.setAttribute('data-wow-back', '')
+  })
   const cases = useCases()
   const ready = useWow((s) => !!s.readyAt)
   const reducedMotion = useReducedMotion()
@@ -202,7 +246,7 @@ export default function Wow() {
   const toggleCompare = useWow((s) => s.toggleCompare)
   const reference = useMemo(() => (cases && story ? pickClean(cases, story) : null), [cases, story])
   useWowInput(model)
-  useAutoCut(model, reducedMotion)
+  useAutoCut(model, reducedMotion, mode)
   useEffect(() => {
     if (model) performance.mark('wow:still')
   }, [model])
@@ -220,26 +264,24 @@ export default function Wow() {
             </Suspense>
           )}
         </SceneBoundary>
-        <Loading ready={ready && !!model} />
+        {!fromForest && <Loading ready={ready && !!model} />}
       </div>
       <div className="wow-grid" aria-hidden />
       <div className="wow-topshade" aria-hidden />
 
-      <nav className="wow-nav" aria-label="Site">
-        {FROM_FOREST && (
-          <Link to="/forest" className="wow-back" data-wow-back>
-            ← Forest
-          </Link>
-        )}
-        <Link to="/" className="wow-wordmark" data-wow-back={FROM_FOREST ? undefined : true} aria-label={`${BRAND}, back to start`}>
-          <img src="/brand/tervas-logo.png" alt={BRAND} />
-        </Link>
-        <Link to="/cases/new">Check a website</Link>
-        <Link to="/wow" aria-current="page">
-          Tree view
-        </Link>
-        <Link to="/proof">Proof</Link>
-      </nav>
+      {/* The site's shared top bar (same as /proof and /forest), over the scene. */}
+      <div className="wow-bar" ref={barRef}>
+        <TopBar
+          caseId={story?.id}
+          left={
+            fromForest ? (
+              <Link to="/forest" className="wow-back" data-wow-back onClick={backToForest}>
+                ← Forest
+              </Link>
+            ) : undefined
+          }
+        />
+      </div>
 
       <div className="wow-dock">
         {model && (
@@ -250,7 +292,7 @@ export default function Wow() {
           </>
         )}
         <div className="wow-hint" data-wow-hint>
-          <span className="wow-hint-mouse">Scroll to cut</span>
+          <span className={`wow-hint-mouse${fromForest && veilGone ? ' is-pulse' : ''}`}>Scroll to cut</span>
           <span className="wow-hint-mouse">Drag to turn</span>
           <span className="wow-hint-touch">Drag to turn</span>
           <span>{'ontouchstart' in window ? 'Tap' : 'Click'} a scar</span>
@@ -264,6 +306,7 @@ export default function Wow() {
       {model && <EvidenceCard model={model} />}
 
       <Crosshair model={model} />
+      {fromForest && <Veil ready={ready} onGone={onVeilGone} />}
     </div>
   )
 }
