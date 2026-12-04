@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://tervas.app"><b>Live: https://tervas.app</b></a> · one free check after Google sign-in, then €1.50 a check or the €375 Portfolio Sweep, paid through CREEM (live mode)<br/>
-  <sub><a href="https://tervas.app/wow?case=v_shumbazs.com_202612031019">the tree rings</a> · <a href="https://tervas.app/cases/v_shumbazs.com_202612031019">a finished check</a> · <a href="https://tervas.app/forest">monitoring</a> · <a href="https://tervas.app/sweep/sample">a sample Sweep report</a> · <a href="https://tervas.app/proof">how well it works</a> · <a href="https://tervas.app/pricing">pricing</a></sub>
+  <sub><a href="https://tervas.app/wow?case=v_shumbazs.com_202612031019">the example's tree rings</a> · <a href="https://tervas.app/cases/v_shumbazs.com_202612031019">the example's check</a> · <a href="https://tervas.app/forest">monitoring</a> · <a href="https://tervas.app/sweep/sample">a sample Sweep report</a> · <a href="https://tervas.app/proof">how well it works</a> · <a href="https://tervas.app/pricing">pricing</a></sub>
 </p>
 
 <p align="center">
@@ -25,7 +25,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/readme/tree-1440.png" alt="Tree view of shumbazs.com: one ring per archived capture since 2018, the rings where the business changed glow, and the six dated findings beside the tree." width="100%"/>
+  <img src="docs/media/readme/tree-1440.png" alt="Example: the tree view of shumbazs.com, one ring per archived capture since 2018; the rings where the business changed glow, and the six dated findings sit beside the tree." width="100%"/><br/>
+  <sub><b>Example.</b> shumbazs.com, a firm on the UK FCA warning list: an MBA education site in 2018, a domain for sale in 2024, crypto investment trading since June 2026. Each change is a glowing ring. It is our clearest case of a business line changing, so it is the one example we walk through; the screens below show other companies.</sub>
 </p>
 
 ---
@@ -84,7 +85,7 @@ Everything since: [`ground-hack...main`](https://github.com/itswinther/arctic-ex
 <table>
 <tr>
 <td width="50%"><img src="docs/parallax/screens/opening-1440.png" alt="Thursday's first page"/><br/><sub><b>THURSDAY.</b> Three pages in the nav, no accounts, CREEM test credits shared by all visitors.</sub></td>
-<td width="50%"><img src="docs/media/readme/home-1440.png" alt="Today's first page"/><br/><sub><b>TODAY.</b> Five products in the nav, Google sign-in, a free first check, live payments.</sub></td>
+<td width="50%"><img src="docs/media/readme/home-1440.png" alt="Today's first page"/><br/><sub><b>TODAY.</b> Five products in the nav, Google sign-in, a free first check, live payments; the example is behind a tab labelled Example.</sub></td>
 </tr>
 </table>
 
@@ -147,8 +148,8 @@ Screens from the live site, taken 2026-12-04 at about 18:00 EET. Every number on
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/readme/case-1440.png" alt="A finished check of shumbazs.com"/><br/><sub><b>01 · A CHECK.</b> shumbazs.com: Escalate, with the checks that could not run counted. Business line fails with its dates; the memo cites each finding.</sub></td>
-<td width="50%"><img src="docs/media/readme/tree-compare-1440.png" alt="Two trees cut open: a licensed firm with calm rings beside shumbazs.com with glowing rings"/><br/><sub><b>02 · TREE RINGS.</b> Scroll and the trunk is cut open: one ring per archived capture. A licensed firm's calm rings (left) beside shumbazs.com, where the rings in which the business changed glow.</sub></td>
+<td width="50%"><img src="docs/media/readme/case-1440.png" alt="A finished check of holvi.com, a licensed firm"/><br/><sub><b>01 · A CHECK.</b> A licensed firm, holvi.com: nothing above low across 12 captures. The three low complaints are cited in the memo and the checks that could not run are counted, so the result never reads as an all-clear.</sub></td>
+<td width="50%"><img src="docs/media/readme/tree-compare-1440.png" alt="Two trees cut open: a licensed firm with calm rings beside shumbazs.com with glowing rings"/><br/><sub><b>02 · TREE RINGS.</b> Scroll and the trunk is cut open: one ring per archived capture. The licensed firm's calm rings (left) beside the example firm, where the rings in which the business changed glow.</sub></td>
 </tr>
 <tr>
 <td><img src="docs/media/readme/forest-1440.png" alt="Monitoring: every checked company as a tree"/><br/><sub><b>03 · MONITORING</b> (new since Thursday). 83 companies as trees: licensed firms, firms on a warning list, open cases, watched merchants. A change on a watched site arrives live as a new scar.</sub></td>
@@ -161,9 +162,9 @@ Screens from the live site, taken 2026-12-04 at about 18:00 EET. Every number on
 </table>
 
 <p align="center">
-  <img src="docs/media/readme/case-390.png" alt="A check on a phone" width="230"/>&nbsp;&nbsp;
+  <img src="docs/media/readme/sample-390.png" alt="The sample Sweep report on a phone" width="230"/>&nbsp;&nbsp;
   <img src="docs/media/readme/forest-390.png" alt="Monitoring on a phone" width="230"/><br/>
-  <sub>The same check and the forest on a phone (390 px), new since Thursday.</sub>
+  <sub>The sample report and the forest on a phone (390 px), new since Thursday.</sub>
 </p>
 
 ## ▍Architecture
