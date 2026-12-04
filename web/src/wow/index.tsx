@@ -43,16 +43,39 @@ function useCases(): Verification[] | null {
       const run = safe ? await fetch(`/wow/runs/${encodeURIComponent(id)}.json`).then(asRun).catch(() => null) : null
       return run ?? fetch(`/api/cases/${encodeURIComponent(id)}`).then(asRun).catch(() => null)
     }
+    // The story's own run is fetched at once, in parallel with the list, so the scene (and the forest's hand-over)
+    // starts as soon as that one file is in; the list (compare, other firms) merges in when it arrives, keeping the
+    // story's object so the tree is not rebuilt.
+    let story: Verification | null = null
+    let listed: Verification[] | null = null
+    const publish = () => {
+      if (!alive) return
+      if (listed) {
+        const all = story ? [...listed.filter((c) => c.id !== story!.id), story] : listed
+        setCases(all.length ? all : fixtureCases)
+      } else if (story) setCases([story])
+    }
+    const staticRun =
+      want && /^[\w.:-]+$/.test(want)
+        ? fetch(`/wow/runs/${encodeURIComponent(want)}.json`).then(asRun).catch(() => null)
+        : Promise.resolve(null)
+    void staticRun.then((run) => {
+      if (run && !listed) {
+        story = run
+        publish()
+      }
+    })
     fetch('/api/cases')
       .then((r) => (r.ok ? r.json() : []))
       .catch(() => [])
       .then(async (list: Verification[]) => {
-        let all = Array.isArray(list) ? list : []
-        if (want && !all.some((c) => c.id === want || c.domain === want)) {
-          const run = await byId(want)
-          if (run && Array.isArray(run.layers)) all = [...all, run]
+        const all = Array.isArray(list) ? list : []
+        if (!story && want && !all.some((c) => c.id === want || c.domain === want)) {
+          const run = (await staticRun) ?? (await byId(want))
+          if (run && Array.isArray(run.layers)) story = run
         }
-        if (alive) setCases(all.length ? all : fixtureCases)
+        listed = all
+        publish()
       })
     return () => void (alive = false)
   }, [])
@@ -204,8 +227,8 @@ function ScrollCta({ model }: { model: TreeModel }) {
       }}
     >
       <span className="wow-mono">Scroll to cut the log</span>
-      <svg className="wow-cta-arrow" width="14" height="22" viewBox="0 0 14 22" aria-hidden>
-        <path d="M7 1v19M1.5 14.5 7 20l5.5-5.5" fill="none" stroke="currentColor" strokeWidth="1" />
+      <svg className="wow-cta-arrow" width="12" height="16" viewBox="0 0 12 16" aria-hidden>
+        <path d="M6 1v13.5M1.5 10 6 14.5 10.5 10" fill="none" stroke="currentColor" strokeWidth="1" />
       </svg>
     </button>
   )
@@ -262,7 +285,6 @@ function Wow() {
   useState(() =>
     useWow.setState({ scroll: 0, selected: null, hover: null, compare: false, readyAt: null, instant: fromForest, handover: fromForest ? takeHandover(param('case')) : null }),
   )
-  useEffect(() => () => useWow.setState({ instant: false, handover: null }), [])
   const navigate = useNavigate()
   const [, setVeilGone] = useState(!fromForest)
   const onVeilGone = useMemo(() => () => setVeilGone(true), [])

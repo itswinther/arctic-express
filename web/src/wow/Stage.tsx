@@ -67,7 +67,7 @@ export interface Views {
   overview: View
   cut: View
   /** The story tree's shape (its full height frames the forest's hand-over pose). */
-  shape?: { height: number }
+  shape?: { height: number; wood?: THREE.BufferGeometry }
   /** Both trees side by side (press C), whole and cut. */
   compare?: { overview: View; cut: View }
 }
@@ -122,7 +122,10 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
     const settle = h ? smooth(t / HANDOVER_EASE) : 1
     const handing = !!h && t < HANDOVER_EASE && !dragging.current
     if (h && settle < 1) {
-      const treeH = Math.max(views.shape?.height ?? v.overview.focus.y / 0.46, 0.05)
+      // The tree as drawn: the top of its wood (branch tips), not the invisible leaf cards above them.
+      const wood = views.shape?.wood
+      if (wood && !wood.boundingBox) wood.computeBoundingBox()
+      const treeH = Math.max(wood?.boundingBox?.max.y ?? views.shape?.height ?? v.overview.focus.y / 0.46, 0.05)
       const d0 = treeH / (Math.max(h.heightFrac, 0.05) * 2 * Math.tan((15 * Math.PI) / 180))
       focus.lerpVectors(new THREE.Vector3(v.overview.focus.x, h.focusY * treeH, v.overview.focus.z), focus, settle)
       distance = THREE.MathUtils.lerp(d0, distance, settle)
