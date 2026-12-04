@@ -5,22 +5,23 @@
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, Text } from '@react-three/drei'
 import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import type { ForestTree } from '../../../../../shared/contract'
 import { Aurora } from '../../Aurora'
-import { Dust, WireGround } from '../../Instrument'
+import { Dust, monoFont, WireGround } from '../../Instrument'
 import { C } from '../../theme'
 import { useForest } from '../store'
 import type { ForestWorldProps, LiveScar } from '../types'
 import { buildForest, pickTree, PIN_AZ, type ForestMeshes } from './build'
 import { layoutForest, liveRingAt, type ForestLayout } from './layout'
-import { branchMaterial, crownMaterial, makeShared, ringMaterial, scarMaterial, trunkMaterial } from './materials'
+import { branchMaterial, crownMaterial, makeShared, ringMaterial, scarMaterial, trunkMaterial, watchMaterial } from './materials'
+import type { Placed } from './layout'
 
 const FOV = 32
 const HOME_AZ = PIN_AZ
-const HOME_POLAR = 1.2
+const HOME_POLAR = 1.25
 const GROW_S = 1.1
 
 const ease = (x: number) => {
@@ -44,17 +45,23 @@ function tiled(trees: ForestTree[]): ForestTree[] {
 
 type Pose = { target: THREE.Vector3; r: number; theta: number; phi: number }
 
-function homePose(layout: ForestLayout, aspect: number): Pose {
+/** Pixels kept free on the right for INTERACTION's alert rail (desktop widths only). */
+export function railPx(width: number) {
+  return width >= 1000 ? 450 : 0
+}
+
+function homePose(layout: ForestLayout, aspect: number, freeFrac = 1): Pose {
   const b = layout.bounds
   const W = b.maxX - b.minX + 1.5
   const D = b.maxZ - b.minZ
   const narrow = aspect < 1
   const vf = THREE.MathUtils.degToRad(FOV) / 2
-  const hf = Math.atan(Math.tan(vf) * aspect)
+  // Fit the forest into the part of the view the HUD leaves free.
+  const hf = Math.atan(Math.tan(vf) * aspect * freeFrac)
   const fitW = ((narrow ? Math.min(W, 9) : W) / 2) / Math.tan(hf)
   const fitH = (b.maxH * 1.4) / Math.tan(vf)
-  const r = Math.max(fitW * 0.8 + D * 0.12, fitH, 9)
-  const target = new THREE.Vector3((b.minX + b.maxX) / 2 + (narrow ? 0 : W * 0.05), b.maxH * 0.32, THREE.MathUtils.lerp(b.maxZ, b.minZ, narrow ? 0.3 : 0.36))
+  const r = Math.max(fitW * 0.84 + D * 0.1, fitH, 9)
+  const target = new THREE.Vector3((b.minX + b.maxX) / 2, b.maxH * 0.32, THREE.MathUtils.lerp(b.maxZ, b.minZ, narrow ? 0.3 : 0.34))
   return { target, r, theta: HOME_AZ, phi: HOME_POLAR }
 }
 
@@ -62,9 +69,8 @@ function treePose(layout: ForestLayout, domain: string): Pose | null {
   const t = layout.byDomain.get(domain)
   if (!t) return null
   const r = Math.max(t.height * 2.3, 5.2) + t.crownRadius
-  // Nudge the tree left of centre: INTERACTION's card opens on the right.
-  const right = new THREE.Vector3(Math.cos(HOME_AZ), 0, -Math.sin(HOME_AZ)).multiplyScalar(r * 0.1)
-  return { target: new THREE.Vector3(t.x, t.height * 0.45, t.z).add(right), r, theta: HOME_AZ, phi: 1.22 }
+  // The film offset (see CameraRig) already keeps the tree left of INTERACTION's card.
+  return { target: new THREE.Vector3(t.x, t.height * 0.45, t.z), r, theta: HOME_AZ, phi: 1.22 }
 }
 
 type Ctl = THREE.EventDispatcher<{ start: object; end: object }> & { target: THREE.Vector3; enabled: boolean; maxDistance: number }
@@ -73,8 +79,18 @@ type Ctl = THREE.EventDispatcher<{ start: object; end: object }> & { target: THR
 function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMotion: boolean }) {
   const controls = useThree((s) => s.controls) as unknown as Ctl | null
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
-  const aspect = useThree((s) => s.size.width / Math.max(s.size.height, 1))
-  const home = useMemo(() => homePose(layout, aspect), [layout, aspect])
+  const size = useThree((s) => s.size)
+  const aspect = size.width / Math.max(size.height, 1)
+  const free = 1 - railPx(size.width) / Math.max(size.width, 1)
+  const home = useMemo(() => homePose(layout, aspect, free), [layout, aspect, free])
+  // Shift the picture left so its centre sits in the middle of the area left of the alert rail.
+  useEffect(() => {
+    const f = (1 - free) / 2
+    const vf = THREE.MathUtils.degToRad(camera.fov) / 2
+    // three shifts the frustum by near * filmOffset / filmWidth; we want f of the frustum width.
+    camera.filmOffset = f * 2 * Math.tan(vf) * camera.aspect * camera.getFilmWidth()
+    camera.updateProjectionMatrix()
+  }, [camera, free, aspect])
   const fly = useRef<{ from: Pose; to: Pose; start: number; dur: number; done?: () => void } | null>(null)
   const lastInput = useRef(-1e9)
   const started = useRef(false)
@@ -231,9 +247,10 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
       band: scarMaterial(shared, 'forest-scar-band', high ? 1.3 : 1),
       pin: scarMaterial(shared, 'forest-scar-pin', high ? 1.4 : 1),
       branch: branchMaterial(shared),
+      watch: watchMaterial(shared, !reducedMotion),
       crown: crownMaterial(shared),
     }),
-    [shared, high],
+    [shared, high, reducedMotion],
   )
   const meshes: ForestMeshes = useMemo(() => buildForest(layout, mats), [layout, mats])
   useEffect(() => () => meshes.dispose(), [meshes])
@@ -337,7 +354,7 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
   const frames = useRef(0)
   const readySent = useRef(false)
   const size = useThree((s) => s.size)
-  const homeR = useMemo(() => homePose(layout, size.width / Math.max(size.height, 1)).r, [layout, size])
+  const homeR = useMemo(() => homePose(layout, size.width / Math.max(size.height, 1), 1 - railPx(size.width) / Math.max(size.width, 1)).r, [layout, size])
 
   useFrame(() => {
     if (++frames.current === 1) onReady?.({ renderer: gl, scene })
@@ -350,14 +367,12 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
 
     const sel = useForest.getState().selected
     const data = state.tex.image.data as Float32Array
-    let all = true
     let dirty = false
     const cam = camera.position
     const near = Math.max(16, homeR * 1.05)
     for (let i = 0; i < n; i++) {
       const tr = layout.trees[i]
       const g = reducedMotion ? 1 : ease((t - tr.delay) / GROW_S)
-      if (g < 1) all = false
       const want = i === hoverIdx.current || tr.tree.domain === sel ? 1 : 0
       const h = state.hover[i] + (want - state.hover[i]) * 0.18
       const d = Math.hypot(cam.x - tr.x, cam.y - tr.height * 0.4, cam.z - tr.z)
@@ -372,7 +387,8 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
       state.hover[i] = h
     }
     if (dirty) state.tex.needsUpdate = true
-    if (all && !readySent.current && frames.current > 2) {
+    // Ready as soon as the first frames are drawn: the grow-in plays in view.
+    if (!readySent.current && frames.current >= 2) {
       readySent.current = true
       useForest.getState().setReady()
     }
@@ -395,10 +411,62 @@ function Trees({ trees, quality, reducedMotion, onReady }: ForestWorldProps) {
       <primitive object={meshes.trunks} />
       <primitive object={meshes.rings} />
       <primitive object={meshes.branches} />
+      <primitive object={meshes.watch} />
+      <GroupLabels layout={layout} />
       <primitive object={meshes.crowns} />
       <primitive object={meshes.scars.bands} />
       <primitive object={meshes.scars.pins} />
       <CameraRig layout={layout} reducedMotion={reducedMotion} />
+    </>
+  )
+}
+
+const LABELS: { key: string; text: string; of: (p: Placed) => boolean; above: boolean }[] = [
+  { key: 'watching', text: 'Watching', of: (p) => p.tree.group === 'watching', above: false },
+  { key: 'case', text: 'Open cases', of: (p) => p.tree.group === 'case', above: false },
+  { key: 'licensed', text: 'Licensed firms', of: (p) => p.tree.group === 'licensed' || p.tree.group === 'young_licensed', above: true },
+  { key: 'warned', text: 'On a regulator warning list', of: (p) => p.tree.group === 'warned', above: true },
+]
+
+/** Small mono captions: the front rows labelled on the ground in front, the groves above their crowns. */
+function GroupLabels({ layout }: { layout: ForestLayout }) {
+  // Phones frame the front rows only: the grove captions would sit under the HUD there.
+  const narrow = useThree((s) => s.size.width < s.size.height)
+  const items = useMemo(
+    () =>
+      LABELS.flatMap((l) => {
+        const ts = layout.trees.filter(l.of)
+        if (!ts.length || (narrow && l.above)) return []
+        const minX = Math.min(...ts.map((t) => t.x - t.crownRadius))
+        const maxX = Math.max(...ts.map((t) => t.x + t.crownRadius))
+        const midZ = ts.reduce((s, t) => s + t.z, 0) / ts.length
+        const maxH = Math.max(...ts.map((t) => t.height))
+        // Rows: to the left of the row, at trunk height. Groves: above the crowns; the right-hand grove's
+        // caption starts at its left edge so it never runs under the alert rail.
+        const right = l.key === 'warned'
+        const pos: [number, number, number] = l.above ? [right ? minX + 0.3 : (minX + maxX) / 2, maxH + 0.6, midZ] : [minX - 0.35, 0.35, midZ]
+        const anchorX: 'left' | 'center' | 'right' = l.above ? (right ? 'left' : 'center') : 'right'
+        return [{ ...l, pos, anchorX, size: l.above ? (right ? 0.38 : 0.44) : 0.3 }]
+      }),
+    [layout, narrow],
+  )
+  return (
+    <>
+      {items.map((it) => (
+        <Text
+          key={it.key}
+          font={monoFont}
+          fontSize={it.size}
+          letterSpacing={0.06}
+          position={it.pos}
+          rotation={[0, HOME_AZ, 0]}
+          anchorX={it.anchorX}
+          anchorY="bottom"
+        >
+          {it.text}
+          <meshBasicMaterial name="forest-group-label" color={C.muted} transparent opacity={0.9} depthWrite={false} fog={false} toneMapped={false} />
+        </Text>
+      ))}
     </>
   )
 }

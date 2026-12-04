@@ -168,6 +168,30 @@ void main() {
   )
 }
 
+/** Survey circles around watched merchants; an open alert adds a faint accent pulse (static tint under reduced motion). */
+export function watchMaterial(shared: Shared, motion: boolean) {
+  return mat(
+    'forest-watch-circle',
+    { ...shared, uAccent: { value: new THREE.Color(C.accent) }, uMotion: { value: motion ? 1 : 0 } } as unknown as Shared,
+    /* glsl */ `${head}
+attribute float aAlert;
+varying float vAlert;
+void main() { vAlert = aAlert; gl_Position = project(grow((modelMatrix * vec4(position, 1.0)).xyz)); }`,
+    /* glsl */ `${fragHead}
+uniform vec3 uAccent;
+uniform float uMotion;
+varying float vAlert;
+void main() {
+  float pulse = mix(0.55, 0.5 + 0.5 * sin(uNow * 2.4), uMotion);
+  vec3 col = mix(uLine, uAccent * 1.15, vAlert * (0.35 + 0.5 * pulse));
+  float a = (0.62 + 0.3 * vState.g + vAlert * 0.25 * pulse) * (1.0 - fogF());
+  gl_FragColor = vec4(col, a);
+  ${out}
+}`,
+    { transparent: true, depthWrite: false },
+  )
+}
+
 /** Crowns: soft points with per-point shade, no colour. */
 export function crownMaterial(shared: Shared) {
   return mat(

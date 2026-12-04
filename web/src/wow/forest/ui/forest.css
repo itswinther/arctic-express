@@ -125,7 +125,9 @@
   text-align: left;
   pointer-events: auto;
 }
-.forest-info-wrap.is-page .forest-pop { left: 0; right: auto; top: auto; bottom: calc(100% + 8px); width: 340px; }
+/* The page ⓘ opens above the whole headline (anchored to it, not to the button), so it never covers the title. */
+.forest-info-wrap.is-page { position: static; }
+.forest-info-wrap.is-page .forest-pop { left: 0; right: auto; top: auto; bottom: calc(100% + 14px); width: 360px; }
 .forest-pop-lines { display: grid; gap: 7px; }
 
 /* LIVE line, under the values */
@@ -195,7 +197,7 @@
   position: absolute;
   top: 96px;
   right: var(--m);
-  width: 330px;
+  width: 352px;
   max-height: calc(100vh - 220px);
   overflow: auto;
   box-sizing: border-box;
@@ -245,6 +247,13 @@
 .forest-alert-main:focus-visible { background: rgba(236, 232, 225, 0.06); outline: none; }
 .forest-alert-top { display: flex; align-items: center; gap: 10px; }
 .forest-alert-title { font-size: 14px; font-weight: 600; }
+.forest-alert-name { font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.forest-test { margin-left: 8px; padding: 0 6px; border: 1px dashed var(--line); border-radius: 4px; font-size: 10.5px; font-weight: 400; color: var(--muted); }
+.forest-reviewed li { display: flex; gap: 6px; min-width: 0; }
+.forest-reviewed-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.forest-live-block { min-height: 18px; margin-top: 10px; }
+.forest-live-block .forest-live { margin-top: 0; }
+.forest-live-sub { margin: 3px 0 0 15px; max-width: min(375px, calc(50vw - 245px)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--muted); }
 .forest-alert-domain { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .forest-clock { font-size: 12px; color: var(--text); }
 .forest-clock.is-soon { color: var(--review); }
@@ -421,6 +430,7 @@
   .forest-headline { bottom: 24px; max-width: calc(100vw - 32px); }
   .forest-headline h1 { font-size: 36px; }
   .forest-live { max-width: 100%; }
+  .forest-live-sub { max-width: calc(100vw - 48px); }
   .forest-values { margin-top: 10px; font-size: 12px; }
   .forest-values > span:not(.forest-info-wrap) + span:not(.forest-info-wrap)::before { margin: 0 7px; }
   .forest-info-wrap.is-page .forest-pop { position: fixed; left: 16px; right: 16px; bottom: 140px; top: auto; width: auto; }

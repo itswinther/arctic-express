@@ -27,6 +27,8 @@ const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? o
 const year = (iso?: string) => (iso ? iso.slice(0, 4) : '—')
 const hhmm = (d: Date) => d.toTimeString().slice(0, 5)
 const isoDate = (iso: string) => iso.slice(0, 10)
+/** Alerts injected by ?livetest (dev only) carry a visible 'test' tag. */
+const isTest = (a: WatchAlert) => a.id.startsWith('al_livetest')
 
 /** Rings with a medium or high scar count as changes; low ones do not. Live scars count too. */
 function changesOf(t: ForestTree, live: LiveScar[]) {
@@ -85,7 +87,7 @@ function clock(dueBy: string, now: number): { text: string; tone: 'ok' | 'soon' 
 
 /* ---------- Alert rail ---------- */
 
-function AlertRail({ alerts, onReview, phone }: { alerts: WatchAlert[]; onReview: (a: WatchAlert) => void; phone: boolean }) {
+function AlertRail({ alerts, onReview, phone, trees }: { alerts: WatchAlert[]; onReview: (a: WatchAlert) => void; phone: boolean; trees: Map<string, ForestTree> }) {
   const now = useNow()
   const select = useForest((s) => s.select)
   const [sheet, setSheet] = useState(false)
@@ -122,7 +124,11 @@ function AlertRail({ alerts, onReview, phone }: { alerts: WatchAlert[]; onReview
                   <Sev s={a.severity} />
                   <span className={`forest-mono forest-clock is-${c.tone}`}>{c.text}</span>
                 </span>
-                <span className="forest-alert-title">{neutral(a.title)}</span>
+                <span className="forest-alert-title">
+                  {neutral(a.title)}
+                  {isTest(a) && <span className="forest-test forest-mono">test</span>}
+                </span>
+                {trees.get(a.domain)?.companyName && <span className="forest-alert-name">{trees.get(a.domain)!.companyName}</span>}
                 <span className="forest-mono forest-alert-domain">{a.domain}</span>
               </button>
               <button type="button" className="forest-review" onClick={() => onReview(a)}>
@@ -136,7 +142,9 @@ function AlertRail({ alerts, onReview, phone }: { alerts: WatchAlert[]; onReview
         <ul className="forest-reviewed forest-mono">
           {reviewed.map((a) => (
             <li key={a.id}>
-              <span aria-hidden>✓</span> {a.domain.length > 26 ? a.domain.slice(0, 25) + '…' : a.domain} · reviewed
+              <span aria-hidden>✓</span>
+              <span className="forest-reviewed-name">{trees.get(a.domain)?.companyName ?? a.domain}</span>
+              <span>· reviewed</span>
             </li>
           ))}
         </ul>
@@ -248,53 +256,68 @@ function TreeCard({ tree }: { tree: ForestTree }) {
   )
 }
 
-/** When WORLD reports the fly-in finished: open the tree view if the tree is a frozen case, else show the card. */
-function useArrival(trees: Map<string, ForestTree>) {
+/** The frozen cases (GET /api/cases, always 200): membership decides "open in the tree view" without 404 probes. */
+let caseIds: Promise<Set<string>> | null = null
+const frozenCaseIds = () =>
+  (caseIds ??= fetch('/api/cases', { headers: { accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((l: unknown) => new Set(Array.isArray(l) ? l.map((c: { id?: unknown }) => String(c?.id)) : []))
+    .catch(() => new Set<string>()))
+
+/** When WORLD reports the fly-in finished: open the tree view if the tree has a case, else show the card.
+ *  A frozen case opens directly. A watched merchant or open case that is a live run (not frozen) is looked up by id,
+ *  only when the data comes from the API (fixture ids are not real runs, and evaluated firms are never cases). */
+function useArrival(trees: Map<string, ForestTree>, source: 'api' | 'fixture') {
   const arrived = useForest((s) => s.arrived)
   const navigate = useNavigate()
   const [card, setCard] = useState<ForestTree | null>(null)
-  const known = useRef(new Map<string, boolean>())
   useEffect(() => {
     setCard(null)
     const tree = arrived ? trees.get(arrived) : undefined
     if (!tree) return
     let alive = true
     const id = tree.verificationId
-    const go = (ok: boolean) => {
+    const open = (ok: boolean) => {
       if (!alive) return
-      known.current.set(id, ok)
       if (ok) navigate(`/wow?case=${encodeURIComponent(id)}`)
       else setCard(tree)
     }
-    const k = known.current.get(id)
-    if (k !== undefined) go(k)
-    else
-      fetch(`/api/cases/${encodeURIComponent(id)}`, { method: 'GET', headers: { accept: 'application/json' } })
-        .then((r) => go(r.ok))
-        .catch(() => go(false))
+    frozenCaseIds().then(async (ids) => {
+      if (ids.has(id)) return open(true)
+      if (source !== 'api' || (tree.group !== 'watching' && tree.group !== 'case')) return open(false)
+      const ok = await fetch(`/api/cases/${encodeURIComponent(id)}`, { headers: { accept: 'application/json' } })
+        .then((r) => r.ok)
+        .catch(() => false)
+      open(ok)
+    })
     return () => void (alive = false)
-  }, [arrived, trees, navigate])
+  }, [arrived, trees, navigate, source])
   return card
 }
 
 /* ---------- LIVE line ---------- */
 
-function LiveLine({ live, source, watching, alerts }: { live: boolean; source: 'api' | 'fixture'; watching: number; alerts: WatchAlert[] }) {
+function LiveLine({ live, source, watching, alerts, trees }: { live: boolean; source: 'api' | 'fixture'; watching: number; alerts: WatchAlert[]; trees: Map<string, ForestTree> }) {
   const scars = useForest((s) => s.liveScars)
   const now = useNow()
   const latest = scars[scars.length - 1]
   const fresh = latest && performance.now() - latest.arrivedAt < 8000
   const last = alerts.reduce<string | null>((m, a) => (!m || a.at > m ? a.at : m), null)
   void now
-  if (fresh)
+  if (fresh) {
+    const name = trees.get(latest.domain)?.companyName
     return (
-      <p className="forest-live forest-mono is-fresh" aria-live="polite">
-        <i aria-hidden />
-        <span>LIVE ·</span>
-        <span className="forest-live-domain">{latest.domain}</span>
-        <span>changed · {hhmm(new Date(latest.at))}</span>
-      </p>
+      <div className="forest-live-block" aria-live="polite">
+        <p className="forest-live forest-mono is-fresh">
+          <i aria-hidden />
+          <span>LIVE ·</span>
+          <span className="forest-live-domain">{name ?? latest.domain}</span>
+          <span>changed · {hhmm(new Date(latest.at))}</span>
+        </p>
+        {name && <p className="forest-live-sub forest-mono">{latest.domain}</p>}
+      </div>
     )
+  }
   if (live)
     return (
       <p className="forest-live forest-mono" aria-live="polite">
@@ -367,7 +390,7 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
   const ready = useHudReady()
   const select = useForest((s) => s.select)
   const trees = useMemo(() => new Map(data.forest.trees.map((t) => [t.domain, t])), [data.forest])
-  const card = useArrival(trees)
+  const card = useArrival(trees, data.source)
 
   // Reviews made here, laid over the data's alerts (the server's answer when it has one, else a local mark).
   const [reviewedHere, setReviewedHere] = useState<Record<string, WatchAlert>>({})
@@ -428,7 +451,7 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
             </span>
           </Info>
         </p>
-        <LiveLine live={data.live} source={data.source} watching={watching} alerts={alerts} />
+        <LiveLine live={data.live} source={data.source} watching={watching} alerts={alerts} trees={trees} />
       </section>
 
       <div className="forest-legend forest-mono" aria-label="Scar colours">
@@ -455,7 +478,7 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
         )}
       </div>
 
-      {!card && <AlertRail alerts={alerts} onReview={review} phone={phone} />}
+      {!card && <AlertRail alerts={alerts} onReview={review} phone={phone} trees={trees} />}
       {card && <TreeCard tree={card} />}
       <Tooltip trees={trees} />
       <Loading />

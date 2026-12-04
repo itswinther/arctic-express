@@ -107,11 +107,12 @@ export interface ForestMeshes {
   rings: THREE.InstancedMesh
   scars: ScarMeshes
   branches: THREE.LineSegments
+  watch: THREE.LineSegments
   crowns: THREE.Points
   dispose: () => void
 }
 
-export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material; ring: THREE.Material; band: THREE.Material; pin: THREE.Material; branch: THREE.Material; crown: THREE.Material }): ForestMeshes {
+export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material; ring: THREE.Material; band: THREE.Material; pin: THREE.Material; branch: THREE.Material; watch: THREE.Material; crown: THREE.Material }): ForestMeshes {
   const trees = layout.trees
   const m = new THREE.Matrix4()
   const q = new THREE.Quaternion()
@@ -149,6 +150,9 @@ export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material;
   const pp: number[] = []
   const pt: number[] = []
   const ps: number[] = []
+  const wp: number[] = []
+  const wt: number[] = []
+  const wa: number[] = []
   const v = new THREE.Vector3()
   trees.forEach((t, i) => {
     const rand = rng(t.seed ^ 0x9e3779b9)
@@ -193,12 +197,20 @@ export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material;
     }
     // Watched merchants stand in a survey circle with ticks (the monitored front row reads at a glance).
     if (t.tree.group === 'watching') {
+      const alert = (t.tree.monitor?.openAlerts ?? 0) > 0 ? 1 : 0
       const R = Math.max(t.crownRadius * 0.95, 0.75)
-      for (let s = 0; s < 72; s++) {
-        const a0 = (s / 72) * Math.PI * 2
-        const a1 = ((s + 1) / 72) * Math.PI * 2
-        seg(new THREE.Vector3(t.x + Math.cos(a0) * R, 0.03, t.z + Math.sin(a0) * R), new THREE.Vector3(t.x + Math.cos(a1) * R, 0.03, t.z + Math.sin(a1) * R))
-        if (s % 6 === 0) seg(new THREE.Vector3(t.x + Math.cos(a0) * R, 0.03, t.z + Math.sin(a0) * R), new THREE.Vector3(t.x + Math.cos(a0) * (R + 0.12), 0.03, t.z + Math.sin(a0) * (R + 0.12)))
+      const at = (a: number, r: number) => new THREE.Vector3(t.x + Math.cos(a) * r, 0.03, t.z + Math.sin(a) * r)
+      const wseg = (a: THREE.Vector3, b: THREE.Vector3) => {
+        wp.push(a.x, a.y, a.z, b.x, b.y, b.z)
+        wt.push(i, i)
+        wa.push(alert, alert)
+      }
+      for (let s = 0; s < 96; s++) {
+        const a0 = (s / 96) * Math.PI * 2
+        const a1 = ((s + 1) / 96) * Math.PI * 2
+        wseg(at(a0, R), at(a1, R))
+        if (s % 2 === 0) wseg(at(a0, R + 0.09), at(a1, R + 0.09))
+        if (s % 8 === 0) wseg(at(a0, R), at(a0, R + 0.2))
       }
     }
     // The leader carries the trunk to the full height.
@@ -212,6 +224,13 @@ export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material;
   const branches = new THREE.LineSegments(branchGeo, mats.branch)
   branches.frustumCulled = false
   branches.name = 'forest-branches'
+  const watchGeo = new THREE.BufferGeometry()
+  watchGeo.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3))
+  watchGeo.setAttribute('aTree', new THREE.Float32BufferAttribute(wt, 1))
+  watchGeo.setAttribute('aAlert', new THREE.Float32BufferAttribute(wa, 1))
+  const watch = new THREE.LineSegments(watchGeo, mats.watch)
+  watch.frustumCulled = false
+  watch.name = 'forest-watch-circles'
   const crownGeo = new THREE.BufferGeometry()
   crownGeo.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3))
   crownGeo.setAttribute('aTree', new THREE.Float32BufferAttribute(pt, 1))
@@ -226,11 +245,13 @@ export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material;
     rings,
     scars,
     branches,
+    watch,
     crowns,
     dispose: () => {
       trunkGeo.dispose()
       ringGeo.dispose()
       branchGeo.dispose()
+      watchGeo.dispose()
       crownGeo.dispose()
       scars.dispose()
     },
