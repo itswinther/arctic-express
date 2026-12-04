@@ -110,8 +110,10 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
     flagCount: rings.reduce((n, r) => n + r.flags.length, 0),
     scars: rings.flatMap((r) =>
       r.flags.map((f) => ({
-        // A finding's own date, kept inside its capture's span so it never lands on another ring.
-        radius: Math.min(Math.max(toR(f.at ? Date.parse(f.at) : r.start), r.at), Math.max(r.outer, r.at)),
+        // On its capture's own line: the disc shows exactly one ring per capture, and a scar only lights a ring that
+        // holds a finding (a band per finding date read as extra rings: 7 bands on a 3-capture site). The finding's own
+        // date is in the HUD.
+        radius: r.at,
         severity: f.severity,
         ring: r.index,
       })),

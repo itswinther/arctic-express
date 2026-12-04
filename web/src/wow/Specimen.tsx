@@ -51,6 +51,7 @@ export interface Layout {
   cut: View
 }
 
+
 export function specimenLayout(model: TreeModel): Layout {
   const shape = growTree(model.ageYears, model.seed)
   const R = cookieRadius(model, shape.trunkRadius)

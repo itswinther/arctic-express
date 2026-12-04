@@ -14,7 +14,7 @@ import type { Verification } from '../../../shared/contract'
 import { cleanCase, fixtureCases } from './fixture'
 import { toTreeModel, type TreeModel } from './rings'
 import { useReducedMotion } from './useReducedMotion'
-import { useWow } from './store'
+import { takeHandover, useWow } from './store'
 import { CUT_PX, RING_PX } from './theme'
 import { Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import './wow.css'
@@ -173,6 +173,44 @@ function playLog(model: TreeModel, from: number, delayMs: number, cutMs: number,
   return () => cancelAnimationFrame(raf)
 }
 
+/** The eased cut that scrolling does, to the first scar ring (or the newest ring when there is none). */
+function cutTarget(model: TreeModel) {
+  const scar = model.rings.findIndex((r) => r.severity === 'high' || r.severity === 'medium')
+  const ring = scar >= 0 ? scar : Math.max(model.rings.length - 1, 0)
+  return CUT_PX + ring * RING_PX + 1
+}
+
+/** Bottom-centre call to action at rest: a thin bobbing arrow and "Scroll to cut the log". A click or tap starts the
+ *  same eased cut; it fades out once the viewer scrolls (or the cut starts) and returns at the top. */
+function ScrollCta({ model }: { model: TreeModel }) {
+  const atTop = useWow((s) => s.scroll === 0 && !s.selected && !s.compare)
+  const ready = useWow((s) => !!s.readyAt)
+  const [started, setStarted] = useState(false)
+  useEffect(() => {
+    if (atTop) setStarted(false)
+  }, [atTop])
+  const show = atTop && ready && !started
+  return (
+    <button
+      type="button"
+      className={`wow-cta${show ? '' : ' is-hidden'}`}
+      aria-hidden={!show}
+      tabIndex={show ? 0 : -1}
+      onClick={() => {
+        setStarted(true)
+        // Nudge first so the ease sees the viewer's own start, then glide to the target.
+        useWow.setState({ scroll: 1 })
+        easeScrollTo(cutTarget(model), performance.now(), 0, 1500)
+      }}
+    >
+      <span className="wow-mono">Scroll to cut the log</span>
+      <svg className="wow-cta-arrow" width="14" height="22" viewBox="0 0 14 22" aria-hidden>
+        <path d="M7 1v19M1.5 14.5 7 20l5.5-5.5" fill="none" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    </button>
+  )
+}
+
 /** At rest the story shows its scar (critic run 1): once the tree has grown, the slice cuts itself out (1.5 s) and the
  *  readout stops on the first glowing scar ring. On compare (C), once the clean tree has grown, both slices cut out with
  *  every ring shown: the story's scars glow beside the clean company's calm grey rings (critic: compare made no
@@ -182,7 +220,7 @@ function useAutoCut(model: TreeModel | null, reducedMotion: boolean, mode: 'cut'
   const compare = useWow((s) => s.compare)
   useEffect(() => {
     if (!model || !readyAt || useWow.getState().scroll !== 0) return
-    if (mode === 'none' && !compare) return // the forest's hand-over: the viewer scrolls the log out
+    if (mode === 'none' && !compare) return // at rest: the viewer pulls the log out (scroll, keys or the CTA)
     const GROWN_MS = 3200
     const DURATION_MS = reducedMotion ? 0 : 1500
     if (!compare && mode === 'full') return playLog(model, readyAt, reducedMotion ? 0 : GROWN_MS, DURATION_MS, reducedMotion)
@@ -217,12 +255,16 @@ export default function WowRoute() {
 
 function Wow() {
   const fromForest = useState(() => param('from') === 'forest')[0]
-  const mode = useState(() => (fromForest ? 'none' : param('play') === 'full' ? 'full' : 'cut'))[0] as 'cut' | 'full' | 'none'
+  // At rest /wow stays on the whole tree (mik): the cut happens only when the viewer scrolls, uses the keys or the
+  // scroll CTA. ?play=full keeps its explicit play (not after the forest's hand-over); compare keeps its own cut.
+  const mode = useState(() => (!fromForest && param('play') === 'full' ? 'full' : 'none'))[0] as 'cut' | 'full' | 'none'
   // A fresh visit: the scene store outlives the page (SPA), so clear what the last visit left.
-  useState(() => useWow.setState({ scroll: 0, selected: null, hover: null, compare: false, readyAt: null, instant: fromForest }))
-  useEffect(() => () => useWow.setState({ instant: false }), [])
+  useState(() =>
+    useWow.setState({ scroll: 0, selected: null, hover: null, compare: false, readyAt: null, instant: fromForest, handover: fromForest ? takeHandover(param('case')) : null }),
+  )
+  useEffect(() => () => useWow.setState({ instant: false, handover: null }), [])
   const navigate = useNavigate()
-  const [veilGone, setVeilGone] = useState(!fromForest)
+  const [, setVeilGone] = useState(!fromForest)
   const onVeilGone = useMemo(() => () => setVeilGone(true), [])
   // "← Forest": back in history when the forest is the entry before this one (it restores its own state), else go there.
   const backToForest = (e: MouseEvent) => {
@@ -283,6 +325,7 @@ function Wow() {
         />
       </div>
 
+      {model && <ScrollCta model={model} />}
       <div className="wow-dock">
         {model && (
           <>
@@ -292,7 +335,7 @@ function Wow() {
           </>
         )}
         <div className="wow-hint" data-wow-hint>
-          <span className={`wow-hint-mouse${fromForest && veilGone ? ' is-pulse' : ''}`}>Scroll to cut</span>
+          <span className="wow-hint-mouse">Scroll to cut</span>
           <span className="wow-hint-mouse">Drag to turn</span>
           <span className="wow-hint-touch">Drag to turn</span>
           <span>{'ontouchstart' in window ? 'Tap' : 'Click'} a scar</span>

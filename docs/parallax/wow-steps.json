@@ -27,28 +27,12 @@
     "name": "02-turned"
   },
   {
-    "do": "scroll",
-    "dy": 320
+    "do": "click",
+    "selector": ".wow-cta"
   },
   {
     "do": "wait",
-    "ms": 250
-  },
-  {
-    "do": "scroll",
-    "dy": 320
-  },
-  {
-    "do": "wait",
-    "ms": 250
-  },
-  {
-    "do": "scroll",
-    "dy": 320
-  },
-  {
-    "do": "wait",
-    "ms": 1800
+    "ms": 2600
   },
   {
     "do": "shot",

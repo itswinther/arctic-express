@@ -13,7 +13,7 @@ import { Aurora } from '../../Aurora'
 import { Dust, monoFont, WireGround } from '../../Instrument'
 import { C } from '../../theme'
 import { useForest } from '../store'
-import type { ForestWorldProps, LiveScar } from '../types'
+import { HANDOVER_KEY, type ForestWorldProps, type Handover, type LiveScar } from '../types'
 import { buildForest, pickTree, PIN_AZ, type ForestMeshes } from './build'
 import { layoutForest, liveRingAt, type ForestLayout } from './layout'
 import { branchMaterial, crownMaterial, makeShared, ringMaterial, scarMaterial, trunkMaterial, watchMaterial } from './materials'
@@ -25,7 +25,9 @@ const HOME_POLAR = 1.12
 const GROW_S = 1.1
 const FLY_S = 1.4
 const LEAVE_FADE_S = 0.7
-const LEAVE_CAM_S = 0.9
+const LEAVE_CAM_S = 1.0
+/** Azimuth drift carried through the hand-over (rad/s); /wow keeps it going. */
+const HANDOVER_DRIFT = 0.08
 /** When this module's forest mounted: a `leaving` older than that is stale (the user came back), never dissolve on it. */
 let mountedAt = 0
 /** The hand-over in progress, if it started after this mount. */
@@ -92,14 +94,36 @@ function treePose(layout: ForestLayout, domain: string): Pose | null {
   return { target: new THREE.Vector3(t.x, t.height * 0.5, t.z), r, theta: HOME_AZ, phi: 1.1 }
 }
 
-/** Hand-over pose, close to /wow's opening: the tree centred, from slightly above, its height ~58 % of the view. */
-function handoverPose(layout: ForestLayout, domain: string): Pose | null {
+/**
+ * Hand-over pose: keeps the viewer's direction (current azimuth plus the drift it will carry), eases the polar angle
+ * a little toward 1.2 rad, and dollies in so the whole tree fills ~58 % of the view height, centred on its axis.
+ */
+function handoverPose(layout: ForestLayout, domain: string, from: Pose, drift: number): Pose | null {
   const t = layout.byDomain.get(domain)
   if (!t) return null
   const vf = THREE.MathUtils.degToRad(FOV) / 2
-  const r = Math.max(t.height / (0.58 * 2 * Math.tan(vf)), 3)
-  return { target: new THREE.Vector3(t.x, t.height * 0.46, t.z), r, theta: HOME_AZ + 0.32, phi: 1.3 }
+  // 0.62 on the level lands at ~0.58 of the view from this slightly raised angle (measured).
+  const r = Math.max(t.height / (0.62 * 2 * Math.tan(vf)), 3)
+  return { target: new THREE.Vector3(t.x, t.height * 0.46, t.z), r, theta: from.theta + drift * LEAVE_CAM_S * 0.5, phi: from.phi + (1.2 - from.phi) * 0.5 }
 }
+
+/** Pose as a vector [tx, ty, tz, r, theta, phi] so flights and springs can carry velocity. */
+type PV = number[]
+const toPV = (p: Pose): PV => [p.target.x, p.target.y, p.target.z, p.r, p.theta, p.phi]
+const fromPV = (v: PV): Pose => ({ target: new THREE.Vector3(v[0], v[1], v[2]), r: v[3], theta: v[4], phi: v[5] })
+type Flight = { p0: PV; v0: PV; p1: PV; v1: PV; start: number; dur: number; done?: () => void }
+/** Cubic Hermite position and velocity (per second) of a flight at time `now`. */
+function sampleFlight(f: Flight, now: number) {
+  const T = f.dur
+  const s = Math.min(Math.max((now - f.start) / (T * 1000), 0), 1)
+  const s2 = s * s
+  const s3 = s2 * s
+  const pos = f.p0.map((p0, k) => (2 * s3 - 3 * s2 + 1) * p0 + (s3 - 2 * s2 + s) * T * f.v0[k] + (-2 * s3 + 3 * s2) * f.p1[k] + (s3 - s2) * T * f.v1[k])
+  const vel = f.p0.map((p0, k) => ((6 * s2 - 6 * s) * p0 + (-6 * s2 + 6 * s) * f.p1[k]) / T + (3 * s2 - 4 * s + 1) * f.v0[k] + (3 * s2 - 2 * s) * f.v1[k])
+  return { pos, vel, s }
+}
+/** Shortest signed angle from a to b. */
+const dAng = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a))
 
 type Ctl = THREE.EventDispatcher<{ start: object; end: object }> & { target: THREE.Vector3; enabled: boolean; maxDistance: number }
 
@@ -116,11 +140,21 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
   // Shift the picture so its centre sits in the middle of the area the HUD leaves free; during the hand-over the
   // shift eases out with the camera so the tree ends centred, like /wow.
   const filmFor = (f: number) => f * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect * camera.getFilmWidth()
-  const fly = useRef<{ from: Pose; to: Pose; start: number; dur: number; done?: () => void } | null>(null)
+  /**
+   * Flights are cubic Hermite curves in pose space: they start with the camera's measured velocity and end with a
+   * chosen one (zero for a fly-in, the drift for the hand-over), so a new target mid-flight bends the path instead
+   * of restarting it: no snap, no kink.
+   */
+  const fly = useRef<Flight | null>(null)
+  const vel = useRef<PV>([0, 0, 0, 0, 0, 0])
+  const prev = useRef<PV | null>(null)
+  const driftAfter = useRef(0)
   const lastInput = useRef(-1e9)
   const started = useRef(false)
   const dragging = useRef(false)
   const panning = useRef<string | null>(null)
+  const handoverDomain = useRef<string | null>(null)
+  const leaveFilm0 = useRef(0)
 
   const current = (): Pose => {
     const target = controls?.target.clone() ?? home.target.clone()
@@ -132,14 +166,21 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
     camera.position.copy(p.target).add(new THREE.Vector3().setFromSpherical(new THREE.Spherical(p.r, p.phi, p.theta)))
     camera.lookAt(p.target)
   }
-  const flyTo = (to: Pose, dur: number, done?: () => void) => {
+  const flyTo = (to: Pose, dur: number, done?: () => void, endVel: PV = [0, 0, 0, 0, 0, 0]) => {
     if (reducedMotion) {
       apply(to)
       fly.current = null
       done?.()
       return
     }
-    fly.current = { from: current(), to, start: performance.now(), dur, done }
+    const now = performance.now()
+    // Mid-flight: start exactly where the running curve is now, with its exact velocity (not the measured one).
+    const running = fly.current ? sampleFlight(fly.current, now) : null
+    const p0 = running ? running.pos : toPV(current())
+    const v0 = running ? running.vel : [...vel.current]
+    const p1 = toPV(to)
+    p1[4] = p0[4] + dAng(p0[4], p1[4]) // never the long way round
+    fly.current = { p0, v0, p1, v1: endVel, start: now, dur, done }
   }
 
   useEffect(() => {
@@ -161,7 +202,7 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
     }
   }, [controls, home])
 
-  // Selection: fly to the tree (~1.2 s), then tell INTERACTION it arrived; null flies home.
+  // Selection: glide to the tree from wherever the camera is (also mid-flight), then tell INTERACTION it arrived.
   useEffect(
     () =>
       useForest.subscribe((s, prev) => {
@@ -181,23 +222,57 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
     [layout, home, reducedMotion],
   )
 
-  // Hand-over: ease from wherever the camera is to the /wow-like pose; input stays off from here on.
+  // Hand-over: keep the viewer's direction and its drift, dolly in, centre; input stays off from here on.
   useEffect(
     () =>
       useForest.subscribe((s, prev) => {
         if (!s.leaving || s.leaving === prev.leaving) return
-        const pose = handoverPose(layout, s.leaving.domain)
-        if (pose) flyTo(pose, LEAVE_CAM_S)
+        handoverDomain.current = s.leaving.domain
+        leaveFilm0.current = camera.filmOffset
+        const v = vel.current[4]
+        const sign = Math.abs(v) > 0.005 ? Math.sign(v) : 1
+        const drift = reducedMotion ? 0 : sign * HANDOVER_DRIFT
+        driftAfter.current = drift
+        const pose = handoverPose(layout, s.leaving.domain, current(), drift)
+        if (pose) flyTo(pose, LEAVE_CAM_S, undefined, [0, 0, 0, 0, drift, 0])
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [layout, reducedMotion],
+    [layout, reducedMotion, controls],
   )
+
+  // The record /wow starts from: measured from the real camera against the tree's trunk axis.
+  const writeHandover = (domain: string) => {
+    const t = layout.byDomain.get(domain)
+    if (!t || !controls) return
+    const rel = camera.position.clone().sub(new THREE.Vector3(t.x, controls.target.y, t.z))
+    const sph = new THREE.Spherical().setFromVector3(rel)
+    const base = new THREE.Vector3(t.x, 0, t.z).project(camera)
+    const top = new THREE.Vector3(t.x, t.height, t.z).project(camera)
+    const rec: Handover = {
+      verificationId: t.tree.verificationId,
+      azimuth: sph.theta,
+      polar: sph.phi,
+      focusY: controls.target.y / t.height,
+      heightFrac: Math.abs(top.y - base.y) / 2,
+      // The curve's own velocity (exact), or the drift once the flight has landed.
+      azimuthVel: fly.current ? sampleFlight(fly.current, performance.now()).vel[4] : driftAfter.current,
+      at: Date.now(),
+    }
+    try {
+      sessionStorage.setItem(HANDOVER_KEY, JSON.stringify(rec))
+    } catch {
+      /* private mode or storage blocked: /wow falls back to its own opening */
+    }
+    ;(window as unknown as { __forestHandover?: Handover }).__forestHandover = rec
+  }
 
   useFrame((state, dt) => {
     if (!controls) return
+    const now = performance.now()
     const leaving = activeLeaving()
-    const wantFilm = filmFor(leaving ? 0 : shift)
-    const film = leaving && !reducedMotion ? THREE.MathUtils.lerp(filmFor(shift), 0, ease((performance.now() - leaving.at) / (LEAVE_CAM_S * 1000))) : wantFilm
+    // Film offset: the HUD shift, eased out over the hand-over from wherever it was.
+    const lp = leaving ? (reducedMotion ? 1 : ease((now - leaving.at) / (LEAVE_CAM_S * 1000))) : 0
+    const film = leaving ? THREE.MathUtils.lerp(leaveFilm0.current, 0, lp) : filmFor(shift)
     if (Math.abs(camera.filmOffset - film) > 1e-4) {
       camera.filmOffset = film
       camera.updateProjectionMatrix()
@@ -213,17 +288,26 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
         flyTo(end, 3)
       }
     }
+    step(state.clock.elapsedTime, Math.min(dt, 0.05), leaving !== null)
+    // Measured pose velocity (lightly smoothed), the start velocity of the next flight.
+    const pv = toPV(current())
+    if (prev.current && dt > 0) {
+      const d = pv.map((x, k) => (k === 4 ? dAng(prev.current![4], x) : x - prev.current![k]) / dt)
+      vel.current = vel.current.map((v, k) => v + (d[k] - v) * 0.5)
+    }
+    prev.current = pv
+    // At the end of the dissolve, and every frame after it until the page hands over, write the record.
+    if (leaving && now - leaving.at >= LEAVE_FADE_S * 1000) writeHandover(leaving.domain)
+  })
+
+  const step = (time: number, dt: number, leaving: boolean) => {
+    if (!controls) return
     const f = fly.current
     if (f) {
       controls.enabled = false
-      const p = ease((performance.now() - f.start) / (f.dur * 1000))
-      apply({
-        target: f.from.target.clone().lerp(f.to.target, p),
-        r: THREE.MathUtils.lerp(f.from.r, f.to.r, p),
-        theta: THREE.MathUtils.lerp(f.from.theta, f.to.theta, p),
-        phi: THREE.MathUtils.lerp(f.from.phi, f.to.phi, p),
-      })
-      if (p >= 1) {
+      const { pos, s } = sampleFlight(f, performance.now())
+      apply(fromPV(pos))
+      if (s >= 1) {
         fly.current = null
         controls.enabled = !leaving
         lastInput.current = performance.now()
@@ -232,9 +316,26 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
       return
     }
     controls.enabled = !leaving
-    if (leaving) return
+    if (leaving) {
+      // After the hand-over flight, keep orbiting at the drift until the page navigates.
+      const cur = current()
+      cur.theta += driftAfter.current * dt
+      apply(cur)
+      return
+    }
     const st = useForest.getState()
-    // Focus (arrow keys, sidebar): pan target and camera together until the tree is well inside the view.
+    const cur = toPV(current())
+    // A critically damped spring toward a wanted pose: starts from the current velocity, settles without overshoot.
+    const springTo = (want: PV, omega: number) => {
+      const v = vel.current
+      const next = cur.map((x, k) => {
+        const diff = k === 4 ? dAng(x, want[k]) : want[k] - x
+        const a = omega * omega * diff - 2 * omega * v[k]
+        return x + (v[k] + a * dt) * dt
+      })
+      apply(fromPV(next))
+    }
+    // Focus (arrow keys, sidebar): glide the target (and the camera with it) until the tree is well inside the view.
     const ft = st.focus && !st.selected ? layout.byDomain.get(st.focus) : undefined
     if (ft && !dragging.current) {
       const ndc = new THREE.Vector3(ft.x, ft.height * 0.5, ft.z).project(camera)
@@ -244,29 +345,23 @@ function CameraRig({ layout, reducedMotion }: { layout: ForestLayout; reducedMot
       if (outside) panning.current = st.focus
       else if (Math.abs(ndc.x - cx) < 0.25 && Math.abs(ndc.y) < 0.45) panning.current = null
       if (panning.current === st.focus) {
-        const k = reducedMotion ? 1 : 1 - Math.exp(-2 * dt)
-        const want = new THREE.Vector3(ft.x, controls.target.y, ft.z)
-        const delta = want.sub(controls.target).multiplyScalar(k)
-        controls.target.add(delta)
-        camera.position.add(delta)
-        camera.lookAt(controls.target)
+        if (reducedMotion) apply(fromPV([ft.x, cur[1], ft.z, cur[3], cur[4], cur[5]]))
+        else springTo([ft.x, cur[1], ft.z, cur[3], cur[4], cur[5]], 2.6)
+        return
       }
+      // Coming to rest: bleed the remaining velocity out smoothly.
+      if (!reducedMotion) springTo([...cur.slice(0, 3).map((x, k) => x + vel.current[k] / 2.6), cur[3], cur[4], cur[5]], 2.6)
       return
     }
-    // Idle drift: after a few still seconds, ease back to the resting pose with a slow sway.
+    // Idle drift: after a few still seconds, glide back to the resting pose with a slow sway.
     if (reducedMotion || dragging.current || performance.now() - lastInput.current < 5000) return
     const sel = st.selected
     const want = (sel && treePose(layout, sel)) || home
-    const cur = current()
-    const k = 1 - Math.exp(-0.6 * dt)
-    const sway = sel ? 0 : Math.sin(state.clock.elapsedTime * 0.11) * 0.09
-    apply({
-      target: cur.target.lerp(want.target, k),
-      r: cur.r + (want.r - cur.r) * k,
-      theta: cur.theta + (want.theta + sway - cur.theta) * k,
-      phi: cur.phi + (want.phi - cur.phi) * k,
-    })
-  })
+    const sway = sel ? 0 : Math.sin(time * 0.11) * 0.09
+    const w = toPV(want)
+    w[4] += sway
+    springTo(w, 0.9)
+  }
 
   return (
     <OrbitControls
