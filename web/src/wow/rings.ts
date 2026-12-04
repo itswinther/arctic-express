@@ -141,3 +141,15 @@ export function ringAt(model: TreeModel, r: number): number {
   for (const ring of model.rings) if (Math.abs(ring.at - r) < Math.abs(best.at - r)) best = ring
   return best.index
 }
+
+/** The quiet-tree cue applies only to a finished, complete check with captures and nothing above low. A failed,
+ *  incomplete or empty check is never shown as "no findings". A fact, not a verdict. */
+export function quietCheck(v: Verification): boolean {
+  return (
+    v.status === 'done' &&
+    !v.error &&
+    !(v.incomplete?.length) &&
+    v.layers.length > 0 &&
+    !v.flags.some((f) => f.severity !== 'low')
+  )
+}

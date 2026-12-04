@@ -178,6 +178,21 @@ export function rulerMarks(model: TreeModel): { text: string; radius: number; la
   return all
 }
 
+let cueTexture: THREE.Texture | null = null
+
+/** The quiet-tree cue: a faint, cool pool of light on the ground around the trunk, in the muted palette token (no
+ *  new colour, no green), additive and far below the bloom threshold, so it never outshines a scar. */
+function QuietCue({ radius }: { radius: number }) {
+  const map = useMemo(() => (cueTexture ??= dotTexture()), [])
+  return (
+    // Drawn after the (transparent) ground skin and just above its highest relief, or the skin hides it.
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.13, 0]} renderOrder={5}>
+      <planeGeometry args={[radius * 2.2, radius * 2.2]} />
+      <meshBasicMaterial name="quiet-cue" map={map} color={C.muted} transparent opacity={0.3} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+    </mesh>
+  )
+}
+
 const SCAR_COLOR = { high: C.accent, medium: C.review, low: C.muted } as const
 let scarHalo: THREE.Texture | null = null
 
@@ -246,6 +261,7 @@ export function Specimen({
   reducedMotion = false,
   primary = true,
   tag,
+  cue = false,
 }: {
   model: TreeModel
   position?: [number, number, number]
@@ -256,6 +272,8 @@ export function Specimen({
   primary?: boolean
   /** A small mono caption floating above the crown (used when two trees stand side by side). */
   tag?: string
+  /** Review switch (CUE_DEFAULT / ?cue=1): a faint cool glow on the ground for a check with no findings above low. */
+  cue?: boolean
 }) {
   const bark = useBark()
   const layout = useMemo(() => specimenLayout(model), [model])
@@ -399,6 +417,7 @@ export function Specimen({
         <points geometry={crown} material={crownMat} />
         <ScarNotches model={model} shape={shape} primary={primary} />
       </group>
+      {cue && <QuietCue radius={Math.max(1.1 * k, shape.trunkRadius * 6)} />}
       <Suspense fallback={null}>
         <DegreeDial radius={Math.max(1.1 * k, shape.trunkRadius * 6)} opacity={0.35} />
       </Suspense>

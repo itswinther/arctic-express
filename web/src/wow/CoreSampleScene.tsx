@@ -1,5 +1,5 @@
 // The scene behind CoreSample (CoreSample.tsx): loaded lazily so importing the wow module stays light.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { applyLiveEvents, type CoreSampleProps } from './CoreSample'
 import { toTreeModel } from './rings'
 import { Specimen, specimenLayout } from './Specimen'
@@ -20,7 +20,7 @@ export default function CoreSampleScene(props: CoreSampleProps) {
   }, [props.verification, props.liveEvents])
   const layout = useMemo(() => specimenLayout(model), [model])
   // The scene store is shared with /wow: a case page never inherits /wow's hand-over state.
-  useState(() => useWow.setState({ instant: false, handover: null }))
+  useLayoutEffect(() => useWow.setState({ instant: false, handover: null }), [])
   useEffect(() => useWow.getState().setRingCount(model.rings.length), [model])
   // focusFlagId: cut the disc out, run the readout to that ring and open its evidence.
   useEffect(() => {
