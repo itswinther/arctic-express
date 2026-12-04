@@ -95,6 +95,17 @@ Only what is live or on `main`, newest first. A line is added when it ships, nev
 Counted from the CREEM API by `evidence/sales.ts`, only payments after the train left (08:20 EET), only buyers outside our
 team, other hackers, staff and sponsors, as the rules say. The newest `evidence/sales-*.json` is the number we report.
 
+#### Commercial work today
+
+| What | Today | Evidence |
+| --- | --- | --- |
+| Sellable now | Live CREEM checkout, VAT added on top: €1.50 a check (20 for €30; €1.30 and €1.10 in the 100 and 500 packs), the **€375 Portfolio Sweep** with a public [sample report](https://tervas.app/sweep/sample), and a Sweep payment link that needs no account, so a buyer on the phone can pay in a minute | [/pricing](https://tervas.app/pricing), [/sweep](https://tervas.app/sweep) |
+| Margin | our cost €0.12 per check (mean) vs a €1.50 price | [`docs/VERDA.md`](docs/VERDA.md), [`docs/PRICING.md`](docs/PRICING.md) |
+| Who we sell to | payment providers, merchant-account providers that take on high-risk merchants, and the compliance consultancies that serve them: card networks hold them responsible for merchants that change what they sell after approval, and the tools that look at merchant websites are priced for enterprises | the problem, above |
+| Outreach | 10+ cold calls, about 20 emails to addresses we found by hand, a [LinkedIn company page](https://www.linkedin.com/company/tervasai/); a few prospects asked to hear more; calls to US merchant-account providers from 16:00 | [`evidence/outreach-202612041546.md`](evidence/outreach-202612041546.md) (team's tally, contacts not named) |
+| Reach | 494 visits to product pages since 08:20, 170 of them from outside Finland (US 60, France 18, Poland 16, Ireland 12, Germany 11) | [`evidence/traffic-202612041546.json`](evidence/traffic-202612041546.json) (Cloudflare) |
+| Paid | 0 so far | below |
+
 - **15:26 EET:** 0 payments since 08:20 ([`evidence/sales-202612041326.json`](evidence/sales-202612041326.json)). Google sign-in, the free check and a live check were proven end to end on the live site at 13:55 by a team member (not a sale, not counted).
 
 <details>

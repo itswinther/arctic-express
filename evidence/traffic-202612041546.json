@@ -1,0 +1,11 @@
+{
+  "since": "2026-12-04T06:20:00Z",
+  "until": "2026-12-04T13:46:45Z",
+  "source": "Cloudflare GraphQL httpRequestsAdaptiveGroups for tervas.app: eyeball traffic, GET, HTML, status 200, product pages only (bot probes such as /wp-login.php and /.git/config excluded)",
+  "productPages": { "visits": 494, "pageViews": 535 },
+  "outsideFinland": { "visits": 170, "pageViews": 179 },
+  "homeVisits": 232,
+  "homeVisitsOutsideFinland": 142,
+  "visitsOutsideFinlandByCountry": { "US": 60, "FR": 18, "PL": 16, "IE": 12, "DE": 11, "SG": 9, "NL": 7, "GB": 6, "CA": 6, "LT": 6, "TW": 4, "CH": 3, "MX": 2, "UA": 2, "BR": 1, "JP": 1, "LU": 1, "AU": 1, "TH": 1, "BY": 1, "AE": 1, "BE": 1 },
+  "caveat": "Finnish traffic includes the team and its own browser tests; some foreign traffic is crawlers. Visits are Cloudflare visits, not unique people. Sign-ins and payments are not in this file: see data/runtime (server) and evidence/sales-*.json."
+}
