@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { pageTitle } from '../app/brand'
 import { checkoutIdFromUrl, confirmCheckout } from '../lib/api'
 import { fmtCount } from '../lib/format'
+import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
 import '../styles/case.css'
 
@@ -67,6 +68,7 @@ export default function CreditsReturn() {
           </>
         )}
       </div>
+      <SiteFooter />
     </main>
   )
 }

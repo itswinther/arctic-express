@@ -62,6 +62,12 @@ export function rateLimitedLine(retryAfterS?: number): string {
  *  visible label above it (the pricing page); without, its label is for screen readers only. */
 export function CreditCount({ value, onChange, label }: { value: number; onChange: (n: number) => void; label?: string }) {
   const { minCredits: lo, maxCredits: hi } = CREDIT_PURCHASE
+  // The box keeps what is typed (so "12" can be typed through "1"); a number in range updates the price at once, and
+  // leaving the box puts an out-of-range number back in range, never silently while typing.
+  const [text, setText] = useState(String(value))
+  useEffect(() => setText(String(value)), [value])
+  const n = Math.round(Number(text))
+  const out = text !== '' && (!Number.isFinite(n) || n < lo || n > hi)
   const input = (
     <input
       className="credits-count num"
@@ -69,16 +75,39 @@ export function CreditCount({ value, onChange, label }: { value: number; onChang
       min={lo}
       max={hi}
       step={1}
-      value={value}
+      value={text}
       aria-label={label ? undefined : `Checks to buy (${lo}-${hi})`}
-      onChange={(e) => onChange(Math.min(hi, Math.max(lo, Math.round(Number(e.target.value) || lo))))}
+      aria-invalid={out || undefined}
+      onChange={(e) => {
+        setText(e.target.value)
+        const v = Math.round(Number(e.target.value))
+        if (e.target.value !== '' && Number.isFinite(v) && v >= lo && v <= hi) onChange(v)
+      }}
+      onBlur={() => {
+        const v = Math.min(hi, Math.max(lo, Number.isFinite(n) && text !== '' ? n : value))
+        setText(String(v))
+        onChange(v)
+      }}
       data-buy-count
     />
   )
-  if (!label) return input
+  const hint = (
+    <span className={`count-hint${out ? ' is-out' : ''}`} data-count-hint>
+      min {lo}
+    </span>
+  )
+  if (!label)
+    return (
+      <span className="count-inline">
+        {input}
+        {out && hint}
+      </span>
+    )
   return (
     <label className="count-field">
-      <span className="count-label">{label}</span>
+      <span className="count-label">
+        {label} · {hint}
+      </span>
       {input}
     </label>
   )
@@ -115,7 +144,8 @@ export function NewCheckForm({
   const empty = balance !== null && balance < CREDITS_PER_VERIFICATION
 
   const run = async (target: string) => {
-    if (!target.trim() || busy) return
+    if (busy) return
+    if (!target.trim()) return setError('Type a company website first, e.g. holvi.com.')
     setBusy(true)
     setError(null)
     const r = await startVerify(target.trim())

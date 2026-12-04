@@ -105,12 +105,17 @@ export const getVerification = (id: string) => call<Verification>(`/api/verify/$
  *  so a first-time visitor's console stays free of 401s; locally (the operator's ledger) always ask. */
 let sessionOnce: Promise<void> | null = null
 const isLocalHost = () => typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+/** On the public site, the signed-out answer without asking the server (so no red 401 in the console); null = go ahead.
+ *  Every caller already treats 'sign_in_required' as "open /signin". */
+export async function signInGate(): Promise<{ ok: false; error: ApiError } | null> {
+  if (isLocalHost()) return null
+  const s = useSession.getState()
+  if (!s.loaded) await (sessionOnce ??= s.refresh())
+  return useSession.getState().me ? null : { ok: false, error: { kind: 'bad_request', status: 401, message: 'sign_in_required' } }
+}
 export const getCredits = async (customerId?: string): Promise<Result<CreditBalance>> => {
-  if (!isLocalHost()) {
-    const s = useSession.getState()
-    if (!s.loaded) await (sessionOnce ??= s.refresh())
-    if (!useSession.getState().me) return { ok: false, error: { kind: 'bad_request', status: 401, message: 'sign_in_required' } }
-  }
+  const gate = await signInGate()
+  if (gate) return gate
   return call<CreditBalance>(`/api/credits${customerId ? `?customerId=${encodeURIComponent(customerId)}` : ''}`)
 }
 
@@ -118,7 +123,9 @@ export const getCredits = async (customerId?: string): Promise<Result<CreditBala
  * Start a live check (1 credit), paid from this browser's own balance (every visitor starts at 0 and buys checks).
  * Out of credits → { ok: false, error: { kind: 'insufficient_credits', balance } } (server 402; local-demo is blocked at 0 too).
  */
-export function startVerify(url: string, customerId?: string): Promise<Result<{ id: string }>> {
+export async function startVerify(url: string, customerId?: string): Promise<Result<{ id: string }>> {
+  const gate = await signInGate()
+  if (gate) return gate
   return call<{ id: string }>('/api/verify', { method: 'POST', body: customerId ? { url, customerId } : { url } })
 }
 
@@ -126,7 +133,8 @@ export function startVerify(url: string, customerId?: string): Promise<Result<{ 
 export const CHECK_COST = CREDITS_PER_VERIFICATION
 
 /** Create a CREEM checkout for `credits` credits (VAT added by CREEM); the caller redirects to `checkoutUrl`. */
-export const startCheckout = (credits?: number, customerId?: string) =>
+export const startCheckout = async (credits?: number, customerId?: string): Promise<Result<{ checkoutUrl: string }>> =>
+  (await signInGate()) ??
   call<{ checkoutUrl: string }>('/api/credits/checkout', { method: 'POST', body: { ...(customerId ? { customerId } : {}), ...(credits ? { credits } : {}) } })
 
 /** After CREEM redirects back to /credits/return?checkout_id=…: verify with CREEM and grant the pack. */
@@ -332,7 +340,8 @@ function addStep(reached: AgentStep[], step: AgentStep): AgentStep[] {
 // ---------- Portfolio Sweep and batch checks (server/batch.ts) ----------
 
 /** Portfolio Sweep (PORTFOLIO_SWEEP): CREEM checkout URL; the caller redirects to it. */
-export const startSweepCheckout = () => call<{ checkoutUrl: string }>('/api/sweep/checkout', { method: 'POST', body: {} })
+export const startSweepCheckout = async (): Promise<Result<{ checkoutUrl: string }>> =>
+  (await signInGate()) ?? call<{ checkoutUrl: string }>('/api/sweep/checkout', { method: 'POST', body: {} })
 
 /** POST /api/batch. A 400 or 402 comes back with the server's details (rejected inputs, credits missing). */
 export type BatchStartError = ApiError & { rejected?: BatchCreated['rejected']; needed?: number; missing?: number }

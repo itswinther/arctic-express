@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
 import { PACKS, SALES_EMAIL, STARTER_CHECKS, SUPPORT_EMAIL } from '../../../server/packlist'
 import { fmtCount, fmtEur } from '../lib/format'
+import { signInGate } from '../lib/api'
 import { useSession, signInHref } from './session'
 import '../styles/account.css'
 
@@ -19,6 +20,10 @@ export const sweepMailto = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(S
 
 /** POST /api/credits/checkout for a pack ({pack}) or a number of checks ({credits}); signed out goes to /signin first. */
 async function checkout(body: { pack: string } | { credits: number } | { product: 'sweep' }): Promise<string | null> {
+  if (await signInGate()) {
+    window.location.assign(signInHref()) // signed out on the public site: no request, no 401 in the console
+    return null
+  }
   try {
     const path = 'product' in body ? '/api/sweep/checkout' : '/api/credits/checkout'
     const r = await fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify('product' in body ? {} : body) })

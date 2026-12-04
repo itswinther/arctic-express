@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { safeNext, useSession } from './session'
+import { pageTitle } from '../app/brand'
 import { fmtCount } from '../lib/format'
 import '../styles/account.css'
 
@@ -175,6 +176,9 @@ export default function SignInPage() {
   useEffect(() => {
     if (!loaded) void refresh()
   }, [loaded, refresh])
+  useEffect(() => {
+    document.title = pageTitle('Sign in')
+  }, [])
   // signed in and sent here from a checkout or a check: straight back to it (a moment later, so the welcome shows)
   useEffect(() => {
     if (!me || !next) return

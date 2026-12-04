@@ -354,3 +354,17 @@
     grid-column: 1;
   }
 }
+
+/* "min 5" beside the number of checks to buy (NewCheck CreditCount); highlighted while the typed number is out of range. */
+.count-hint {
+  font-size: calc(13 * var(--k));
+  color: var(--muted);
+}
+.count-hint.is-out {
+  color: var(--review);
+}
+.count-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
