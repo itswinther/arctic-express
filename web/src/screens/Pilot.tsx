@@ -31,6 +31,7 @@ export function Sweep() {
     setBusy('sweep')
     setError(null)
     const r = await startSweepCheckout()
+    if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign('/signin') // accounts: buy on your own account
     if (r.ok) {
       window.location.assign(r.data.checkoutUrl)
       return

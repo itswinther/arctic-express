@@ -2,11 +2,12 @@
 // shared/contract.ts (what the app charges) and docs/PRICING.md (packs and plans priced but not sold in the app yet).
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR, PORTFOLIO_SWEEP } from '../../../shared/contract'
+import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../shared/contract'
 import { BRAND, pageTitle } from '../app/brand'
 import { fmtCount, fmtEur } from '../lib/format'
 import { buyPack, CreditCount } from './NewCheck'
 import { TopBar } from './TopBar'
+import { StandardPlans, SupportLine, SweepOffer } from './PricingPlans'
 import '../styles/legal.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
@@ -38,15 +39,6 @@ function Page({ title, screen, children, aside }: { title: ReactNode; screen: st
   )
 }
 
-/** Packs and plans from docs/PRICING.md. The app sells single checks in any number (CREDIT_PURCHASE). */
-const PACKS: { name: string; what: string; price: string; note: string }[] = [
-  { name: 'Any number', what: `${CREDIT_PURCHASE.minCredits}–${fmtCount(CREDIT_PURCHASE.maxCredits)} checks`, price: `${fmtEur(PER_CHECK)} each`, note: 'plus VAT · sold here today' },
-  { name: 'Team', what: '100 checks', price: '€150', note: '€1.50 a check' },
-  { name: 'Volume', what: '1,000 checks', price: '€1,200', note: '€1.20 a check' },
-  { name: 'Platform plan', what: '500 checks + 1,000 monitored merchants', price: '€1,000 / month', note: 'API and webhooks into the review queue' },
-  { name: 'Enterprise', what: 'Volume pricing', price: 'from €5,000 / month', note: 'Custom checks, EU data residency, SSO' },
-]
-
 export function Pricing() {
   const [error, setError] = useState<string | null>(null)
   const [n, setN] = useState(CREDIT_PURCHASE.defaultCredits)
@@ -56,6 +48,8 @@ export function Pricing() {
       title={`${fmtEur(PER_CHECK)} a check.`}
       aside={
         <>
+          {/* Both offers (mik's pricing sheet): the done-for-you sweep here, the self-serve plans on the left. */}
+          <SweepOffer />
           <h2 className="legal-h2">Two units</h2>
           <dl className="legal-rows">
             <div>
@@ -69,23 +63,6 @@ export function Pricing() {
               <dd className="legal-row-note">An approved merchant&rsquo;s site, watched by Keenable Monitors; CREEM usage meter</dd>
             </div>
           </dl>
-
-          <h2 className="legal-h2">Packs and plans</h2>
-          <dl className="legal-rows">
-            {PACKS.map((p) => (
-              <div key={p.name}>
-                <dt>{p.name}</dt>
-                <dd className="num">{p.price}</dd>
-                <dd className="legal-row-note">
-                  <span className="num">{p.what}</span> · {p.note}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="legal-text">
-            Today the app sells checks one by one ({CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits} at a time, VAT added at checkout); the other packs and plans are priced, not yet on sale. Credits are
-            valid for 12 months. A check that fails on our side gives its credit back.
-          </p>
         </>
       }
     >
@@ -93,21 +70,20 @@ export function Pricing() {
         For risk teams at payment providers, merchants of record and neobanks. A check replaces the manual review of a
         merchant&rsquo;s web history, minutes of analyst time per business, with a dated, sourced memo. A person still decides.
       </p>
+      <StandardPlans />
       <div className="legal-buy">
-        <CreditCount value={n} onChange={setN} label="Checks" />
+        <CreditCount value={n} onChange={setN} label="Any number of checks" />
         <button type="button" className="cta" onClick={() => void buyPack(setError, n)} data-buy>
           Buy {fmtCount(n, 'check')} · {fmtEur(n * PER_CHECK)} + VAT
         </button>
-        <span className="legal-note">Any number from {CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits}. VAT is added at checkout by CREEM, merchant of record. Test mode during the event.</span>
+        <span className="legal-note">Any number from {CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits} at {fmtEur(PER_CHECK)} each.</span>
         {error && (
           <p className="legal-error" role="alert">
             {error}
           </p>
         )}
       </div>
-      <p className="legal-text legal-pilot">
-        A whole customer book at once? <Link to="/sweep">{PORTFOLIO_SWEEP.name} · {fmtEur(PORTFOLIO_SWEEP.priceEur)}</Link>
-      </p>
+      <SupportLine />
     </Page>
   )
 }
@@ -135,7 +111,9 @@ export function Terms() {
         and CREEM&rsquo;s own terms apply to the payment. A check that fails on our side gives its credit back.
       </p>
       <h2 className="legal-h2">Contact</h2>
-      <p className="legal-text">Contact the team at the event.</p>
+      <p className="legal-text">
+        <a href="mailto:support@tervas.app">support@tervas.app</a>
+      </p>
     </Page>
   )
 }
@@ -165,7 +143,9 @@ export function Privacy() {
         no advertising trackers.
       </p>
       <h2 className="legal-h2">Contact</h2>
-      <p className="legal-text">Contact the team at the event.</p>
+      <p className="legal-text">
+        <a href="mailto:support@tervas.app">support@tervas.app</a>
+      </p>
     </Page>
   )
 }

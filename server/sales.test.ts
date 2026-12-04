@@ -138,8 +138,9 @@ try {
   const sweep = await credits.ensureSweepProduct()
   const sweepBody = calls.find((c) => c.body?.external_id === credits.PORTFOLIO_SWEEP_EXTERNAL_ID)?.body
   assert.equal(sweepBody.price, 37500)
-  assert.equal(sweepBody.name, 'Portfolio Sweep')
-  assert.match(sweepBody.description, /up to 250 businesses.*48 hours.*Escalate, Review.*memo.*30-minute walkthrough.*free for 30 days/)
+  // Named and described as software output, not a service (mik, 2026-12-04; CREEM lists services as restricted).
+  assert.equal(sweepBody.name, 'Tervas Portfolio Sweep: up to 250 checks + ranked report')
+  assert.match(sweepBody.description, /up to 250 business verifications.*48 hours.*Escalate, Review.*memo.*free for 30 days/)
   assert.equal(credits.isSweep('cust_p1'), false)
   balance = 0
   const gp = await credits.grantForCheckout({ id: 'ch_sweep', status: 'completed', customer: 'cust_p1', product: { id: sweep }, units: 1 } as any)

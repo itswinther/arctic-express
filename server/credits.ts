@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { join } from 'node:path'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION, PORTFOLIO_SWEEP, type CreditBalance } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
+import { packForProduct } from './packs.ts'
+import { recordSweepOrder } from './sweeps.ts'
 import type { CreemMode } from './env.ts'
 
 const runtimeDir = join(process.cwd(), 'data', 'runtime')
@@ -35,6 +37,8 @@ interface RuntimeState {
   /** Buyers of the founder pre-check: their case gets the founder view (docs/PRICING.md). customerId -> purchase. */
   founders?: Record<string, { checkoutId: string; at: string; mode: CreemMode }>
   sweepProductId?: string
+  /** Sweep products made before a rename (still granted if a buyer paid one): ids from earlier sweepProductKey values. */
+  legacySweepProductIds?: string[]
   sweepProductKey?: string // `<mode>:portfolio-sweep-<price in cents>c`
   /** Portfolio Sweep buyers (batch endpoint and monitoring read this). customerId -> purchase; credits = sweep credits granted. */
   sweeps?: Record<string, { checkoutId: string; at: string; mode: CreemMode; credits: number }>
@@ -335,7 +339,12 @@ export async function ensurePrecheckProduct(): Promise<string> {
   return p.id
 }
 
-export const PORTFOLIO_SWEEP_EXTERNAL_ID = `portfolio-sweep-${PORTFOLIO_SWEEP.priceEur * 100}c`
+// v2 (mik, 2026-12-04): named and described as software output (checks + report), not as a service; the v1 product
+// stays grantable through legacySweepProductIds.
+export const PORTFOLIO_SWEEP_EXTERNAL_ID = `portfolio-sweep-${PORTFOLIO_SWEEP.priceEur * 100}c-v2`
+export const SWEEP_PRODUCT_NAME = 'Tervas Portfolio Sweep: up to 250 checks + ranked report'
+export const SWEEP_PRODUCT_DESCRIPTION =
+  'Software output: up to 250 business verifications (web history, change flags, adverse media) of the websites you send, delivered within 48 hours as a ranked report (Escalate, Review, nothing above low) with a dated, sourced memo per flagged business; the Escalate cases monitored free for 30 days.'
 
 /** Portfolio Sweep (shared/contract.ts PORTFOLIO_SWEEP, EUR 375 one-off): 250 sweep credits plus the buyer's sweep flag. */
 // PARALLAX-QUESTION: VAT handling not stated for EUR 375; same convention as the other products (exclusive, VAT on top).
@@ -345,8 +354,8 @@ export async function ensureSweepProduct(): Promise<string> {
   if (s.sweepProductId && s.sweepProductKey === key) return s.sweepProductId
   const p = await creem.upsertProduct({
     external_id: PORTFOLIO_SWEEP_EXTERNAL_ID,
-    name: PORTFOLIO_SWEEP.name,
-    description: PORTFOLIO_SWEEP.includes.join('. ') + '.',
+    name: SWEEP_PRODUCT_NAME,
+    description: SWEEP_PRODUCT_DESCRIPTION,
     price: PORTFOLIO_SWEEP.priceEur * 100,
     currency: 'EUR',
     billing_type: 'onetime',
@@ -354,6 +363,8 @@ export async function ensureSweepProduct(): Promise<string> {
     tax_category: 'saas',
   })
   const s2 = load()
+  if (s2.sweepProductId && s2.sweepProductId !== p.id)
+    s2.legacySweepProductIds = [...new Set([...(s2.legacySweepProductIds ?? []), s2.sweepProductId])]
   s2.sweepProductId = p.id
   s2.sweepProductKey = key
   save(s2)
@@ -399,12 +410,16 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
     credits = FOUNDER_PRECHECK.credits // one domain, whatever units the checkout says
     reference = `founder pre-check ${checkout.id}`
     founder = true
-  } else if (productId === (await ensureSweepProduct())) {
+  } else if (productId === (await ensureSweepProduct()) || (load().legacySweepProductIds ?? []).includes(productId)) {
     credits = PORTFOLIO_SWEEP.credits
     reference = `portfolio sweep ${checkout.id}` // CREEM ledger reference marks these credits as sweep credits
     sweep = true
   } else {
-    throw new NotCreditPackError(checkout.id, productId)
+    // Team / Growth packs (server/packs.ts): a fixed number of credits, whatever units the checkout says.
+    const pack = await packForProduct(productId)
+    if (!pack) throw new NotCreditPackError(checkout.id, productId)
+    credits = pack.credits
+    reference = `${pack.name} pack ${checkout.id}`
   }
   const acc = await accountFor(customerId)
   await creem.creditAccount(acc, credits, `checkout-${checkout.id}`, reference)
@@ -415,7 +430,9 @@ export async function grantForCheckout(checkout: creem.Checkout): Promise<Credit
     s.sweeps = { ...s.sweeps, [customerId]: { checkoutId: checkout.id, at: new Date().toISOString(), mode: creem.currentMode(), credits } }
   if (founder) s.founders = { ...s.founders, [customerId]: s.founders?.[customerId] ?? { checkoutId: checkout.id, at: new Date().toISOString(), mode: creem.currentMode() } }
   save(s)
-  return { customerId, balance: await creem.accountBalance(acc) }
+  // Sweep orders also go to data/runtime/sweeps.jsonl once per checkout, so the team follows up (server/sweeps.ts).
+  if (sweep) await recordSweepOrder(checkout, customerId).catch((e) => console.error('sweep order not recorded', (e as Error).message))
+  return { customerId, balance: await creem.accountBalance(acc), ...(sweep ? { sweep: true } : {}) } as CreditBalance
 }
 
 /** Dev only (demo reset): put a local-ledger customer back to its starting allowance. CREEM balances are never touched. */

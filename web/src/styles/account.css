@@ -100,3 +100,127 @@
     display: none;
   }
 }
+
+/* /pricing: the standard plans (rows with a Buy button) and the Portfolio Sweep card. */
+.plans {
+  margin-top: var(--s5);
+}
+.plans-list {
+  list-style: none;
+  margin: 0 0 var(--s2);
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.plans-row {
+  display: grid;
+  grid-template-columns: calc(120 * var(--k)) calc(150 * var(--k)) calc(100 * var(--k)) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s2);
+  min-height: calc(56 * var(--k));
+  border-bottom: 1px solid var(--line);
+  font-size: calc(16 * var(--k));
+}
+.plans-name {
+  font-weight: 600;
+}
+.plans-what,
+.plans-per {
+  color: var(--muted);
+  font-size: calc(14 * var(--k));
+}
+.plans-price {
+  font-weight: 600;
+}
+.plans-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(36 * var(--k));
+  padding: 0 var(--s2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: calc(14 * var(--k));
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.plans-btn:hover {
+  border-color: var(--text);
+}
+.plans-btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.plans-row[data-plan='team'] .plans-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #120805;
+}
+
+.sweep {
+  padding: var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: calc(16 * var(--k));
+  background: var(--raise);
+}
+.sweep > .legal-h2:first-child {
+  margin-top: 0;
+}
+.sweep-price {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: calc(44 * var(--k));
+  line-height: 1;
+}
+.sweep-price-note {
+  font-family: var(--ui);
+  font-weight: 400;
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.sweep-lead {
+  margin: var(--s2) 0;
+  font-size: calc(16 * var(--k));
+  line-height: calc(25 * var(--k));
+}
+.sweep-list {
+  margin: 0 0 var(--s3);
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: calc(14 * var(--k));
+  line-height: calc(22 * var(--k));
+}
+.sweep-cta {
+  min-height: calc(48 * var(--k));
+  font-size: calc(16 * var(--k));
+  margin-bottom: var(--s1);
+}
+.support-line {
+  margin-top: var(--s5);
+}
+.support-line a,
+.site-foot a[href^='mailto:'] {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .plans-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+    padding: var(--s1) 0;
+  }
+  .plans-what,
+  .plans-per {
+    grid-column: 1;
+  }
+  .plans-price {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .plans-act {
+    grid-column: 2;
+  }
+}

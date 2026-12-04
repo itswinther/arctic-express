@@ -8,6 +8,7 @@ export function SiteFooter() {
       <Link to="/pricing">Pricing</Link>
       <Link to="/terms">Terms</Link>
       <Link to="/privacy">Privacy</Link>
+      <a href="mailto:support@tervas.app">support@tervas.app</a>
     </nav>
   )
 }
