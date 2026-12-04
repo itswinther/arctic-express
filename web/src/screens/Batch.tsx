@@ -1,5 +1,5 @@
 // /batch: paste a list of merchant websites, see the count and the credit cost, Run (POST /api/batch).
-// /batch/:id: the review queue, Escalate → Review → No findings → incomplete, counts per band on top, CSV download;
+// /batch/:id: the review queue, Escalate → Review → Nothing above low → incomplete, counts per band on top, CSV download;
 // polls GET /api/batch/:id every 3 s while checks run. Method and definitions sit behind the ⓘ entry.
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -169,7 +169,7 @@ function bucketLabel(b: BatchBucket, row?: BatchRow): string {
   if (b === 'incomplete') return 'Incomplete'
   return riskBandLabel(b)
 }
-const COUNT_LABEL: Record<BatchBucket, string> = { escalate: 'Escalate', review: 'Review', no_findings: 'No findings', incomplete: 'Incomplete', pending: 'Checking' }
+const COUNT_LABEL: Record<BatchBucket, string> = { escalate: 'Escalate', review: 'Review', no_findings: 'Nothing above low', incomplete: 'Incomplete', pending: 'Checking' }
 
 export function BatchQueue() {
   const { id = '' } = useParams()
@@ -215,13 +215,13 @@ export function BatchQueue() {
         {batch && (
           <AboutData entry={fmtCount(batch.total, 'check')}>
             <AboutSection title="Order">
-              <p>Escalate first (at least one high-severity finding), then Review, then No findings, then Incomplete. Within a band, the order you pasted.</p>
+              <p>Escalate first (at least one high-severity finding), then Review, then Nothing above low, then Incomplete. Within a band, the order you pasted.</p>
             </AboutSection>
             <AboutSection title="Top finding">
               <p>The strongest finding of the check: highest severity, then the most recent. The date is when the change was first seen. Open the case for every finding, its sources and the memo.</p>
             </AboutSection>
             <AboutSection title="Incomplete">
-              <p>A part of the check could not be completed, or the check failed. It is never counted as No findings. A failed check gives its credit back.</p>
+              <p>A part of the check could not be completed, or the check failed. It is never counted as Nothing above low. A failed check gives its credit back.</p>
             </AboutSection>
             <AboutSection title="Credits">
               <p className="num">

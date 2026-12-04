@@ -435,7 +435,7 @@ export interface Derivations {
   openingStory(cases: Verification[]): OpeningStory | null
   checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[] }): CheckRow[]
   proofSummary(evals: EvalFile | null, cases: Verification[]): ProofSummary
-  riskBandLabel(b: RiskBand): 'No findings' | 'Review' | 'Escalate'
+  riskBandLabel(b: RiskBand): 'Nothing above low' | 'Review' | 'Escalate'
 }
 
 // ---------- Keenable Monitors (after approval) ----------

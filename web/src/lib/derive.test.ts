@@ -23,7 +23,7 @@ test('format', () => {
   assert.equal(fmtMonthYear('2021-03-04T00:07:16Z'), 'March 2021')
   assert.equal(fmtCount(1, 'capture'), '1 capture')
   assert.equal(fmtCount(1204, 'capture'), '1,204 captures')
-  assert.equal(riskBandLabel('no_findings'), 'No findings')
+  assert.equal(riskBandLabel('no_findings'), 'Nothing above low')
   assert.equal(businessPhrase('crypto exchange'), 'a crypto exchange')
   assert.equal(businessPhrase('furniture retail'), 'a furniture retail business')
   assert.equal(businessPhrase('investment platform'), 'an investment platform')

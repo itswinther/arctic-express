@@ -349,7 +349,7 @@ export async function getBatch(id: string, customerId: string): Promise<Batch | 
 
 // ---------- CSV ----------
 
-const BAND_LABEL: Record<RiskBand, string> = { escalate: 'Escalate', review: 'Review', no_findings: 'No findings' }
+const BAND_LABEL: Record<RiskBand, string> = { escalate: 'Escalate', review: 'Review', no_findings: 'Nothing above low' }
 
 /** One cell: quoted when needed; a leading = + - @ is defused so a spreadsheet never runs it as a formula. */
 function cell(v: string): string {

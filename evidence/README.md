@@ -74,7 +74,7 @@ Resume an unfinished file: `npx tsx evidence/run-eval.ts`; re-run failed rows: `
 | --- | --- |
 | Escalate (4) | boat.dev, dreamscalelabs.com, halmoslabs.com, godhands.ai: all on `young_site` (high) alone |
 | Review (9) | incard.com, atoa.me, nsave.com, wealthvector.com, fastshift.co.uk, asakana.co, capveon.ai, covera-agents.com, herdr.dev |
-| No findings (7) | nogginmobile.com, katanox.com, myquartz.ai, finmo.net, armadillopay.com, usecollarai.com, gethesperai.com |
+| Nothing above low (7) | nogginmobile.com, katanox.com, myquartz.ai, finmo.net, armadillopay.com, usecollarai.com, gethesperai.com |
 
 0 incomplete, 0 errors. Independent check, not through Keenable: the 4 escalated domains were registered 2026-06-10 to 2026-09-16
 (RDAP), so `young_site` is factually right; whether age alone should escalate is a policy choice. The YC Fall 2026 batch was
@@ -83,7 +83,7 @@ register page is JavaScript-rendered, so FRNs were not confirmed (needs the FCA 
 
 ## Repeat runs
 
-- `evidence/repeat-202612031243.json`: shumbazs.com ×5 identical (Escalate; Business line Failed 2024-11-03 and 2026-06-19; register warning, UK FCA), 14–18 s each. holvi.com ×3: No findings and Business line Passed every time, but the register line read authorised, authorised, not_found.
+- `evidence/repeat-202612031243.json`: shumbazs.com ×5 identical (Escalate; Business line Failed 2024-11-03 and 2026-06-19; register warning, UK FCA), 14–18 s each. holvi.com ×3: nothing above low and Business line Passed every time, but the register line read authorised, authorised, not_found.
 - Cause: a search miss fell through to not_found. Fixed 14:50 (retry once, keep a positive reading for 24 h, a miss reads "No register match", never "unlicensed").
 - `evidence/repeat-202612031257.json` after the fix: holvi.com 5/5 authorised, shumbazs.com 2/2 warning, bands unchanged.
 

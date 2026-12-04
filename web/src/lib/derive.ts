@@ -30,8 +30,9 @@ export function byStrength(a: Flag, b: Flag): number {
   return SEV_RANK[b.severity] - SEV_RANK[a.severity] || a.at.localeCompare(b.at) || a.id.localeCompare(b.id)
 }
 
-export function riskBandLabel(b: RiskBand): 'No findings' | 'Review' | 'Escalate' {
-  return b === 'escalate' ? 'Escalate' : b === 'review' ? 'Review' : 'No findings'
+export function riskBandLabel(b: RiskBand): 'Nothing above low' | 'Review' | 'Escalate' {
+  // Never a bare "No findings" (owner rule): the band says only that nothing rose above low severity.
+  return b === 'escalate' ? 'Escalate' : b === 'review' ? 'Review' : 'Nothing above low'
 }
 
 // ---------- checks (working view) ----------

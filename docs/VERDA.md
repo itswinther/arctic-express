@@ -5,8 +5,8 @@ it reads the company's web history (Keenable Time Machine), flags what changed, 
 and writes a dated, sourced risk memo. Each check is paid in CREEM credits. **Every judgement in that chain is made by a model
 on Verda Inference**; Keenable supplies the evidence and CREEM the billing.
 
-**Built during Arctic Express (2026-12-03).** The repo's first commit is 09:08 that morning; every line of code, every
-evaluation run and every number below was made on the day (`git log --reverse`, `evidence/`).
+**First built at the Arctic Express Ground Hack (2026-12-03),** from a first commit at 09:08 that morning; continued on the
+train round, 2026-12-04 (`git log ground-hack..`). Every number below comes from a file in `evidence/`.
 
 ## Why these Verda products
 - **Verda Inference (serverless), not a GPU instance or container:** a check is a burst of short model calls, so paying per
@@ -16,7 +16,12 @@ evaluation run and every number below was made on the day (`git log --reverse`, 
   is processed. Verda runs in Helsinki.
 - **`deepseek-4-1-flash-1017`, of the three listed models** (`kimi-k3-1-pro`, `deepseek-4-1-flash-1017`, `glm-5-4`): one
   check makes many per-capture reads, so we took the fast, cheap model with JSON mode; measured Verda cost is under a cent
-  per check (below). The larger model is our next step for the memo only.
+  per check (below). Each step can now run its own model (`VERDA_MODEL_MEMO`, `_CHANGES`, `_RELEVANCE`); an A/B of stronger
+  models on the same cases kept `deepseek-4-1-flash-1017` (`evidence/model-ab-202612040805.json`).
+- **A Verda GPU container (2026-12-04):** BGE-M3 embeddings on an L40S back a sister-site detector (sites sharing an
+  operator's fingerprints); on the evaluation set it linked 1 pair of FCA-warned sites on a strong signal (a shared template) and 1 pair of
+  licensed firms on a weak one (both link to the FSCS)
+  (`evidence/network-202612040813.json`). It is off in checks until a person reviews more pairs.
 - **Next:** serverless containers or an instance in Helsinki for the API itself (see the end of this page).
 
 ## What Verda runs (on the critical path of every check)
@@ -62,7 +67,7 @@ Monitoring (`evidence/monitor-live-202612031409.json`): Verda classified the wat
 
 ## What we would run on Verda next
 - **Serverless containers / an instance in Helsinki** for the API itself, so the whole service, not only the models, is on Verda (EU data residency is a buying criterion for neobanks).
-- A larger model (`kimi-k3-1-pro`) for the memo only, with the fast model for the many per-capture reads.
+- A larger model for the memo only, if a future A/B beats `deepseek-4-1-flash-1017` (the 2026-12-04 one did not).
 
 ## Discord summary (to post in the Verda channel)
 > **Tervas**: a KYB agent that reads a company's web history like tree rings. Verda Inference makes every judgement: reading each archived capture (any language), deciding what really changed, picking which regulator register to check, and writing a dated, sourced memo an analyst can sign. 33 / 33 FCA-warned firms escalated vs 4 / 30 licensed fintechs on 63 real firms; 9 / 9 Verda runs ignored a planted prompt injection; ~€0.12 cost per €1.50 check, Verda under a cent. Live: https://tervas.app · Write-up: https://github.com/itswinther/arctic-express/blob/main/docs/VERDA.md
