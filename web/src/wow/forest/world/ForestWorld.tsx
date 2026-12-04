@@ -665,7 +665,7 @@ function GroupLabels({ layout }: { layout: ForestLayout }) {
         const right = l.key === 'warned'
         const pos: [number, number, number] = l.above ? [right ? minX + (maxX - minX) * 0.35 : (minX + maxX) / 2, maxH + 1.1, midZ] : [minX - 0.35, 0.35, midZ]
         const anchorX: 'left' | 'center' | 'right' = l.above ? 'center' : 'right'
-        return [{ ...l, pos, anchorX, px: l.above ? 13 : 12 }]
+        return [{ ...l, pos, anchorX, px: l.above ? 13 : 12, ts }]
       }),
     [layout, narrow],
   )
@@ -679,9 +679,56 @@ function GroupLabels({ layout }: { layout: ForestLayout }) {
     // Constant size on screen (fontSize 1, scaled by distance): readable at every distance and angle.
     const cam = camera as THREE.PerspectiveCamera
     const perPx = (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2)) / Math.max(size.height, 1)
+    const placed: { x: number; y: number; halfW: number }[] = []
     items.forEach((it, i) => {
       const b = boards.current[i]
-      if (b) b.scale.setScalar(it.px * perPx * b.getWorldPosition(v).distanceTo(cam.position))
+      if (!b) return
+      if (it.above) {
+        // Grove captions: kept inside the strip the HUD leaves free (slid along the camera's right axis), then lifted
+        // in screen space until they clear every crown under them and every caption already placed.
+        const [x, y0, z] = it.pos
+        const lx0 = v.set(x, y0, z).project(cam).x
+        const halfW = ((it.text.length * 0.62 * it.px) / 2 + 12) * (2 / Math.max(size.width, 1))
+        const { x0, x1 } = freeArea(size.width)
+        const over = Math.max(0, lx0 + halfW - (x1 - 0.02)) - Math.max(0, x0 + 0.02 - (lx0 - halfW))
+        const lx = lx0 - over
+        let top = -Infinity
+        for (const t of layout.trees) {
+          const c = v.set(t.x, t.height * 1.02, t.z).project(cam)
+          if (c.z < 1 && (it.ts.includes(t) || Math.abs(c.x - lx) < halfW + 0.02)) top = Math.max(top, c.y)
+        }
+        let want = top + 0.03
+        const hN = ((it.px * 1.6) / Math.max(size.height, 1)) * 2
+        for (const p of placed) if (Math.abs(p.x - lx) < p.halfW + halfW && Math.abs(p.y - want) < hN) want = p.y + hN
+        placed.push({ x: lx, y: want, halfW })
+        let y = Math.max(b.position.y, y0)
+        for (let k = 0; k < 4; k++) {
+          const f = v.set(x, y, z).project(cam).y
+          const df = v.set(x, y + 1, z).project(cam).y - f
+          if (Math.abs(df) < 1e-5) break
+          y = THREE.MathUtils.clamp(y + (want - f) / df, y0, y0 + 25)
+        }
+        const dist = v.set(x, y, z).distanceTo(cam.position)
+        const ndcToWorld = dist * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * cam.aspect
+        const right = v.setFromMatrixColumn(cam.matrixWorld, 0)
+        b.position.set(x - right.x * over * ndcToWorld, y, z - right.z * over * ndcToWorld)
+      }
+      b.scale.setScalar(it.px * perPx * b.getWorldPosition(v).distanceTo(cam.position))
+    })
+    // troika derives its own glyph and outline materials (with depth test on): force every caption mesh to draw
+    // last and on top of trunks, branch lines and crown points, from every angle.
+    group.current.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.renderOrder = 1000
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (m && (m.depthTest || m.depthWrite || !m.transparent)) {
+          m.depthTest = false
+          m.depthWrite = false
+          m.transparent = true
+          m.needsUpdate = true
+        }
+      }
     })
   })
   return (
