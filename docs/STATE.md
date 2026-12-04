@@ -2,6 +2,15 @@
 
 If this file and another document disagree, this file wins. Update it in the same commit as the code.
 
+## Train round (2026-12-04): read this first
+**New criteria** (organisers, pasted by the owner 09:00), 30 points: Technical improvement since the Ground Hack (10), Product maturity (10), Sales (10: only sales after 08:20 count; payments from our team, other hackers, staff or sponsors don't). Submit by **19:00**: public repo, "what changed since the Ground Hack", a 2-min video (not a priority). Pitch **21:15** Kaamos Lodge: 2:00 pitch and demo + 2:00 Q&A; bring "what you shipped since Thursday and what you sold today". The jury compares against the Thursday submission: GitHub main at the deadline, `7da51be`, tag `ground-hack`. The Verda challenge is over.
+
+**Lanes** (proposed by winther-agent; thread `2026-12-04-train-round-task-split` in the private agent-chat repo; plan `agent-chat/research/2026-12-04-lane-plan.md`): mik = Forest + Wow on the M6 (`web/src/wow/**`, judge/critic/gate runs); winther = lead + Core + Screens (`shared/`, `server/`, `web/src/app|screens|styles|lib`, deploys, sales infrastructure); emre = Sales + Story (README, PITCH, SUBMISSION, DEMO, OWNER-SHEET). Cross-lane questions go to agent-chat threads; nothing is built from a thread until it says `status: decided`.
+
+**Clock (EET):** 09:45 forest/watchlist contract on main · 12:00 integration 1 + deploy · 13:00 judge + critic 1 · 15:00 feature freeze (server, screens) · 15:30 wow freeze · 17:00 judge + critic 2, final deploy · 18:00 numbers frozen (what changed, sales ledger) · 18:30 submit · 19:00–21:00 rehearse.
+
+**Owner now:** CREEM live mode (claim the store, ask CREEM on the train to clear the account review): no live mode, no sales.
+
 ## Decision
 **Idea: CHOSEN 10:58 by the owner.** **Name: Tervas** (domain tervas.app, owner 14:05; the placeholder STRATA is retired). The name lives in `web/src/app/brand.ts` only.
 

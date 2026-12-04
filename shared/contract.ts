@@ -207,6 +207,54 @@ export interface Api {
   'DELETE /api/monitors/:domain': { req: {}; res: null }
   'POST /api/webhooks/creem': unknown
   'POST /api/webhooks/keenable': unknown
+  /** Forest + watchlist (train round 2026-12-04; Wow lane draws, Core serves). */
+  'GET /api/forest': Forest
+  'GET /api/watchlist': { merchants: MerchantMonitor[]; alerts: WatchAlert[] }
+  /** text/event-stream; one event per new alert. */
+  'GET /api/watchlist/events': WatchAlert
+  'POST /api/watchlist/alerts/:id/review': WatchAlert
+}
+
+// ---------- Forest + watchlist (train round, 2026-12-04) ----------
+// Every checked company is a tree; watched merchants grow a new scar when monitoring raises an alert.
+// Values, never verdicts: no "scam"/"clean" labels anywhere in the forest.
+export type TreeGroup = 'watching' | 'case' | 'warned' | 'licensed' | 'young_licensed'
+/** One per capture, oldest first; severity null = nothing changed in this capture. */
+export interface ForestRing {
+  at: string
+  severity: Severity | null
+}
+export interface ForestTree {
+  domain: string
+  verificationId: string
+  companyName?: string
+  group: TreeGroup
+  firstSeenAt?: string
+  lastCapturedAt?: string
+  rings: ForestRing[]
+  riskBand: RiskBand
+  /** At most 3, most severe first. */
+  topFlags: { kind: FlagKind; severity: Severity; at: string; title: string }[]
+  monitor?: { since: string; lastCheckAt?: string; openAlerts: number }
+  /** Tracking/wallet fingerprints shared with other trees (drawn as roots); empty until the network signal exists. */
+  sharedIds?: string[]
+}
+export interface WatchAlert {
+  id: string
+  domain: string
+  verificationId: string
+  at: string // ISO, when Tervas recorded it
+  dueBy: string // at + 72 h: Mastercard scam-merchant monitoring asks acquirers to start investigating within 72 h
+  kind: 'site_changed' | 'adverse_media'
+  severity: Severity
+  title: string
+  summary?: string
+  status: 'open' | 'reviewed'
+  sources: Source[]
+}
+export interface Forest {
+  generatedAt: string
+  trees: ForestTree[]
 }
 
 // ---------- UI <-> logic derivations (parallax build, orchestrator 2026-12-03) ----------
