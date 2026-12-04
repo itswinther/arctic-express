@@ -9,6 +9,7 @@ import { startSweepCheckout } from '../lib/api'
 import { fmtCount, fmtEur } from '../lib/format'
 import { buyPack } from './NewCheck'
 import { TopBar } from './TopBar'
+import { signInHref } from './session'
 import '../styles/batch.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
@@ -37,7 +38,7 @@ export function Sweep() {
     setBusy('sweep')
     setError(null)
     const r = await startSweepCheckout()
-    if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign('/signin') // accounts: buy on your own account
+    if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign(signInHref()) // accounts: buy on your own account
     if (r.ok) {
       window.location.assign(r.data.checkoutUrl)
       return

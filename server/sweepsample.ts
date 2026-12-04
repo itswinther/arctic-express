@@ -133,6 +133,10 @@ export function buildSweepSample(now: Date = new Date()): SweepSample {
       a.domain.localeCompare(b.domain),
   )
   rows.forEach((r, i) => (r.rank = i + 1))
+  // Licensed firms are not on any public warning list: on this public page their names are withheld (judge 4: a named
+  // licensed firm under "Escalate" reads as a verdict on it). The record stays complete in evidence/runs for the jury.
+  let k = 0
+  for (const [i, r] of rows.entries()) if (r.label === 'legitimate') rows[i] = withheld(r, ++k)
 
   const counts: Record<RiskBand, number> = { escalate: 0, review: 0, no_findings: 0 }
   for (const r of rows) counts[r.riskBand]++
@@ -150,6 +154,23 @@ export function buildSweepSample(now: Date = new Date()): SweepSample {
     leftOut,
     rows,
   }
+}
+
+/** A licensed firm's row with its name, domain and sources withheld; findings and memo keep their dates and wording. */
+export function withheld(r: SweepSampleRow, k: number): SweepSampleRow {
+  const alias = `Licensed firm ${k}`
+  const names = [r.domain, r.domain.replace(/^www\./, ''), r.companyName, r.domain.split('.')[0]]
+    .filter((n): n is string => !!n && n.length >= 3)
+    .sort((a, b) => b.length - a.length)
+  const esc = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp(names.map(esc).join('|'), 'gi')
+  const out = JSON.parse(JSON.stringify(r).replace(re, alias)) as SweepSampleRow
+  out.domain = alias
+  delete out.companyName
+  delete out.labelSource
+  out.verificationId = `withheld-${k}`
+  out.flags = out.flags.map((f) => ({ ...f, sources: [] }))
+  return out
 }
 
 // ---------- CSV ----------

@@ -15,7 +15,7 @@ import { PrintButton, PrintRecord } from './PrintRecord'
 import { TopBar } from './TopBar'
 import { usePresenter } from '../app/presenter'
 import { useMonitor, type MonitorState } from './monitor'
-import { useCanDecide } from './session'
+import { useCanDecide, signInHref } from './session'
 import '../styles/case.css'
 
 // The wow lane's tree (CONTRACT.md `CoreSample`). Its chunk is fetched while "New check" is on screen, so the tree's
@@ -580,7 +580,7 @@ export default function CaseView() {
     if (!v) return
     const r = await startVerify(v.domain)
     if (r.ok) navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true } })
-    else if (r.error.message === 'sign_in_required') navigate('/signin')
+    else if (r.error.message === 'sign_in_required') navigate(signInHref())
     else setRetryNote(r.error.kind === 'rate_limited' ? rateLimitedLine(r.error.retryAfterS) : `The check did not start: ${r.error.message}`)
   }
 

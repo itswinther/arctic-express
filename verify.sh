@@ -71,6 +71,7 @@ step "unit: per-step Verda models (fallback, reasoning budget, cost per model, l
 step "unit: sister sites (fingerprints, wallet/IBAN checks, linking, MinHash, roots, shared_operator flag)" npx tsx server/network.test.ts
 step "unit: derivations" npx tsx web/src/lib/derive.test.ts
 step "unit: accounts (Google sign-in, CREEM customer, welcome credits once)" npx tsx server/accounts.test.ts
+step "unit: sign-in return path stays on tervas.app (no open redirect)" npx tsx web/src/screens/safenext.test.ts
 step "unit: packs (Team/Growth/Sweep products, grants once, sweeps.jsonl)" npx tsx server/packs.test.ts
 step "unit: audit trail (evidence fingerprint, decisions against it, /audit access)" npx tsx server/audit.test.ts
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, PORTFOLIO_SWEEP } from '../../../shared/contract'
 import { getCredits, startCheckout, startVerify } from '../lib/api'
+import { signInHref } from './session'
 import { fmtCount, fmtEur } from '../lib/format'
 
 const PER_CHECK = CREDIT_PACK.priceEur / CREDIT_PACK.credits
@@ -115,7 +116,7 @@ export function CreditCount({ value, onChange, label }: { value: number; onChang
 export async function buyPack(setError: (s: string | null) => void, credits: number = CREDIT_PURCHASE.defaultCredits) {
   const r = await startCheckout(credits)
   // Accounts: buying needs a signed-in account (server answers 401 sign_in_required on the public site).
-  if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign('/signin')
+  if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign(signInHref())
   if (r.ok) window.location.assign(r.data.checkoutUrl)
   else setError(`CREEM checkout did not open: ${r.error.message}`)
 }
@@ -152,7 +153,7 @@ export function NewCheckForm({
       onStarted?.()
       navigate(`/cases/${encodeURIComponent(r.data.id)}`, { state: { live: true, url: target.trim() } })
     } else if (r.error.message === 'sign_in_required') {
-      navigate('/signin') // accounts: a check runs on your own account (free checks on the first sign-in)
+      navigate(signInHref(`/?domain=${encodeURIComponent(target.trim())}`)) // a check runs on your own account; back to the box, prefilled
     } else if (r.error.kind === 'insufficient_credits') {
       setError('No checks left on this account.')
     } else if (r.error.kind === 'rate_limited') {

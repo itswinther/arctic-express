@@ -77,7 +77,7 @@ export function FlagRecord({ f }: { f: Flag }) {
 export function PrintButton({ className = '' }: { className?: string }) {
   return (
     <button type="button" className={`print-btn ${className}`} onClick={() => window.print()} data-print>
-      Download for the file
+      Save as PDF
     </button>
   )
 }
