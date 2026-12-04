@@ -479,6 +479,24 @@ function useKeys(sections: Section[]) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
+      const st0 = useForest.getState()
+      // Enter on a sidebar row opens that row's rings (a clicked row keeps keyboard focus; its native Enter only re-selected).
+      const row = t?.closest<HTMLElement>('[data-row]')
+      if (e.key === 'Enter' && row?.dataset.row && !(e.metaKey || e.ctrlKey || e.altKey)) {
+        e.preventDefault()
+        st0.requestOpen(row.dataset.row)
+        return
+      }
+      // Enter in the filter box opens the focused tree, else the first match.
+      if (e.key === 'Enter' && t?.getAttribute('aria-label') === 'Filter companies') {
+        const first = sections.find((s) => s.trees.length)?.trees[0]?.domain
+        const d = st0.focus ?? first ?? st0.selected
+        if (d) {
+          e.preventDefault()
+          st0.requestOpen(d)
+        }
+        return
+      }
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const st = useForest.getState()
