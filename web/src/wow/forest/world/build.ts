@@ -258,34 +258,47 @@ export function buildForest(layout: ForestLayout, mats: { trunk: THREE.Material;
   }
 }
 
-/** Ray against each tree's standing cylinder (trunk + crown); returns the nearest tree index or -1. */
-export function pickTree(ray: THREE.Ray, trees: Placed[], growth: Float32Array): number {
-  let best = -1
-  let bestT = Infinity
-  const o = ray.origin
-  const d = ray.direction
+/** Nearest hit of a ray on a vertical cylinder (x, z, radius R, y from y0 to y1), or Infinity. */
+function hitCylinder(o: THREE.Vector3, d: THREE.Vector3, x: number, z: number, R: number, y0: number, y1: number): number {
   const a = d.x * d.x + d.z * d.z
-  if (a < 1e-9) return -1
+  if (a < 1e-9) return Infinity
+  const ox = o.x - x
+  const oz = o.z - z
+  const b = 2 * (ox * d.x + oz * d.z)
+  const c = ox * ox + oz * oz - R * R
+  const disc = b * b - 4 * a * c
+  if (disc < 0) return Infinity
+  const sq = Math.sqrt(disc)
+  for (const t of [(-b - sq) / (2 * a), (-b + sq) / (2 * a)]) {
+    if (t <= 0) continue
+    const y = o.y + d.y * t
+    if (y >= y0 && y <= y1) return t
+  }
+  return Infinity
+}
+
+/**
+ * The tree under a ray, or -1. The trunk (with its bands and pins) wins over any crown, so a click on a scar band
+ * always lands on that band's tree; otherwise the nearest crown.
+ */
+export function pickTree(ray: THREE.Ray, trees: Placed[], growth: Float32Array): number {
+  let trunk = -1
+  let trunkT = Infinity
+  let crown = -1
+  let crownT = Infinity
   for (let i = 0; i < trees.length; i++) {
     const t = trees[i]
-    const h = t.height * growth[i]
-    const R = Math.max(t.crownRadius * 0.62, 0.32)
-    const ox = o.x - t.x
-    const oz = o.z - t.z
-    const b = 2 * (ox * d.x + oz * d.z)
-    const c = ox * ox + oz * oz - R * R
-    const disc = b * b - 4 * a * c
-    if (disc < 0) continue
-    const sq = Math.sqrt(disc)
-    for (const tt of [(-b - sq) / (2 * a), (-b + sq) / (2 * a)]) {
-      if (tt <= 0) continue
-      const y = o.y + d.y * tt
-      if (y >= 0 && y <= h * 1.02 && tt < bestT) {
-        bestT = tt
-        best = i
-        break
-      }
+    const g = growth[i]
+    const tt = hitCylinder(ray.origin, ray.direction, t.x, t.z, Math.max(t.trunkRadius * 1.9, 0.14), 0, t.trunkHeight * g * 1.02)
+    if (tt < trunkT) {
+      trunkT = tt
+      trunk = i
+    }
+    const ct = hitCylinder(ray.origin, ray.direction, t.x, t.z, Math.max(t.crownRadius * 0.7, 0.32), t.trunkHeight * 0.4 * g, t.height * g * 1.03)
+    if (ct < crownT) {
+      crownT = ct
+      crown = i
     }
   }
-  return best
+  return trunk >= 0 ? trunk : crown
 }

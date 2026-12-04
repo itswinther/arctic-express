@@ -1,0 +1,180 @@
+{
+  "id": "v_multisfxhub.com_202612031101",
+  "domain": "multisfxhub.com",
+  "requestedAt": "2026-12-03T11:01:24.588Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_multisfxhub.com_202612031101:L0",
+      "capturedAt": "2026-09-26T08:52:45Z",
+      "url": "https://multisfxhub.com",
+      "title": "MultiFxs Hub | Home",
+      "facts": {
+        "companyName": "MultiFxs Hub",
+        "businessDescription": "Forex trading have continued to gain popularity in the past decade, many ambitious traders see Forex trading as their preferred choice of investment vehicle in this time of market instability.",
+        "businessCategory": "forex trading broker",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_multisfxhub.com_202612031101:F0"
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:L1",
+      "capturedAt": "2026-10-14T08:22:46Z",
+      "url": "https://multisfxhub.com",
+      "title": "MultiFxs Hub | Home",
+      "facts": {
+        "companyName": "MultiFxs Hub",
+        "businessDescription": "Forex trading broker offering DMA/STP execution under a pure Agency Model, with online trading, forex exchange, bitcoin mining and crypto investment services.",
+        "businessCategory": "forex trading broker",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:L2",
+      "capturedAt": "2026-11-07T09:17:45Z",
+      "url": "https://multisfxhub.com",
+      "title": "MultiFxs Hub | Home",
+      "facts": {
+        "companyName": "MultiFxs Hub",
+        "businessDescription": "We trade on currency Exchange markets and offer online trading, forex exchange, bitcoin mining and crypto investment services.",
+        "businessCategory": "forex and crypto broker",
+        "address": "11 Church Road, Great Bookham, Surrey, England, KT23 3PB",
+        "country": "England",
+        "teamMembers": [],
+        "policies": {
+          "terms": false,
+          "privacy": false,
+          "pricing": false,
+          "customDomain": true
+        }
+      },
+      "flagIds": [
+        "v_multisfxhub.com_202612031101:F1"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_multisfxhub.com_202612031101:F0",
+      "kind": "young_site",
+      "severity": "high",
+      "at": "2026-09-26T08:52:45Z",
+      "title": "Young website",
+      "detail": "The earliest capture in the web index is from 2026-09-26, 68 days ago.",
+      "sources": [
+        {
+          "url": "https://multisfxhub.com",
+          "capturedAt": "2026-09-26T08:52:45Z"
+        }
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-11-07T09:17:45Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://multisfxhub.com",
+          "capturedAt": "2026-11-07T09:17:45Z"
+        }
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-27T13:55:08Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning list entry for the same firm.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news-warnings-glossary/m",
+          "publishedAt": "2026-11-27T13:55:08Z",
+          "quote": "| [multisfxhub.com / MultiFxs Hub (new)](https://fca.org.uk/news/warnings/multisfxhubcom-multifxs-hub) | 27/11/2026 | Fri, 27/11/2026 - 13:54 |"
+        }
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:F3",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-30T13:46:58Z",
+      "title": "Regulator warning reported (trademirage.com)",
+      "detail": "FCA warning about multisfxhub.com / MultiFxs Hub, same name and website.",
+      "sources": [
+        {
+          "url": "https://trademirage.com/multisfxhub-com-review",
+          "publishedAt": "2026-11-30T13:46:58Z",
+          "quote": "but on 27 November 2026 the UK [FCA](https://www.fca.org.uk/news/warnings/multisfxhubcom-multifxs-hub) put it on its Warning | [Financial Conduct Authority (FCA)](https://www.fca.org.uk/news/warnings/multisfxhubcom-multifxs-hub) | United Ki"
+        }
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T11:31:26Z",
+      "title": "Regulator warning reported (fraudcenter.co.uk)",
+      "detail": "FCA Warning List entry for the same firm and website.",
+      "sources": [
+        {
+          "url": "https://fraudcenter.co.uk/warnings",
+          "quote": "Every entry here comes from the Financial Conduct Authority's own Warning List feed. We record the firm name, the contact details the FCA ### [multisfxhub.com / MultiFxs Hub](https://www.fraudcenter.co.uk/warnings/multisfxhub-com-multifxs-h"
+        }
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-12-02T09:02:37Z",
+      "title": "Regulator warning reported (scammers.com)",
+      "detail": "Reports FCA unauthorised warning for the same firm.",
+      "sources": [
+        {
+          "url": "https://scammers.com/scams?category=investment-fraud&page=2",
+          "quote": "The UK Financial Conduct Authority (FCA) added \"multisfxhub.com / MultiFxs Hub\" to its Warning List"
+        }
+      ]
+    },
+    {
+      "id": "v_multisfxhub.com_202612031101:F6",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2025-02-11T00:00:00Z",
+      "title": "Regulator warning reported (scametric.com)",
+      "detail": "Bank of Russia warning naming Multisfxhub; also calls multisfxhub.com high risk.",
+      "sources": [
+        {
+          "url": "https://scametric.com/reviews/multisfxhub-com",
+          "publishedAt": "2025-02-11T00:00:00Z",
+          "quote": "original deposit is lost Do not send more money to release funds. Keep records and report the site. A first tiny payout is advertising for the next deposit. **Short answer:** treat [multisfxhub.com](https://multisfxhub.com/) as **high risk*"
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "This memo concerns MultiFxs Hub at multisfxhub.com, which describes itself as offering forex trading, bitcoin mining and crypto investment services from an address in Great Bookham, Surrey. The site is young, with the earliest archived capture dated 2026-09-26, 68 days before the review [v_multisfxhub.com_202612031101:F0], and no Terms, Privacy Policy or visible pricing were found as of the 2026-11-07 capture [v_multisfxhub.com_202612031101:F1]. Several regulator warnings are recorded: an FCA warning list entry for the same firm dated 2026-11-27 [v_multisfxhub.com_202612031101:F2], further reports of the FCA warning on 2026-11-30, 2026-12-02 and 2026-12-02 [v_multisfxhub.com_202612031101:F3][v_multisfxhub.com_202612031101:F4][v_multisfxhub.com_202612031101:F5], and a Bank of Russia warning naming Multisfxhub reported on 2025-02-11 [v_multisfxhub.com_202612031101:F6]. The rule-based risk band is escalate. A human should next verify the FCA warning entries directly at source, confirm whether the firm or any related entity holds authorisation, and check the claimed Surrey address and corporate registration; the memo does not approve or reject the business and makes no onboarding recommendation.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 17,
+    "verdaPromptTokens": 6828,
+    "verdaCompletionTokens": 1568,
+    "costEur": 0.0374,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2026-09-26T08:52:45Z",
+  "companyName": "MultiFxs Hub",
+  "completedAt": "2026-12-03T11:01:42.541Z",
+  "label": "regulator_warning"
+}

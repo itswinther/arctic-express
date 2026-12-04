@@ -1,0 +1,121 @@
+{
+  "id": "v_bsfin-info.com_202612031102",
+  "domain": "bsfin-info.com",
+  "requestedAt": "2026-12-03T11:02:12.860Z",
+  "status": "done",
+  "historySource": "search-fallback",
+  "layers": [],
+  "flags": [
+    {
+      "id": "v_bsfin-info.com_202612031102:F0",
+      "kind": "no_history",
+      "severity": "high",
+      "at": "2026-12-03T11:02:19.786Z",
+      "title": "No web history",
+      "detail": "No dated capture of this website was found in the web index.",
+      "sources": []
+    },
+    {
+      "id": "v_bsfin-info.com_202612031102:F1",
+      "kind": "policies_missing",
+      "severity": "medium",
+      "at": "2026-12-03T11:02:23.658Z",
+      "title": "Merchant policies missing",
+      "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+      "after": "Terms, Privacy Policy, visible pricing",
+      "sources": [
+        {
+          "url": "https://bsfin-info.com/"
+        }
+      ]
+    },
+    {
+      "id": "v_bsfin-info.com_202612031102:F2",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-11-26T09:43:00Z",
+      "title": "Regulator warning (fca.org.uk)",
+      "detail": "FCA warning page for bsfin-info.com, same name/website.",
+      "sources": [
+        {
+          "url": "https://fca.org.uk/news/warnings/bsfin-infocom",
+          "publishedAt": "2026-11-26T09:43:00Z",
+          "quote": "authorised or registered by us to carry out or promote financial services in the UK. **This firm is not authorised by us** and may be targeting people in the UK. ## What this means for you If you deal with this firm, you won't have access t"
+        }
+      ]
+    },
+    {
+      "id": "v_bsfin-info.com_202612031102:F3",
+      "kind": "adverse_media",
+      "severity": "high",
+      "at": "2026-12-01T01:04:35Z",
+      "title": "Regulator warning (iosco.org)",
+      "detail": "IOSCO I-SCAN alert referencing FCA warning for this domain.",
+      "sources": [
+        {
+          "url": "https://iosco.org/i-scan?CATEGORYID=&ID=&KEYWORDS=&NCA_ID=&PRODUCTID=&SUBSECTION=main&VALIDATIONDATEEND=&VALIDATIONDATESTART=&page=2",
+          "quote": "bsfin-info.com www.bsfin-info.com [United Kingdom - Financial Conduct Authority](https://www.fca.org.uk/news/warnings/bsfin-infocom) 2026-11-26 [View More ](https://iosco.org/i-scan?id=58335)"
+        }
+      ]
+    },
+    {
+      "id": "v_bsfin-info.com_202612031102:F4",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2024-07-01T00:00:00Z",
+      "title": "Regulator warning reported (scametric.com)",
+      "detail": "Scam-watch review of bsfin.info citing regulator pyramid warning; same firm/domain.",
+      "sources": [
+        {
+          "url": "https://scametric.com/reviews/bsfin-info",
+          "publishedAt": "2024-07-01T00:00:00Z",
+          "quote": "The Bank of Russia listed FUZIY.COM, BS-FINANCE on 1 July 2024 for signs of a financial pyramid."
+        }
+      ]
+    },
+    {
+      "id": "v_bsfin-info.com_202612031102:F5",
+      "kind": "adverse_media",
+      "severity": "medium",
+      "at": "2026-11-26T00:00:00Z",
+      "title": "Regulator warning reported (article.wn.com)",
+      "detail": "News syndication of FCA warning for this domain.",
+      "sources": [
+        {
+          "url": "https://article.wn.com/view/2026/11/26/Warning_bsfininfocom_FCA_Financial_Conduct_Authority",
+          "publishedAt": "2026-11-26T00:00:00Z",
+          "quote": "Warning (bsfin-info.com) (FCA - Financial Conduct Authority)"
+        }
+      ]
+    },
+    {
+      "id": "v_bsfin-info.com_202612031102:F6",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-12-02T02:35:56Z",
+      "title": "Negative press (trademirage.com)",
+      "detail": "Critical review article about this exact domain and FCA warning.",
+      "sources": [
+        {
+          "url": "https://trademirage.com/category/regulator-warnings/page/7",
+          "publishedAt": "2026-12-02T02:35:56Z",
+          "quote": "Bsfin-info.com was listed by the FCA as an unauthorised derivatives and crypto firm on 26 November 2026 and it stopped resolving days after the warning."
+        }
+      ]
+    }
+  ],
+  "riskBand": "escalate",
+  "memo": "The website bsfin-info.com shows no company name or address, and no dated web capture of the domain was found, so its history is unverified [v_bsfin-info.com_202612031102:F0]. No Terms, Privacy Policy, or visible pricing were found on the live homepage or newest capture as of 2026-12-03 [v_bsfin-info.com_202612031102:F1]. A UK FCA warning page naming this domain was recorded on 2026-11-26 [v_bsfin-info.com_202612031102:F2], and an IOSCO I-SCAN alert referencing that FCA warning was recorded on 2026-12-01 [v_bsfin-info.com_202612031102:F3]; further regulator-warning coverage appears from scametric.com dated 2024-07-01 [v_bsfin-info.com_202612031102:F4], a news syndication dated 2026-11-26 [v_bsfin-info.com_202612031102:F5], and a critical review dated 2026-12-02 [v_bsfin-info.com_202612031102:F6]. Ownership, registration, and identity checks were not completed in this review, so they should not be treated as clear. A human should next verify the FCA and IOSCO warning entries directly, establish the legal entity and beneficial owners behind the domain, and confirm whether any regulated activity is being offered.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 13,
+    "timeMachineCalls": 4,
+    "verdaPromptTokens": 3371,
+    "verdaCompletionTokens": 1001,
+    "costEur": 0.0655,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "completedAt": "2026-12-03T11:02:26.780Z",
+  "label": "regulator_warning"
+}

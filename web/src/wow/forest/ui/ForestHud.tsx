@@ -1,13 +1,14 @@
 // INTERACTION lane: the DOM over the forest. Nav, headline, hover tooltip, legend, alert rail with the 72 h clock,
-// LIVE line, tree card (when a tree has no frozen case to open), page ⓘ, loading state and control hint.
+// LIVE line, companies sidebar + keyboard, tree card (credit notice, watch), page ⓘ, loading state and control hint.
 // Values, never verdicts. Pointer events only on controls: the canvas underneath owns drag, hover and click.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import type { ForestTree, Severity, WatchAlert } from '../../../../../shared/contract'
+import { CREDIT_PACK, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../../../shared/contract'
+import type { ForestTree, Severity, TreeGroup, WatchAlert } from '../../../../../shared/contract'
 import { BRAND } from '../../../app/brand'
 import { useForest } from '../store'
 import type { ForestHudProps, LiveScar } from '../types'
-import { isAlert } from './data'
+import { isAlert, markWatched } from './data'
 import './forest.css'
 
 const SEV_COLOR: Record<Severity, string> = { high: '#FF5A36', medium: '#E8B341', low: '#8A8F98' }
@@ -212,14 +213,44 @@ function Tooltip({ trees }: { trees: Map<string, ForestTree> }) {
   )
 }
 
-/* ---------- Tree card (no frozen case to open) ---------- */
+/* ---------- Tree card (on select; stays until Esc / Back) ---------- */
 
-function TreeCard({ tree }: { tree: ForestTree }) {
+/** Price of one fresh check, derived from the credit pack (never hardcoded). */
+const CHECK_PRICE = `€${((CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION).toFixed(2)}`
+const WATCH_PRICE = `€${MONITORING_PRICE_EUR.toFixed(2)}/month`
+
+function TreeCard({ tree, source }: { tree: ForestTree; source: 'api' | 'fixture' }) {
   const select = useForest((s) => s.select)
+  const requestOpen = useForest((s) => s.requestOpen)
   const live = useForest((s) => s.liveScars)
+  const navigate = useNavigate()
+  const [notice, setNotice] = useState(false)
+  const [watch, setWatch] = useState<'idle' | 'busy' | 'error'>('idle')
+  useEffect(() => {
+    setNotice(false)
+    setWatch('idle')
+  }, [tree.domain])
   const { captures, changes } = changesOf(tree, live)
+  const watched = tree.group === 'watching'
+  const startWatching = async () => {
+    setWatch('busy')
+    try {
+      const r = await fetch('/api/monitors', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ verificationId: tree.verificationId }),
+      })
+      if (!r.ok) return setWatch('error')
+      const m: unknown = await r.json().catch(() => null)
+      const since = m && typeof m === 'object' && typeof (m as { since?: unknown }).since === 'string' ? (m as { since: string }).since : undefined
+      markWatched(tree.domain, since)
+      setWatch('idle')
+    } catch {
+      setWatch('error')
+    }
+  }
   return (
-    <aside className="forest-card" aria-label={tree.domain}>
+    <aside className="forest-card" aria-label={tree.domain} data-forest-card>
       <p className="forest-mono forest-card-domain">{tree.domain}</p>
       {tree.companyName && <h2>{tree.companyName}</h2>}
       <dl className="forest-mono forest-card-facts">
@@ -236,18 +267,56 @@ function TreeCard({ tree }: { tree: ForestTree }) {
           <dd>{tree.firstSeenAt ? isoDate(tree.firstSeenAt) : '—'}</dd>
         </div>
       </dl>
+      {watched && tree.monitor && <p className="forest-mono forest-card-watch">Watching since {isoDate(tree.monitor.since)}</p>}
       {tree.topFlags.length > 0 ? (
         <ol className="forest-card-flags">
-          {tree.topFlags.map((f, i) => (
-            <li key={i}>
-              <span className="forest-mono">{isoDate(f.at)}</span>
-              <span>{neutral(f.title)}</span>
-              <Sev s={f.severity} />
-            </li>
-          ))}
+          {[...tree.topFlags]
+            .sort((a, b) => a.at.localeCompare(b.at))
+            .map((f, i) => (
+              <li key={i}>
+                <span className="forest-mono">{isoDate(f.at)}</span>
+                <span>{neutral(f.title)}</span>
+                <Sev s={f.severity} />
+              </li>
+            ))}
         </ol>
       ) : (
         <p className="forest-card-calm">No findings in {plural(tree.rings.length, 'capture')}.</p>
+      )}
+      <div className="forest-card-actions">
+        <button type="button" className="forest-btn is-primary" data-open-rings onClick={() => requestOpen(tree.domain)}>
+          Open rings <kbd aria-hidden>↵</kbd>
+        </button>
+        <button type="button" className="forest-btn" data-check-again aria-expanded={notice} onClick={() => setNotice((v) => !v)}>
+          Check again now
+        </button>
+      </div>
+      {notice && (
+        <div className="forest-notice" role="dialog" aria-label="Check again">
+          <p>A fresh check uses 1 check credit ({CHECK_PRICE}).</p>
+          <div>
+            <button type="button" className="forest-btn is-primary" onClick={() => navigate(`/cases/new?domain=${encodeURIComponent(tree.domain)}`)}>
+              Continue
+            </button>
+            <button type="button" className="forest-btn" data-cancel onClick={() => setNotice(false)}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+      {!watched && (
+        <p className="forest-card-service">
+          <button
+            type="button"
+            className="forest-link"
+            disabled={source === 'fixture' || watch === 'busy'}
+            title={source === 'fixture' ? 'Available on the live site' : undefined}
+            onClick={startWatching}
+          >
+            Watch this merchant · {WATCH_PRICE}
+          </button>
+          {watch === 'error' && <span className="forest-card-err">Could not start watching just now.</span>}
+        </p>
       )}
       <button type="button" className="forest-back" onClick={() => select(null)}>
         Back to the forest
@@ -256,43 +325,213 @@ function TreeCard({ tree }: { tree: ForestTree }) {
   )
 }
 
-/** The frozen cases (GET /api/cases, always 200): membership decides "open in the tree view" without 404 probes. */
-let caseIds: Promise<Set<string>> | null = null
-const frozenCaseIds = () =>
-  (caseIds ??= fetch('/api/cases', { headers: { accept: 'application/json' } })
-    .then((r) => (r.ok ? r.json() : []))
-    .then((l: unknown) => new Set(Array.isArray(l) ? l.map((c: { id?: unknown }) => String(c?.id)) : []))
-    .catch(() => new Set<string>()))
-
-/** When WORLD reports the fly-in finished: open the tree view if the tree has a case, else show the card.
- *  A frozen case opens directly. A watched merchant or open case that is a live run (not frozen) is looked up by id,
- *  only when the data comes from the API (fixture ids are not real runs, and evaluated firms are never cases). */
-function useArrival(trees: Map<string, ForestTree>, source: 'api' | 'fixture') {
-  const arrived = useForest((s) => s.arrived)
+/** openRequest (Enter, double-click, "Open rings") → the tree view plays this saved run in full. No credit: saved runs. */
+function useOpenRequest(trees: Map<string, ForestTree>) {
+  const openRequest = useForest((s) => s.openRequest)
   const navigate = useNavigate()
-  const [card, setCard] = useState<ForestTree | null>(null)
   useEffect(() => {
-    setCard(null)
-    const tree = arrived ? trees.get(arrived) : undefined
-    if (!tree) return
-    let alive = true
-    const id = tree.verificationId
-    const open = (ok: boolean) => {
-      if (!alive) return
-      if (ok) navigate(`/wow?case=${encodeURIComponent(id)}`)
-      else setCard(tree)
+    if (!openRequest) return
+    const tree = trees.get(openRequest)
+    useForest.getState().requestOpen(null)
+    if (tree) navigate(`/wow?case=${encodeURIComponent(tree.verificationId)}&play=full&from=forest`)
+  }, [openRequest, trees, navigate])
+}
+
+/* ---------- Companies sidebar ---------- */
+
+const SIDEBAR_GROUPS: { key: string; label: string; groups: TreeGroup[] }[] = [
+  { key: 'watching', label: 'Watching', groups: ['watching'] },
+  { key: 'case', label: 'Open cases', groups: ['case'] },
+  { key: 'warned', label: 'On a regulator warning list', groups: ['warned'] },
+  { key: 'licensed', label: 'Licensed firms', groups: ['licensed', 'young_licensed'] },
+]
+
+type Section = { key: string; label: string; trees: ForestTree[] }
+
+function sectionsOf(trees: ForestTree[], filter: string): Section[] {
+  const q = filter.trim().toLowerCase()
+  const match = (t: ForestTree) => !q || t.domain.toLowerCase().includes(q) || (t.companyName ?? '').toLowerCase().includes(q)
+  return SIDEBAR_GROUPS.map((g) => ({
+    key: g.key,
+    label: g.label,
+    trees: trees.filter((t) => g.groups.includes(t.group) && match(t)).sort((a, b) => (a.companyName ?? a.domain).localeCompare(b.companyName ?? b.domain)),
+  }))
+}
+
+/** Up to five dots, one per scarred ring, most severe first. */
+function dotsOf(t: ForestTree): Severity[] {
+  const order: Severity[] = ['high', 'medium', 'low']
+  return order.flatMap((s) => t.rings.filter((r) => r.severity === s).map(() => s)).slice(0, 5)
+}
+
+function Sidebar({ sections, phone, open, setOpen, filter, setFilter, total }: {
+  sections: Section[]
+  phone: boolean
+  open: boolean
+  setOpen: (v: boolean) => void
+  filter: string
+  setFilter: (v: string) => void
+  total: number
+}) {
+  const focus = useForest((s) => s.focus)
+  const selected = useForest((s) => s.selected)
+  const live = useForest((s) => s.liveScars)
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const d = focus ?? selected
+    if (!d || !list.current) return
+    list.current.querySelector<HTMLElement>(`[data-row="${CSS.escape(d)}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [focus, selected])
+  const pick = (d: string) => {
+    const st = useForest.getState()
+    st.setFocus(d)
+    st.select(d)
+    if (phone) setOpen(false)
+  }
+  const body = (
+    <div className="forest-side-body" ref={list}>
+      <input
+        className="forest-filter"
+        type="search"
+        placeholder="Filter companies"
+        aria-label="Filter companies"
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            setFilter('')
+            ;(e.target as HTMLInputElement).blur()
+          }
+        }}
+      />
+      {sections.map((s) =>
+        s.trees.length === 0 ? null : (
+          <section key={s.key} className="forest-side-group" data-group={s.key}>
+            <h3 className="forest-mono">
+              {s.label} <span>{s.trees.length}</span>
+            </h3>
+            <ul>
+              {s.trees.map((t) => {
+                const { captures, changes } = changesOf(t, live)
+                const cls = `${t.domain === selected ? ' is-selected' : ''}${t.domain === focus ? ' is-focus' : ''}`
+                return (
+                  <li key={t.domain}>
+                    <button
+                      type="button"
+                      className={`forest-row${cls}`}
+                      data-row={t.domain}
+                      aria-current={t.domain === selected ? 'true' : undefined}
+                      onPointerEnter={(e) => e.pointerType === 'mouse' && useForest.getState().setFocus(t.domain)}
+                      onClick={() => pick(t.domain)}
+                    >
+                      <span className="forest-row-name">{t.companyName ?? t.domain}</span>
+                      <span className="forest-row-meta forest-mono">
+                        {captures} · {changes}
+                        <span className="forest-dots" aria-hidden>
+                          {dotsOf(t).map((sv, i) => (
+                            <i key={i} style={{ background: SEV_COLOR[sv] }} />
+                          ))}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ),
+      )}
+    </div>
+  )
+  if (phone)
+    return (
+      <>
+        <button type="button" className="forest-chip forest-chip-left forest-mono" aria-expanded={open} onClick={() => setOpen(!open)}>
+          Companies {total}
+        </button>
+        {open && (
+          <aside className="forest-side is-sheet" aria-label="Companies">
+            <button type="button" className="forest-close" onClick={() => setOpen(false)}>
+              Close
+            </button>
+            <p className="forest-mono forest-side-head">Companies {total}</p>
+            {body}
+          </aside>
+        )}
+      </>
+    )
+  return (
+    <aside className={`forest-side${open ? '' : ' is-collapsed'}`} aria-label="Companies">
+      <button type="button" className="forest-side-toggle forest-mono" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>
+          Companies <strong>{total}</strong>
+        </span>
+        <span className="forest-side-hint">captures · changes</span>
+        <span aria-hidden>{open ? '−' : '+'}</span>
+      </button>
+      {open && body}
+    </aside>
+  )
+}
+
+/** ↑/↓ move focus through the sidebar order, ←/→ jump between groups, Enter opens, Esc deselects. */
+function useKeys(sections: Section[]) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      const st0 = useForest.getState()
+      // Enter on a sidebar row opens that row's rings (a clicked row keeps keyboard focus; its native Enter only re-selected).
+      const row = t?.closest<HTMLElement>('[data-row]')
+      if (e.key === 'Enter' && row?.dataset.row && !(e.metaKey || e.ctrlKey || e.altKey)) {
+        e.preventDefault()
+        st0.requestOpen(row.dataset.row)
+        return
+      }
+      // Enter in the filter box opens the focused tree, else the first match.
+      if (e.key === 'Enter' && t?.getAttribute('aria-label') === 'Filter companies') {
+        const first = sections.find((s) => s.trees.length)?.trees[0]?.domain
+        const d = st0.focus ?? first ?? st0.selected
+        if (d) {
+          e.preventDefault()
+          st0.requestOpen(d)
+        }
+        return
+      }
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const st = useForest.getState()
+      if (e.key === 'Escape') {
+        st.select(null)
+        return
+      }
+      const order = sections.flatMap((s) => s.trees.map((x) => x.domain))
+      if (!order.length) return
+      const cur = st.focus ?? st.selected
+      const i = cur ? order.indexOf(cur) : -1
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault()
+        const d = e.key === 'ArrowDown' ? 1 : -1
+        const next = i < 0 ? (d > 0 ? 0 : order.length - 1) : Math.min(order.length - 1, Math.max(0, i + d))
+        st.setFocus(order[next])
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        const groups = sections.filter((s) => s.trees.length)
+        const g = cur ? groups.findIndex((s) => s.trees.some((x) => x.domain === cur)) : -1
+        const ng = g < 0 ? 0 : Math.min(groups.length - 1, Math.max(0, g + (e.key === 'ArrowRight' ? 1 : -1)))
+        st.setFocus(groups[ng].trees[0].domain)
+      } else if (e.key === 'Enter') {
+        // A focused button keeps its own Enter (Review, Open rings, Continue...).
+        if (t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return
+        const d = st.focus ?? st.selected
+        if (d) {
+          e.preventDefault()
+          st.requestOpen(d)
+        }
+      }
     }
-    frozenCaseIds().then(async (ids) => {
-      if (ids.has(id)) return open(true)
-      if (source !== 'api' || (tree.group !== 'watching' && tree.group !== 'case')) return open(false)
-      const ok = await fetch(`/api/cases/${encodeURIComponent(id)}`, { headers: { accept: 'application/json' } })
-        .then((r) => r.ok)
-        .catch(() => false)
-      open(ok)
-    })
-    return () => void (alive = false)
-  }, [arrived, trees, navigate, source])
-  return card
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [sections])
 }
 
 /* ---------- LIVE line ---------- */
@@ -388,9 +627,14 @@ function usePhone() {
 export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
   const phone = usePhone()
   const ready = useHudReady()
-  const select = useForest((s) => s.select)
   const trees = useMemo(() => new Map(data.forest.trees.map((t) => [t.domain, t])), [data.forest])
-  const card = useArrival(trees, data.source)
+  useOpenRequest(trees)
+  const selected = useForest((s) => s.selected)
+  const card = selected ? trees.get(selected) ?? null : null
+  const [filter, setFilter] = useState('')
+  const sections = useMemo(() => sectionsOf(data.forest.trees, filter), [data.forest, filter])
+  useKeys(sections)
+  const [sideOpen, setSideOpen] = useState(() => !matchMedia('(max-width: 720px)').matches)
 
   // Reviews made here, laid over the data's alerts (the server's answer when it has one, else a local mark).
   const [reviewedHere, setReviewedHere] = useState<Record<string, WatchAlert>>({})
@@ -408,13 +652,6 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
     }
   }
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') select(null)
-    }
-    addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
-  }, [select])
 
   const watching = data.forest.trees.filter((t) => t.group === 'watching').length
   const openAlerts = alerts.filter((a) => a.status === 'open').length
@@ -452,7 +689,20 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
           </Info>
         </p>
         <LiveLine live={data.live} source={data.source} watching={watching} alerts={alerts} trees={trees} />
+        <Link to="/sweep" className="forest-sweep">
+          Check your whole merchant list →
+        </Link>
       </section>
+
+      <Sidebar
+        sections={sections}
+        phone={phone}
+        open={sideOpen}
+        setOpen={setSideOpen}
+        filter={filter}
+        setFilter={setFilter}
+        total={data.forest.trees.length}
+      />
 
       <div className="forest-legend forest-mono" aria-label="Scar colours">
         <span>
@@ -472,14 +722,16 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
         ) : (
           <>
             <span>Drag to turn</span>
-            <span>Hover a tree</span>
-            <span>Click to open its rings</span>
+            <span>Click a tree</span>
+            <span>
+              <kbd>↑↓</kbd> choose · <kbd>Enter</kbd> open rings
+            </span>
           </>
         )}
       </div>
 
       {!card && <AlertRail alerts={alerts} onReview={review} phone={phone} trees={trees} />}
-      {card && <TreeCard tree={card} />}
+      {card && <TreeCard tree={card} source={data.source} />}
       <Tooltip trees={trees} />
       <Loading />
     </div>

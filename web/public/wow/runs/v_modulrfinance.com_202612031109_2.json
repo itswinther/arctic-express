@@ -1,0 +1,272 @@
+{
+  "id": "v_modulrfinance.com_202612031109_2",
+  "domain": "modulrfinance.com",
+  "requestedAt": "2026-12-03T11:09:15.940Z",
+  "status": "done",
+  "historySource": "time-machine",
+  "layers": [
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L0",
+      "capturedAt": "2017-01-19T12:58:44Z",
+      "url": "https://modulrfinance.com",
+      "title": "Payment APIs – Modulr",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "An API platform that simplifies complex payment flows.",
+        "businessCategory": "payment api platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L1",
+      "capturedAt": "2018-01-18T13:54:52Z",
+      "url": "https://modulrfinance.com",
+      "title": "Business Payments Platform & API Technology",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Modulr is purpose-built using the latest API technology to simplify payments and help your business grow.",
+        "businessCategory": "business payments platform",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L2",
+      "capturedAt": "2018-06-21T00:15:53Z",
+      "url": "https://modulrfinance.com",
+      "title": "Business Payments Platform & API Technology | Modulr",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Modulr is at the forefront of new possibilities in business payments, providing a payments platform for businesses that need reliable, fast and manageable payments.",
+        "businessCategory": "business payments platform",
+        "address": "London and Edinburgh, UK",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L3",
+      "capturedAt": "2019-12-14T23:59:38Z",
+      "url": "https://modulrfinance.com",
+      "title": "Business Payments Platform & API Technology | Modulr",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Modulr is authorised and regulated by the FCA as an Electronic Money Institution (FRN: 900573), issuing accounts with sort codes and Euro IBANs and accessing Bacs, CHAPS, Faster Payments, SEPA and (soon) Mastercard.",
+        "businessCategory": "business payments platform",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L4",
+      "capturedAt": "2020-06-05T06:50:17Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr - the digital standard for business payments.",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Put payments at the heart of your platform, workflows and customer experiences. Embed access to UK, EU, international and card payment schemes within your software.",
+        "businessCategory": "business payments platform",
+        "address": "One Hammersmith Broadway, London, W6 9DL, UK",
+        "country": "UK",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L5",
+      "capturedAt": "2024-08-08T22:36:09Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr - Embedded Payments for every business",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Embedded payments platform providing business payments, travel payments, merchant payments, lending and wage advance, and investment and wealth payment infrastructure.",
+        "businessCategory": "embedded payments platform",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L6",
+      "capturedAt": "2024-12-12T08:15:59Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr | Embedded Payments | Software Driven Payment Automation",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Deeply integrated into the payments ecosystem in the UK and Europe, providing embedded payments and software driven payment automation.",
+        "businessCategory": "embedded payments platform",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L7",
+      "capturedAt": "2026-03-11T03:39:29Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr | Embedded Payments | Software Driven Payment Automation",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "Embedded payments and software driven payment automation.",
+        "businessCategory": "embedded payments",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L8",
+      "capturedAt": "2026-06-19T18:03:34Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr | The Payments Automation Platform",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "The Payments Automation Platform",
+        "businessCategory": "payments automation platform",
+        "address": "Scale Space, 58 Wood Lane, London, W12 7RZ",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": [
+        "v_modulrfinance.com_202612031109_2:F0"
+      ]
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L9",
+      "capturedAt": "2026-08-31T17:28:32Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr | The Payments Automation Platform",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "The Payments Automation Platform",
+        "businessCategory": "payments automation platform",
+        "address": "Scale Space, 58 Wood Lane, London, W12 7RZ",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L10",
+      "capturedAt": "2026-10-31T17:28:57Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr | The Payments Automation Platform",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "The Payments Automation Platform",
+        "businessCategory": "payments automation platform",
+        "address": "Scale Space, 58 Wood Lane, London, W12 7RZ",
+        "country": "United Kingdom",
+        "teamMembers": []
+      },
+      "flagIds": []
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:L11",
+      "capturedAt": "2026-12-01T13:00:56Z",
+      "url": "https://modulrfinance.com",
+      "title": "Modulr | The Payments Automation Platform",
+      "facts": {
+        "companyName": "Modulr",
+        "businessDescription": "The Payments Automation Platform",
+        "businessCategory": "payments automation platform",
+        "country": "United Kingdom",
+        "teamMembers": [],
+        "policies": {
+          "terms": true,
+          "privacy": true,
+          "pricing": true,
+          "customDomain": true
+        }
+      },
+      "flagIds": []
+    }
+  ],
+  "flags": [
+    {
+      "id": "v_modulrfinance.com_202612031109_2:F0",
+      "kind": "address_change",
+      "severity": "medium",
+      "at": "2026-06-19T18:03:34Z",
+      "title": "Address changed",
+      "detail": "Address shown changed from \"One Hammersmith Broadway, London, W6 9DL, UK\" (2020-06-05) to \"Scale Space, 58 Wood Lane, London, W12 7RZ\" (2026-06-19).",
+      "before": "One Hammersmith Broadway, London, W6 9DL, UK",
+      "after": "Scale Space, 58 Wood Lane, London, W12 7RZ",
+      "sources": [
+        {
+          "url": "https://modulrfinance.com/contact",
+          "capturedAt": "2020-01-27T03:19:24Z",
+          "quote": "LONDON One Hammersmith Broadway, London, W6 9DL, UK"
+        },
+        {
+          "url": "https://modulrfinance.com/contact",
+          "capturedAt": "2026-05-17T16:48:21Z",
+          "quote": "London Address Scale Space, 58 Wood Lane, London, W12 7RZ"
+        }
+      ]
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:F1",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-01-19T10:20:29Z",
+      "title": "Customer complaints (financial-ombudsman.org.uk)",
+      "detail": "Ombudsman complaint about Modulr refusing to reimburse a customer who lost money to a scam; customer complaint about lost funds.",
+      "sources": [
+        {
+          "url": "https://financial-ombudsman.org.uk/decision/DRN-5940246.pdf",
+          "publishedAt": "2026-01-19T10:20:29Z",
+          "quote": "Mrs M became concerned the next day when the refunds were taking longer than expected and reported the matter to Modulr. Modulr declined to reimburse Mrs M on the basis that she had been negligent in sharing one-time passcodes (OTPs)"
+        }
+      ]
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:F2",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-07-30T16:00:52Z",
+      "title": "Negative press (modulrfinance.nl)",
+      "detail": "Critical investigative article about Modulr's handling of scam complaints; negative press.",
+      "sources": [
+        {
+          "url": "https://modulrfinance.nl/2026/07",
+          "publishedAt": "2026-07-30T16:00:52Z",
+          "quote": "Even in a case Modulr won — [DRN-5539450](https://www.financial-ombudsman.org.uk/decision/DRN-5539450.pdf) (October 2025) — the ombudsman made an express finding about its monitoring: “I think that two large payments made to a new payee in "
+        }
+      ]
+    },
+    {
+      "id": "v_modulrfinance.com_202612031109_2:F3",
+      "kind": "adverse_media",
+      "severity": "low",
+      "at": "2026-08-26T11:33:38Z",
+      "title": "Customer complaints (trustpilot.com)",
+      "detail": "Trustpilot reviews with negative customer experiences about accounts and charges.",
+      "sources": [
+        {
+          "url": "https://trustpilot.com/review/modulrfinance.com",
+          "publishedAt": "2026-08-26T11:33:38Z",
+          "quote": "Some reviewers were not happy with unexpected billing charges and frustrating delays in receiving proper access to their financial accounts. Customers also mentioned experiencing extended waiting periods without communication or clear explanations while accounts Modulr"
+        }
+      ]
+    }
+  ],
+  "riskBand": "review",
+  "memo": "This memo summarizes rule-based checks for Modulr (modulrfinance.com), which carries a review risk band. The site currently describes itself as \"The Payments Automation Platform\" with no address shown, while archived captures show a registered address change from One Hammersmith Broadway, London W6 9DL (as of 2020-06-05) to Scale Space, 58 Wood Lane, London W12 7RZ (as of 2026-06-19) [v_modulrfinance.com_202612031109_2:F0]. Three low-severity adverse media flags were recorded: an Ombudsman complaint about refusal to reimburse a scam victim dated 2026-01-19 [v_modulrfinance.com_202612031109_2:F1], a critical investigative article dated 2026-07-30 [v_modulrfinance.com_202612031109_2:F2], and negative Trustpilot reviews dated 2026-08-26 [v_modulrfinance.com_202612031109_2:F3]. A human should verify the current registered address and company registration details directly with the relevant registry, and review the Ombudsman decision and press coverage to assess their relevance. Note that the address change is unexplained in the data and the adverse media items have not been independently substantiated here. No checks beyond the website history and rule-based flags are documented in this data, so identity, ownership, and sanctions screening should be treated as not completed rather than clear.",
+  "model": "deepseek-4-1-flash-1017",
+  "economics": {
+    "keenableCalls": 6,
+    "timeMachineCalls": 21,
+    "verdaPromptTokens": 3396,
+    "verdaCompletionTokens": 1362,
+    "costEur": 0.1589,
+    "priceEur": 3
+  },
+  "creditsCharged": 1,
+  "firstSeenAt": "2017-01-19T12:58:44Z",
+  "companyName": "Modulr",
+  "completedAt": "2026-12-03T11:10:05.997Z",
+  "label": "legitimate"
+}

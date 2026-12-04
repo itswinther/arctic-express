@@ -10,8 +10,10 @@ Lead rules: the task brief from mik (09:45) in the lead session; ownership and c
 - /wow judge fixes (d4fc8ca): clickable Compare, scars at rest, no stray 2018-06-22, ruler to 2026-12, one date per finding, first frame ~0.4 s, phone layout. Gate PASS with 33 steps.
 - Gate `docs/parallax/wow-gate/forest-1`: all ok (motion 1227 ms, 17-step path) except console 404s from /api/forest and /api/watchlist, which the server does not serve yet (winther's lane; asked in thread 2026-12-04-train-round-task-split).
 
+- 10:25 pass 2 from mik's own test (0d426ff): companies sidebar by group (filter, hover = focus, click = fly-in + card); ↑↓ choose, ←→ groups, Enter opens the rings at /wow?case=<id>&play=full&from=forest (whole log ring by ring, "← Forest"); clicks on a scar band keep the card; captions readable from any angle; card: findings, Open rings, Check again now (notice: 1 check credit, €1.50 from CREDIT_PACK) → /cases/new?domain=, Watch this merchant · €0.50/month (POST /api/monitors, enabled only on API data), "Check your whole merchant list →" /sweep. Fixture: 63 trees, real ring dates; the 63 evaluated runs are static at web/public/wow/runs/ (copied from evidence/runs) and /wow loads them. Gates: tree-2 PASS; forest-2 all ok but the 2 API 404s. Store gained focus/openRequest.
+
 ## Waiting on other lanes
-- winther: GET /api/forest, /api/watchlist, SSE /api/watchlist/events, POST review (contract on main); the /forest route + nav link.
+- winther: /cases/new?domain= prefill; what POST /api/monitors needs (auth?); GET /api/forest, /api/watchlist, SSE /api/watchlist/events, POST review (contract on main); the /forest route + nav link.
 
 ## Next (rung 2, due 14:00)
 1. When the routes land: re-run the gate (below) until PASS; run `?livetest` against the real SSE stream and Review endpoint; demo: flip the Kuusela Oak Works demo merchant, its tree scars live.
