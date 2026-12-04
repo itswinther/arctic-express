@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useSession } from './session'
+import { pageTitle } from '../app/brand'
 import { fmtCount } from '../lib/format'
 import '../styles/account.css'
 
@@ -170,6 +171,9 @@ export default function SignInPage() {
   useEffect(() => {
     if (!loaded) void refresh()
   }, [loaded, refresh])
+  useEffect(() => {
+    document.title = pageTitle('Sign in')
+  }, [])
   return (
     <main className="signin-page">
       <div className="signin-card">

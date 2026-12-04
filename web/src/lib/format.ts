@@ -39,9 +39,9 @@ export function fmtCount(n: number, noun?: string, plural?: string): string {
   return `${num} ${n === 1 ? noun : (plural ?? `${noun}s`)}`
 }
 
-/** "€3" / "€0.16": whole euros without decimals, otherwise two. */
+/** "€3" / "€0.16" / "€1,500": whole euros without decimals, otherwise two; thousands grouped like fmtCount (en-GB). */
 export function fmtEur(n: number): string {
-  return Number.isInteger(n) ? `€${n}` : `€${n.toFixed(2)}`
+  return Number.isInteger(n) ? `€${n.toLocaleString('en-GB')}` : `€${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
 /** Whole days between two instants (b − a), rounded down. */
