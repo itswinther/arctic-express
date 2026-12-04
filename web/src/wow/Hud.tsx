@@ -68,11 +68,21 @@ export function useWowInput(model: TreeModel | null) {
   }, [model])
 }
 
-export function Headline({ model }: { model: TreeModel }) {
+export function Headline({ model, onSearch }: { model: TreeModel; onSearch?: () => void }) {
   // Part of the designed still: on screen from the first frame, before the 3D scene has loaded.
   return (
     <section className="wow-headline" aria-label="Company">
-      <p className="wow-mono wow-domain">{model.domain}</p>
+      <p className="wow-mono wow-domain">
+        {model.domain}
+        {onSearch && (
+          <button type="button" className="wow-search-open" onClick={onSearch} aria-label="Search a business">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden>
+              <circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" />
+              <path d="M11 11l3.5 3.5" stroke="currentColor" />
+            </svg>
+          </button>
+        )}
+      </p>
       <h1>{model.name}</h1>
       <p className="wow-mono wow-counter">
         <span>Rings</span> <strong>{pad(model.rings.length)}</strong>
