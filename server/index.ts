@@ -48,6 +48,7 @@ import { handleReview, handleWatchEvents, handleWatchlist } from './watchlist.ts
 import { handleCreateBatch, handleGetBatch } from './batch.ts'
 import { accountRoutes } from './accounts.ts'
 import { ownershipGuard } from './ownership.ts'
+import { ensurePackProduct, packById } from './packs.ts'
 
 loadEnv()
 const app = new Hono()
@@ -347,9 +348,12 @@ app.post('/api/credits/reset', async (c) => {
 })
 
 app.post('/api/credits/checkout', async (c) => {
-  const body = await c.req.json<{ customerId?: string; credits?: number }>().catch(() => ({}) as { customerId?: string; credits?: number })
+  const body = await c.req.json<{ customerId?: string; credits?: number; pack?: string }>().catch(() => ({}) as { customerId?: string; credits?: number; pack?: string })
+  // pack: 'team' | 'growth' buys that pack's own product (server/packs.ts); otherwise checks one by one (credits = units).
+  const pack = body.pack === undefined ? undefined : packById(body.pack)
+  if (body.pack !== undefined && !pack) return c.json({ error: 'unknown pack' }, 400)
   const credits = body.credits ?? CREDIT_PURCHASE.defaultCredits
-  if (!Number.isInteger(credits) || credits < CREDIT_PURCHASE.minCredits || credits > CREDIT_PURCHASE.maxCredits)
+  if (!pack && (!Number.isInteger(credits) || credits < CREDIT_PURCHASE.minCredits || credits > CREDIT_PURCHASE.maxCredits))
     return c.json({ error: `credits must be a whole number from ${CREDIT_PURCHASE.minCredits} to ${CREDIT_PURCHASE.maxCredits}` }, 400)
   // Through the tunnel: only this browser's own CREEM customer (cookie) is passed on; locally the body's, as before.
   let buyer = body.customerId ?? cookieBuyer(c) // locally: the signed-in account when the body names none
@@ -365,10 +369,10 @@ app.post('/api/credits/checkout', async (c) => {
     buyer = id.startsWith('cust_') ? id : undefined
   }
   try {
-    const productId = await ensureCreditPackProduct()
+    const productId = pack ? await ensurePackProduct(pack) : await ensureCreditPackProduct()
     const ch = await creem.createCheckout({
       product_id: productId,
-      units: credits,
+      units: pack ? 1 : credits,
       success_url: successUrl(c.req.header('host'), isTunnel(c)),
       request_id: nonce,
       ...(buyer?.startsWith('cust_') ? { customer: { id: buyer } } : {}),
@@ -387,10 +391,12 @@ app.post('/api/credits/checkout', async (c) => {
 // confirm/webhook path as the credit checkout; grantForCheckout decides what each product grants.
 async function productCheckout(c: Context, ensureProduct: () => Promise<string>, label: string): Promise<Response> {
   const body = await c.req.json<{ customerId?: string }>().catch(() => ({}) as { customerId?: string })
-  let buyer = body.customerId
+  let buyer = body.customerId ?? cookieBuyer(c) // locally: the signed-in account when the body names none
   if (buyer !== undefined && (typeof buyer !== 'string' || buyer.length > ID_MAX)) return c.json({ error: 'unknown customer' }, 403)
   const nonce = isTunnel(c) ? newCheckoutNonce() : `${label}-${Date.now()}`
   if (isTunnel(c)) {
+    // Accounts: a purchase needs a signed-in account, so CREEM attaches the order and the credits to it (customer.id).
+    if (!cookieBuyer(c)) return c.json({ error: 'sign_in_required' }, 401)
     const id = publicCustomerFor(body.customerId, cookieBuyer(c))
     if (!id) return c.json({ error: 'unknown customer' }, 403)
     buyer = id.startsWith('cust_') ? id : undefined

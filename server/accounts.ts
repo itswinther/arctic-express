@@ -11,7 +11,7 @@ import { Hono, type Context } from 'hono'
 import { CREDITS_PER_VERIFICATION } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
 import { getBalance } from './credits.ts'
-import { env, envOptional } from './env.ts'
+import { creemConfig, envOptional } from './env.ts'
 import { BUYER_COOKIE, buyerCookie, buyerFromCookie } from './session.ts'
 import { accessView, runsOf } from './ownership.ts'
 import { loadVerification } from './persist.ts'
@@ -70,10 +70,10 @@ export function accountRecord(customerId: string): AccountRecord | undefined {
 
 // ---------- CREEM customers (GET /v1/customers?email=, POST /v1/customers, POST /v1/customers/billing) ----------
 async function creemCall<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T | null> {
-  const base = env('CREEM_API_BASE', 'https://test-api.creem.io').replace(/\/$/, '')
+  const { base, apiKey } = creemConfig() // same test/live choice and key as server/clients/creem.ts (fails closed)
   const res = await fetch(`${base}${path}`, {
     method,
-    headers: { 'content-type': 'application/json', 'x-api-key': env('CREEM_API_KEY'), 'user-agent': 'kyb-agent/0.1' },
+    headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'user-agent': 'kyb-agent/0.1' },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(30_000),
   })

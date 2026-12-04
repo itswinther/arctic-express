@@ -7,7 +7,7 @@ import { fmtCount } from '../lib/format'
 import { TopBar } from './TopBar'
 import '../styles/case.css'
 
-type State = { kind: 'confirming' } | { kind: 'done'; balance: number } | { kind: 'error'; message: string }
+type State = { kind: 'confirming' } | { kind: 'done'; balance: number; sweep?: boolean } | { kind: 'error'; message: string }
 
 export default function CreditsReturn() {
   const [state, setState] = useState<State>({ kind: 'confirming' })
@@ -20,7 +20,7 @@ export default function CreditsReturn() {
     const attempt = async () => {
       const r = await confirmCheckout(id)
       if (!alive) return
-      if (r.ok) setState({ kind: 'done', balance: r.data.balance })
+      if (r.ok) setState({ kind: 'done', balance: r.data.balance, sweep: (r.data as { sweep?: boolean }).sweep === true })
       else if (r.error.kind === 'checkout_pending' && tries++ < 8) setTimeout(attempt, 1500)
       else setState({ kind: 'error', message: `CREEM has not confirmed the payment: ${r.error.message}` })
     }
@@ -33,7 +33,20 @@ export default function CreditsReturn() {
       <TopBar />
       <div className="case-new">
         {state.kind === 'confirming' && <h1 className="case-new-h">Confirming the payment with CREEM…</h1>}
-        {state.kind === 'done' && (
+        {state.kind === 'done' && state.sweep && (
+          <>
+            {/* Portfolio Sweep bought (server/sweeps.ts logged the order): what happens next. */}
+            <h1 className="case-new-h" data-sweep-return>
+              Thanks. Your Portfolio Sweep is booked.
+            </h1>
+            <p className="memo-wait">
+              Send the list of websites (up to 250) to <a href="mailto:sales@tervas.app?subject=Portfolio%20Sweep%3A%20our%20list">sales@tervas.app</a>; we
+              deliver the ranked report within 48 hours and walk your risk lead through the Escalate cases. The Escalate cases are
+              monitored free for 30 days. {fmtCount(state.balance, 'check')} on your account.
+            </p>
+          </>
+        )}
+        {state.kind === 'done' && !state.sweep && (
           <>
             <h1 className="case-new-h num" data-credits-return>
               {fmtCount(state.balance, 'check')} left

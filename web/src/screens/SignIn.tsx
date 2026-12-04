@@ -29,7 +29,7 @@ function loadGis(): Promise<any> {
 }
 
 /** The official Google button. `size` large on the sign-in page, small in the top bar. */
-export function GoogleButton({ size = 'medium', onDone }: { size?: 'small' | 'medium' | 'large'; onDone?: (r: { welcomed?: number }) => void }) {
+export function GoogleButton({ size = 'medium', compact = false, onDone }: { size?: 'small' | 'medium' | 'large'; compact?: boolean; onDone?: (r: { welcomed?: number }) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const clientId = useSession((s) => s.googleClientId)
   const signIn = useSession((s) => s.signInWithGoogle)
@@ -58,7 +58,7 @@ export function GoogleButton({ size = 'medium', onDone }: { size?: 'small' | 'me
           initializedFor = clientId
         }
         google.accounts.id.renderButton(ref.current, {
-          type: 'standard',
+          type: compact ? 'icon' : 'standard', // icon only in a narrow top bar (phones)
           theme: 'filled_black',
           size,
           shape: 'pill',
@@ -71,7 +71,7 @@ export function GoogleButton({ size = 'medium', onDone }: { size?: 'small' | 'me
     return () => {
       alive = false
     }
-  }, [clientId, size, signIn, onDone])
+  }, [clientId, size, compact, signIn, onDone])
 
   if (!clientId) return null
   return (
@@ -97,7 +97,7 @@ export function AccountChip() {
   }, [loaded, refresh])
 
   if (!loaded) return null
-  if (!me) return <GoogleButton size="medium" />
+  if (!me) return <GoogleButton size="medium" compact={typeof window !== 'undefined' && window.innerWidth < 640} />
   const name = me.email ?? 'Your account'
   return (
     <span className="account-chip">
