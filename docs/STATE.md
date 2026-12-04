@@ -9,6 +9,8 @@ If this file and another document disagree, this file wins. Update it in the sam
 
 **Clock (EET):** 09:45 forest/watchlist contract on main · 12:00 integration 1 + deploy · 13:00 judge + critic 1 · **15:00 freeze** (scope, features, numbers; owner 09:20) · 15:00–17:00 fixes and polish only · 15:30 wow feature freeze · 17:00 judge + critic 2, final deploy · 18:00 numbers frozen (what changed, sales ledger) · 18:30 submit · 19:00–21:00 rehearse.
 
+**Wow lane (mik's lead session):** state, next steps and commands in `docs/parallax/wow-state.md` (forest rung 1 on main 10:05).
+
 **Owner now:** CREEM live mode (claim the store, ask CREEM on the train to clear the account review): no live mode, no sales.
 
 ## Decision
