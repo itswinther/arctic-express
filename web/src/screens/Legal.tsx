@@ -19,15 +19,7 @@ function Page({ title, screen, children, aside }: { title: ReactNode; screen: st
   }, [screen])
   return (
     <main className="legal">
-      <TopBar>
-        <nav className="legal-nav" aria-label="Pricing and policies">
-          {(['pricing', 'terms', 'privacy'] as const).map((p) => (
-            <Link key={p} to={`/${p}`} className={`bar-link${screen.toLowerCase() === p ? ' is-here' : ''}`} aria-current={screen.toLowerCase() === p ? 'page' : undefined}>
-              {p[0].toUpperCase() + p.slice(1)}
-            </Link>
-          ))}
-        </nav>
-      </TopBar>
+      <TopBar />
       <div className={aside ? 'legal-split' : undefined}>
         <article className="legal-body">
           <h1 className="legal-h">{title}</h1>

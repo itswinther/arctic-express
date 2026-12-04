@@ -224,3 +224,31 @@
     grid-column: 2;
   }
 }
+
+/* Pricing · Terms · Privacy in every top bar (TopBar LegalNav), left of the account chip. */
+.bar-legal {
+  display: flex;
+  gap: var(--s3);
+}
+.bar-legal .is-here {
+  color: var(--text);
+}
+@media (max-width: 900px) {
+  .bar-legal {
+    display: none; /* phones and narrow windows: the same links are in the footer */
+  }
+}
+/* The case page's bar already holds the credits, the buy link and the ⓘ: there the links live in the footer only. */
+.case .bar-legal {
+  display: none;
+}
+/* The case bar is the fullest: it already shows the balance (credits line), the buy link and the ⓘ, so the chip keeps
+   only Sign out there (the email is its link's tooltip on every other page). */
+.case .account-chip-link {
+  display: none;
+}
+.account-chip,
+.account-chip-out,
+.bar-legal .bar-link {
+  white-space: nowrap;
+}

@@ -18,9 +18,28 @@ export function TopBar({ children, left, caseId }: { children?: ReactNode; left?
       </div>
       <div className="bar-right">
         {children}
+        <LegalNav />
         <AccountChip />
       </div>
     </header>
+  )
+}
+
+/** Pricing · Terms · Privacy on every page, just left of the account (mik, 2026-12-04). */
+export function LegalNav() {
+  const cls = ({ isActive }: { isActive: boolean }) => `bar-link${isActive ? ' is-here' : ''}`
+  return (
+    <nav className="bar-legal" aria-label="Pricing and policies">
+      <NavLink to="/pricing" className={cls}>
+        Pricing
+      </NavLink>
+      <NavLink to="/terms" className={cls}>
+        Terms
+      </NavLink>
+      <NavLink to="/privacy" className={cls}>
+        Privacy
+      </NavLink>
+    </nav>
   )
 }
 
