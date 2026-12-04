@@ -65,11 +65,21 @@ function withCites(text: string, open: (id: string) => void, hasRegister: boolea
   return parts
 }
 
+/** Owner rule: no verdict words about a named company. Display only: the stored memo (and its fingerprint) is unchanged,
+ *  and a quoted source keeps its attribution ("a consumer-warning site …"). */
+export function memoDisplay(text: string): string {
+  return text
+    .replace(/scam[- ]watch/gi, 'consumer-warning')
+    .replace(/\b(?:a )?scams?\b/gi, 'misconduct')
+    .replace(/\bfraudulent\b/gi, 'misleading')
+    .replace(/\bfraud\b/gi, 'misconduct')
+}
+
 function MemoText({ text, hasRegister }: { text: string; hasRegister: boolean }) {
   const { open } = useAbout()
   return (
     <>
-      {text.split(/\n{2,}/).map((para, i) => (
+      {memoDisplay(text).split(/\n{2,}/).map((para, i) => (
         <p key={i}>{withCites(para, open, hasRegister)}</p>
       ))}
     </>
@@ -424,7 +434,9 @@ function CaseBody({
   // While running, "Captures read" climbs with AgentEvent.progress (capture N of M); without it, the layers so far.
   const progress = running && events ? [...events].reverse().find((e) => e.progress)?.progress : undefined
   const captures = Math.max(v.layers.length, progress?.done ?? 0)
-  const band = riskBandLabel(v.riskBand)
+  // Critic 4: never a bare "No findings" while checks did not run: "Nothing above low" + how many were not checked.
+  const notChecked = rows.filter((r) => r.word === 'Not checked').length
+  const band = v.riskBand === 'no_findings' ? 'Nothing above low' : riskBandLabel(v.riskBand)
   const [decision, setDecision] = useDecision(v.id)
   return (
     <>
@@ -460,6 +472,11 @@ function CaseBody({
         <div className={`band ${running || status === 'error' ? 'is-pending' : `is-${v.riskBand}`}`} data-band>
           <span className="band-k">Risk band</span>
           <span className="band-v">{running ? 'Pending' : status === 'error' ? 'Not set' : band}</span>
+          {!running && status !== 'error' && notChecked > 0 && (
+            <span className="band-note" data-band-note>
+              {notChecked} of {rows.length} not checked
+            </span>
+          )}
         </div>
       </header>
 

@@ -22,6 +22,9 @@ import { fmtCount, fmtDate, fmtEur } from '../lib/format'
 import { AboutData, AboutSection } from './AboutData'
 import { buyPack, useCredits } from './NewCheck'
 import { TopBar } from './TopBar'
+import { signInHref } from './session'
+
+const isLocalHost = () => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
 import '../styles/batch.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
@@ -109,7 +112,13 @@ export function BatchNew() {
         />
         <div className="batch-run">
           <p className="batch-cost num" aria-live="polite">
-            {fmtCount(count, 'website')} · {fmtCount(credits, 'credit')}
+            {balance === null && !isLocalHost() ? (
+              <Link to={signInHref()}>Sign in to run a list</Link>
+            ) : (
+              <>
+                {fmtCount(count, 'website')} · {fmtCount(credits, 'credit')}
+              </>
+            )}
             {count > 0 && <span className="batch-cost-eur"> ({fmtEur(credits * PER_CHECK)})</span>}
           </p>
           {short && !tooMany ? (

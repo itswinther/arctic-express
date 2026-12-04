@@ -8,7 +8,6 @@ import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
 import { PACKS, SALES_EMAIL, STARTER_CHECKS, SUPPORT_EMAIL } from '../../../server/packlist'
 import { fmtCount, fmtEur } from '../lib/format'
 import { useSession, signInHref } from './session'
-import { SWEEP_GETS } from './Pilot'
 import '../styles/account.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
@@ -145,13 +144,10 @@ export function SweepOffer() {
         Know which of your business customers need a second look: we check up to 250 of their websites&rsquo; histories in 48
         hours.
       </p>
-      <ul className="sweep-list">
-        {SWEEP_GETS.map((g) => (
-          <li key={g.what}>
-            <strong>{g.what}</strong>: {g.detail}
-          </li>
-        ))}
-      </ul>
+      <p className="legal-note">
+        Done for you: a ranked report, the evidence for each flag, a walkthrough with us and 30 days of watching.{' '}
+        <Link to="/sweep">See what you get →</Link>
+      </p>
       <p className="legal-note">
         <Link to="/sweep/sample">See a sample report →</Link>
       </p>

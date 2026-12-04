@@ -685,3 +685,10 @@ button.case-register:hover .case-register-v {
   border-radius: 4px;
   opacity: 0.85;
 }
+/* critic 4: "Nothing above low" says how much of the check could not run */
+.band-note {
+  display: block;
+  margin-top: calc(8 * var(--k));
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
