@@ -56,7 +56,7 @@ How the firms were chosen, both evaluation runs, the false positives and the rep
 
 ## ▍For the jury: Thursday → today
 
-The starting point is Thursday's submission, tagged [`ground-hack`](https://github.com/itswinther/arctic-express/tree/ground-hack) (`7da51be`, 2026-12-03 17:51 EET).
+The starting point is Thursday's submission, tagged [`ground-hack`](https://github.com/itswinther/arctic-express/tree/ground-hack) (`82fd1fe`, 2026-12-03 17:51 EET).
 Everything since: [`ground-hack...main`](https://github.com/itswinther/arctic-express/compare/ground-hack...main).
 
 | Criterion, as written | What to look at | Proof |
@@ -74,7 +74,7 @@ Everything since: [`ground-hack...main`](https://github.com/itswinther/arctic-ex
 | Pages | 9 | **16** (new: Monitoring, Sweep, sample report, batch, account, sign-in) | [`web/src/app/App.tsx`](web/src/app/App.tsx) |
 | API endpoints | 19 | **41** | [`server/index.ts`](server/index.ts), [`server/accounts.ts`](server/accounts.ts) |
 | Unit suites run by `verify.sh` | 12 | **24** | [`verify.sh`](verify.sh) |
-| App code (`server/`, `web/src/`, `shared/`) | | **+19,932 / −621 lines** in 115 files, 59 commits (at `13e5498`) | `git diff --shortstat ground-hack main -- server web/src shared verify.sh tools` |
+| App code (`server/`, `web/src/`, `shared/`) | | **+19,932 / −621 lines** in 115 files, 59 commits (at `262fd3f`) | `git diff --shortstat ground-hack main -- server web/src shared verify.sh tools` |
 | Regulators read | UK FCA | UK FCA **and FIN-FSA** (275 warnings, register of supervised entities) | [`server/register-fi.ts`](server/register-fi.ts), [`evidence/fi-smoke-202612040925.json`](evidence/fi-smoke-202612040925.json) |
 | Monitoring | per case: Approve starts a monitor, shown on that case | **a forest of 83 companies**, live alert stream, the card schemes' 72-hour clock | [/forest](https://tervas.app/forest), [`server/forest.ts`](server/forest.ts), [`server/watchlist.ts`](server/watchlist.ts) |
 | Volume | one website at a time | **up to 250 in a batch**, 3 at a time, refunded on failure, CSV out | [`server/batch.ts`](server/batch.ts) |
@@ -96,13 +96,13 @@ A cold judge (sees only the live site) and an informed critic (plays the buyer) 
 
 | Found on the live site | Now | Commit |
 | --- | --- | --- |
-| The public sample report ranked named licensed banks as "Escalate" | licensed firms' names are withheld on the sample | `77a2c83` |
-| A green "No findings" while two of seven checks had not run | "Nothing above low" and "2 of 7 not checked"; checks that could not run are named with their reason in the ⓘ panel | `7b6e0a4`, `42eb8da` |
-| The first page did not mention the free check and spoke of "CREEM credits" | "€1.50 a check, your first one free" | `77a2c83`, `b55e6de` |
-| Seven prices and an unearned highlighted plan on the pricing page | one plan table, one Sweep card, all Buy buttons the same | `7b6e0a4`, `42eb8da` |
-| A signed-out run or purchase hit an error; `/batch` was a dead end | sign-in is asked first and returns the buyer to what they started | `0543301`, `77a2c83`, `7b6e0a4` |
-| The memo repeated a source's "scam" about a named company | the memo is shown without verdict words; the stored memo and its fingerprint are unchanged | `7b6e0a4` |
-| The sign-in return path could be pointed off-site | refused: 15 cases in [`safenext.test.ts`](web/src/screens/safenext.test.ts), run by `verify.sh` | `77a2c83` |
+| The public sample report ranked named licensed banks as "Escalate" | licensed firms' names are withheld on the sample | `af3846c` |
+| A green "No findings" while two of seven checks had not run | "Nothing above low" and "2 of 7 not checked"; checks that could not run are named with their reason in the ⓘ panel | `08fa02a`, `2fda5de` |
+| The first page did not mention the free check and spoke of "CREEM credits" | "€1.50 a check, your first one free" | `af3846c`, `385c8be` |
+| Seven prices and an unearned highlighted plan on the pricing page | one plan table, one Sweep card, all Buy buttons the same | `08fa02a`, `2fda5de` |
+| A signed-out run or purchase hit an error; `/batch` was a dead end | sign-in is asked first and returns the buyer to what they started | `33ab0b1`, `af3846c`, `08fa02a` |
+| The memo repeated a source's "scam" about a named company | the memo is shown without verdict words; the stored memo and its fingerprint are unchanged | `08fa02a` |
+| The sign-in return path could be pointed off-site | refused: 15 cases in [`safenext.test.ts`](web/src/screens/safenext.test.ts), run by `verify.sh` | `af3846c` |
 
 Still open, and said here on purpose: the public forest watches one merchant and has no open alert to show, and the cut
 log's time axis ends on a 2027 tick.
@@ -294,24 +294,24 @@ We'd rather be precise than impressive.
 
 Only what is live or on `main`, newest first.
 
-- **First page says what Tervas does**, with the shumbazs example behind an Example tab. (`b55e6de`)
-- **Results never read as an all-clear:** "Nothing above low" and "N of M not checked" on cases, batch queue, account and sample report. (`77a2c83`, `7b6e0a4`, `42eb8da`)
-- **Sign-in return path cannot leave tervas.app;** sign-in returns the buyer to the check or checkout they started. (`77a2c83`)
-- **Bug sweep on the live site:** sign-in asked before a run or purchase, hints on empty input, prices group thousands. (`0543301`)
-- **Monitoring → tree view without black frames** (10 → 0 in a headless measure); an unknown case id never shows another company's tree. (`4a6b4f7`)
-- **One navigation on every page,** a Menu button on a phone, a "Search a business" box on the tree view (`GET /api/cases/search`). (`90a8f76`, `3bb0287`, `4e5c23b`)
-- **FIN-FSA as a second regulator:** warning list (275 entries) on every check, register lookup for Finnish firms; an unreadable list is recorded as not checked. 45 labelled Finnish firms ready for the next evaluation ([`data/labelled/firms-fi.json`](data/labelled/firms-fi.json)). (`90a8f76`)
-- **Audit trail:** SHA-256 fingerprint per finished check, append-only decision history, `GET /api/verify/:id/audit`. (`90a8f76`)
-- **Sample Sweep report** at `/sweep/sample`, with CSV; every case prints as an A4 record. (`90a8f76`, `60919b3`)
-- **Account page:** checks left, invoices through the CREEM billing portal, my checks; email-link sign-in built (off until a mail key is set). (`16d79a4`, `a609b69`)
-- **Monitoring live on real data:** watch → alert over the live stream → a new scar on the tree, with the 72-hour clock. (`64e64cb`, `dc9bacb`, `c62a62a`, `a3c5530`)
-- **CREEM live mode:** one switch (`CREEM_MODE`) moves between test and live keys and refuses a test key in live mode. (`a5b0d93`)
-- **Portfolio Sweep (€375) and batch checks:** up to 250 websites, de-duplicated, 3 at a time, refunded on failure, CSV. (`a5b0d93`)
-- **Accounts:** Google sign-in creates the buyer's CREEM customer; a buyer sees only their own checks; examples are read-only. (`b308cd8`, `f56838c`)
-- **The forest:** every checked company as a tree, built from files only (`GET /api/forest`, `GET /api/watchlist`, live alert stream). (`a5b0d93`, `d4fc8ca`, `0d426ff`, `9c11a4a`)
-- **Fixes from the morning re-test:** parked sites read "No operating business on the site today"; adverse media must name the firm; rows never blank; non-English text gets an English gloss; decisions private per browser. (`a5b0d93`, `d4fc8ca`)
-- **Phone layout** at 390 px. (`a5b0d93`)
-- **Per-step Verda models** (`VERDA_MODEL_MEMO`, `_CHANGES`, `_RELEVANCE`); an A/B of stronger models kept `deepseek-4-1-flash-1017` ([`evidence/model-ab-202612040805.json`](evidence/model-ab-202612040805.json)). **Sister-site detector** on a Verda GPU, off in checks. (`a5b0d93`)
+- **First page says what Tervas does**, with the shumbazs example behind an Example tab. (`385c8be`)
+- **Results never read as an all-clear:** "Nothing above low" and "N of M not checked" on cases, batch queue, account and sample report. (`af3846c`, `08fa02a`, `2fda5de`)
+- **Sign-in return path cannot leave tervas.app;** sign-in returns the buyer to the check or checkout they started. (`af3846c`)
+- **Bug sweep on the live site:** sign-in asked before a run or purchase, hints on empty input, prices group thousands. (`33ab0b1`)
+- **Monitoring → tree view without black frames** (10 → 0 in a headless measure); an unknown case id never shows another company's tree. (`17ae279`)
+- **One navigation on every page,** a Menu button on a phone, a "Search a business" box on the tree view (`GET /api/cases/search`). (`2ff5937`, `58c45ba`, `21958e9`)
+- **FIN-FSA as a second regulator:** warning list (275 entries) on every check, register lookup for Finnish firms; an unreadable list is recorded as not checked. 45 labelled Finnish firms ready for the next evaluation ([`data/labelled/firms-fi.json`](data/labelled/firms-fi.json)). (`2ff5937`)
+- **Audit trail:** SHA-256 fingerprint per finished check, append-only decision history, `GET /api/verify/:id/audit`. (`2ff5937`)
+- **Sample Sweep report** at `/sweep/sample`, with CSV; every case prints as an A4 record. (`2ff5937`, `1028953`)
+- **Account page:** checks left, invoices through the CREEM billing portal, my checks; email-link sign-in built (off until a mail key is set). (`4b3c159`, `01aed0e`)
+- **Monitoring live on real data:** watch → alert over the live stream → a new scar on the tree, with the 72-hour clock. (`a48f619`, `3e7e1c5`, `16327b0`, `e118fdd`)
+- **CREEM live mode:** one switch (`CREEM_MODE`) moves between test and live keys and refuses a test key in live mode. (`634ac2b`)
+- **Portfolio Sweep (€375) and batch checks:** up to 250 websites, de-duplicated, 3 at a time, refunded on failure, CSV. (`634ac2b`)
+- **Accounts:** Google sign-in creates the buyer's CREEM customer; a buyer sees only their own checks; examples are read-only. (`b40a78d`, `02b4dcc`)
+- **The forest:** every checked company as a tree, built from files only (`GET /api/forest`, `GET /api/watchlist`, live alert stream). (`634ac2b`, `6cca349`, `1013386`, `de0c0d0`)
+- **Fixes from the morning re-test:** parked sites read "No operating business on the site today"; adverse media must name the firm; rows never blank; non-English text gets an English gloss; decisions private per browser. (`634ac2b`, `6cca349`)
+- **Phone layout** at 390 px. (`634ac2b`)
+- **Per-step Verda models** (`VERDA_MODEL_MEMO`, `_CHANGES`, `_RELEVANCE`); an A/B of stronger models kept `deepseek-4-1-flash-1017` ([`evidence/model-ab-202612040805.json`](evidence/model-ab-202612040805.json)). **Sister-site detector** on a Verda GPU, off in checks. (`634ac2b`)
 
 </details>
 
