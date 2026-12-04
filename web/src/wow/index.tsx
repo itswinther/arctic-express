@@ -19,66 +19,120 @@ import { CUE_DEFAULT, CUT_PX, RING_PX } from './theme'
 import { AboutData, AboutSection } from '../screens/AboutData'
 import { Crosshair, EvidenceCard, Headline, Rail, Readout, useWowInput } from './Hud'
 import { SearchBox } from './Search'
+import { hasFreeze, releaseFreeze } from './seamFreeze'
+import { usePageTitle } from './usePageTitle'
 import './wow.css'
 
 // three.js and the scene load behind the designed still (headline and findings rail are plain DOM).
-const loadScene = () => import('./Scene')
-const Scene = lazy(loadScene)
+// Once the module is in, the page renders it directly: a lazy() that suspends even for a loaded module makes React
+// show its fallback and then hold the reveal for its 300 ms fallback throttle, which was most of the forest seam.
+type SceneModule = typeof import('./Scene')
+let sceneModule: SceneModule | null = null
+const loadScene = () => import('./Scene').then((m) => (sceneModule = m))
+const LazyScene = lazy(loadScene)
+
+/** A static full run (/wow/runs/<id>.json, the 63 evaluated firms): Vite and the SPA answer a missing static file with
+ *  200 text/html, so only a JSON body with layers counts. */
+const asRun = (r: Response) =>
+  r.ok && (r.headers.get('content-type') ?? '').includes('json')
+    ? r.json().then((v: Verification) => (v && typeof v.id === 'string' && Array.isArray(v.layers) && Array.isArray(v.flags) ? v : null))
+    : null
+const safeId = (id: string) => /^[\w.:-]+$/.test(id)
+/** Static runs fetched ahead (the forest asks while its card is open), so the page can start with the story in hand.
+ *  A static run is a frozen file, so it is kept for the session. */
+const runs = new Map<string, Promise<Verification | null>>()
+const runsIn = new Map<string, Verification>()
+function fetchRun(id: string): Promise<Verification | null> {
+  let p = runs.get(id)
+  if (!p) {
+    p = fetch(`/wow/runs/${encodeURIComponent(id)}.json`)
+      .then(asRun)
+      .catch(() => null)
+      .then((v) => {
+        if (v) runsIn.set(id, v)
+        return v
+      })
+    runs.set(id, p)
+  }
+  return p
+}
+/** The case list (GET /api/cases) fetched ahead: reused only while fresh, since a live run can add a case. */
+const LIST_FRESH_MS = 20_000
+let list: { at: number; p: Promise<Verification[]>; v?: Verification[] } | null = null
+const freshList = () => (list && performance.now() - list.at < LIST_FRESH_MS ? list : null)
+function fetchList(): Promise<Verification[]> {
+  const hit = freshList()
+  if (hit) return hit.p
+  const entry: NonNullable<typeof list> = { at: performance.now(), p: Promise.resolve([]) }
+  entry.p = fetch('/api/cases')
+    .then((r) => (r.ok ? r.json() : []))
+    .catch(() => [])
+    .then((v: unknown) => (entry.v = Array.isArray(v) ? (v as Verification[]) : []))
+  list = entry
+  return entry.p
+}
+/** The list with the story's own object in it (so the tree is not rebuilt when the list arrives after the story). */
+const merged = (listed: Verification[], story: Verification | null) => {
+  const all = story ? [...listed.filter((c) => c.id !== story.id), story] : listed
+  return all.length ? all : fixtureCases
+}
+
+/** Warm a hand-over to /wow?case=<id>: the scene module (three.js), the case's static run and the case list, so the
+ *  page mounts with the story in hand and draws its first frame without waiting on the network or a suspended chunk. */
+export function preloadCase(id: string) {
+  void loadScene().catch(() => undefined)
+  if (safeId(id)) void fetchRun(id)
+  void fetchList()
+}
 
 export { CoreSample } from './CoreSample'
 
 function useCases(): Verification[] | null {
-  const [cases, setCases] = useState<Verification[] | null>(null)
-  useEffect(() => {
+  // What was fetched ahead (preloadCase) is the first state, so the tree mounts in the page's first commit.
+  const [cases, setCases] = useState<Verification[] | null>(() => {
+    const want = new URLSearchParams(location.search).get('case')
+    const run = (want && runsIn.get(want)) || null
+    const listed = freshList()?.v
+    if (listed && (run || !want || listed.some((c) => c.id === want || c.domain === want))) return merged(listed, run)
+    return run ? [run] : null
+  })
+  // In a layout effect: the requests go out before the page's first paint, not after it.
+  useLayoutEffect(() => {
     void loadScene() // fetch three.js and the scene in parallel with the case data
     let alive = true
     const want = new URLSearchParams(location.search).get('case')
-    // A firm not in the frozen list: first its static full run (/wow/runs/<id>.json, the 63 evaluated firms), then the
-    // API (a live run made a moment ago, presenter step 2). Vite and the SPA answer a missing static file with 200
-    // text/html, so only a JSON body with layers counts.
-    const asRun = (r: Response) =>
-      r.ok && (r.headers.get('content-type') ?? '').includes('json')
-        ? r.json().then((v: Verification) => (v && typeof v.id === 'string' && Array.isArray(v.layers) && Array.isArray(v.flags) ? v : null))
-        : null
+    // A firm not in the frozen list: first its static full run, then the API (a live run made a moment ago,
+    // presenter step 2).
     const byId = async (id: string): Promise<Verification | null> => {
-      const safe = /^[\w.:-]+$/.test(id)
-      const run = safe ? await fetch(`/wow/runs/${encodeURIComponent(id)}.json`).then(asRun).catch(() => null) : null
+      const run = safeId(id) ? await fetchRun(id) : null
       return run ?? fetch(`/api/cases/${encodeURIComponent(id)}`).then(asRun).catch(() => null)
     }
     // The story's own run is fetched at once, in parallel with the list, so the scene (and the forest's hand-over)
     // starts as soon as that one file is in; the list (compare, other firms) merges in when it arrives, keeping the
-    // story's object so the tree is not rebuilt.
-    let story: Verification | null = null
+    // story's object so the tree is not rebuilt. A state equal to what is already shown is not set again.
+    let story: Verification | null = (want && runsIn.get(want)) || null
     let listed: Verification[] | null = null
+    const same = (a: Verification[] | null, b: Verification[]) => !!a && a.length === b.length && a.every((c, i) => c === b[i])
     const publish = () => {
       if (!alive) return
-      if (listed) {
-        const all = story ? [...listed.filter((c) => c.id !== story!.id), story] : listed
-        setCases(all.length ? all : fixtureCases)
-      } else if (story) setCases([story])
+      const next = listed ? merged(listed, story) : story ? [story] : null
+      if (next) setCases((cur) => (same(cur, next) ? cur : next))
     }
-    const staticRun =
-      want && /^[\w.:-]+$/.test(want)
-        ? fetch(`/wow/runs/${encodeURIComponent(want)}.json`).then(asRun).catch(() => null)
-        : Promise.resolve(null)
+    const staticRun = want && safeId(want) ? fetchRun(want) : Promise.resolve(null)
     void staticRun.then((run) => {
       if (run && !listed) {
         story = run
         publish()
       }
     })
-    fetch('/api/cases')
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [])
-      .then(async (list: Verification[]) => {
-        const all = Array.isArray(list) ? list : []
-        if (!story && want && !all.some((c) => c.id === want || c.domain === want)) {
-          const run = (await staticRun) ?? (await byId(want))
-          if (run && Array.isArray(run.layers)) story = run
-        }
-        listed = all
-        publish()
-      })
+    void fetchList().then(async (all) => {
+      if (!story && want && !all.some((c) => c.id === want || c.domain === want)) {
+        const run = (await staticRun) ?? (await byId(want))
+        if (run && Array.isArray(run.layers)) story = run
+      }
+      listed = all
+      publish()
+    })
     return () => void (alive = false)
   }, [])
   return cases
@@ -88,8 +142,10 @@ function useCases(): Verification[] | null {
 const HERO_DOMAIN = 'shumbazs.com'
 
 /** ?case=<id or domain> picks the story; otherwise the opening's hero case, else the longest history with the most findings. */
-function pickStory(cases: Verification[]): Verification {
+function pickStory(cases: Verification[]): Verification | null {
   const id = new URLSearchParams(location.search).get('case')
+  // A URL that names a case shows that case or says it is not there: never another company's tree.
+  if (id) return cases.find((c) => c.id === id || c.domain === id) ?? null
   const score = (c: Verification) => c.layers.length + c.flags.filter((f) => f.severity !== 'low').length
   const hero = [...cases].filter((c) => c.domain === HERO_DOMAIN).sort((a, b) => b.id.localeCompare(a.id))[0]
   return cases.find((c) => c.id === id || c.domain === id) ?? hero ?? [...cases].sort((a, b) => score(b) - score(a))[0]
@@ -293,6 +349,13 @@ function CueAbout({ story, model }: { story: Verification; model: TreeModel }) {
   )
 }
 
+/** The scene, straight from its module when that is loaded (no suspend, no fallback throttle), lazily otherwise. */
+function SceneView(props: Parameters<SceneModule['default']>[0]) {
+  // Chosen once per mount: switching from the lazy wrapper to the module's component would remount the canvas.
+  const [Scene] = useState(() => sceneModule?.default ?? LazyScene)
+  return <Scene {...props} />
+}
+
 /** One Wow per URL: a new ?case inside the SPA starts a fresh visit (shared scene state reset). */
 export default function WowRoute() {
   const { search } = useLocation()
@@ -301,6 +364,7 @@ export default function WowRoute() {
 
 function Wow() {
   const fromForest = useState(() => param('from') === 'forest')[0]
+  usePageTitle('Tree view · Tervas')
   // At rest /wow stays on the whole tree (mik): the cut happens only when the viewer scrolls, uses the keys or the
   // scroll CTA. ?play=full keeps its explicit play (not after the forest's hand-over); compare keeps its own cut.
   const mode = useState(() => (!fromForest && param('play') === 'full' ? 'full' : 'none'))[0] as 'cut' | 'full' | 'none'
@@ -310,12 +374,15 @@ function Wow() {
     useWow.setState({ scroll: 0, selected: null, hover: null, compare: false, readyAt: null, instant: fromForest, handover: fromForest ? takeHandover(param('case')) : null })
   }, [fromForest])
   const navigate = useNavigate()
+  // The forest's freeze frame is on screen (seamFreeze): it is the veil, released on the first tree frame.
+  const frozen = useState(() => fromForest && hasFreeze())[0]
   const [, setVeilGone] = useState(!fromForest)
   const onVeilGone = useMemo(() => () => setVeilGone(true), [])
   // "← Forest": back in history when the forest is the entry before this one (it restores its own state), else go there.
   const backToForest = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
     e.preventDefault()
+    releaseFreeze(true)
     const idx = (history.state as { idx?: number } | null)?.idx ?? 0
     if (idx > 0) navigate(-1)
     else navigate('/forest')
@@ -334,6 +401,8 @@ function Wow() {
   const ready = useWow((s) => !!s.readyAt)
   const reducedMotion = useReducedMotion()
   const story = useMemo(() => (cases ? pickStory(cases) : null), [cases])
+  // ?case=<id> that no source knows (the list has arrived and the id is in none of it).
+  const missing = !!cases && !story ? param('case') : null
   const model = useMemo(() => (story ? toTreeModel(story) : null), [story])
   const compare = useWow((s) => s.compare)
   const toggleCompare = useWow((s) => s.toggleCompare)
@@ -345,6 +414,7 @@ function Wow() {
   }, [model])
   useEffect(() => {
     if (ready) performance.mark('wow:scene')
+    if (ready) releaseFreeze()
   }, [ready])
 
   return (
@@ -353,11 +423,11 @@ function Wow() {
         <SceneBoundary>
           {model && story && (
             <Suspense fallback={null}>
-              <Scene model={model} story={story} reference={reference} reducedMotion={reducedMotion} tagOf={tagOf} cue={cue} />
+              <SceneView model={model} story={story} reference={reference} reducedMotion={reducedMotion} tagOf={tagOf} cue={cue} />
             </Suspense>
           )}
         </SceneBoundary>
-        {!fromForest && <Loading ready={ready && !!model} />}
+        {!fromForest && !missing && <Loading ready={ready && !!model} />}
       </div>
       <div className="wow-grid" aria-hidden />
       <div className="wow-topshade" aria-hidden />
@@ -389,26 +459,29 @@ function Wow() {
             ) : (
               <Headline model={model} onSearch={() => setSearching(true)} />
             )}
-            <Readout model={model} />
+            <Readout model={model} example={bare} />
             {(!bare || exampleOpen) && <Rail model={model} />}
           </>
         )}
-        <div className="wow-hint" data-wow-hint>
-          <span className="wow-hint-mouse">Scroll to cut</span>
-          <span className="wow-hint-mouse">Drag to turn</span>
-          <span className="wow-hint-touch">Drag to turn</span>
-          <span>{'ontouchstart' in window ? 'Tap' : 'Click'} a scar</span>
-          <button type="button" className="wow-hint-btn" aria-pressed={compare} onClick={toggleCompare}>
-            <kbd className="wow-mono">C</kbd>
-            <span className="wow-long">{compare ? 'Hide comparison' : 'Compare with a licensed firm'}</span>
-            <span className="wow-short">{compare ? 'Hide comparison' : 'Compare'}</span>
-          </button>
-        </div>
+        {missing && <SearchBox notice={`No check with that id: ${missing}`} />}
+        {!missing && (
+          <div className="wow-hint" data-wow-hint>
+            <span className="wow-hint-mouse">Scroll to cut</span>
+            <span className="wow-hint-mouse">Drag to turn</span>
+            <span className="wow-hint-touch">Drag to turn</span>
+            <span>{'ontouchstart' in window ? 'Tap' : 'Click'} a scar</span>
+            <button type="button" className="wow-hint-btn" aria-pressed={compare} onClick={toggleCompare}>
+              <kbd className="wow-mono">C</kbd>
+              <span className="wow-long">{compare ? 'Hide comparison' : 'Compare with a licensed firm'}</span>
+              <span className="wow-short">{compare ? 'Hide comparison' : 'Compare'}</span>
+            </button>
+          </div>
+        )}
       </div>
       {model && <EvidenceCard model={model} />}
 
       <Crosshair model={model} />
-      {fromForest && <Veil ready={ready} onGone={onVeilGone} />}
+      {fromForest && !frozen && <Veil ready={ready} onGone={onVeilGone} />}
     </div>
   )
 }

@@ -549,6 +549,15 @@
   .forest-values > span:not(.forest-info-wrap) + span:not(.forest-info-wrap)::before { margin: 0 7px; }
   .forest-info-wrap.is-page .forest-pop { position: fixed; left: 16px; right: 16px; bottom: 140px; top: auto; width: auto; }
   .forest-legend { top: 150px; bottom: auto; right: var(--m); left: auto; }
+  /* Over the trees on a phone: the legend gets the chips' backing so the trunks behind it don't cut the words. */
+  .forest-legend {
+    gap: 10px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+  }
   .forest-hint { top: 144px; bottom: auto; left: var(--m); transform: none; font-size: 11.5px; }
   .forest-hint span { padding: 4px 10px; }
   .forest-chip { top: 102px; }

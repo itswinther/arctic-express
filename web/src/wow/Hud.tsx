@@ -109,7 +109,7 @@ export function Chapter({ model }: { model: TreeModel }) {
 }
 
 /** The capture-date readout: counts outward ring by ring (oldest → newest) as you scroll. */
-export function Readout({ model }: { model: TreeModel }) {
+export function Readout({ model, example = false }: { model: TreeModel; /** Bare /wow: the tree is the example case. */ example?: boolean }) {
   const scroll = useWow((s) => s.scroll)
   // While a scar's evidence card is open it already shows the ring's date and number: no second copy.
   const selected = useWow((s) => s.selected)
@@ -119,6 +119,12 @@ export function Readout({ model }: { model: TreeModel }) {
   if (selected) return null
   return (
     <dl className="wow-readout wow-mono">
+      {example && (
+        // Bare /wow: these values are the example case's, not the visitor's (matches the "Example: …" line by the search).
+        <div className="wow-readout-example">
+          <dt>Example view</dt> <dd>· {model.domain}</dd>
+        </div>
+      )}
       <div>
         <dt>Capture</dt>
         <dd>{ring ? isoDate(ring.start) : last ? isoDate(last.start) : '—'}</dd>

@@ -127,6 +127,8 @@
 .wow-readout dt { color: var(--muted); }
 .wow-readout dd { margin: 0; color: var(--text); }
 .wow-readout-wide dd { max-width: 260px; }
+.wow-readout > .wow-readout-example { display: block; grid-column: 1 / -1; margin-bottom: 4px; color: var(--muted); }
+.wow-readout-example dt, .wow-readout-example dd { display: inline; color: var(--muted); }
 
 /* Findings rail, right */
 .wow-rail {

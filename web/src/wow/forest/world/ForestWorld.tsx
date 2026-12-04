@@ -712,6 +712,17 @@ function GroupLabels({ layout }: { layout: ForestLayout }) {
         const ndcToWorld = dist * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * cam.aspect
         const right = v.setFromMatrixColumn(cam.matrixWorld, 0)
         b.position.set(x - right.x * over * ndcToWorld, y, z - right.z * over * ndcToWorld)
+      } else {
+        // Row captions end left of their row: on a narrow frame they could run off either edge, so they slide
+        // along the camera's right axis until the whole caption is inside.
+        const [x, y, z] = it.pos
+        const lx = v.set(x, y, z).project(cam).x
+        const w = (it.text.length * 0.62 * it.px + 16) * (2 / Math.max(size.width, 1))
+        const over = Math.max(0, -0.96 - (lx - w)) - Math.max(0, lx - 0.96)
+        const dist = v.set(x, y, z).distanceTo(cam.position)
+        const ndcToWorld = dist * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * cam.aspect
+        const right = v.setFromMatrixColumn(cam.matrixWorld, 0)
+        b.position.set(x + right.x * over * ndcToWorld, y, z + right.z * over * ndcToWorld)
       }
       b.scale.setScalar(it.px * perPx * b.getWorldPosition(v).distanceTo(cam.position))
     })
