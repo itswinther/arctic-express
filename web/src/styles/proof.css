@@ -3,7 +3,7 @@
   position: relative;
   min-height: 100vh;
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto auto auto;
   padding: var(--s12) var(--margin) var(--s8);
 }
 
@@ -112,4 +112,9 @@
     opacity: 1;
     animation: none;
   }
+}
+
+/* The answer to "isn't this circular?", directly under the definition: same quiet line, no extra emphasis. */
+.proof-def:has(+ .proof-alone) {
+  margin-bottom: var(--s1);
 }

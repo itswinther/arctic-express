@@ -12,6 +12,8 @@ import * as creem from './clients/creem.ts'
 import { detectHistorySource } from './clients/keenable.ts'
 import {
   ensureCreditPackProduct,
+  ensurePrecheckProduct,
+  ensureSweepProduct,
   grantForCheckout,
   InsufficientCreditsError,
   isLocalCustomer,
@@ -28,7 +30,7 @@ import {
   type ChargeResult,
   requestCustomerAllowed,
 } from './credits.ts'
-import { envOptional, loadEnv } from './env.ts'
+import { CreemConfigError, creemWebhookSecret, loadEnv } from './env.ts'
 import { checkNow, createForVerification, getMonitor, handleKeenableWebhook, MonitorError, replay, tunnelBlocked, tunnelView, unwatch, viaTunnel } from './monitors.ts'
 import { customerForVerification, handleGetCredits, recordCreemEvent, RECORDED_CREEM_EVENTS } from './billing.ts'
 import { buyerCookie, buyerFromCookie, checkoutBoundToBrowser, checkoutCookie, newCheckoutNonce } from './session.ts'
@@ -36,10 +38,14 @@ import { bodyLimits, clientIp, ID_MAX, safeError, securityHeaders, takeRouteLimi
 import { loadVerification, saveVerification } from './persist.ts'
 import { loadDecision, recordDecision } from './decisions.ts'
 import { PublicRateLimiter, publicCustomerAllowed, publicCustomerFor, publicSiteOn } from './public.ts'
+import { visitorSession } from './visitor.ts'
 import { loadVerdaPrices, verdaPrice } from './clients/usage.ts'
 import { verdaModel } from './clients/verda.ts'
 import { InvalidDomainError, makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
+import { getForest } from './forest.ts'
+import { handleReview, handleWatchEvents, handleWatchlist } from './watchlist.ts'
+import { handleCreateBatch, handleGetBatch } from './batch.ts'
 import { accountRoutes } from './accounts.ts'
 import { ownershipGuard } from './ownership.ts'
 
@@ -78,6 +84,7 @@ function requestCustomer(c: Context, explicit: unknown): string | null {
 app.use('*', securityHeaders)
 app.onError(safeError)
 app.use('*', bodyLimits)
+app.use('*', visitorSession) // per-browser free checks and decisions through the tunnel (server/visitor.ts)
 app.use('*', async (c, next) => {
   const header = (n: string) => c.req.header(n)
   if (!viaTunnel(header)) return next()
@@ -376,6 +383,40 @@ app.post('/api/credits/checkout', async (c) => {
   }
 })
 
+// One-time products (founder pre-check EUR 9, Portfolio Sweep EUR 375): same buyer binding, mode switch and
+// confirm/webhook path as the credit checkout; grantForCheckout decides what each product grants.
+async function productCheckout(c: Context, ensureProduct: () => Promise<string>, label: string): Promise<Response> {
+  const body = await c.req.json<{ customerId?: string }>().catch(() => ({}) as { customerId?: string })
+  let buyer = body.customerId
+  if (buyer !== undefined && (typeof buyer !== 'string' || buyer.length > ID_MAX)) return c.json({ error: 'unknown customer' }, 403)
+  const nonce = isTunnel(c) ? newCheckoutNonce() : `${label}-${Date.now()}`
+  if (isTunnel(c)) {
+    const id = publicCustomerFor(body.customerId, cookieBuyer(c))
+    if (!id) return c.json({ error: 'unknown customer' }, 403)
+    buyer = id.startsWith('cust_') ? id : undefined
+  }
+  try {
+    const ch = await creem.createCheckout({
+      product_id: await ensureProduct(),
+      units: 1,
+      success_url: successUrl(c.req.header('host'), isTunnel(c)),
+      request_id: nonce,
+      ...(buyer?.startsWith('cust_') ? { customer: { id: buyer } } : {}),
+      metadata: { product: label, ...(buyer ? { customerId: buyer } : {}) },
+    })
+    if (!ch.checkout_url) throw new Error('CREEM returned no checkout_url')
+    if (isTunnel(c)) c.header('Set-Cookie', checkoutCookie(nonce))
+    return c.json({ checkoutUrl: ch.checkout_url })
+  } catch (e) {
+    if (e instanceof CreemConfigError) return c.json({ error: 'payments are not configured', detail: isTunnel(c) ? undefined : e.message }, 503)
+    if (e instanceof LedgerUnreadableError) return c.json({ error: 'credits_unavailable' }, 503)
+    return c.json({ error: upstreamMessage(c, e) }, 502)
+  }
+}
+app.post('/api/precheck/checkout', (c) => productCheckout(c, ensurePrecheckProduct, 'founder-precheck'))
+app.post('/api/sweep/checkout', (c) => productCheckout(c, ensureSweepProduct, 'portfolio-sweep'))
+app.post('/api/pilot/checkout', (c) => productCheckout(c, ensureSweepProduct, 'portfolio-sweep')) // older name, same product
+
 app.post('/api/credits/confirm', async (c) => {
   const body = await c.req.json<{ checkoutId?: string }>().catch(() => ({}) as { checkoutId?: string })
   if (!body.checkoutId) return c.json({ error: 'checkoutId is required' }, 400)
@@ -402,7 +443,7 @@ app.post('/api/credits/confirm', async (c) => {
 app.post('/api/webhooks/creem', async (c) => {
   const raw = await c.req.text()
   // Fail closed: without a secret we cannot verify CREEM sent this.
-  const secret = envOptional('CREEM_WEBHOOK_SECRET')
+  const secret = creemWebhookSecret() // per CREEM_MODE: CREEM_WEBHOOK_SECRET_LIVE / _TEST
   if (!secret) return c.json({ error: 'webhook secret not configured' }, 503)
   const sig = Buffer.from(c.req.header('creem-signature') ?? '', 'utf8')
   const expected = Buffer.from(createHmac('sha256', secret).update(raw).digest('hex'), 'utf8')
@@ -515,6 +556,15 @@ app.post('/api/webhooks/keenable', async (c) => {
     return c.json({ error: 'apply failed' }, 500) // Keenable retries; the delivery id is marked only after success
   }
 })
+
+// Forest + watchlist (train round; server/forest.ts, server/watchlist.ts).
+app.get('/api/forest', (c) => c.json(getForest()))
+app.get('/api/watchlist', handleWatchlist)
+app.get('/api/watchlist/events', handleWatchEvents)
+app.post('/api/watchlist/alerts/:id/review', handleReview)
+// Batch checks (Founding pilot; server/batch.ts): 1 credit per domain, readable only by the buyer who created it.
+app.post('/api/batch', (c) => handleCreateBatch(c, (explicit) => requestCustomer(c, explicit)))
+app.get('/api/batch/:id', (c) => handleGetBatch(c, (explicit) => requestCustomer(c, explicit)))
 
 // ---------- lane B routes ----------
 // (lane B: two routes go here; the orchestrator wires the handlers. Public ones must also be listed in PUBLIC_GET /

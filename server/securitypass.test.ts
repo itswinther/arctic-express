@@ -243,7 +243,7 @@ const req = (path: string, headers: Record<string, string>, init: { method?: str
   checkout = { id: 'ch_bound', status: 'completed', request_id: lastRequestId, customer: { id: 'cust_bound1' }, product: 'prod_pack_current', order: { id: 'ord_1' } }
   const stranger = await req('/api/credits/confirm', pub(), { method: 'POST', body: { checkoutId: 'ch_bound' } })
   assert.equal(stranger.status, 403)
-  assert.equal(stranger.headers.get('set-cookie'), null)
+  assert.ok(!/tervas_buyer=/.test(stranger.headers.get('set-cookie') ?? ''), 'no buyer cookie (a visitor cookie is fine)')
   const owner = await app.request('/api/credits/confirm', { method: 'POST', headers: { ...pub(), 'content-type': 'application/json', cookie: mine }, body: JSON.stringify({ checkoutId: 'ch_bound' }) })
   assert.equal(owner.status, 200, await owner.clone().text())
   assert.match(owner.headers.get('set-cookie') ?? '', /^tervas_buyer=cust_bound1\./)

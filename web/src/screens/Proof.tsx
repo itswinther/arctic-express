@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import type { EvalRow, Verification } from '../../../shared/contract'
 import { pageTitle } from '../app/brand'
 import { getCases } from '../lib/api'
-import { latestEval, openingStory, proofSummary } from '../lib/derive'
+import { escalateWithoutAdverseMedia, latestEval, openingStory, proofSummary, youngControl } from '../lib/derive'
 import { fmtCount } from '../lib/format'
 import { AboutData, AboutSection, safeHref } from './AboutData'
 import { SiteFooter } from './SiteFooter'
@@ -66,6 +66,9 @@ export default function Proof() {
   const evals = useMemo(() => latestEval(), [])
   const summary = useMemo(() => (cases ? proofSummary(evals, cases) : null), [evals, cases])
   const story = useMemo(() => (cases ? openingStory(cases) : null), [cases])
+  // "Isn't this circular?": the warned label and the adverse-media hit are often the same regulator page.
+  const noMedia = useMemo(() => escalateWithoutAdverseMedia(evals), [evals])
+  const young = useMemo(() => youngControl(), [])
 
   if (!summary) return <main className="proof" />
   const warnedRows = summary.rows.filter((r) => r.label === 'regulator_warning')
@@ -92,6 +95,26 @@ export default function Proof() {
               run failed.
             </p>
           </AboutSection>
+          {noMedia && (
+            <AboutSection title="Without adverse media (is it circular?)">
+              <p className="about-text">
+                The adverse-media search often finds the regulator&rsquo;s own warning page, which is also where the warned label
+                comes from. Leaving every adverse-media finding out of the same runs, {noMedia.warned.escalated} of{' '}
+                {noMedia.warned.total} regulator-warned firms and {noMedia.legitimate.escalated} of {noMedia.legitimate.total}{' '}
+                legitimate fintechs still reach Escalate on their web history alone
+                {noMedia.legitimate.domains.length > 0 && ` (legitimate: ${noMedia.legitimate.domains.join(', ')})`}. Source:{' '}
+                <span className="mono">{noMedia.file}</span>, flags without adverse media, Escalate = at least one high-severity
+                finding.
+              </p>
+              {young && (
+                <p className="about-text">
+                  Young but legitimate: on {young.total} legitimate firms with new websites, {young.escalated} reached Escalate
+                  {young.onAgeAlone.length === young.escalated ? ', all on site age alone' : `, ${young.onAgeAlone.length} on site age alone`}
+                  {young.onAgeAlone.length > 0 && ` (${young.onAgeAlone.join(', ')})`}. Source: <span className="mono">{young.file}</span>.
+                </p>
+              )}
+            </AboutSection>
+          )}
           <AboutSection title="Any finding, not only Escalate">
             <p className="about-text">
               Counting Review as well as Escalate: {summary.warned.raised} of {summary.warned.total} regulator-warned firms and{' '}
@@ -139,6 +162,12 @@ export default function Proof() {
         <Side value={summary.legitimate.escalated} caption={captionOf(summary.legitimate.total, 'legitimate fintechs were')} rows={legitRows} row={1} />
       </div>
       <p className="proof-def mono">Escalate = at least one high-severity finding. A person decides.</p>
+      {noMedia && (
+        <p className="proof-def proof-alone mono" data-proof-alone>
+          Web history alone, no adverse media: {noMedia.warned.escalated} of {noMedia.warned.total} warned, {noMedia.legitimate.escalated} of{' '}
+          {noMedia.legitimate.total} legitimate escalated.
+        </p>
+      )}
 
       {story && (
         <div className="proof-next arrive" style={{ '--delay': '1.1s' } as React.CSSProperties}>

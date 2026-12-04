@@ -72,7 +72,6 @@ export default function Opening() {
           </div>
           {story && (
             <div className="home-example arrive" style={{ '--delay': '0.45s' } as React.CSSProperties}>
-              <p className="home-example-label">Example</p>
               <p className="home-example-text" data-opening-sentence>
                 {story.sentence}
               </p>

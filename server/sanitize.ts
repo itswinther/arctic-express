@@ -132,9 +132,49 @@ export function scrubLayer(l: Layer): Layer {
   return l
 }
 
-/** Apply both to a whole Verification (frozen cases from disk, and every finished run). Mutates and returns it. */
+/** Apply both to a whole Verification (frozen cases from disk, and every finished run). Mutates and returns it.
+ *  The memo gets memoWords too, so a case frozen before the train round never shows an internal token. */
 export function scrubVerification(v: Verification): Verification {
   for (const l of v.layers ?? []) scrubLayer(l)
   for (const f of v.flags ?? []) scrubFlag(f)
+  if (typeof v.memo === 'string') v.memo = memoWords(v.memo)
   return v
+}
+
+// ---------- memo words (train round: "returned not_applicable", "no_findings" reached the memo) ----------
+const TOKEN_WORDS: Record<string, string> = {
+  no_findings: 'no findings',
+  not_applicable: 'not applicable',
+  not_found: 'not found',
+  not_checked: 'not checked',
+  escalate_edd: 'escalate for enhanced due diligence',
+  request_info: 'request information',
+  young_site: 'young website',
+  no_history: 'no web history',
+  business_change: 'business line change',
+  name_change: 'company name change',
+  address_change: 'address change',
+  team_removed: 'team removed',
+  adverse_media: 'adverse media',
+  policies_missing: 'merchant policies missing',
+  site_changed: 'site changed after approval',
+  no_business: 'no operating business on the site',
+  regulator_warning: 'regulator warning',
+  fraud_allegation: 'fraud allegation',
+  customer_complaint: 'customer complaint',
+  negative_press: 'negative press',
+  'search-fallback': 'dated search results',
+  riskBand: 'risk band',
+  historySource: 'history source',
+}
+/** Internal tokens a memo must never show: snake_case words, and the camelCase / kebab-case field values above. */
+export const MEMO_TOKEN = /\b[a-z]+(?:_[a-z]+)+\b|\b(?:riskBand|historySource|search-fallback)\b/g
+
+/** Plain words for internal tokens in a memo. Flag citations in brackets ([v_x.com_2026…:F1], [register]) and URLs
+ *  are left exactly as written. */
+export function memoWords(text: string): string {
+  return text
+    .split(/(\[[^\]\n]*\]|https?:\/\/\S+)/)
+    .map((part, i) => (i % 2 ? part : part.replace(MEMO_TOKEN, (m) => TOKEN_WORDS[m] ?? m.replace(/_/g, ' '))))
+    .join('')
 }

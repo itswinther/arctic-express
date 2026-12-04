@@ -27,11 +27,11 @@ export interface VerdaPrice {
   fetchedAt?: string
 }
 
-/** ASSUMED fallback (see above). Keyed by model id. */
-export const VERDA_ASSUMED_USD_PER_1M: Record<string, { input: number; cachedInput: number; output: number }> = {
-  'deepseek-4-1-flash-1017': { input: 0.075, cachedInput: 0.003, output: 0.3 },
-  'glm-5-4': { input: 0.98, cachedInput: 0.182, output: 3.08 },
-  'kimi-k3-1-pro': { input: 1.9, cachedInput: 0.19, output: 9.5 },
+/** ASSUMED fallback (see above), USD per 1M tokens. One line per model id; every line read by hand from the source given. */
+export const VERDA_ASSUMED_USD_PER_1M: Record<string, { input: number; cachedInput: number; output: number; source: string }> = {
+  'deepseek-4-1-flash-1017': { input: 0.075, cachedInput: 0.003, output: 0.3, source: 'https://verda.com/pricing (2026-12-03 14:40 EET)' },
+  'glm-5-4': { input: 0.98, cachedInput: 0.182, output: 3.08, source: 'https://verda.com/pricing (2026-12-03 14:40 EET)' },
+  'kimi-k3-1-pro': { input: 1.9, cachedInput: 0.19, output: 9.5, source: 'https://verda.com/pricing (2026-12-03 14:40 EET)' },
 }
 
 let priceCache: Map<string, VerdaPrice> | undefined
@@ -155,6 +155,25 @@ export function _setVerdaPrices(m: Map<string, VerdaPrice> | undefined): void {
   loading = undefined
 }
 
+/** Tokens of one model or one step. */
+export interface VerdaTokens {
+  calls: number
+  prompt: number // includes cached
+  cached: number
+  completion: number
+  ms: number // summed call time (HTTP round trip, no queue or retry waits)
+}
+const zero = (): VerdaTokens => ({ calls: 0, prompt: 0, cached: 0, completion: 0, ms: 0 })
+
+/** USD for tokens at a model's price. */
+export function verdaTokensUsd(model: string, t: Pick<VerdaTokens, 'prompt' | 'cached' | 'completion'>): number {
+  const p = verdaPrice(model)
+  const cached = Math.min(t.cached, t.prompt)
+  return ((t.prompt - cached) / 1e6) * p.inputUsdPer1M + (cached / 1e6) * p.cachedInputUsdPer1M + (t.completion / 1e6) * p.outputUsdPer1M
+}
+
+const SOURCE_RANK: Record<VerdaPriceSource, number> = { 'verda-api': 0, 'list-price': 1, assumed: 2 }
+
 export class Usage {
   keenableCalls = 0 // search + fetch HTTP calls
   timeMachineCalls = 0 // Time Machine HTTP calls (versions + fetch)
@@ -166,7 +185,33 @@ export class Usage {
   verdaPromptTokens = 0 // includes cached prompt tokens
   verdaCachedPromptTokens = 0
   verdaCompletionTokens = 0
-  verdaModel = 'deepseek-4-1-flash-1017' // set by the Verda client on each call
+  verdaModel = 'deepseek-4-1-flash-1017' // set by the Verda client on each call (the last model used)
+  /** Tokens per model id and per step ('facts', 'changes', 'memo', ...), filled by the Verda client (addVerda). */
+  verdaByModel: Record<string, VerdaTokens> = {}
+  verdaByStep: Record<string, VerdaTokens & { model: string }> = {}
+
+  addVerda(model: string, step: string, t: Omit<VerdaTokens, 'calls'>): void {
+    this.verdaModel = model
+    this.verdaPromptTokens += t.prompt
+    this.verdaCachedPromptTokens += t.cached
+    this.verdaCompletionTokens += t.completion
+    for (const row of [(this.verdaByModel[model] ??= zero()), (this.verdaByStep[step] ??= { ...zero(), model })]) {
+      row.calls++
+      row.prompt += t.prompt
+      row.cached += t.cached
+      row.completion += t.completion
+      row.ms += t.ms
+    }
+    // A step whose model changed mid-run (it cannot within one process) would be listed under both: name the last one.
+    this.verdaByStep[step].model = model
+  }
+
+  /** Models used, the one with most calls first. */
+  verdaModels(): string[] {
+    return Object.entries(this.verdaByModel)
+      .sort((a, b) => b[1].calls - a[1].calls)
+      .map(([m]) => m)
+  }
 
   keenableUsd(): number {
     // Prefer the price Keenable reports; fall back to list price per unit.
@@ -174,17 +219,30 @@ export class Usage {
   }
 
   /** Which Verda price this run's cost used: 'verda-api', 'list-price' (verda.com/pricing, read live) or 'assumed'. */
+  /** With several models: the weakest source among them (one assumed price makes the whole cost assumed). */
   verdaPriceSource(): VerdaPriceSource {
-    return verdaPrice(this.verdaModel).source
+    const models = this.verdaModels()
+    if (!models.length) return verdaPrice(this.verdaModel).source
+    return models.map((m) => verdaPrice(m).source).sort((a, b) => SOURCE_RANK[b] - SOURCE_RANK[a])[0]
   }
 
+  /** Each model's tokens at its own price; tokens counted without a model (set directly) at verdaModel's price. */
   verdaUsd(): number {
-    const p = verdaPrice(this.verdaModel)
-    const cached = Math.min(this.verdaCachedPromptTokens, this.verdaPromptTokens)
+    let usd = 0
+    const known = zero()
+    for (const [m, t] of Object.entries(this.verdaByModel)) {
+      usd += verdaTokensUsd(m, t)
+      known.prompt += t.prompt
+      known.cached += t.cached
+      known.completion += t.completion
+    }
     return (
-      ((this.verdaPromptTokens - cached) / 1e6) * p.inputUsdPer1M +
-      (cached / 1e6) * p.cachedInputUsdPer1M +
-      (this.verdaCompletionTokens / 1e6) * p.outputUsdPer1M
+      usd +
+      verdaTokensUsd(this.verdaModel, {
+        prompt: Math.max(0, this.verdaPromptTokens - known.prompt),
+        cached: Math.max(0, this.verdaCachedPromptTokens - known.cached),
+        completion: Math.max(0, this.verdaCompletionTokens - known.completion),
+      })
     )
   }
 
@@ -193,6 +251,6 @@ export class Usage {
   }
 
   summary(): string {
-    return `${this.keenableCalls} Keenable + ${this.timeMachineCalls} Time Machine calls (${this.keenableUnits} billable, ${this.keenableRetries} retries), ${this.verdaCalls} Verda calls (${this.verdaPromptTokens}+${this.verdaCompletionTokens} tokens, Verda price: ${this.verdaPriceSource()})`
+    return `${this.keenableCalls} Keenable + ${this.timeMachineCalls} Time Machine calls (${this.keenableUnits} billable, ${this.keenableRetries} retries), ${this.verdaCalls} Verda calls (${this.verdaPromptTokens}+${this.verdaCompletionTokens} tokens on ${this.verdaModels().join(', ') || this.verdaModel}, Verda price: ${this.verdaPriceSource()})`
   }
 }

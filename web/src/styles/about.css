@@ -333,3 +333,7 @@
 .about-capture-text.is-same {
   color: var(--muted);
 }
+/* The site's own words under the English gloss: same size, quieter. */
+.about-capture-text.is-original {
+  color: var(--muted);
+}

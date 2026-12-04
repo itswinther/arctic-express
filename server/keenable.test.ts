@@ -119,7 +119,7 @@ async function run(domain: string): Promise<{ v: Verification; messages: string[
 }
 {
   fake(() => ({ status: 400, body: { message: 'upstream refused' } }))
-  const { v, messages } = await run('failing.example')
+  const { v, messages } = await run('failing-site.com') // not a reserved .example domain: those skip adverse media (train round)
   assert.equal(v.status, 'done')
   const kinds = v.flags.map((f) => f.kind)
   for (const k of ['young_site', 'no_history', 'policies_missing'] as const) assert.ok(!kinds.includes(k), `no ${k} from missing data`)
@@ -137,7 +137,7 @@ async function run(domain: string): Promise<{ v: Verification; messages: string[
       ? { status: 200, body: { choices: [{ message: { content: 'Test memo.' } }] } }
       : { status: 200, body: { results: [], versions: [] } },
   )
-  const { v } = await run('empty.example')
+  const { v } = await run('empty-site.com')
   assert.equal(v.status, 'done')
   assert.equal(v.incomplete, undefined)
   const kinds = v.flags.map((f) => f.kind)

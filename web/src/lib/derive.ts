@@ -39,7 +39,7 @@ export function riskBandLabel(b: RiskBand): 'No findings' | 'Review' | 'Escalate
 /** Which flag kinds feed which check (brief section 5). */
 export const CHECK_KINDS: Record<CheckName, FlagKind[]> = {
   'Site age': ['young_site', 'no_history'],
-  'Business line': ['business_change'],
+  'Business line': ['business_change', 'no_business'],
   'Company name': ['name_change'],
   Address: ['address_change'],
   'Team page': ['team_removed'],
@@ -67,28 +67,125 @@ const INCOMPLETE_STEP_CHECKS: Partial<Record<AgentStep, CheckName[]>> = {
   adverse_media: ['Adverse media'],
 }
 
-function passedLine(name: CheckName, v: Verification): string {
-  const n = v.layers.length
-  const across = n > 1 ? `across ${fmtCount(n, 'capture')}` : n === 1 ? 'in the one capture' : 'in the captures'
+/** The word on a check row. "Passed" only when the thing was established (first capture dated, search done, policies
+ *  read, name on a register); "No change seen" when the captures agree with each other but nothing outside the site
+ *  confirms them; "Not checked" when the site gives nothing to compare (no address shown, one capture only). */
+export type CheckWord = 'Pending' | 'Passed' | 'No change seen' | 'Not checked' | 'Not applicable' | 'Review' | 'Failed'
+export interface ShownCheckRow extends CheckRow {
+  word: CheckWord
+}
+
+const WORD: Record<CheckResult, CheckWord> = { pending: 'Pending', passed: 'Passed', review: 'Review', failed: 'Failed' }
+
+type Clean = { result: CheckResult; word: CheckWord; message: string }
+const passed = (message: string): Clean => ({ result: 'passed', word: 'Passed', message })
+const unchanged = (message: string): Clean => ({ result: 'passed', word: 'No change seen', message })
+/** Contract: a check whose input is missing is never "Passed"; it reads as Review in the data, "Not checked" on screen. */
+const unchecked = (message: string): Clean => ({ result: 'review', word: 'Not checked', message })
+
+const LEGAL_SUFFIX = /\b(ltd|limited|inc|incorporated|llc|plc|gmbh|ag|oy|oyj|ab|sa|sas|srl|bv|nv|as|aps|corp|corporation|co|company)\b\.?/giu
+const normName = (s: string) => s.toLowerCase().replace(LEGAL_SUFFIX, '').replace(/[^\p{L}\p{N}]+/gu, '')
+/** Same rule as the pipeline's name comparison: equal, or one contains the other (3+ characters). */
+function sameName(a: string, b: string): boolean {
+  const [x, y] = [normName(a), normName(b)]
+  if (x === y) return true
+  const [s, l] = x.length < y.length ? [x, y] : [y, x]
+  return s.length >= 3 && l.includes(s)
+}
+
+/** "in 7 of 8 captures" / "across 8 captures". */
+function inCaptures(k: number, n: number): string {
+  return k === n ? `across ${fmtCount(n, 'capture')}` : `in ${k} of ${fmtCount(n, 'capture')}`
+}
+
+/** A field the site states in some captures: compares the captures that state it; nothing stated = Not checked. */
+function fieldRow(
+  layers: Layer[],
+  get: (l: Layer) => string | string[] | undefined,
+  words: { none: string; one: string; same: (inN: string) => string; differ: string; goneSince?: (date: string) => string },
+  same: (a: string, b: string) => boolean = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase(),
+): Clean {
+  const n = layers.length
+  const has = (l: Layer) => {
+    const x = get(l)
+    return Array.isArray(x) ? x.length > 0 : !!x?.trim()
+  }
+  const withVal = layers.filter(has)
+  if (!withVal.length) return unchecked(words.none)
+  // The site stopped showing it: what is on the site now cannot be compared with anything.
+  const newest = layers[n - 1]
+  if (words.goneSince && !has(newest)) {
+    const lastWith = withVal[withVal.length - 1]
+    const gone = layers.find((l) => l.capturedAt > lastWith.capturedAt)
+    if (gone) return unchecked(words.goneSince(fmtDate(gone.capturedAt)))
+  }
+  if (withVal.length === 1) return unchecked(words.one)
+  const vals = withVal.map((l) => {
+    const x = get(l)!
+    return Array.isArray(x) ? x.join('|') : x
+  })
+  if (vals.every((x) => same(x, vals[0]))) return unchanged(words.same(inCaptures(withVal.length, n)))
+  return unchecked(words.differ)
+}
+
+function cleanRow(name: CheckName, v: Verification): Clean {
+  const layers = byDate(v.layers)
   switch (name) {
     case 'Site age': {
-      if (!v.firstSeenAt) return 'Site age could not be read'
+      if (!v.firstSeenAt) return unchecked('No dated capture of the site')
       const days = daysBetween(v.firstSeenAt, v.completedAt ?? v.requestedAt)
       const years = Math.floor(days / 365.25)
-      return years >= 1 ? `First captured ${fmtDate(v.firstSeenAt)}, ${fmtCount(years, 'year')} of history` : `First captured ${fmtDate(v.firstSeenAt)}`
+      return passed(years >= 1 ? `First captured ${fmtDate(v.firstSeenAt)}, ${fmtCount(years, 'year')} of history` : `First captured ${fmtDate(v.firstSeenAt)}`)
     }
     case 'Business line':
-      return `Same business line ${across}`
-    case 'Company name':
-      return `Same company name ${across}`
+      return fieldRow(layers, (l) => l.facts.businessCategory, {
+        none: 'No capture describes the business',
+        one: 'Only one capture describes the business',
+        same: (inN) => `Same business line ${inN}`,
+        differ: '',
+      }, () => true) // the pipeline groups the labels; no business_change flag = one business
+    case 'Company name': {
+      // Verified only by a register entry for the firm (the agent's register lookup).
+      if (v.register?.status === 'authorised') return passed(`Authorised on ${v.register.register}${v.register.entityName ? `: ${v.register.entityName}` : ''}`)
+      // PARALLAX-QUESTION: names the pipeline could not compare (e.g. one in Chinese, one in English) and that carry no
+      // name_change flag read "Not checked", never "No change seen"; the UI raises no finding of its own.
+      return fieldRow(
+        layers,
+        (l) => l.facts.companyName,
+        {
+          none: 'No company name on the site',
+          one: 'Company name in one capture only',
+          same: (inN) => `Same name ${inN}`,
+          differ: 'Names differ between captures, not compared',
+        },
+        sameName,
+      )
+    }
     case 'Address':
-      return `No address change ${across}`
+      return fieldRow(layers, (l) => l.facts.address, {
+        none: 'No address on the site',
+        one: 'Address in one capture only',
+        same: (inN) => `No address change ${inN}`,
+        differ: '',
+        goneSince: (d) => `No address on the site since ${d}`,
+      }, () => true) // the pipeline compares addresses (wording is not a move); no address_change flag = no move
     case 'Team page':
-      return `No team names removed ${across}`
+      return fieldRow(layers, (l) => l.facts.teamMembers, {
+        none: 'No team names on the site',
+        one: 'Team names in one capture only',
+        same: (inN) => `No team names removed ${inN}`,
+        differ: '',
+        goneSince: (d) => `No team names on the site since ${d}`,
+      }, () => true)
     case 'Adverse media':
-      return 'No adverse media or regulator warnings found'
-    case 'Store policies':
-      return 'Terms, Privacy Policy and pricing found'
+      return passed('No adverse media or regulator warnings found')
+    case 'Store policies': {
+      // A placeholder site (no_business): there is no shop to hold policies, so the check does not apply (never "missing").
+      if (v.flags.some((f) => f.kind === 'no_business')) return { result: 'passed', word: 'Not applicable', message: 'No business site' }
+      const p = [...layers].reverse().find((l) => l.facts.policies)?.facts.policies
+      if (!p) return unchecked('Terms, Privacy Policy and pricing not read')
+      return p.terms && p.privacy && p.pricing ? passed('Terms, Privacy Policy and pricing found') : unchecked('Terms, Privacy Policy and pricing not all read')
+    }
   }
 }
 
@@ -125,7 +222,7 @@ export function flagLine(flags: Flag[], v: Verification): string {
   return `${fmtDate(top.at)} · ${changeWords(top, v)}${more}`
 }
 
-export function checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[]; checksDone?: CheckName[] }): CheckRow[] {
+export function checkRows(v: Verification, opts?: { running?: boolean; reached?: AgentStep[]; checksDone?: CheckName[] }): ShownCheckRow[] {
   const running = opts?.running ?? v.status === 'running'
   const stopped = v.status === 'error'
   const reached = opts?.reached
@@ -135,17 +232,17 @@ export function checkRows(v: Verification, opts?: { running?: boolean; reached?:
     const flags = v.flags.filter((f) => CHECK_KINDS[name].includes(f.kind)).sort(byStrength)
     if (flags.length) {
       const result: CheckResult = flags.some((f) => f.severity === 'high') ? 'failed' : 'review'
-      return { name, result, message: flagLine(flags, v), flags }
+      return { name, result, word: WORD[result], message: flagLine(flags, v), flags }
     }
     // Input not read (an API failed after retries): never "Passed" (contract: Verification.incomplete).
     const gap = (v.incomplete ?? []).find((g) => (g.check ? g.check === name : INCOMPLETE_STEP_CHECKS[g.step]?.includes(name)))
-    if (gap) return { name, result: 'review', message: `Not completed: ${gap.message}`, flags }
+    if (gap) return { name, result: 'review', word: 'Review', message: `Not completed: ${gap.message}`, flags }
     // No flag of this kind. Passed only once the run has got past this check.
     const decided = !running && !stopped ? true : done?.has(name) || (reached ? DECIDED_AFTER[name].some((s) => reached.includes(s)) : false)
     if (!decided) {
-      return { name, result: 'pending', message: stopped ? 'Not checked: the run stopped before this check' : 'Checking…', flags }
+      return { name, result: 'pending', word: stopped ? 'Not checked' : 'Pending', message: stopped ? 'The run stopped before this check' : 'Checking…', flags }
     }
-    return { name, result: 'passed', message: passedLine(name, v), flags }
+    return { name, ...cleanRow(name, v), flags }
   })
 }
 
@@ -402,6 +499,47 @@ export function proofSummary(evals: EvalFile | null, cases: Verification[]): Pro
     rows,
     sentence,
   }
+}
+
+/** "Isn't this circular?" The adverse-media search often finds the regulator's own warning page, which is also where the
+ *  warned label comes from. Escalate recomputed from the same evaluation rows with adverse-media flags left out:
+ *  Escalate = at least one high-severity flag (the pipeline's band rule), same rows as the headline (errors and
+ *  incomplete runs left out). */
+export function escalateWithoutAdverseMedia(evals: EvalFile | null): {
+  file?: string
+  warned: { escalated: number; total: number }
+  legitimate: { escalated: number; total: number; domains: string[] }
+} | null {
+  if (!evals?.rows.length) return null
+  const side = (label: EvalRow['label']) => {
+    const rs = evals.rows.filter((r) => r.label === label && counted(r))
+    const esc = rs.filter((r) => r.flags.some((f) => f.kind !== 'adverse_media' && f.severity === 'high'))
+    return { escalated: esc.length, total: rs.length, domains: esc.map((r) => r.domain) }
+  }
+  const w = side('regulator_warning')
+  return { file: evalFileNames.get(evals), warned: { escalated: w.escalated, total: w.total }, legitimate: side('legitimate') }
+}
+
+/** The control run on young legitimate firms (evidence/control-*.json): how many reach Escalate, and how many on site age alone. */
+function loadControlFiles(): Record<string, EvalFile> {
+  try {
+    return import.meta.glob<EvalFile>('../../../evidence/control-*.json', { eager: true, import: 'default' })
+  } catch {
+    return {}
+  }
+}
+export function youngControl(files: Record<string, EvalFile> = loadControlFiles()): {
+  file: string
+  escalated: number
+  onAgeAlone: string[]
+  total: number
+} | null {
+  const name = Object.keys(files).filter((n) => files[n]?.finishedAt && Array.isArray(files[n].rows)).sort().pop()
+  if (!name) return null
+  const rs = files[name].rows.filter(counted)
+  const esc = rs.filter(escalated)
+  const ageOnly = esc.filter((r) => r.flags.filter((f) => f.severity === 'high').every((f) => f.kind === 'young_site'))
+  return { file: `evidence/${name.split('/').pop()}`, escalated: esc.length, onAgeAlone: ageOnly.map((r) => r.domain), total: rs.length }
 }
 
 export const derivations: Derivations = { openingStory, checkRows, proofSummary, riskBandLabel }

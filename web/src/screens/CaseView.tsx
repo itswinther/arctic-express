@@ -2,11 +2,11 @@
 // Top emphasis: the risk band and the checks marked Failed. Colour signals state only, always with its word.
 import { Component, Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import type { AgentEvent, CaseDecision, CheckName, CheckResult, DecisionKind, Flag, MerchantMonitor, MonitorCheck, Verification } from '../../../shared/contract'
+import type { AgentEvent, CaseDecision, CheckName, CheckResult, DecisionKind, Flag, Layer, MerchantMonitor, MonitorCheck, Verification } from '../../../shared/contract'
 import { pageTitle } from '../app/brand'
 import { getCase, getDecision, postDecision, startVerify, useRun } from '../lib/api'
-import { checkRows, riskBandLabel } from '../lib/derive'
-import { fmtCount, fmtDate } from '../lib/format'
+import { checkRows, riskBandLabel, type CheckWord } from '../lib/derive'
+import { fmtCount, fmtDate, splitGloss } from '../lib/format'
 import { HERO_DOMAIN } from '../lib/demo'
 import { AboutData, VerificationAbout, registerLine, useAbout } from './AboutData'
 import { CreditsLine, NewCheckForm, rateLimitedLine, useCredits } from './NewCheck'
@@ -22,7 +22,6 @@ import '../styles/case.css'
 const loadWow = () => import('../wow/index.tsx')
 const CoreSample = lazy(() => loadWow().then((m) => ({ default: m.CoreSample })))
 
-const RESULT_WORD = { pending: 'Pending', passed: 'Passed', review: 'Review', failed: 'Failed' } as const
 const DECISIONS = ['Approve', 'Request info', 'Escalate to EDD', 'Reject'] as const
 type Decision = (typeof DECISIONS)[number]
 const DECISION_KIND: Record<Decision, DecisionKind> = { Approve: 'approve', 'Request info': 'request_info', 'Escalate to EDD': 'escalate_edd', Reject: 'reject' }
@@ -77,7 +76,7 @@ function MemoText({ text, hasRegister }: { text: string; hasRegister: boolean })
 }
 
 /** A row on the checks list: the seven checks from derive.ts, plus "Site after approval" while the case is watched. */
-type Row = { name: string; result: CheckResult; message: string; flags: Flag[]; monitor?: MerchantMonitor }
+type Row = { name: string; result: CheckResult; word: CheckWord; message: string; flags: Flag[]; monitor?: MerchantMonitor }
 
 const SEV = { high: 0, medium: 1, low: 2 } as const
 
@@ -87,11 +86,12 @@ function monitorRow(m: MerchantMonitor): Row {
   if (findings.length) {
     const top = findings[0]
     const more = findings.length > 1 ? ` · +${findings.length - 1} more` : ''
-    return { name: 'Site after approval', result: top.severity === 'high' ? 'failed' : 'review', message: `${fmtDate(top.at)} · ${top.title}${more}`, flags: findings, monitor: m }
+    const result = top.severity === 'high' ? 'failed' : 'review'
+    return { name: 'Site after approval', result, word: result === 'failed' ? 'Failed' : 'Review', message: `${fmtDate(top.at)} · ${top.title}${more}`, flags: findings, monitor: m }
   }
   const n = m.checks.length
   const message = n > 1 ? `No change in ${fmtCount(n, 'check')} since ${fmtDate(m.since)}` : `No change since ${fmtDate(m.since)}`
-  return { name: 'Site after approval', result: 'passed', message, flags: [], monitor: m }
+  return { name: 'Site after approval', result: 'passed', word: 'No change seen', message, flags: [], monitor: m }
 }
 
 /** The monitor check that produced a finding: same day and changed, else the newest changed check. */
@@ -152,7 +152,21 @@ function SiteChangeEvidence({ flags, monitor }: { flags: Flag[]; monitor: Mercha
   )
 }
 
-function Evidence({ flags }: { flags: Flag[] }) {
+/** Before/after text, English first, the site's own words quietly under it: "MBA education (美国西顿…)" is split, and a
+ *  quote that is a capture's original wording takes that capture's English gloss (`businessDescriptionOriginal`). */
+function Glossed({ text, layers }: { text?: string; layers: Layer[] }) {
+  if (!text) return <q>not shown</q>
+  const own = layers.find((l) => l.facts.businessDescriptionOriginal?.trim() === text.trim() && l.facts.businessDescription)
+  const g = own ? { english: own.facts.businessDescription!, original: text } : splitGloss(text)
+  return (
+    <>
+      <q>{g.english}</q>
+      {g.original && <span className="evidence-orig">{g.original}</span>}
+    </>
+  )
+}
+
+function Evidence({ flags, layers }: { flags: Flag[]; layers: Layer[] }) {
   return (
     <ul className="evidence">
       {flags.map((f) => (
@@ -167,14 +181,14 @@ function Evidence({ flags }: { flags: Flag[] }) {
             <div className="evidence-change">
               <div>
                 <span className="evidence-k">Before</span>
-                <q>{f.before ?? 'not shown'}</q>
+                <Glossed text={f.before} layers={layers} />
               </div>
               <span className="evidence-arrow" aria-hidden>
                 →
               </span>
               <div>
                 <span className="evidence-k">After</span>
-                <q>{f.after ?? 'not shown'}</q>
+                <Glossed text={f.after} layers={layers} />
               </div>
             </div>
           )}
@@ -184,7 +198,7 @@ function Evidence({ flags }: { flags: Flag[] }) {
   )
 }
 
-function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
+function Checks({ rows, live, layers }: { rows: Row[]; live: boolean; layers: Layer[] }) {
   const [openRow, setOpenRow] = useState<string | null>(null)
   return (
     <section className="checks" aria-labelledby="checks-h">
@@ -198,7 +212,7 @@ function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
           return (
             <li
               key={r.name}
-              className={`check is-${r.result}${isOpen ? ' is-open' : ''}${live || r.monitor ? ' is-live' : ''}${r.monitor ? ' is-after' : ''}`}
+              className={`check is-${r.result}${r.word === 'Not checked' || r.word === 'Not applicable' ? ' is-unchecked' : ''}${isOpen ? ' is-open' : ''}${live || r.monitor ? ' is-live' : ''}${r.monitor ? ' is-after' : ''}`}
               data-check={r.name}
             >
               <button
@@ -209,8 +223,8 @@ function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
                 disabled={!expandable}
               >
                 <span className="check-name">{r.name}</span>
-                <span className="check-result" key={r.result}>
-                  {RESULT_WORD[r.result]}
+                <span className="check-result" key={r.word}>
+                  {r.word}
                 </span>
                 <span className="check-msg" title={r.message}>
                   {r.message}
@@ -223,7 +237,7 @@ function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
               </button>
               {isOpen && (
                 <div className="check-expand">
-                  {r.monitor ? <SiteChangeEvidence flags={r.flags} monitor={r.monitor} /> : <Evidence flags={r.flags} />}
+                  {r.monitor ? <SiteChangeEvidence flags={r.flags} monitor={r.monitor} /> : <Evidence flags={r.flags} layers={layers} />}
                 </div>
               )}
             </li>
@@ -237,21 +251,24 @@ function Checks({ rows, live }: { rows: Row[]; live: boolean }) {
 type Shown = { d: Decision; at: string; by: string }
 const fromRecord = (r: CaseDecision): Shown | null => (DECISION_WORD[r.decision] ? { d: DECISION_WORD[r.decision], at: r.at, by: r.by || 'the analyst' } : null)
 
-/** The analyst decides; the decision is stored with the run record on the server (GET/POST /api/verify/:id/decision)
- *  and the audit line is the server's record. If the endpoint is missing (404) or fails, it falls back to local state. */
-function DecisionBox({ v, mon }: { v: Verification; mon: MonitorState }) {
+/** This browser's decision on the case (GET/POST /api/verify/:id/decision; each browser sees only its own). */
+function useDecision(id: string) {
   const [decision, setDecision] = useState<Shown | null>(null)
-  const [saveNote, setSaveNote] = useState<string | null>(null)
   useEffect(() => {
     setDecision(null)
-    setSaveNote(null)
     let alive = true
-    getDecision(v.id).then((r) => alive && r.ok && r.data && setDecision((cur) => cur ?? fromRecord(r.data!)))
+    getDecision(id).then((r) => alive && r.ok && r.data && setDecision((cur) => cur ?? fromRecord(r.data!)))
     return () => void (alive = false)
-  }, [v.id])
-  // Cold open of a case that was approved (its domain is watched for this case): the approval is shown again.
-  const restored = !decision && mon.monitor?.verificationId === v.id ? { d: 'Approve' as Decision, at: mon.monitor.since, by: 'the analyst' } : null
-  const shown = decision ?? restored
+  }, [id])
+  return [decision, setDecision] as const
+}
+
+/** The analyst decides; the decision is stored with the run record on the server, per browser, and the audit line is the
+ *  server's record. If the endpoint is missing (404) or fails, it falls back to local state. A monitor on the domain
+ *  is not a decision: a case watched by the demo account shows no "Approve" here until this browser decides. */
+function DecisionBox({ v, mon, decision: shown, setDecision }: { v: Verification; mon: MonitorState; decision: Shown | null; setDecision: (d: Shown | null) => void }) {
+  const [saveNote, setSaveNote] = useState<string | null>(null)
+  useEffect(() => setSaveNote(null), [v.id])
   const decide = (d: Decision) => {
     setDecision({ d, at: new Date().toISOString(), by: 'the analyst' })
     setSaveNote(null)
@@ -292,15 +309,15 @@ function DecisionBox({ v, mon }: { v: Verification; mon: MonitorState }) {
 }
 
 /** Accounts: only the account that ran a check decides on it; example cases are read-only on the public site. */
-function DecisionGate({ v, mon }: { v: Verification; mon: MonitorState }) {
+function DecisionGate({ v, mon, decision, setDecision }: { v: Verification; mon: MonitorState; decision: Shown | null; setDecision: (d: Shown | null) => void }) {
   const canDecide = useCanDecide(v.id)
   if (canDecide === null) return null
-  if (canDecide) return <DecisionBox v={v} mon={mon} />
+  if (canDecide) return <DecisionBox v={v} mon={mon} decision={decision} setDecision={setDecision} />
   return <p className="audit mono">Example case · read-only</p>
 }
 
 /** "Watching since <date>" and "Check now": one quiet line under the case facts. Details live in the ⓘ panel. */
-function WatchLine({ mon }: { mon: MonitorState }) {
+function WatchLine({ mon, mine }: { mon: MonitorState; mine: boolean }) {
   const m = mon.monitor!
   const last = m.checks[0]
   // After a check on this page, one short word on what it found; the dated list is in the ⓘ panel.
@@ -308,7 +325,8 @@ function WatchLine({ mon }: { mon: MonitorState }) {
   return (
     <div className="case-watch" data-watch>
       <span className="case-watch-k">
-        Watching since <span className="mono">{fmtDate(m.since)}</span>
+        {/* Monitors are per domain: one this browser did not start (e.g. holvi's showcase) belongs to the demo account. */}
+        {mine ? 'Watching since' : 'Watched by the demo account since'} <span className="mono">{fmtDate(m.since)}</span>
       </span>
       <button type="button" className="watch-btn" onClick={() => void mon.checkNow()} disabled={mon.checking} aria-busy={mon.checking} data-check-now>
         {mon.checking ? 'Checking the site…' : 'Check now'}
@@ -406,6 +424,7 @@ function CaseBody({
   const progress = running && events ? [...events].reverse().find((e) => e.progress)?.progress : undefined
   const captures = Math.max(v.layers.length, progress?.done ?? 0)
   const band = riskBandLabel(v.riskBand)
+  const [decision, setDecision] = useDecision(v.id)
   return (
     <>
       <header className="case-head">
@@ -429,7 +448,7 @@ function CaseBody({
             </div>
           </dl>
           <RegisterLine v={v} events={events} />
-          {mon.monitor && !running && <WatchLine mon={mon} />}
+          {mon.monitor && !running && <WatchLine mon={mon} mine={decision?.d === 'Approve'} />}
         </div>
         {/* A stopped run has no final band: never show its interim "No findings" as a result. */}
         <div className={`band ${running || status === 'error' ? 'is-pending' : `is-${v.riskBand}`}`} data-band>
@@ -453,11 +472,11 @@ function CaseBody({
       )}
 
       <div className="case-grid">
-        <Checks rows={rows} live={running} />
+        <Checks rows={rows} live={running} layers={v.layers} />
         <aside className="case-side">
           {running && events && <LiveTree v={v} events={events} />}
           {/* Decision first (finding #6): the buttons stay above the fold at 1440 x 900; the memo follows. */}
-          {!running && <DecisionGate v={v} mon={mon} />}
+          {!running && <DecisionGate v={v} mon={mon} decision={decision} setDecision={setDecision} />}
           <section className="memo" aria-labelledby="memo-h">
             <h2 id="memo-h" className="case-h2">
               Memo
@@ -561,8 +580,9 @@ export default function CaseView() {
     <main className={`case${isNew ? ' is-new' : ''}`}>
       <TopBar caseId={v?.id}
       >
+        {/* Balance and the CREEM buy link only: a new check is "Check a website" in the nav (the bar's own search box,
+            run button and quantity box made it wider than the window at 1440). */}
         <CreditsLine balance={shownBalance} />
-        {!isNew && <NewCheckForm balance={shownBalance} key={`bar-${id}`} />}
         {v && (
           <AboutData entry={fmtCount(v.layers.length, 'capture')}>
             <VerificationAbout v={v} monitor={mon.monitor} />

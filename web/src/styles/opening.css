@@ -81,16 +81,8 @@
   border-top: 1px solid var(--line);
   max-width: 44em;
 }
-.home-example-label {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: calc(12 * var(--k));
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
 .home-example-text {
-  margin: var(--s1) 0 0;
+  margin: 0;
   font-size: clamp(18px, 1.4vw, 22px);
   line-height: 1.45;
   color: var(--text);
@@ -102,8 +94,10 @@
 }
 .home-example-link {
   display: inline-flex;
+  align-items: center;
   gap: 6px;
-  margin-top: var(--s2);
+  min-height: 44px; /* target size; the text sits where it did */
+  margin-top: calc(6 * var(--k));
   color: var(--accent);
   text-decoration: none;
   font-weight: 600;

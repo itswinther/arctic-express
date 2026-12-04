@@ -6,6 +6,7 @@
 // State lives in data/runtime/monitors.json (gitignored). The whsec_ secret is stored there and never returned by
 // the API or logged.
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { EventEmitter } from 'node:events'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { Flag, MerchantMonitor, MonitorCheck, Severity, SiteFacts, Verification } from '../shared/contract.ts'
@@ -398,7 +399,7 @@ export function severityPrompt(context: StoredMonitor['context'], n: Normalized)
 async function classify(context: StoredMonitor['context'], n: Normalized): Promise<Severity> {
   if (!n.added.length && !n.removed.length && !n.summary) return 'medium'
   try {
-    const r = await chatJson<{ touches?: unknown }>(severityPrompt(context, n), { maxTokens: 200 }, undefined)
+    const r = await chatJson<{ touches?: unknown }>(severityPrompt(context, n), { maxTokens: 200, step: 'monitor' }, undefined)
     const touches = Array.isArray(r.touches) ? r.touches.filter((t) => ['business_line', 'name', 'address', 'policies'].includes(String(t))) : []
     return touches.length ? 'high' : 'medium'
   } catch (e) {
@@ -411,6 +412,10 @@ async function classify(context: StoredMonitor['context'], n: Normalized): Promi
 // ---------- apply ----------
 
 const applying = new Set<string>()
+
+/** 'finding' (monitor, flag) after a new finding is stored; GET /api/watchlist/events listens (server/watchlist.ts). */
+export const monitorEvents = new EventEmitter()
+monitorEvents.setMaxListeners(0)
 
 /**
  * The one place a monitor result becomes state. Records every check (changed or not) and, when the page
@@ -427,7 +432,7 @@ export async function applyPageChanged(event: PageChangedEvent, via: MonitorChec
   if (n.versionKey) applying.add(n.versionKey)
   try {
     const severity = n.changed ? await classify(rec.context, n) : undefined
-    return await locked((s) => {
+    const res = await locked((s) => {
       const r = byMonitorId(s, monitorId)
       if (!r) throw new MonitorError(404, 'monitor was removed')
       if (seen(r.applied)) return { monitor: publicView(r), duplicate: true }
@@ -462,6 +467,8 @@ export async function applyPageChanged(event: PageChangedEvent, via: MonitorChec
       if (r.applied.length > 500) r.applied = r.applied.slice(-500)
       return { monitor: publicView(r), duplicate: false, flag }
     })
+    if (res.flag && !res.duplicate) monitorEvents.emit('finding', res.monitor, res.flag)
+    return res
   } finally {
     applying.delete(n.key)
     if (n.versionKey) applying.delete(n.versionKey)
@@ -687,8 +694,8 @@ export function viaTunnel(header: (name: string) => string | undefined): boolean
 
 const WEBHOOK_PATH = /^\/api\/webhooks\/(keenable|creem)$/
 // Public read API and the public actions on tervas.app (everything else under /api is refused through the tunnel).
-const PUBLIC_GET = [/^\/api\/health$/, /^\/api\/cases$/, /^\/api\/cases\/[^/]+$/, /^\/api\/verify\/[^/]+$/, /^\/api\/verify\/[^/]+\/events$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/credits$/, /^\/api\/monitors\/[^/]+$/, /^\/api\/me$/, /^\/api\/auth\/config$/, /^\/api\/access\/[^/]+$/, /^\/api\/account\/checks$/]
-const PUBLIC_POST = [/^\/api\/verify$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/credits\/checkout$/, /^\/api\/credits\/confirm$/, /^\/api\/monitors$/, /^\/api\/monitors\/[^/]+\/check$/, /^\/api\/auth\/(google|logout)$/]
+const PUBLIC_GET = [/^\/api\/health$/, /^\/api\/cases$/, /^\/api\/cases\/[^/]+$/, /^\/api\/verify\/[^/]+$/, /^\/api\/verify\/[^/]+\/events$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/credits$/, /^\/api\/monitors\/[^/]+$/, /^\/api\/batch\/[^/]+$/, /^\/api\/forest$/, /^\/api\/watchlist$/, /^\/api\/watchlist\/events$/, /^\/api\/me$/, /^\/api\/auth\/config$/, /^\/api\/access\/[^/]+$/, /^\/api\/account\/checks$/]
+const PUBLIC_POST = [/^\/api\/verify$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/credits\/checkout$/, /^\/api\/precheck\/checkout$/, /^\/api\/pilot\/checkout$/, /^\/api\/sweep\/checkout$/, /^\/api\/credits\/confirm$/, /^\/api\/monitors$/, /^\/api\/monitors\/[^/]+\/check$/, /^\/api\/batch$/, /^\/api\/watchlist\/alerts\/[^/]+\/review$/, /^\/api\/auth\/(google|logout)$/]
 
 /**
  * Host-aware guard for requests that came through the Cloudflare tunnel (localhost is never blocked here).

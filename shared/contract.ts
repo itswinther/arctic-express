@@ -7,7 +7,9 @@ export type HistorySource = 'time-machine' | 'search-fallback'
 /** What the agent extracted from one capture of the company's site (Keenable fetch with a JSON schema). */
 export interface SiteFacts {
   companyName?: string
-  businessDescription?: string // one sentence, the company's own words where possible
+  businessDescription?: string // one sentence, the company's own words where possible; always English (a non-English original is glossed)
+  /** The site's own words when businessDescription is an English gloss of a non-English original (train round). */
+  businessDescriptionOriginal?: string
   businessCategory?: string // short label, e.g. "furniture retail", "crypto exchange"
   address?: string
   country?: string
@@ -38,6 +40,8 @@ export type FlagKind =
   | 'adverse_media' // negative press or regulator warning found by search
   | 'policies_missing' // newest capture lacks Terms, Privacy Policy or visible pricing
   | 'site_changed' // after approval: Keenable Monitors saw the merchant homepage change
+  | 'no_business' // the site today is a placeholder (reserved example domain, parked, "domain for sale"): nothing to verify (train round)
+  | 'shared_operator' // an archived capture shares a contact detail, wallet, registration number or page template with a regulator-warned site (NETWORK_SIGNAL=on; evidence/network-*.json)
 
 export type Severity = 'high' | 'medium' | 'low'
 
@@ -192,6 +196,13 @@ export interface Api {
   'GET /api/credits': CreditBalance
   /** Returns a CREEM checkout URL for a credit pack; success_url comes back to /credits/return */
   'POST /api/credits/checkout': { req: { customerId?: string }; res: { checkoutUrl: string } }
+  /** Founder pre-check (EUR 9 one-off, VAT on top): CREEM checkout URL; same /credits/return + confirm path, grants 1 check. 503 when payments are not configured. */
+  'POST /api/precheck/checkout': { req: { customerId?: string }; res: { checkoutUrl: string } }
+  /** Portfolio Sweep (PORTFOLIO_SWEEP, EUR 375 one-off, VAT on top): CREEM checkout URL; same /credits/return + confirm path,
+   *  grants PORTFOLIO_SWEEP.credits sweep credits and the buyer's sweep flag. 503 when payments are not configured. */
+  'POST /api/sweep/checkout': { req: { customerId?: string }; res: { checkoutUrl: string } }
+  /** Older name of POST /api/sweep/checkout (same handler, same product). */
+  'POST /api/pilot/checkout': { req: { customerId?: string }; res: { checkoutUrl: string } }
   /** Called after CREEM redirects back; verifies the checkout with CREEM and grants credits. */
   'POST /api/credits/confirm': { req: { checkoutId: string }; res: CreditBalance }
   /** Dev only: restore the local demo ledger (customerId default 'local-demo'; any 'local-*' id). Never touches CREEM. */
@@ -213,7 +224,76 @@ export interface Api {
   /** text/event-stream; one event per new alert. */
   'GET /api/watchlist/events': WatchAlert
   'POST /api/watchlist/alerts/:id/review': WatchAlert
+  /** Batch checks (Portfolio Sweep, 2026-12-04; server/batch.ts). 1 credit per accepted domain, from the buyer's balance.
+   *  400 { error, rejected } when no domain is valid or more than BATCH_MAX_DOMAINS remain after dedupe;
+   *  402 { error: 'insufficient_credits', needed, balance, missing } when the balance cannot pay for all of them. */
+  'POST /api/batch': { req: { domains: string[]; customerId?: string }; res: BatchCreated }
+  /** Only the buyer who created the batch; any other customer gets 404. Rows come sorted (BATCH_BUCKET_ORDER). */
+  'GET /api/batch/:id': Batch
+  /** The same rows as text/csv (columns BATCH_CSV_COLUMNS); same buyer-only rule. */
+  'GET /api/batch/:id.csv': string
 }
+
+// ---------- Portfolio Sweep product (owner, 2026-12-04 10:45; replaces the EUR 499 Founding pilot) ----------
+/** What a Portfolio Sweep buyer gets; the CREEM product description and the /pilot page read this one object. */
+export const PORTFOLIO_SWEEP = {
+  name: 'Portfolio Sweep',
+  priceEur: 375,
+  credits: 250, // granted on purchase, marked sweep
+  includes: [
+    'A check on up to 250 businesses from a list of websites you send, done within 48 hours',
+    'A ranked report: Escalate, Review, or nothing above low',
+    'A memo for each flagged business: what changed, when, and the source',
+    'A 30-minute walkthrough of the Escalate cases with your risk lead',
+    'The Escalate cases are monitored free for 30 days',
+  ],
+  batchDomains: 250,
+  deliveryHours: 48,
+  freeMonitoringDays: 30, // Escalate cases only
+  callMinutes: 30,
+} as const
+/** @deprecated Use PORTFOLIO_SWEEP (the Founding pilot was replaced by the Portfolio Sweep). */
+export const FOUNDING_PILOT = PORTFOLIO_SWEEP
+
+// ---------- Batch checks (Portfolio Sweep, 2026-12-04) ----------
+export const BATCH_MAX_DOMAINS = PORTFOLIO_SWEEP.batchDomains
+/** Where a row sorts in the queue: Escalate, Review, No findings, then incomplete (a failed or partial check, never
+ *  counted as "No findings"), then rows still queued or running. */
+export type BatchBucket = 'escalate' | 'review' | 'no_findings' | 'incomplete' | 'pending'
+export const BATCH_BUCKET_ORDER: BatchBucket[] = ['escalate', 'review', 'no_findings', 'incomplete', 'pending']
+export interface BatchRow {
+  domain: string
+  verificationId?: string // set once the check started; links to /cases/<id> when status is done or error
+  status: 'queued' | 'running' | 'done' | 'error'
+  riskBand?: RiskBand
+  /** The strongest finding: highest severity, then the most recent. */
+  topFinding?: { title: string; at: string; severity: Severity }
+  /** A part of the check could not be completed, or the check failed (its credit was refunded). */
+  incomplete: boolean
+  bucket: BatchBucket
+  error?: string
+}
+export interface Batch {
+  id: string // `b_<yyyymmddhhmmss>_<8 hex>`
+  createdAt: string
+  finishedAt?: string
+  status: 'running' | 'done'
+  total: number
+  counts: Record<BatchBucket, number>
+  creditsCharged: number // refunds already subtracted
+  rows: BatchRow[]
+  /** Present when the batch's buyer bought the Portfolio Sweep: its Escalate rows are monitored free for this many days
+   *  (a display line; monitors are not started automatically). */
+  sweep?: { freeMonitoringDays: number }
+}
+export interface BatchCreated {
+  id: string
+  accepted: string[] // normalised domains, in input order, one check each
+  rejected: { input: string; reason: string }[]
+  duplicates: string[] // inputs dropped because the same domain was already in the list
+  credits: number // credits the batch will use (accepted.length × CREDITS_PER_VERIFICATION)
+}
+export const BATCH_CSV_COLUMNS = ['domain', 'verification_id', 'status', 'risk_band', 'top_finding', 'top_finding_date', 'incomplete'] as const
 
 // ---------- Forest + watchlist (train round, 2026-12-04) ----------
 // Every checked company is a tree; watched merchants grow a new scar when monitoring raises an alert.

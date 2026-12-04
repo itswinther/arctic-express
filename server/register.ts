@@ -213,7 +213,7 @@ export interface Deps {
 
 export function liveDeps(usage: Usage): Deps {
   return {
-    ask: (m, o) => chatJson(m, o, usage),
+    ask: (m, o) => chatJson(m, { ...o, step: 'register' }, usage),
     search: (p) => keenable.search(p, usage),
     fetchPages: (u, c) => keenable.fetchPages(u, c, usage),
   }

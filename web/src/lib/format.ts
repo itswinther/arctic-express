@@ -51,3 +51,14 @@ export function daysBetween(a: string | Date, b: string | Date): number {
   if (!da || !db) return NaN
   return Math.floor((db.getTime() - da.getTime()) / 86_400_000)
 }
+
+/** Letters outside the Latin script (Chinese, Cyrillic, Arabic...): the text is in the site's own, non-English words. */
+const NON_LATIN = /(?![\p{Script=Latin}])\p{L}/u
+
+/** "MBA education (美国西顿西东大学MBA…)" → English first, the original apart (rendered quietly under it).
+ *  Text without a non-Latin bracket at its end comes back whole. */
+export function splitGloss(s: string): { english: string; original?: string } {
+  const m = /^(.*\S)\s*\(([^()]+)\)\s*$/u.exec(s)
+  if (m && NON_LATIN.test(m[2]) && !NON_LATIN.test(m[1])) return { english: m[1], original: m[2] }
+  return { english: s }
+}

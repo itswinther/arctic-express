@@ -86,6 +86,35 @@
   opacity: 0.45;
   cursor: default;
 }
+.newcheck-row:has(.newcheck-sweep) {
+  align-items: center;
+}
+/* Empty balance: the Sweep as one quiet link on the buy button's line. */
+.newcheck-sweep {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: var(--s2);
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+.newcheck-sweep:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+@media (max-width: 900px) {
+  .newcheck-row:has(.newcheck-sweep) {
+    flex-wrap: wrap;
+  }
+  .newcheck-sweep {
+    margin-left: 0;
+    white-space: normal;
+  }
+}
 .newcheck-btn.is-buy {
   background: var(--accent);
   color: #120805;
@@ -95,27 +124,8 @@
   font-size: calc(13 * var(--k));
   color: var(--accent);
 }
-.bar .newcheck {
-  position: relative;
-}
-/* The top bar also carries the site nav, so its search box is a little narrower than the page one, and on
-   screens under 1600 px it is left out (search stays one click away under "Check a website" and on the home page). */
-@media (max-width: 1599px) {
-  .bar .newcheck {
-    display: none;
-  }
-}
-.bar .newcheck-input {
-  width: calc(170 * var(--k));
-}
 .bar-left {
   margin-right: var(--s3);
-}
-.bar .newcheck-error {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  white-space: nowrap;
 }
 
 .newcheck.is-large {
@@ -268,8 +278,8 @@
 /* ---------- grid ---------- */
 .case-grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--s8);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s6);
   margin-top: var(--s4);
 }
 .case-h2 {
@@ -294,7 +304,7 @@
 .check-row {
   width: 100%;
   display: grid;
-  grid-template-columns: calc(136 * var(--k)) calc(72 * var(--k)) minmax(0, 1fr) calc(20 * var(--k));
+  grid-template-columns: calc(120 * var(--k)) calc(108 * var(--k)) minmax(0, 1fr) calc(20 * var(--k));
   align-items: center;
   gap: var(--s2);
   min-height: calc(52 * var(--k));
@@ -319,6 +329,7 @@
   font-size: calc(14 * var(--k));
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
 }
 .check-msg {
   font-size: calc(15 * var(--k));
@@ -347,6 +358,10 @@
 .check.is-failed .check-result {
   color: var(--accent);
 }
+/* Nothing on the site to compare (no address shown, one capture only): neutral, never the Passed colour. */
+.check.is-unchecked .check-result {
+  color: var(--muted);
+}
 .check.is-failed .check-name {
   font-weight: 600;
 }
@@ -364,7 +379,7 @@
 }
 
 .check-expand {
-  padding: 0 0 var(--s3) calc(calc(136 * var(--k)) + calc(72 * var(--k)) + calc(32 * var(--k)));
+  padding: 0 0 var(--s3) calc(calc(120 * var(--k)) + calc(108 * var(--k)) + calc(32 * var(--k)));
 }
 .check-full {
   margin: 0 0 var(--s2);
@@ -443,6 +458,15 @@
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* The site's own words under the English gloss: quieter, one step smaller. */
+.evidence-orig {
+  display: block;
+  margin-top: calc(4 * var(--k));
+  font-size: calc(13 * var(--k));
+  line-height: calc(18 * var(--k));
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 .evidence-arrow {
