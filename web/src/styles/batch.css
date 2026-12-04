@@ -456,3 +456,59 @@ a.batch-row-link:hover .batch-open {
     margin-top: 24px;
   }
 }
+
+/* /sweep from the buyer's side: kicker, outcome headline, "What you get" rubric, price with the button */
+.pilot-kicker {
+  margin: 0 0 var(--s2);
+  font-family: var(--mono);
+  font-size: calc(13 * var(--k));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pilot-h2 {
+  margin: var(--s8) 0 0;
+  font-size: calc(15 * var(--k));
+  font-weight: 600;
+  color: var(--muted);
+}
+.pilot-h2 + .pilot-lines {
+  margin-top: var(--s2);
+}
+.pilot-what {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+.pilot-lines li span {
+  color: var(--muted);
+}
+.pilot-sample {
+  margin: var(--s4) 0 0;
+  font-size: calc(17 * var(--k));
+}
+.pilot-sample a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.pilot-price {
+  margin: 0 0 var(--s2);
+  font-size: calc(15 * var(--k));
+  color: var(--muted);
+}
+.pilot-price .num {
+  font-size: calc(28 * var(--k));
+  color: var(--text);
+  margin-right: 6px;
+}
+/* the headline is now an outcome sentence, not "Name · €375": one step smaller so it stays three lines or fewer */
+.pilot-h {
+  font-size: clamp(36px, 5vw, 84px);
+  max-width: 18ch;
+  line-height: 1.02;
+}
+@media (max-width: 560px) {
+  .pilot-h {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+}

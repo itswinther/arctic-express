@@ -3,11 +3,12 @@
 //     sign in first); (b) the Tervas Portfolio Sweep, EUR 375: a CREEM product sold as software output (up to 250 checks +
 //     a ranked report; mik 2026-12-04), same signed-in checkout; it grants 250 credits and logs the order in sweeps.jsonl.
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
 import { PACKS, SALES_EMAIL, STARTER_CHECKS, SUPPORT_EMAIL } from '../../../server/packlist'
 import { fmtCount, fmtEur } from '../lib/format'
 import { useSession } from './session'
+import { SWEEP_GETS } from './Pilot'
 import '../styles/account.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
@@ -140,21 +141,25 @@ export function SweepOffer() {
       <h2 id="sweep-h" className="legal-h2">
         Tervas Portfolio Sweep · done for you
       </h2>
+      <p className="sweep-lead">
+        Know which of your business customers need a second look: we check up to 250 of their websites&rsquo; histories in 48
+        hours.
+      </p>
+      <ul className="sweep-list">
+        {SWEEP_GETS.map((g) => (
+          <li key={g.what}>
+            <strong>{g.what}</strong>: {g.detail}
+          </li>
+        ))}
+      </ul>
+      <p className="legal-note">
+        <Link to="/sweep/sample">See a sample report →</Link>
+      </p>
       <p className="sweep-price num">
         {fmtEur(SWEEP_PRICE)} <span className="sweep-price-note">one-off, plus VAT</span>
       </p>
-      <p className="sweep-lead">
-        We check up to 250 of your business customers&rsquo; web histories in 48 hours and tell you which ones need a second look:
-        dated, sourced, ready for your risk team to decide.
-      </p>
-      <ul className="sweep-list">
-        <li>Checks on up to 250 businesses, from your list of websites</li>
-        <li>A ranked report (Escalate, Review, nothing above low) with a memo per flagged business: what changed, when, source</li>
-        <li>A 30-minute walkthrough of the Escalate cases with your risk lead</li>
-        <li>The Escalate cases monitored free for 30 days</li>
-      </ul>
       <button type="button" className="cta sweep-cta" onClick={() => void buy()} disabled={busy} aria-busy={busy} data-buy-sweep>
-        {busy ? 'Opening CREEM…' : 'Buy the sweep'} <span className="arrow">→</span>
+        {busy ? 'Opening CREEM…' : 'Start a Sweep'} <span className="arrow">→</span>
       </button>
       <p className="legal-note">
         Questions? <a href={sweepMailto}>{SALES_EMAIL}</a>

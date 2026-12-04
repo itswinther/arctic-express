@@ -1,6 +1,6 @@
-// /sweep (alias /pilot): the Portfolio Sweep sales page (owner, 2026-12-04 10:45). One headline, one sub-line, three
-// short lines, one buy button (CREEM checkout via POST /api/sweep/checkout), and a quiet line that starts the existing
-// 20-check pack checkout. Built for a phone first: the link is sent in DMs. Numbers come from shared/contract.ts.
+// /sweep (alias /pilot): the Portfolio Sweep sales page. Written from the buyer's side (owner 2026-12-04 12:10): what the
+// risk team gets comes first, as a short rubric; the price sits with the buy button. The sample report shows the
+// deliverable itself. CREEM checkout via POST /api/sweep/checkout. Phone first: the link is sent in DMs.
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION, PORTFOLIO_SWEEP as SWEEP } from '../../../shared/contract'
@@ -13,11 +13,16 @@ import '../styles/batch.css'
 
 const PER_CHECK = (CREDIT_PACK.priceEur / CREDIT_PACK.credits) * CREDITS_PER_VERIFICATION
 
-const SUB = `We check up to ${fmtCount(SWEEP.batchDomains)} of your business customers' web histories in ${SWEEP.deliveryHours} hours and tell you which ones need a second look: dated, sourced, ready for your risk team to decide.`
-const LINES = [
-  `Up to ${fmtCount(SWEEP.batchDomains)} businesses from your list of websites`,
-  'A ranked report (Escalate, Review, nothing above low) with a memo for each flagged business: what changed, when, the source',
-  `A ${SWEEP.callMinutes}-minute walkthrough of the Escalate cases, plus ${SWEEP.freeMonitoringDays} days of free monitoring for them`,
+const HEADLINE = 'Know which of your business customers need a second look.'
+const SUB = `Send us the websites of up to ${fmtCount(SWEEP.batchDomains)} businesses you already serve. Within ${SWEEP.deliveryHours} hours your risk team has a ranked list and the evidence behind every flag.`
+/** What the buyer gets: one short label and what it means for their team. */
+export const SWEEP_GETS: { what: string; detail: string }[] = [
+  { what: 'Every business checked', detail: `Up to ${fmtCount(SWEEP.batchDomains)} websites, each read across its whole archived history, not just today's page.` },
+  { what: 'A ranked report', detail: 'Escalate, Review or nothing above low, so your team starts with the few that matter.' },
+  { what: 'The evidence for each flag', detail: 'What changed, when, and the source capture, in a memo you can file (PDF with an evidence fingerprint).' },
+  { what: 'A walkthrough with us', detail: `${SWEEP.callMinutes} minutes on the Escalate cases with your risk lead.` },
+  { what: `${SWEEP.freeMonitoringDays} days of watching`, detail: 'The Escalate cases are monitored; you get an alert if a site changes.' },
+  { what: 'Your team decides', detail: 'The report gives no verdicts. Approve, ask for information or offboard: your call.' },
 ]
 
 export function Sweep() {
@@ -51,23 +56,31 @@ export function Sweep() {
     <main className="pilot">
       <TopBar />
       <article className="pilot-body">
-        <h1 className="pilot-h">
-          {SWEEP.name} · <span className="num">{fmtEur(SWEEP.priceEur)}</span>
-        </h1>
+        <p className="pilot-kicker">{SWEEP.name}</p>
+        <h1 className="pilot-h">{HEADLINE}</h1>
         <p className="pilot-sub">{SUB}</p>
+        <h2 className="pilot-h2">What you get</h2>
         <ol className="pilot-lines">
-          {LINES.map((l) => (
-            <li key={l}>{l}</li>
+          {SWEEP_GETS.map((g) => (
+            <li key={g.what}>
+              <span>
+                <strong className="pilot-what">{g.what}</strong>
+                {g.detail}
+              </span>
+            </li>
           ))}
         </ol>
-        <p className="pilot-quiet">
+        <p className="pilot-sample">
           <Link to="/sweep/sample" data-sample-link>
-            See a sample report
+            See a sample report <span aria-hidden>→</span>
           </Link>
         </p>
         <div className="pilot-buy">
+          <p className="pilot-price">
+            <span className="num">{fmtEur(SWEEP.priceEur)}</span> one-off, plus VAT
+          </p>
           <button type="button" className="cta pilot-cta" onClick={() => void buy()} disabled={busy !== null} aria-busy={busy === 'sweep'} data-buy-sweep>
-            {busy === 'sweep' ? 'Opening CREEM…' : `Buy the Sweep · ${fmtEur(SWEEP.priceEur)} + VAT`}
+            {busy === 'sweep' ? 'Opening CREEM…' : 'Start a Sweep'}
           </button>
           {error && (
             <p className="pilot-error" role="alert">
