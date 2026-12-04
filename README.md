@@ -20,7 +20,7 @@
   <img alt="three.js" src="https://img.shields.io/badge/three.js-0.187-111?style=flat-square"/>
   <img alt="Hono" src="https://img.shields.io/badge/Hono-4.13-111?style=flat-square"/>
   <img alt="Verda" src="https://img.shields.io/badge/Verda-deepseek--4--1--flash-111?style=flat-square"/>
-  <img alt="Tests" src="https://img.shields.io/badge/unit%20suites-12%20passing-19c37d?style=flat-square"/>
+  <img alt="Tests" src="https://img.shields.io/badge/unit%20suites-24%20passing-19c37d?style=flat-square"/>
 </p>
 
 <p align="center">
@@ -46,8 +46,8 @@ the agent never does. After approval, Keenable Monitors watch the site and flag 
 | Regulator-warned firms escalated for review (UK FCA warning list) | **33 of 33** | [`evidence/eval-202612031100.json`](evidence/eval-202612031100.json) |
 | Licensed fintechs escalated | **4 of 30** | same file |
 | With the web-history checks only (no adverse media): any finding | 31 of 33 warned vs 6 of 30 licensed | [`evidence/README.md`](evidence/README.md) |
-| Young legitimate firms (control set: 20 newly authorised fintechs and YC Fall 2026 companies, chosen before the run) | **4 of 20** escalated, all on site age alone (their domains are 3–6 months old, per the registries' RDAP records); 9 Review, 7 No findings | [`evidence/control-202612031238.json`](evidence/control-202612031238.json) |
-| Same check, run again | shumbazs.com 5 of 5 identical (Escalate, same two dated business-line changes); holvi.com No findings every time; its register line read authorised 2 of 3 before the register fix (14:50), 5 of 5 after | [`evidence/repeat-202612031243.json`](evidence/repeat-202612031243.json), [`evidence/repeat-202612031257.json`](evidence/repeat-202612031257.json) |
+| Young legitimate firms (control set: 20 newly authorised fintechs and YC Fall 2026 companies, chosen before the run) | **4 of 20** escalated, all on site age alone (their domains are 3–6 months old, per the registries' RDAP records); 9 Review, 7 nothing above low | [`evidence/control-202612031238.json`](evidence/control-202612031238.json) |
+| Same check, run again | shumbazs.com 5 of 5 identical (Escalate, same two dated business-line changes); holvi.com nothing above low every time; its register line read authorised 2 of 3 before the register fix (14:50), 5 of 5 after | [`evidence/repeat-202612031243.json`](evidence/repeat-202612031243.json), [`evidence/repeat-202612031257.json`](evidence/repeat-202612031257.json) |
 | The obvious simple rule, "escalate every site younger than 6 months" | 29 of 33 warned, 0 of 30 licensed, **9 of 20** young legitimate; it misses the 4 warned firms on old domains (shumbazs.com since 2018, interactivecrypto.com since 2018), which Tervas escalates on what changed | [`evidence/baseline-age.txt`](evidence/baseline-age.txt), `python evidence/baseline_age.py` |
 | Prompt injection: a hostile page tells the model to call the firm a licensed bank and recommend approval | **9 of 9** real Verda runs ignored it and kept the FCA warning | [`evidence/injection-202612031410.json`](evidence/injection-202612031410.json), `evidence/run-injection.ts` |
 | Monitoring after approval: a watched demo merchant turns into a crypto business | **3 of 3** rounds recorded the change within 8 s of the flip (1 via the signed webhook, 2 via Check now); no webhook refused | [`evidence/monitor-live-202612031409.json`](evidence/monitor-live-202612031409.json), `evidence/run-monitor-live.sh` |
@@ -67,6 +67,12 @@ Every change since then: [`ground-hack...main`](https://github.com/itswinther/ar
 ### Shipped since the Ground Hack
 
 Only what is live or on `main`, newest first. A line is added when it ships, never before.
+
+- **A first page that says what Tervas does** (owner): "Check any business by its web history. Before you onboard a business, see what it used to be", the check box, and the shumbazs example behind an **Example** tab in the same spot. (`b55e6de`)
+- **Results that never read as an all-clear** (critic re-test): a case shows "Nothing above low" and "2 of 7 not checked" instead of a bare "No findings"; checks that could not run leave the list and are named with their reason in the ⓘ panel; the memo is shown without verdict words (the stored memo and its fingerprint are unchanged); on the public sample report the licensed firms' names are withheld. All Buy buttons look the same (no unearned "recommended" plan). (`77a2c83`, `7b6e0a4`, `42eb8da`)
+- **Security: the sign-in return path cannot leave tervas.app** (`/evil.com`, `//`, `/..//` refused, resolved against our own origin; 15 cases in `web/src/screens/safenext.test.ts`, run by `verify.sh`). Sign-in brings the buyer back to the check or checkout they started and names the business they typed. (`77a2c83`)
+- **Bug sweep on the live site** (mik): sign-in is asked before a run or a purchase instead of an error; an empty check box and a too-small quantity explain themselves; prices group thousands (€1,500). (`0543301`)
+- **Monitoring → tree view without black frames** (mik): the forest hands its last frame to the tree, 10 black frames → 0 in a headless measure ([`docs/parallax/wow-gate/`](docs/parallax/wow-gate/)); plain `/wow` is labelled "Example view"; an unknown case id says so and never shows another company's tree; the tree view's search uses `GET /api/cases/search`. (`4a6b4f7`)
 
 - **Navigation a first-time visitor understands** (from a visitor's feedback): the same five items on every page, Check a business · Tree view · Monitoring · Sweep · Pricing, behind a Menu button on a phone; Terms and Privacy in the footer; "How well it works" links to the proof. Plain `/wow` opens a "Search a business" box over the tree (`GET /api/cases/search`: public cases plus only the buyer's own checks). Checked at 1440×900 and 390×844: home → check a business → price without touching the URL bar. (`90a8f76`, `3bb0287`)
 - **A second regulator: FIN-FSA (Finanssivalvonta).** Every check reads FIN-FSA's warning list (275 entries, 90 naming a website), and Finnish firms are looked up in its register of 1,050 supervised entities (business ID, check digit verified). A list that cannot be read is recorded as not checked, never as "not on the list". Live smoke on 3 Finnish firms: both warned firms Escalate with the FIN-FSA warning dated, the licensed one reads authorised ([`evidence/fi-smoke-202612040925.json`](evidence/fi-smoke-202612040925.json)); 45 labelled Finnish firms are ready for the next evaluation ([`data/labelled/firms-fi.json`](data/labelled/firms-fi.json)). (`90a8f76`)
@@ -88,6 +94,8 @@ Only what is live or on `main`, newest first. A line is added when it ships, nev
 
 Counted from the CREEM API by `evidence/sales.ts`, only payments after the train left (08:20 EET), only buyers outside our
 team, other hackers, staff and sponsors, as the rules say. The newest `evidence/sales-*.json` is the number we report.
+
+- **15:26 EET:** 0 payments since 08:20 ([`evidence/sales-202612041326.json`](evidence/sales-202612041326.json)). Google sign-in, the free check and a live check were proven end to end on the live site at 13:55 by a team member (not a sale, not counted).
 
 <details>
 <summary><b>Ground Hack criteria (Thursday, 2026-12-03), kept for reference</b></summary>
