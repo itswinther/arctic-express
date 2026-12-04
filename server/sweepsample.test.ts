@@ -43,7 +43,7 @@ await test('band counts match the evaluation file', () => {
   for (const r of ev.rows) if (!left.has(r.domain) && r.riskBand) expected[r.riskBand]++
   assert.deepEqual(s.counts, expected)
   assert.equal(s.counts.escalate + s.counts.review + s.counts.no_findings, s.rows.length)
-  for (const r of s.rows) assert.equal(r.riskBand, ev.rows.find((e) => e.domain === r.domain)?.riskBand, `${r.domain} band`)
+  for (const r of s.rows.filter((x) => x.label === 'regulator_warning')) assert.equal(r.riskBand, ev.rows.find((e) => e.domain === r.domain)?.riskBand, `${r.domain} band`)
   console.log(`      counts: ${JSON.stringify(s.counts)}, left out ${s.leftOut.length}, firms ${s.evaluation.firms} (${s.evaluation.warned} warned, ${s.evaluation.licensed} licensed)`)
 })
 
@@ -58,7 +58,7 @@ await test('ranked Escalate > Review > nothing above low; ranks 1..n', () => {
 
 await test('each row: its run in evidence/runs, 1-2 dated top findings, most severe first', () => {
   const rank = { high: 3, medium: 2, low: 1 }
-  for (const r of s.rows) {
+  for (const r of s.rows.filter((x) => x.label === 'regulator_warning')) {
     const run = JSON.parse(readFileSync(join(repo, 'evidence', 'runs', `${r.verificationId}.json`), 'utf8')) as { domain: string; flags: unknown[]; status: string }
     assert.equal(run.domain, r.domain)
     assert.equal(run.status, 'done')
@@ -67,6 +67,19 @@ await test('each row: its run in evidence/runs, 1-2 dated top findings, most sev
     if (r.riskBand !== 'no_findings') assert.ok(r.topFindings.length >= 1, `${r.domain} has a finding`)
     for (const f of r.topFindings) assert.ok(Number.isFinite(Date.parse(f.at)), `${r.domain} finding date`)
     if (r.topFindings.length === 2) assert.ok(rank[r.topFindings[0].severity] >= rank[r.topFindings[1].severity])
+  }
+})
+
+await test('licensed firms: name, domain, run id and sources withheld on the public page', () => {
+  const lic = s.rows.filter((r) => r.label === 'legitimate')
+  assert.equal(lic.length, ev.rows.filter((r) => r.label === 'legitimate').length)
+  for (const [i, r] of lic.entries()) {
+    const real = ev.rows.filter((e) => e.label === 'legitimate')
+    assert.match(r.domain, /^Licensed firm \d+$/)
+    assert.equal(r.companyName, undefined)
+    assert.ok(r.verificationId.startsWith('withheld-'))
+    assert.ok(r.flags.every((f) => f.sources.length === 0))
+    for (const e of real) assert.ok(!JSON.stringify(r).toLowerCase().includes(e.domain.toLowerCase()), `row ${i} leaks ${e.domain}`)
   }
 })
 

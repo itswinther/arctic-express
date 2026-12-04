@@ -85,3 +85,23 @@ export function useCanDecide(id: string | undefined): boolean | null {
   }, [id, me?.customerId])
   return can
 }
+
+/** /signin that brings the visitor back to where they were (a Sweep or pack checkout, a check) once signed in. */
+export function signInHref(back?: string): string {
+  const here = back ?? (typeof location !== 'undefined' ? location.pathname + location.search : '/')
+  return here.startsWith('/signin') ? '/signin' : `/signin?next=${encodeURIComponent(here)}`
+}
+/** Only a path on this site is a valid place to return to. Browsers read "\" as "/", so "/\evil.com" would become
+ *  "//evil.com": backslashes and control characters are refused, then the path is resolved and must stay same-origin. */
+export function safeNext(raw: string | null, origin: string = typeof location !== 'undefined' ? location.origin : 'https://tervas.app'): string | null {
+  if (!raw || raw.length > 500 || !raw.startsWith('/') || raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return null
+  let u: URL
+  try {
+    u = new URL(raw, origin)
+  } catch {
+    return null
+  }
+  // "/..//evil.com" resolves to the path "//evil.com", which a browser reads as another site
+  if (u.origin !== origin || u.pathname.startsWith('//') || u.pathname.startsWith('/signin')) return null
+  return u.pathname + u.search + u.hash
+}

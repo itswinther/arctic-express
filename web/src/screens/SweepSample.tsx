@@ -10,6 +10,7 @@ import { fmtCount, fmtDate, fmtEur } from '../lib/format'
 import { AboutData, AboutSection, safeHref } from './AboutData'
 import { FlagRecord, PrintButton, memoPlain, usePrintedAt } from './PrintRecord'
 import { TopBar } from './TopBar'
+import { signInHref } from './session'
 import '../styles/batch.css'
 import '../styles/sweep-sample.css'
 
@@ -49,7 +50,7 @@ export function SweepSample() {
     setBusy(true)
     setBuyError(null)
     const r = await startSweepCheckout()
-    if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign('/signin')
+    if (!r.ok && r.error.message === 'sign_in_required') return window.location.assign(signInHref())
     if (r.ok) {
       window.location.assign(r.data.checkoutUrl)
       return
@@ -117,7 +118,7 @@ export function SweepSample() {
             {ev && (
               <p className="batch-progress ss-lede" data-lede>
                 A sample built from our public evaluation set of {fmtCount(ev.firms, 'firm')}: {fmtCount(ev.warned)} on the UK FCA warning list,{' '}
-                {fmtCount(ev.licensed)} licensed.
+                {fmtCount(ev.licensed)} licensed (their names withheld here).
               </p>
             )}
           </div>

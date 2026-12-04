@@ -7,7 +7,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
 import { PACKS, SALES_EMAIL, STARTER_CHECKS, SUPPORT_EMAIL } from '../../../server/packlist'
 import { fmtCount, fmtEur } from '../lib/format'
-import { useSession } from './session'
+import { useSession, signInHref } from './session'
 import { SWEEP_GETS } from './Pilot'
 import '../styles/account.css'
 
@@ -25,7 +25,7 @@ async function checkout(body: { pack: string } | { credits: number } | { product
     const r = await fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify('product' in body ? {} : body) })
     const d = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string }
     if (r.status === 401 || d.error === 'sign_in_required') {
-      window.location.assign('/signin')
+      window.location.assign(signInHref())
       return null
     }
     if (r.ok && d.checkoutUrl) {
@@ -71,7 +71,7 @@ export function StandardPlans() {
             what: fmtCount(welcomeChecks, 'check'),
             price: '€0',
             per: 'no card',
-            action: me ? null : { label: 'Sign in', run: () => navigate('/signin') },
+            action: me ? null : { label: 'Sign in', run: () => navigate(signInHref()) },
           },
         ]
       : []),

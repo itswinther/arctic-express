@@ -1,11 +1,10 @@
 // /pricing, /terms, /privacy (findings #2 and #20): plain text pages in the app's look. Prices come from
 // shared/contract.ts (what the app charges) and docs/PRICING.md (packs and plans priced but not sold in the app yet).
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../shared/contract'
+import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
 import { BRAND, pageTitle } from '../app/brand'
 import { fmtCount, fmtEur } from '../lib/format'
-import { buyPack, CreditCount } from './NewCheck'
 import { SiteFooter } from './SiteFooter'
 import { TopBar, useHasCredits } from './TopBar'
 import { StandardPlans, SupportLine, SweepOffer } from './PricingPlans'
@@ -34,8 +33,6 @@ function Page({ title, screen, children, aside }: { title: ReactNode; screen: st
 }
 
 export function Pricing() {
-  const [error, setError] = useState<string | null>(null)
-  const [n, setN] = useState(CREDIT_PURCHASE.defaultCredits)
   const hasCredits = useHasCredits()
   return (
     <Page
@@ -53,19 +50,6 @@ export function Pricing() {
           <p className="legal-note">
             <Link to="/proof">How well it works →</Link>
           </p>
-          <h2 className="legal-h2">Two units</h2>
-          <dl className="legal-rows">
-            <div>
-              <dt>Check</dt>
-              <dd className="num">{fmtEur(PER_CHECK)}</dd>
-              <dd className="legal-row-note">One business reviewed once: {fmtCount(CREDITS_PER_VERIFICATION, 'prepaid CREEM credit')}</dd>
-            </div>
-            <div>
-              <dt>Monitoring</dt>
-              <dd className="num">{fmtEur(MONITORING_PRICE_EUR)} / merchant / month</dd>
-              <dd className="legal-row-note">An approved merchant&rsquo;s site, watched by Keenable Monitors; CREEM usage meter</dd>
-            </div>
-          </dl>
         </>
       }
     >
@@ -74,18 +58,6 @@ export function Pricing() {
         merchant&rsquo;s web history, minutes of analyst time per business, with a dated, sourced memo. A person still decides.
       </p>
       <StandardPlans />
-      <div className="legal-buy">
-        <CreditCount value={n} onChange={setN} label="Any number of checks" />
-        <button type="button" className="cta" onClick={() => void buyPack(setError, n)} data-buy>
-          Buy {fmtCount(n, 'check')} · {fmtEur(n * PER_CHECK)} + VAT
-        </button>
-        <span className="legal-note">Any number from {CREDIT_PURCHASE.minCredits} to {CREDIT_PURCHASE.maxCredits} at {fmtEur(PER_CHECK)} each.</span>
-        {error && (
-          <p className="legal-error" role="alert">
-            {error}
-          </p>
-        )}
-      </div>
       <SupportLine />
     </Page>
   )

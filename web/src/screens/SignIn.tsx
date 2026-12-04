@@ -2,11 +2,11 @@
 // the server's signIn(email): the CREEM customer and its free checks are made on the first one (server/accounts.ts).
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { useSession } from './session'
+import { safeNext, useSession } from './session'
 import { fmtCount } from '../lib/format'
 import '../styles/account.css'
 
-const GIS_SRC = 'https://accounts.google.com/gsi/client'
+const GIS_SRC = 'https://accounts.google.com/gsi/client?hl=en' // the button's language: English, whatever the browser says
 let gisPromise: Promise<any> | undefined
 let initializedFor: string | undefined
 /** Called with each Google credential; the latest mounted button wins (one GIS init per page). */
@@ -58,8 +58,10 @@ export function GoogleButton({ size = 'medium', compact = false, onDone }: { siz
           })
           initializedFor = clientId
         }
-        ref.current.replaceChildren() // a re-run (deps change, StrictMode) must not leave a second button behind
-        google.accounts.id.renderButton(ref.current, {
+        // A fresh slot per render: an earlier render that finishes late lands in a detached slot, never as a second button.
+        const slot = document.createElement('div')
+        ref.current.replaceChildren(slot)
+        google.accounts.id.renderButton(slot, {
           type: compact ? 'icon' : 'standard', // icon only in a narrow top bar (phones)
           theme: 'filled_black',
           size,
@@ -167,9 +169,18 @@ export function EmailSignIn() {
 export default function SignInPage() {
   const { me, loaded, refresh, welcomeChecks } = useSession()
   const [welcomed, setWelcomed] = useState<number | undefined>()
+  const next = safeNext(new URLSearchParams(window.location.search).get('next'))
+  // sent here by "Run check": name the business they typed (from next=/?domain=…), shown as text only
+  const checking = next ? (new URL(next, window.location.origin).searchParams.get('domain') ?? '').slice(0, 80) || null : null
   useEffect(() => {
     if (!loaded) void refresh()
   }, [loaded, refresh])
+  // signed in and sent here from a checkout or a check: straight back to it (a moment later, so the welcome shows)
+  useEffect(() => {
+    if (!me || !next) return
+    const t = setTimeout(() => window.location.assign(next), welcomed ? 1200 : 0)
+    return () => clearTimeout(t)
+  }, [me, next, welcomed])
   return (
     <main className="signin-page">
       <div className="signin-card">
@@ -183,13 +194,20 @@ export default function SignInPage() {
               {me.email}
               {welcomed ? ` · ${fmtCount(welcomed, 'free check')} added` : ''}
             </p>
-            <Link to="/cases/new" className="cta">
-              Check a website <span className="arrow">→</span>
-            </Link>
+            {next ? (
+              <a href={next} className="cta">
+                Continue <span className="arrow">→</span>
+              </a>
+            ) : (
+              <Link to="/" className="cta">
+                Check a business <span className="arrow">→</span>
+              </Link>
+            )}
           </>
         ) : (
           <>
-            <h1 className="signin-h">Sign in to Tervas</h1>
+            <h1 className="signin-h">{checking ? `Sign in to check ${checking}` : 'Sign in to Tervas'}</h1>
+            {checking && <p className="signin-p">You get a dated, sourced memo of what changed on its website over the years.</p>}
             <p className="signin-p">{welcomeChecks > 0 ? `${welcomeChecks === 1 ? 'One free check' : `${welcomeChecks} free checks`} on your first sign-in. No card.` : 'Your checks, credits and invoices in one account.'}</p>
             <GoogleButton size="large" onDone={(r) => setWelcomed(r.welcomed)} />
             <EmailSignIn />

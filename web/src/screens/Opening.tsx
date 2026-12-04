@@ -56,8 +56,8 @@ export default function Opening() {
         <div className="home">
           <h1 className="home-h arrive">Check any business by its web history</h1>
           <p className="home-sub arrive" style={{ '--delay': '0.15s' } as React.CSSProperties}>
-            Every archived capture of its website, read by an agent: what changed, when, and the source for each finding. One CREEM
-            credit per check.
+            Every archived capture of its website, read by an agent: what changed, when, and the source for each finding. €1.50 a
+            check, your first one free.
           </p>
           <div className="home-check arrive" style={{ '--delay': '0.3s' } as React.CSSProperties}>
             <NewCheckForm balance={balance} size="large" />
