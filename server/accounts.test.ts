@@ -26,6 +26,10 @@ Object.assign(process.env, {
   KEENABLE_API_KEY: 'test',
   VERDA_INFERENCE_BASE: 'http://verda.fake/v1',
   VERDA_INFERENCE_API_KEY: 'test',
+  CREEM_WEBHOOK_SECRET: 'whsec_test',
+  TERVAS_SWEEPS_FILE: join(dir, 'sweeps.jsonl'),
+  TERVAS_PACKS_FILE: join(dir, 'packs.json'),
+  TERVAS_AUTH_FILE: join(dir, 'auth.json'),
 })
 writeFileSync(join(dir, 'test.env'), 'PUBLIC_SITE=on\n')
 delete process.env.WELCOME_CHECKS
@@ -38,6 +42,7 @@ const customers = new Map<string, { id: string; email: string }>()
 const created: string[] = []
 const balances: Record<string, number> = {}
 const txKeys = new Set<string>()
+const checkouts: Record<string, any> = {}
 let certFetches = 0
 globalThis.fetch = (async (input: any, init?: any) => {
   const u = new URL(String(input))
@@ -62,6 +67,11 @@ globalThis.fetch = (async (input: any, init?: any) => {
       const id = u.searchParams.get('customer_id')
       const c = [...customers.values()].find((x) => x.email === email || x.id === id)
       return c ? json(200, c) : json(404, { message: ['Customer not found'] })
+    }
+    if (u.pathname === '/v1/products') return json(200, { id: `prod_${body.external_id}` })
+    if (u.pathname === '/v1/checkouts' && (init?.method ?? 'GET') === 'GET') {
+      const ch = checkouts[u.searchParams.get('checkout_id') ?? '']
+      return ch ? json(200, ch) : json(404, { message: ['not found'] })
     }
     if (u.pathname === '/v1/customers/billing') return json(200, { customer_portal_link: `https://creem.io/test/portal/${body.customer_id}` })
     if (u.pathname === '/v1/customer-credits/accounts') {
@@ -249,7 +259,7 @@ assert.deepEqual(await (await get('/api/account/checks', B)).json(), [])
 assert.equal((await get('/api/account/checks')).status, 401)
 ok("4: B and signed-out get 404 on A's check (read, events, decision, approve, watch); A reads it; my checks lists only mine")
 
-// 5. GET /api/cases/search (the search box on plain /wow): public cases + the buyer's own checks, never another buyer's.
+// search. GET /api/cases/search (the search box on plain /wow): public cases + the buyer's own checks, never another buyer's.
 const search = async (q: string, cookie?: string) => ((await (await get(`/api/cases/search?q=${encodeURIComponent(q)}`, cookie)).json()) as any[])
 assert.deepEqual((await search('shop-a', A)).map((h) => h.id), [A_RUN], 'A finds its own check')
 assert.deepEqual(await search('shop-a', B), [], "B never finds A's check")
@@ -258,6 +268,87 @@ assert.deepEqual(await search(''), [])
 assert.ok((await search('a')).length <= 8, 'at most 8')
 for (const h of await search('a')) assert.deepEqual(Object.keys(h).sort().filter((k) => k !== 'companyName'), ['domain', 'id'])
 assert.equal((await get(`/api/cases/search?q=${'x'.repeat(101)}`)).status, 400)
-ok("5: case search: the buyer's own checks only for that buyer; at most 8; {id, domain, companyName}")
+ok("search: case search: the buyer's own checks only for that buyer; at most 8; {id, domain, companyName}")
+
+// ---------- rung 3 ----------
+const { createHmac } = await import('node:crypto')
+const { readFileSync, existsSync } = await import('node:fs')
+const { makeLoginToken, LINK_TTL_MS, _resetLinkLimits } = await import('./accounts.ts')
+const LOCAL = { host: 'localhost:8787' }
+
+// 2. Email link: start logs the link locally (no RESEND_API_KEY); verify signs in once; reused, tampered or expired -> 400.
+delete process.env.RESEND_API_KEY
+_resetLinkLimits()
+const logged: string[] = []
+const realLog = console.log
+console.log = (...a: unknown[]) => void logged.push(a.join(' '))
+const st = await full.request('/api/auth/start', { method: 'POST', headers: { ...LOCAL, 'content-type': 'application/json' }, body: JSON.stringify({ email: 'Bo@Shop.example' }) })
+console.log = realLog
+assert.equal(st.status, 200)
+const link = logged.join('\n').match(/http:\/\/localhost:5173\/api\/auth\/verify\?t=(\S+)/)
+assert.ok(link, 'link printed in the server log')
+const t = decodeURIComponent(link![1])
+const custBefore = customers.size
+const bad = async (tok: string, why: string) => {
+  const r = await full.request(`/api/auth/verify?t=${encodeURIComponent(tok)}`, { headers: LOCAL })
+  assert.equal(r.status, 400, why)
+  assert.equal(r.headers.get('set-cookie'), null, `${why}: no cookie`)
+}
+await bad(t.slice(0, -2) + (t.endsWith('AA') ? 'BB' : 'AA'), 'tampered signature')
+const [pl, sig] = t.split('.')
+const forged = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(pl, 'base64url').toString()), e: 'mallory@x.example' })).toString('base64url')
+await bad(`${forged}.${sig}`, 'tampered email')
+await bad(makeLoginToken('old@shop.example', Date.now() - LINK_TTL_MS - 1000), 'expired')
+await bad('garbage', 'garbage')
+assert.equal(customers.size, custBefore, 'no customer from a bad link')
+const v1 = await full.request(`/api/auth/verify?t=${encodeURIComponent(t)}`, { headers: LOCAL })
+assert.equal(v1.status, 303)
+assert.match(v1.headers.get('location') ?? '', /^\/account/)
+const boCookie = cookieOf(v1)
+const bo = buyerFromCookie(boCookie)!
+assert.equal(customers.get('bo@shop.example')?.id, bo, 'the CREEM customer of that email')
+await bad(t, 'reused link')
+for (let i = 0; i < 9; i++) await full.request('/api/auth/start', { method: 'POST', headers: { ...LOCAL, 'content-type': 'application/json' }, body: JSON.stringify({ email: 'flood@shop.example' }) })
+assert.equal((await full.request('/api/auth/start', { method: 'POST', headers: { ...LOCAL, 'content-type': 'application/json' }, body: JSON.stringify({ email: 'x@shop.example' }) })).status, 429, '10 per IP an hour')
+const pubStart = await full.request('/api/auth/start', { method: 'POST', headers: { ...PUB, 'content-type': 'application/json' }, body: JSON.stringify({ email: 'p@shop.example' }) })
+assert.equal(pubStart.status, 503, 'public site without Resend: email sign-in unavailable, never a silent log')
+ok('2: email link logged locally; verify signs in once (303 + cookie, same CREEM customer); reused, tampered, expired -> 400, no cookie, no customer; rate limited')
+
+// 5. Buying lands on the signed-in customer once, even when the webhook and /confirm both arrive (packs and the sweep).
+const { ensurePackProduct, PACKS } = await import('./packs.ts')
+const { ensureSweepProduct } = await import('./credits.ts')
+const teamProd = await ensurePackProduct(PACKS.find((p) => p.id === 'team')!)
+const sweepProd = await ensureSweepProduct()
+const accBo = `acc_${bo.replace(/^cust_/, '')}`
+const before5 = balances[accBo] ?? 0
+const webhook = (id: string, evt: string) => {
+  const raw = JSON.stringify({ id: evt, eventType: 'checkout.completed', object: { id } })
+  return full.request('/api/webhooks/creem', { method: 'POST', headers: { ...LOCAL, 'content-type': 'application/json', 'creem-signature': createHmac('sha256', 'whsec_test').update(raw).digest('hex') }, body: raw })
+}
+const confirm = (id: string) => full.request('/api/credits/confirm', { method: 'POST', headers: { ...LOCAL, 'content-type': 'application/json' }, body: JSON.stringify({ checkoutId: id }) })
+checkouts.ch_t1 = { id: 'ch_t1', status: 'completed', customer: { id: bo, email: 'bo@shop.example' }, product: teamProd, units: 1 }
+assert.equal((await webhook('ch_t1', 'evt_1')).status, 200)
+assert.equal((await confirm('ch_t1')).status, 200)
+assert.equal((await webhook('ch_t1', 'evt_1b')).status, 200) // CREEM retry with a new event id
+assert.equal(balances[accBo], before5 + 100, 'Team pack: 100 credits once')
+checkouts.ch_s1 = { id: 'ch_s1', status: 'completed', customer: { id: bo, email: 'bo@shop.example' }, product: sweepProd, units: 1 }
+assert.equal((await confirm('ch_s1')).status, 200)
+assert.equal((await webhook('ch_s1', 'evt_2')).status, 200)
+assert.equal(balances[accBo], before5 + 350, 'sweep: 250 credits once')
+const sweepLines = existsSync(process.env.TERVAS_SWEEPS_FILE!) ? readFileSync(process.env.TERVAS_SWEEPS_FILE!, 'utf8').trim().split('\n') : []
+assert.equal(sweepLines.length, 1)
+assert.equal(JSON.parse(sweepLines[0]).customerId, bo)
+const meBo = (await (await full.request('/api/me', { headers: { ...LOCAL, cookie: boCookie } })).json()) as any
+assert.equal(meBo.balance, balances[accBo])
+ok('5: checkout.completed webhook and /confirm grant once (Team 100, sweep 250 + one sweeps.jsonl line) on the signed-in customer')
+
+// 6. The billing portal opens for the signed-in customer only (a body naming another customer is ignored).
+assert.equal((await full.request('/api/account/portal', { method: 'POST', headers: { ...PUB, 'content-type': 'application/json' }, body: '{}' })).status, 401)
+const otherPortal = await full.request('/api/account/portal', { method: 'POST', headers: { ...PUB, 'content-type': 'application/json', cookie: A }, body: JSON.stringify({ customerId: bo }) })
+assert.equal(otherPortal.status, 403, 'naming another customer is refused')
+const portal = await full.request('/api/account/portal', { method: 'POST', headers: { ...PUB, 'content-type': 'application/json', cookie: A }, body: '{}' })
+assert.equal(portal.status, 200)
+assert.equal(((await portal.json()) as any).url, 'https://creem.io/test/portal/cust_aaaa1')
+ok('6: portal link only for the signed-in customer (401 signed out, 403 naming another customer)')
 
 console.log(`PASS ${passed} accounts checks`)

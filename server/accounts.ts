@@ -4,7 +4,7 @@
 // Sign in with Google: the GIS ID token (RS256 JWT) is checked here against Google's published keys with node:crypto
 // (aud = GOOGLE_CLIENT_ID, iss = accounts.google.com, not expired, email_verified). Routes: a Hono sub-app mounted under
 // /api by one line in server/index.ts. Local cache of email <-> customer: data/runtime/accounts.json (gitignored).
-import { createPublicKey, verify as verifySig, type KeyObject } from 'node:crypto'
+import { createPublicKey, randomBytes, timingSafeEqual, verify as verifySig, type KeyObject } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { Hono, type Context } from 'hono'
@@ -12,10 +12,13 @@ import { CREDITS_PER_VERIFICATION } from '../shared/contract.ts'
 import * as creem from './clients/creem.ts'
 import { getBalance } from './credits.ts'
 import { creemConfig, envOptional } from './env.ts'
-import { BUYER_COOKIE, buyerCookie, buyerFromCookie } from './session.ts'
+import { BUYER_COOKIE, buyerCookie, buyerFromCookie, signFor } from './session.ts'
+import { emailConfigured, sendEmail } from './clients/email.ts'
+import { viaTunnel } from './monitors.ts'
+import { PublicRateLimiter } from './public.ts'
 import { accessView, runsOf } from './ownership.ts'
 import { loadVerification } from './persist.ts'
-import { ID_MAX } from './security.ts'
+import { clientIp, ID_MAX, upstreamMessage } from './security.ts'
 
 // ---------- settings ----------
 /** Free checks for every new verified email: 1, so a visitor can try one check (owner 2026-12-04 11:10). WELCOME_CHECKS overrides. */
@@ -265,7 +268,14 @@ async function me(customerId: string): Promise<Me> {
 export const accountRoutes = new Hono()
 
 /** What the web app needs to draw the sign-in button (the client id is public by design). */
-accountRoutes.get('/auth/config', (c) => c.json({ googleClientId: googleClientId() ?? null, welcomeChecks: welcomeCredits() / CREDITS_PER_VERIFICATION }))
+accountRoutes.get('/auth/config', (c) =>
+  c.json({
+    googleClientId: googleClientId() ?? null,
+    welcomeChecks: welcomeCredits() / CREDITS_PER_VERIFICATION,
+    // Email links are offered when Resend can send them, or locally (the link is printed in the server log).
+    emailSignIn: emailConfigured() || !viaTunnel((n) => c.req.header(n)),
+  }),
+)
 
 accountRoutes.get('/me', async (c) => {
   const id = signedInCustomer(c)
@@ -324,4 +334,136 @@ accountRoutes.get('/account/checks', (c) => {
         }
       }),
   )
+})
+
+// ---------- rung 3: CREEM billing portal (invoices, company name and address), signed-in customer only ----------
+accountRoutes.post('/account/portal', async (c) => {
+  const id = signedInCustomer(c)
+  if (!id) return c.json({ error: 'sign_in_required' }, 401)
+  try {
+    return c.json({ url: await portalLink(id) })
+  } catch (e) {
+    return c.json({ error: upstreamMessage(c, e) }, 502)
+  }
+})
+
+// ---------- rung 3: sign in by email link (for people without Google) ----------
+// POST /api/auth/start {email}: an HMAC-signed, single-use link valid 15 minutes, mailed through Resend (or printed in
+// the server log when RESEND_API_KEY is unset). It always answers the same, so nobody can probe which emails have
+// accounts. GET /api/auth/verify?t=…: checks the token, burns its nonce, signIn(email), sets the cookie, opens /account.
+export const LINK_TTL_MS = 15 * 60_000
+const authFile = () => process.env.TERVAS_AUTH_FILE ?? join(process.cwd(), 'data', 'runtime', 'auth.json')
+interface AuthState {
+  used: Record<string, number> // nonce -> expiry (ms); pruned once expired
+}
+function loadAuth(): AuthState {
+  try {
+    return existsSync(authFile()) ? { used: {}, ...(JSON.parse(readFileSync(authFile(), 'utf8')) as Partial<AuthState>) } : { used: {} }
+  } catch {
+    return { used: {} }
+  }
+}
+function saveAuth(a: AuthState): void {
+  const f = authFile()
+  mkdirSync(dirname(f), { recursive: true })
+  const tmp = `${f}.${process.pid}.tmp`
+  writeFileSync(tmp, JSON.stringify(a), { mode: 0o600 })
+  renameSync(tmp, f)
+}
+
+export function makeLoginToken(email: string, now = Date.now()): string {
+  const payload = Buffer.from(JSON.stringify({ e: email, n: randomBytes(16).toString('hex'), x: now + LINK_TTL_MS })).toString('base64url')
+  return `${payload}.${signFor('login', payload)}`
+}
+
+export class LinkError extends Error {}
+/** The email in a valid, unused, unexpired token; marks it used (single use). Throws LinkError otherwise. */
+export function redeemLoginToken(token: unknown, now = Date.now()): string {
+  if (typeof token !== 'string' || token.length > 600) throw new LinkError('not a sign-in link')
+  const dot = token.lastIndexOf('.')
+  if (dot < 0) throw new LinkError('not a sign-in link')
+  const payload = token.slice(0, dot)
+  const got = Buffer.from(token.slice(dot + 1))
+  const want = Buffer.from(signFor('login', payload))
+  if (got.length !== want.length || !timingSafeEqual(got, want)) throw new LinkError('this link was changed')
+  let p: { e?: unknown; n?: unknown; x?: unknown }
+  try {
+    p = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
+  } catch {
+    throw new LinkError('not a sign-in link')
+  }
+  const email = normalizeEmail(p.e)
+  if (!email || typeof p.n !== 'string' || typeof p.x !== 'number') throw new LinkError('not a sign-in link')
+  if (p.x < now) throw new LinkError('this link has expired')
+  const a = loadAuth()
+  for (const [n, x] of Object.entries(a.used)) if (x < now) delete a.used[n]
+  if (a.used[p.n]) throw new LinkError('this link was already used')
+  a.used[p.n] = p.x
+  saveAuth(a)
+  return email
+}
+
+// 3 links per email and 10 per IP an hour (spec); counted on every start, also locally, so the tests see them.
+const perEmail = new PublicRateLimiter(3, 3600_000, 100_000, 3600_000)
+const perIp = new PublicRateLimiter(10, 3600_000, 500, 3600_000)
+/** Tests only. */
+export function _resetLinkLimits(): void {
+  Object.assign(perEmail, new PublicRateLimiter(3, 3600_000, 100_000, 3600_000))
+  Object.assign(perIp, new PublicRateLimiter(10, 3600_000, 500, 3600_000))
+}
+
+/** Where the link points: the public host it was asked from (tervas.app), else APP_BASE_URL, else the dev web app. */
+function appBase(c: Context): string {
+  const host = (c.req.header('host') ?? '').toLowerCase()
+  if (viaTunnel((n) => c.req.header(n)) && /^(www\.)?tervas\.app$/.test(host)) return `https://${host}`
+  return (envOptional('APP_BASE_URL') ?? 'http://localhost:5173').replace(/\/$/, '')
+}
+
+accountRoutes.post('/auth/start', async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as { email?: unknown }
+  const email = normalizeEmail(body?.email)
+  if (!email) return c.json({ error: 'not a valid email' }, 400)
+  const answer = { ok: true, message: 'Check your inbox for a sign-in link.' }
+  const tunnel = viaTunnel((n) => c.req.header(n))
+  if (tunnel && !emailConfigured()) return c.json({ error: 'email_sign_in_unavailable' }, 503)
+  if (!perIp.take(tunnel ? clientIp(c) : 'local').ok) return c.json({ error: 'rate_limited', retryAfterS: 3600 }, 429)
+  if (!perEmail.take(email).ok) return c.json(answer) // same answer: no probing, no flooding one inbox
+  const link = `${appBase(c)}/api/auth/verify?t=${encodeURIComponent(makeLoginToken(email))}`
+  if (!emailConfigured()) {
+    console.log(`sign-in link for ${email} (RESEND_API_KEY unset, not sent): ${link}`)
+    return c.json(answer)
+  }
+  try {
+    await sendEmail({
+      to: email,
+      subject: 'Your Tervas sign-in link',
+      text: `Sign in to Tervas: ${link}\n\nThe link works once and expires in 15 minutes. If you did not ask for it, ignore this email.`,
+      html: `<p>Sign in to Tervas:</p><p><a href="${link}">Sign in</a></p><p>The link works once and expires in 15 minutes. If you did not ask for it, ignore this email.</p>`,
+    })
+  } catch (e) {
+    console.error('sign-in email not sent:', (e as Error).message)
+    return c.json({ error: 'email_not_sent' }, 502)
+  }
+  return c.json(answer)
+})
+
+const linkPage = (msg: string) =>
+  `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tervas sign-in</title><body style="background:#0b0d10;color:#ece8e1;font:16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><main style="max-width:28rem;padding:24px"><h1 style="font-size:28px">This sign-in link does not work</h1><p style="color:#8a8f98">${msg}. Ask for a new one.</p><p><a href="/signin" style="color:#ff5a36">Sign in again</a></p></main>`
+
+accountRoutes.get('/auth/verify', async (c) => {
+  let email: string
+  try {
+    email = redeemLoginToken(c.req.query('t'))
+  } catch (e) {
+    if (e instanceof LinkError) return c.html(linkPage(e.message), 400)
+    throw e
+  }
+  try {
+    const r = await signIn(email, { via: 'email' })
+    c.header('Set-Cookie', r.cookie)
+    return c.redirect(r.welcomed > 0 ? `/account?welcome=${r.welcomed / CREDITS_PER_VERIFICATION}` : '/account', 303)
+  } catch (e) {
+    console.error('email sign-in failed', (e as Error).message)
+    return c.html(linkPage('We could not open your account just now'), 503)
+  }
 })

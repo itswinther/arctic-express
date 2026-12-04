@@ -1,7 +1,7 @@
 // One company as a tree: trunk and crown grown from its web-history age. Scrolling cuts a cross-section
 // out of the trunk and brings it towards the camera; its rings are the captures of the website, oldest at the
 // centre, and a ruler etched on the face marks the years. Scarred rings are the findings.
-import { useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html, Text } from '@react-three/drei'
@@ -50,6 +50,7 @@ export interface Layout {
   overview: View
   cut: View
 }
+
 
 export function specimenLayout(model: TreeModel): Layout {
   const shape = growTree(model.ageYears, model.seed)
@@ -381,10 +382,13 @@ export function Specimen({
     <meshBasicMaterial name={name} color={color} transparent opacity={opacity} depthWrite={false} toneMapped={false} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} userData={{ baseOpacity: opacity }} />
   )
   const label = (text: string, x: number, z: number, size: number, color: string, opacity: number, anchorX: 'left' | 'center' = 'center') => (
+    // Own boundary: the label font must never hold back the first frame (the hand-over veil waits for it).
+    <Suspense fallback={null}>
     <Text font={monoFont} fontSize={size} position={[x, top, z]} rotation={[-Math.PI / 2, 0, 0]} anchorX={anchorX} anchorY="middle">
-      {text}
-      {etched('etched-label', color, opacity)}
-    </Text>
+        {text}
+        {etched('etched-label', color, opacity)}
+      </Text>
+    </Suspense>
   )
 
   return (
@@ -395,7 +399,9 @@ export function Specimen({
         <points geometry={crown} material={crownMat} />
         <ScarNotches model={model} shape={shape} primary={primary} />
       </group>
-      <DegreeDial radius={Math.max(1.1 * k, shape.trunkRadius * 6)} opacity={0.35} />
+      <Suspense fallback={null}>
+        <DegreeDial radius={Math.max(1.1 * k, shape.trunkRadius * 6)} opacity={0.35} />
+      </Suspense>
       {tag && (
         <group ref={tagAnchor} position={[0, Math.max(shape.height, 1.4 * k) + 0.35 * k, 0]}>
           <Html center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>

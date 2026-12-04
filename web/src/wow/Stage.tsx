@@ -49,6 +49,15 @@ function ReadyWhenDrawn() {
   return null
 }
 
+/** Hand-over from the forest: velocity decay time constant and the ease to the overview framing (s). */
+const HANDOVER_TAU = 0.6
+const HANDOVER_EASE = 2
+/** Smoothstep with zero speed at both ends, so the camera neither jumps at the seam nor stops abruptly. */
+const smooth = (x: number) => {
+  const t = Math.min(Math.max(x, 0), 1)
+  return t * t * t * (t * (t * 6 - 15) + 10)
+}
+
 const ease = (x: number) => {
   const t = Math.min(Math.max(x, 0), 1)
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
@@ -57,6 +66,8 @@ const ease = (x: number) => {
 export interface Views {
   overview: View
   cut: View
+  /** The story tree's shape (its full height frames the forest's hand-over pose). */
+  shape?: { height: number; wood?: THREE.BufferGeometry }
   /** Both trees side by side (press C), whole and cut. */
   compare?: { overview: View; cut: View }
 }
@@ -102,12 +113,29 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
     const v = st.compare && views.compare ? views.compare : views
     const focus = new THREE.Vector3().lerpVectors(v.overview.focus, v.cut.focus, p)
     let distance = THREE.MathUtils.lerp(v.overview.distance, v.cut.distance, p)
+    // Hand-over from the forest: start at exactly the forest's last camera (its azimuth, polar, look-at height and the
+    // distance at which the tree fills the same share of the viewport), keep orbiting at its angular velocity while
+    // that decays (time constant HANDOVER_TAU, ~2 s to rest), and ease distance, look-at and polar to the overview
+    // framing over HANDOVER_EASE s. The veil fades over the first 350 ms of this motion.
+    const h = st.handover && !st.compare && !reducedMotion ? st.handover : null
+    const handAz = h ? h.azimuth + h.azimuthVel * HANDOVER_TAU * (1 - Math.exp(-t / HANDOVER_TAU)) : 0
+    const settle = h ? smooth(t / HANDOVER_EASE) : 1
+    const handing = !!h && t < HANDOVER_EASE && !dragging.current
+    if (h && settle < 1) {
+      // The tree as drawn: the top of its wood (branch tips), not the invisible leaf cards above them.
+      const wood = views.shape?.wood
+      if (wood && !wood.boundingBox) wood.computeBoundingBox()
+      const treeH = Math.max(wood?.boundingBox?.max.y ?? views.shape?.height ?? v.overview.focus.y / 0.46, 0.05)
+      const d0 = treeH / (Math.max(h.heightFrac, 0.05) * 2 * Math.tan((15 * Math.PI) / 180))
+      focus.lerpVectors(new THREE.Vector3(v.overview.focus.x, h.focusY * treeH, v.overview.focus.z), focus, settle)
+      distance = THREE.MathUtils.lerp(d0, distance, settle)
+    }
     if (st.selected) distance *= 0.92
     // Intro: start lower and closer, rise with the tree.
     focus.y *= 0.55 + 0.45 * intro
     distance *= 0.82 + 0.18 * intro
 
-    const k = first.current || reducedMotion ? 1 : 1 - Math.exp(-3.5 * dt)
+    const k = first.current || reducedMotion || handing ? 1 : 1 - Math.exp(-3.5 * dt)
     first.current = false
     controls.target.lerp(focus, k)
     lookAt.copy(controls.target)
@@ -117,8 +145,11 @@ function CameraRig({ views, reducedMotion, lookAt }: { views: Views; reducedMoti
     const idle = !dragging.current && performance.now() - lastInput.current > 2600
     if (idle) {
       const breathe = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.2) * 0.06
-      const wantAz = HOME_AZ + 0.12 - (1 - intro) * 0.35 + breathe
-      const wantPolar = THREE.MathUtils.lerp(1.3, 1.36, p) - (1 - intro) * 0.12
+      // After a hand-over, home is where the forest's motion came to rest (no swing back to HOME_AZ this visit).
+      const home = h ? handAz : HOME_AZ + 0.12
+      let wantAz = home - (1 - intro) * 0.35 + breathe * (h ? smooth(t / HANDOVER_EASE) : 1)
+      let wantPolar = THREE.MathUtils.lerp(1.3, 1.36, p) - (1 - intro) * 0.12
+      if (h && settle < 1) wantPolar = THREE.MathUtils.lerp(h.polar, wantPolar, settle)
       const kk = t < 4 ? 1 : 1 - Math.exp(-1.4 * dt)
       sph.theta += (wantAz - sph.theta) * kk
       sph.phi += (wantPolar - sph.phi) * kk

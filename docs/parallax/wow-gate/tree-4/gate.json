@@ -1,0 +1,115 @@
+{
+  "url": "http://localhost:5173/wow?case=v_shumbazs.com_202612031019&quality=high&gate=1",
+  "viewport": "1440x900",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+  "fps": 60,
+  "capFps": 60,
+  "headed": false,
+  "firstMotionMs": 1637,
+  "scene": {
+    "drawCalls": 1,
+    "triangles": 1,
+    "meshes": 43,
+    "defaultMaterials": [],
+    "defaultMaterialCount": 0
+  },
+  "shots": [
+    "docs/parallax/wow-gate/tree-4/01-grown.png",
+    "docs/parallax/wow-gate/tree-4/02-turned.png",
+    "docs/parallax/wow-gate/tree-4/03-cut.png",
+    "docs/parallax/wow-gate/tree-4/04-readout-at-scar.png",
+    "docs/parallax/wow-gate/tree-4/05-evidence.png",
+    "docs/parallax/wow-gate/tree-4/06-back.png",
+    "docs/parallax/wow-gate/tree-4/07-compare.png",
+    "docs/parallax/wow-gate/tree-4/08-compare-cut.png"
+  ],
+  "video": "docs/parallax/wow-gate/tree-4/run.webm",
+  "steps": "docs/parallax/wow-steps.json",
+  "checks": [
+    {
+      "name": "steps file found",
+      "pass": true,
+      "value": "docs/parallax/wow-steps.json",
+      "note": "the interaction lane writes it; leave out --steps until it exists",
+      "alwaysNote": false
+    },
+    {
+      "name": "canvas present",
+      "pass": true,
+      "value": 1,
+      "note": "",
+      "alwaysNote": false
+    },
+    {
+      "name": "scene moves within 3000 ms",
+      "pass": true,
+      "value": 1637,
+      "note": "overlays are hidden and only frames after the loader is down count",
+      "alwaysNote": false
+    },
+    {
+      "name": "loading state designed",
+      "pass": true,
+      "value": "seen",
+      "note": "a [data-wow-loading] element shows before the first motion, unless motion starts within 1 s",
+      "alwaysNote": false
+    },
+    {
+      "name": "frame rate >= 50",
+      "pass": true,
+      "value": 60,
+      "note": "cap here 60 fps; headless, indicative only: confirm with --headed on the demo laptop; ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+      "alwaysNote": true
+    },
+    {
+      "name": "loading state gone",
+      "pass": true,
+      "value": null,
+      "note": "[data-wow-loading] is still visible after the scene started",
+      "alwaysNote": false
+    },
+    {
+      "name": "no default materials",
+      "pass": true,
+      "value": [],
+      "note": "unnamed, untextured, pure-white materials (the three.js default); name a material that is plain on purpose",
+      "alwaysNote": false
+    },
+    {
+      "name": "no placeholder text",
+      "pass": true,
+      "value": [],
+      "note": "",
+      "alwaysNote": false
+    },
+    {
+      "name": "control hint visible",
+      "pass": true,
+      "value": null,
+      "note": "[data-wow-hint]",
+      "alwaysNote": false
+    },
+    {
+      "name": "way back visible",
+      "pass": true,
+      "value": null,
+      "note": "[data-wow-back]",
+      "alwaysNote": false
+    },
+    {
+      "name": "20-second path runs",
+      "pass": true,
+      "value": "29 steps",
+      "note": "docs/parallax/wow-steps.json",
+      "alwaysNote": true
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "value": [],
+      "note": "",
+      "alwaysNote": false
+    }
+  ],
+  "result": "PASS"
+}

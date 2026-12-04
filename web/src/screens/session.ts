@@ -14,6 +14,7 @@ interface SessionState {
   loaded: boolean
   googleClientId: string | null
   welcomeChecks: number
+  emailSignIn: boolean
   refresh: () => Promise<void>
   signInWithGoogle: (credential: string) => Promise<{ ok: boolean; welcomed?: number; error?: string }>
   signOut: () => Promise<void>
@@ -35,11 +36,12 @@ export const useSession = create<SessionState>((set, get) => ({
   loaded: false,
   googleClientId: null,
   welcomeChecks: 1,
+  emailSignIn: false,
   refresh: async () => {
     if (!configLoaded) {
       configLoaded = true
-      const cfg = await getJson<{ googleClientId: string | null; welcomeChecks: number }>('/api/auth/config')
-      if (cfg) set({ googleClientId: cfg.googleClientId, welcomeChecks: cfg.welcomeChecks })
+      const cfg = await getJson<{ googleClientId: string | null; welcomeChecks: number; emailSignIn?: boolean }>('/api/auth/config')
+      if (cfg) set({ googleClientId: cfg.googleClientId, welcomeChecks: cfg.welcomeChecks, emailSignIn: cfg.emailSignIn === true })
     }
     const me = await getJson<Me | null>('/api/me')
     set({ me, loaded: true })

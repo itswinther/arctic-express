@@ -6,6 +6,7 @@ import Proof from '../screens/Proof'
 import CaseView from '../screens/CaseView'
 import CreditsReturn from '../screens/CreditsReturn'
 import SignInPage from '../screens/SignIn'
+import Account from '../screens/Account'
 import { Pricing, Privacy, Terms } from '../screens/Legal'
 import { BatchNew, BatchQueue } from '../screens/Batch'
 import { Sweep } from '../screens/Pilot'
@@ -31,6 +32,7 @@ export function App() {
               <Route path="/cases/:id" element={<CaseView />} />
               <Route path="/credits/return" element={<CreditsReturn />} />
               <Route path="/signin" element={<SignInPage />} />
+              <Route path="/account" element={<Account />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/sweep" element={<Sweep />} />
               <Route path="/sweep/sample" element={<SweepSample />} />

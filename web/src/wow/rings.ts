@@ -68,7 +68,14 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
   const last = sorted.length ? Date.parse(sorted[sorted.length - 1].capturedAt) : endOfAll
   const t0first = first
   // A live run only knows the captures read so far: the tree is as old as they are, plus a sliver for the newest ring.
-  const t1 = live ? last + Math.max((last - t0first) * 0.04, 7 * 24 * 3600 * 1000) : Math.max(endOfAll, last)
+  const DAY = 24 * 3600 * 1000
+  // The face spans the site's own history, first to newest capture plus a sliver for the newest ring, so the outermost
+  // capture sits near the bark however short the history is (pass 5: 3 captures crowded the centre of an empty disc).
+  // A live run only knows the captures read so far, likewise.
+  const t1 = sorted.length
+    ? last + Math.max((last - t0first) * (live ? 0.04 : 0.06), live ? 7 * DAY : 3 * DAY)
+    : endOfAll
+  const tEnd = live ? t1 : Math.max(endOfAll, last)
   // A history shorter than ~2 months (a site first captured days ago) would crush every line and scar into the pith:
   // the face then spans the last 60 days, so its capture(s) and scars sit out towards the bark where they can be seen.
   const MIN_SPAN = 60 * 24 * 3600 * 1000
@@ -104,14 +111,16 @@ export function toTreeModel(v: Verification, layers: Layer[] = v.layers): TreeMo
     id: v.id,
     name: v.companyName ?? sorted[sorted.length - 1]?.facts.companyName ?? v.domain,
     domain: v.domain,
-    ageYears: sorted.length ? (t1 - first) / YEAR_MS : 0,
+    ageYears: sorted.length ? (tEnd - first) / YEAR_MS : 0,
     rings,
     years,
     flagCount: rings.reduce((n, r) => n + r.flags.length, 0),
     scars: rings.flatMap((r) =>
       r.flags.map((f) => ({
-        // A finding's own date, kept inside its capture's span so it never lands on another ring.
-        radius: Math.min(Math.max(toR(f.at ? Date.parse(f.at) : r.start), r.at), Math.max(r.outer, r.at)),
+        // On its capture's own line: the disc shows exactly one ring per capture, and a scar only lights a ring that
+        // holds a finding (a band per finding date read as extra rings: 7 bands on a 3-capture site). The finding's own
+        // date is in the HUD.
+        radius: r.at,
         severity: f.severity,
         ring: r.index,
       })),

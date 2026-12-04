@@ -12,10 +12,13 @@ Lead rules: the task brief from mik (09:45) in the lead session; ownership and c
 
 - 10:25 pass 2 from mik's own test (0d426ff): companies sidebar by group (filter, hover = focus, click = fly-in + card); ↑↓ choose, ←→ groups, Enter opens the rings at /wow?case=<id>&play=full&from=forest (whole log ring by ring, "← Forest"); clicks on a scar band keep the card; captions readable from any angle; card: findings, Open rings, Check again now (notice: 1 check credit, €1.50 from CREDIT_PACK) → /cases/new?domain=, Watch this merchant · €0.50/month (POST /api/monitors, enabled only on API data), "Check your whole merchant list →" /sweep. Fixture: 63 trees, real ring dates; the 63 evaluated runs are static at web/public/wow/runs/ (copied from evidence/runs) and /wow loads them. Gates: tree-2 PASS; forest-2 all ok but the 2 API 404s. Store gained focus/openRequest.
 
+- 11:35 Forest RUNG 2 verified on real data (local): /forest on GET /api/forest (82 trees) + /api/watchlist + SSE. "Watch this merchant" on holvi.com → POST /api/monitors 200 (real Keenable monitor mon_17014bdf…, holvi.com in Watching). Dev replay POST /api/monitors/holvi.com/replay → SSE alert → rail "Site changed after approval", 72 h clock 71:59:58, LIVE line, holvi 12 → 13 captures; no console errors (docs/parallax/wow-gate/rung-2-live/). Undo for rehearsals: DELETE /api/monitors/holvi.com (dev). Hand-over forest → /wow (Enter, Enter) with the camera record HANDOVER_KEY (a3c5530); /wow opens on the whole tree with a "Scroll to cut the log" arrow (c62a62a). /forest mounted + Forest in the site TopBar (9024b54, mik's direct ask). Open: ~430 ms black veil at the seam (new WebGL context), captions sometimes behind trees.
+
 ## Waiting on other lanes
 - winther: /cases/new?domain= prefill; what POST /api/monitors needs (auth?); GET /api/forest, /api/watchlist, SSE /api/watchlist/events, POST review (contract on main); the /forest route + nav link.
 
-## Next (rung 2, due 14:00)
+## Next (rung 2 done 11:35; now)
+0. /wow search box on bare /wow (winther's request via mik; TREE worker, ~12:30); then 13:00 judge + critic.
 1. When the routes land: re-run the gate (below) until PASS; run `?livetest` against the real SSE stream and Review endpoint; demo: flip the Kuusela Oak Works demo merchant, its tree scars live.
 2. When /forest is mounted: gate `http://localhost:5173/forest?quality=high` instead of the dev harness.
 3. 13:00: parallax-judge (cold) + parallax-critic (informed) on the deployed app against the new criteria, headless; save reports word for word to docs/parallax/judge-report-<n>.md / critic-report-<n>.md.

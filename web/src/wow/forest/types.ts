@@ -54,3 +54,23 @@ export interface ForestHudProps {
 
 /** Groups front to back: watched merchants in front, then the open cases, then the evaluated firms. */
 export const GROUP_ORDER: TreeGroup[] = ['watching', 'case', 'young_licensed', 'licensed', 'warned']
+
+/**
+ * Camera hand-over from the forest to the tree view (/wow?case=…&from=forest), so the move is one continuous shot.
+ * WORLD writes it to sessionStorage[HANDOVER_KEY] at the end of the dissolve; /wow reads it once on arrival, starts its
+ * camera at exactly this pose (relative to its own tree) and carries the motion on. Angles in radians, three.js Spherical
+ * convention around the tree's trunk axis; heightFrac = the tree's full height / the viewport height it filled.
+ */
+export const HANDOVER_KEY = 'tervas.forest.handover'
+export interface Handover {
+  verificationId: string
+  azimuth: number
+  polar: number
+  /** Look-at point height as a fraction of the tree height (0 = base, 1 = top). */
+  focusY: number
+  heightFrac: number
+  /** Camera angular velocity at hand-over (rad/s) so /wow continues the motion instead of starting from rest. */
+  azimuthVel: number
+  /** Date.now() when written; /wow ignores a record older than 10 s. */
+  at: number
+}

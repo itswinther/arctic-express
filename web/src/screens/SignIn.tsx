@@ -1,6 +1,6 @@
 // Sign in with Google (Google Identity Services, popup) and the signed-in chip in the top bar. Every sign-in ends in
 // the server's signIn(email): the CREEM customer and its free checks are made on the first one (server/accounts.ts).
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useSession } from './session'
 import { fmtCount } from '../lib/format'
@@ -117,6 +117,51 @@ export function AccountChip() {
   )
 }
 
+/** "Email me a sign-in link" for people without Google (POST /api/auth/start; the link works once, 15 minutes). */
+export function EmailSignIn() {
+  const enabled = useSession((s) => s.emailSignIn)
+  const [email, setEmail] = useState('')
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [note, setNote] = useState('')
+  if (!enabled) return null
+  const send = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!email.trim() || state === 'sending') return
+    setState('sending')
+    try {
+      const r = await fetch('/api/auth/start', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email.trim() }) })
+      if (r.ok) {
+        setState('sent')
+        setNote(`Check your inbox: we sent a sign-in link to ${email.trim()}. It works once, for 15 minutes.`)
+      } else {
+        setState('error')
+        setNote(r.status === 400 ? 'That is not an email address.' : r.status === 429 ? 'Too many links asked for. Try again in an hour.' : 'The email could not be sent. Try Google, or again later.')
+      }
+    } catch {
+      setState('error')
+      setNote('The email could not be sent. Try again.')
+    }
+  }
+  return (
+    <form className="signin-email" onSubmit={send}>
+      <label className="signin-email-label" htmlFor="signin-email">
+        Or get a sign-in link by email
+      </label>
+      <span className="signin-email-row">
+        <input id="signin-email" className="signin-email-input" type="email" autoComplete="email" maxLength={254} placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <button type="submit" className="plans-btn" disabled={state === 'sending'} aria-busy={state === 'sending'}>
+          {state === 'sending' ? 'Sending…' : 'Email me a link'}
+        </button>
+      </span>
+      {note && (
+        <span className={`signin-email-note${state === 'error' ? ' is-error' : ''}`} role="status">
+          {note}
+        </span>
+      )}
+    </form>
+  )
+}
+
 /** /signin: one page that explains the free checks and shows the Google button. */
 export default function SignInPage() {
   const { me, loaded, refresh, welcomeChecks } = useSession()
@@ -144,8 +189,9 @@ export default function SignInPage() {
         ) : (
           <>
             <h1 className="signin-h">Sign in to Tervas</h1>
-            <p className="signin-p">{welcomeChecks > 0 ? `${welcomeChecks === 1 ? 'One free check' : `${welcomeChecks} free checks`} on your first sign-in. No card.` : 'Sign in to run checks and buy more.'}</p>
+            <p className="signin-p">{welcomeChecks > 0 ? `${welcomeChecks === 1 ? 'One free check' : `${welcomeChecks} free checks`} on your first sign-in. No card.` : 'Your checks, credits and invoices in one account.'}</p>
             <GoogleButton size="large" onDone={(r) => setWelcomed(r.welcomed)} />
+            <EmailSignIn />
           </>
         )}
       </div>

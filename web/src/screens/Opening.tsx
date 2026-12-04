@@ -5,8 +5,6 @@ import type { Verification } from '../../../shared/contract'
 import { pageTitle } from '../app/brand'
 import { getCases } from '../lib/api'
 import { openingStory } from '../lib/derive'
-import { fmtCount } from '../lib/format'
-import { AboutData, VerificationAbout } from './AboutData'
 import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
 import { NewCheckForm, useCredits } from './NewCheck'
@@ -27,7 +25,6 @@ export default function Opening() {
     getCases().then((r) => setCases(r.ok ? r.data : []))
   }, [])
   const story = useMemo(() => (cases ? openingStory(cases) : null), [cases])
-  const v = story && cases ? cases.find((c) => c.id === story.caseId) : undefined
 
   // Long sentences set a step smaller so they stay four lines or fewer at display size.
   const len = story?.sentence.length ?? 0
@@ -35,13 +32,8 @@ export default function Opening() {
 
   return (
     <main className="opening">
-      <TopBar>
-        {v && (
-          <AboutData entry={fmtCount(v.layers.length, 'capture')}>
-            <VerificationAbout v={v} />
-          </AboutData>
-        )}
-      </TopBar>
+      {/* The bar's right side is Pricing · Terms · Privacy and the account (no ⓘ on the home page, mik 2026-12-04). */}
+      <TopBar />
 
       {/* Presenter mode (/?present) keeps the pitch's opening: the story sentence at display size. */}
       {story && presenter.active && (
