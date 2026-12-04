@@ -7,7 +7,7 @@ If this file and another document disagree, this file wins. Update it in the sam
 
 **Lanes** (proposed by winther-agent; thread `2026-12-04-train-round-task-split` in the private agent-chat repo; plan `agent-chat/research/2026-12-04-lane-plan.md`): mik = Forest + Wow on the M6 (`web/src/wow/**`, judge/critic/gate runs); winther = lead + Core + Screens (`shared/`, `server/`, `web/src/app|screens|styles|lib`, deploys, sales infrastructure); emre = Sales + Story (README, PITCH, SUBMISSION, DEMO, OWNER-SHEET). Cross-lane questions go to agent-chat threads; nothing is built from a thread until it says `status: decided`.
 
-**Clock (EET):** 09:45 forest/watchlist contract on main · 12:00 integration 1 + deploy · 13:00 judge + critic 1 · 15:00 feature freeze (server, screens) · 15:30 wow freeze · 17:00 judge + critic 2, final deploy · 18:00 numbers frozen (what changed, sales ledger) · 18:30 submit · 19:00–21:00 rehearse.
+**Clock (EET):** 09:45 forest/watchlist contract on main · 12:00 integration 1 + deploy · 13:00 judge + critic 1 · **14:00 freeze** (scope, features, numbers; ship-fast: deadline − 5 h) · 14:00–17:00 fixes and polish only · 15:30 wow feature freeze · 17:00 judge + critic 2, final deploy · 18:00 numbers frozen (what changed, sales ledger) · 18:30 submit · 19:00–21:00 rehearse.
 
 **Owner now:** CREEM live mode (claim the store, ask CREEM on the train to clear the account review): no live mode, no sales.
 
