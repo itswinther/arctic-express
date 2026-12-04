@@ -21,8 +21,10 @@ import { Usage } from './clients/usage.ts'
 import { chat, chatJson, verdaModelFor, type ChatMessage } from './clients/verda.ts'
 import { refundVerification, reserveVerification, type ChargeResult } from './credits.ts'
 import { validRunId } from './persist.ts'
+import { evidenceHash } from './audit.ts'
 import { countryKey, parseAddress, sameStreetAddress, type ParsedAddress } from './address.ts'
 import { liveDeps, runRegisterStep, type RegisterOutcome } from './register.ts'
+import { finFsaWarningCheck, liveFiDeps, loadFinFsa } from './register-fi.ts'
 import { loadNetwork, sharedOperatorFlags } from './network.ts'
 import { adverseDetail, delimit, delimiterTag, isHttpUrl, memoWords, scrubFlag, scrubLayer, scrubVerification, searchSafeName } from './sanitize.ts'
 
@@ -1636,9 +1638,19 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
     const am = RESERVED_DOMAIN.test(domain)
       ? { flags: [] as Flag[], hits: 0, screened: false, notApplicable: true }
       : { ...(await adverseMedia(name, domain, usage, nextFlagId, note, undefined, { matchName: !placeholder && !!v.companyName })), notApplicable: false }
+    // ---- FIN-FSA warning list (register-fi.ts): FIN-FSA's own published list, cached, read for every site with a firm;
+    // its flag stands beside the FCA warning adverse media finds. A failed read is incomplete, never "not on the list" ----
+    const fiw = am.notApplicable
+      ? undefined
+      : finFsaWarningCheck(
+          { domain, name: placeholder ? undefined : v.companyName, facts: newestFacts, texts: (newest?.pages ?? []).map((p) => p.content), already: am.flags.some((f) => /\(finanssivalvonta\.fi\)$/.test(f.title)) },
+          await loadFinFsa(liveFiDeps()),
+        )
+    if (fiw?.gap) note(fiw.gap.step, fiw.gap.checks, fiw.gap.message)
+    const fiFlags: Flag[] = (fiw?.drafts ?? []).map((d) => ({ id: nextFlagId(), ...d }))
     if (am.notApplicable) yield ev('adverse_media', `Adverse media not applicable: ${domain} is reserved for documentation examples`)
     else yield ev('adverse_media', `Searching adverse media and regulator warnings for "${name}"`)
-    giveHints(am.flags.map((f) => `${f.title} ${f.detail} ${f.sources.map((s) => `${s.url} ${s.quote ?? ''}`).join(' ')}`))
+    giveHints([...am.flags, ...fiFlags].map((f) => `${f.title} ${f.detail} ${f.sources.map((s) => `${s.url} ${s.quote ?? ''}`).join(' ')}`))
     const amDone = { checksDone: ['Adverse media'] as CheckName[] }
     // not screened: a search or the screening failed and was noted; that note is the check's last word
     const amNoted = yield* flush(am.screened || am.notApplicable ? undefined : amDone)
@@ -1647,6 +1659,9 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
     if (am.notApplicable) yield ev('adverse_media', 'No firm to screen on a reserved example domain', amDone)
     else if (am.screened) yield ev('adverse_media', `${am.hits} search results screened, ${am.flags.length} relevant`, amDone)
     else if (!amNoted) yield ev('adverse_media', 'Adverse media could not be screened', amDone)
+    v.flags.push(...fiFlags)
+    for (const f of fiFlags) yield ev('adverse_media', `${f.severity.toUpperCase()}: ${f.title}`, { flag: f })
+    if (fiw && !fiFlags.length && !fiw.gap) yield ev('adverse_media', fiw.event)
     syncEconomics()
 
     // ---- register (informational: never changes flags or riskBand) ----
@@ -1686,7 +1701,10 @@ export async function* verify(input: string, opts: VerifyOptions = {}): AsyncGen
       'done',
       `Done in ${secs} s: ${v.layers.length} layers, ${v.flags.length} flags, ${v.riskBand}${nGaps ? `, ${nGaps} incomplete` : ''}. ${usage.summary()}; cost EUR ${v.economics.costEur.toFixed(3)}`,
     )
-    return scrubVerification(v)
+    // Evidence fingerprint (server/audit.ts) over the record exactly as it is served and persisted (after the scrub).
+    const out = scrubVerification(v)
+    out.evidenceHash = evidenceHash(out)
+    return out
   } catch (e) {
     syncEconomics()
     v.status = 'error'

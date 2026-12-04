@@ -38,7 +38,7 @@ Without Keenable there is no history to read and no monitoring; without CREEM th
 €1.50 per check against about €0.12 our cost per check (measured over 92 runs), packs and a Platform plan in `docs/PRICING.md`, monitoring at €0.50 per merchant per month. Buyers are risk teams at payment providers, merchants-of-record and neobanks; enterprise tools that go deeper are priced for enterprises.
 
 ## Creativity (20): how original is the idea?
-A company's web history as 3D tree rings (https://tervas.app/wow): one ring per capture, the ring where the business changed glows, a scam site is a sapling. It catches what a simple age rule cannot: "escalate every site younger than 6 months" misses the 4 warned firms on old domains, which Tervas escalates on what changed (`evidence/baseline-age.txt`).
+A company's web history as 3D tree rings (https://tervas.app/wow?case=v_shumbazs.com_202612031019): one ring per capture, the ring where the business changed glows, a scam site is a sapling. It catches what a simple age rule cannot: "escalate every site younger than 6 months" misses the 4 warned firms on old domains, which Tervas escalates on what changed (`evidence/baseline-age.txt`).
 
 ## Demo (20): does it run?
 Live at https://tervas.app; `/?present` walks the pitch one key per step, and frozen real cases open every screen without a live call as the fallback. Repeat runs: shumbazs.com 5 of 5 identical (`evidence/repeat-202612031243.json`).

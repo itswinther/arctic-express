@@ -1,4 +1,5 @@
 // API entry (Core lane). Serves the Api in shared/contract.ts under /api.
+import { handleCaseSearch } from './casesearch.ts'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono, type Context } from 'hono'
@@ -36,7 +37,8 @@ import { customerForVerification, handleGetCredits, recordCreemEvent, RECORDED_C
 import { buyerCookie, buyerFromCookie, checkoutBoundToBrowser, checkoutCookie, newCheckoutNonce } from './session.ts'
 import { bodyLimits, clientIp, ID_MAX, safeError, securityHeaders, takeRouteLimit, tooMany, upstreamMessage, validDomainParam, WEBSITE_MAX, trustedIp } from './security.ts'
 import { loadVerification, saveVerification } from './persist.ts'
-import { loadDecision, recordDecision } from './decisions.ts'
+import { loadDecision, loadDecisionHistory, recordDecision } from './decisions.ts'
+import { auditOf, evidenceHash } from './audit.ts'
 import { PublicRateLimiter, publicCustomerAllowed, publicCustomerFor, publicSiteOn } from './public.ts'
 import { visitorSession } from './visitor.ts'
 import { loadVerdaPrices, verdaPrice } from './clients/usage.ts'
@@ -44,10 +46,11 @@ import { verdaModel } from './clients/verda.ts'
 import { InvalidDomainError, makeId, normalizeDomain, verify } from './pipeline.ts'
 import { scrubVerification } from './sanitize.ts'
 import { getForest } from './forest.ts'
+import { getSweepSample, getSweepSampleCsv } from './sweepsample.ts'
 import { handleReview, handleWatchEvents, handleWatchlist } from './watchlist.ts'
 import { handleCreateBatch, handleGetBatch } from './batch.ts'
 import { accountRoutes } from './accounts.ts'
-import { ownershipGuard } from './ownership.ts'
+import { accessView, ownershipGuard } from './ownership.ts'
 import { ensurePackProduct, packById } from './packs.ts'
 
 loadEnv()
@@ -206,6 +209,8 @@ app.get('/api/health', async (c) => c.json({ ok: true as const, historySource: a
 // Accounts (server/accounts.ts): /api/me, /api/auth/google, /api/auth/logout, /api/auth/config.
 app.route('/api', accountRoutes)
 app.get('/api/cases', (c) => c.json(loadCases()))
+// Before /api/cases/:id: the search box on plain /wow (server/casesearch.ts).
+app.get('/api/cases/search', handleCaseSearch)
 // Route params longer than any id or domain answer 400 before any lookup (A03).
 app.use('/api/cases/:id', async (c, next) => (c.req.param('id').length > ID_MAX ? c.json({ error: 'not a valid id' }, 400) : next()))
 app.use('/api/verify/:id/*', async (c, next) => (c.req.param('id').length > ID_MAX ? c.json({ error: 'not a valid id' }, 400) : next()))
@@ -292,8 +297,25 @@ app.post('/api/verify/:id/decision', async (c) => {
     exists: frozen || knownVerification(id),
     frozen,
     publicRequest: viaTunnel((n) => c.req.header(n)),
+    evidenceHash: currentEvidenceHash(id), // what the analyst saw (server/audit.ts)
   })
   return r.ok ? c.json(r.decision) : c.json({ error: r.error }, r.status)
+})
+// Tamper-evident audit (server/audit.ts): the evidence fingerprint stored vs recomputed now, and the caller's own
+// decisions with the fingerprint each was made against. Same access as the decision GET: through the tunnel an example
+// case shows no decisions, a check is readable only by its owner (server/ownership.ts), a browser sees only its own.
+const auditedRecord = (id: string): Verification | undefined => runs.get(id)?.verification ?? loadCases().find((x) => x.id === id) ?? loadVerification(id)
+const currentEvidenceHash = (id: string): string | undefined => {
+  const v = auditedRecord(id)
+  return v ? evidenceHash(v) : undefined
+}
+app.get('/api/verify/:id/audit', (c) => {
+  const id = c.req.param('id')
+  const v = auditedRecord(id)
+  if (!v) return c.json({ error: 'not found' }, 404)
+  const { access } = accessView(c, id)
+  if (access === 'none') return c.json({ error: 'not found' }, 404)
+  return c.json(auditOf(v, access === 'example' ? [] : loadDecisionHistory(id)))
 })
 
 app.get('/api/verify/:id/events', (c) => {
@@ -565,6 +587,9 @@ app.post('/api/webhooks/keenable', async (c) => {
 
 // Forest + watchlist (train round; server/forest.ts, server/watchlist.ts).
 app.get('/api/forest', (c) => c.json(getForest()))
+// Portfolio Sweep sample report (server/sweepsample.ts): public, built from evidence/ files only.
+app.get('/api/sweep/sample', (c) => c.json(getSweepSample()))
+app.get('/api/sweep/sample.csv', (c) => c.body(getSweepSampleCsv(), 200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="tervas-sweep-sample.csv"' }))
 app.get('/api/watchlist', handleWatchlist)
 app.get('/api/watchlist/events', handleWatchEvents)
 app.post('/api/watchlist/alerts/:id/review', handleReview)

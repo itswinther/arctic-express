@@ -1,0 +1,84 @@
+{
+ "draw": 1,
+ "recordsTotal": 7,
+ "recordsFiltered": 7,
+ "data": [
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "Kaiveluno (kaiveluno.com)",
+   "auxiliaryName": "kaiveluno.com",
+   "warningDate": "2026-11-16T00:00:00",
+   "warning": "The FIN-FSA has cause to suspect that company is a fraud.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  },
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "BloomQuix",
+   "auxiliaryName": "",
+   "warningDate": "2026-11-02T00:00:00",
+   "warning": "The FIN-FSA has cause to suspect that company provides services both in Finland and on a cross-border basis without appropriate authorisation.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  },
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "CL Strategic Management (clsmanagement.com)",
+   "auxiliaryName": "clsmanagement.com",
+   "warningDate": "2026-11-02T00:00:00",
+   "warning": "The FIN-FSA has cause to suspect that company provides services both in Finland and on a cross-border basis without appropriate authorisation.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  },
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "Tag Markets",
+   "auxiliaryName": "",
+   "warningDate": "2026-10-05T00:00:00",
+   "warning": "The FIN-FSA has cause to suspect that company provides investment services with financial instruments both in Finland and on a cross-border basis without appropriate authorisation.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  },
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "minervajpn.co",
+   "auxiliaryName": "",
+   "warningDate": "2026-10-05T00:00:00",
+   "warning": "The FIN-FSA has cause to suspect that company is a fraud.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  },
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "https://finoviaservices.com/",
+   "auxiliaryName": "",
+   "warningDate": "2026-10-02T00:00:00",
+   "warning": "The FIN-FSA has cause to suspect that company is a fraud.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  },
+  {
+   "warningType": 1,
+   "warningTypeName": "Unauthorised provision of services",
+   "companyName": "Goldman Capital Partners LLC",
+   "auxiliaryName": null,
+   "warningDate": "2009-06-01T00:00:00",
+   "warning": " FIN-FSA has reason to suspect that the company offers investment services in Finland without appropriate authorisation.",
+   "supervisoryName": "Finanssivalvonta",
+   "supervisoryCountry": "Finland",
+   "supervisorWebAddress": "http://www.finanssivalvonta.fi"
+  }
+ ]
+}

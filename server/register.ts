@@ -9,6 +9,7 @@ import * as keenable from './clients/keenable.ts'
 import type { Usage } from './clients/usage.ts'
 import { chatJson, type ChatMessage } from './clients/verda.ts'
 import { delimit, delimiterTag, isHttpUrl, searchSafeName } from './sanitize.ts'
+import { finFsaRegister, finnishSignals, liveFiDeps, loadFinFsa, type FinFsaLists } from './register-fi.ts'
 
 const ws = (s: string) => s.replace(/\s+/g, ' ').trim()
 const day = (iso: string) => iso.slice(0, 10)
@@ -209,6 +210,8 @@ export interface Deps {
   search: (p: keenable.SearchParams) => Promise<keenable.SearchResult[]>
   fetchPages: (urls: string[], c: keenable.FetchContent) => Promise<keenable.FetchResult[]>
   now?: () => Date
+  /** FIN-FSA's own published lists (register-fi.ts); without it Finland is read by Keenable search only. */
+  finFsa?: () => Promise<FinFsaLists>
 }
 
 export function liveDeps(usage: Usage): Deps {
@@ -216,6 +219,7 @@ export function liveDeps(usage: Usage): Deps {
     ask: (m, o) => chatJson(m, { ...o, step: 'register' }, usage),
     search: (p) => keenable.search(p, usage),
     fetchPages: (u, c) => keenable.fetchPages(u, c, usage),
+    finFsa: () => loadFinFsa(liveFiDeps()),
   }
 }
 
@@ -430,8 +434,18 @@ export async function registerCheck(input: RegisterInput, d: Deps): Promise<Regi
     return { check: c, event: `Register not checked: ${c.summary}`, incomplete: `Regulator register lookup for ${siteName} could not be completed (${why})` }
   }
 
+  // a FIN-FSA warning naming this very website outranks the model's reading of the site (no firm name read, or "needs
+  // no licence"): the regulator has said otherwise. Website matches only; FIN-FSA's cached list, no Keenable call.
+  const fiDomainWarning = async (): Promise<RegisterOutcome | undefined> => {
+    if (!d.finFsa) return undefined
+    const r = finFsaRegister({ domain, names: [], businessIds: [] }, await d.finFsa(), now())
+    return r.check?.status === 'warning' && r.event ? { check: r.check, event: r.event } : undefined
+  }
+
   // nothing read from the site: there is no firm to look up (not a failure of this step)
   if (!facts.companyName && !facts.businessDescription && !facts.businessCategory) {
+    const fw = await fiDomainWarning()
+    if (fw) return fw
     const c = base('not_checked', 'unknown', 'none')
     c.summary = `No company name or business line could be read from the site, so no regulator register was checked.`
     return { check: c, event: `Register not checked: ${c.summary}` }
@@ -454,7 +468,16 @@ export async function registerCheck(input: RegisterInput, d: Deps): Promise<Regi
       fromFinding = REGULATOR_LABEL[j]
     }
   }
+  // still no country: a .fi domain, a Finnish address, a Finnish business ID or Finnish text points to FIN-FSA
+  const fiSig = finnishSignals(domain, facts, input.texts)
+  let fromSignals: string | undefined
+  if (dec.jurisdiction === 'unknown' && dec.regulated !== 'no' && fiSig.finnish) {
+    dec.jurisdiction = 'FI'
+    fromSignals = fiSig.reasons.join(', ')
+  }
   if (dec.regulated === 'no') {
+    const fw = await fiDomainWarning()
+    if (fw) return fw
     const c = base('not_applicable', dec.jurisdiction, 'none')
     c.summary = summaryFor(c, { name, domain, activity: dec.activity ?? facts.businessCategory })
     return { check: c, event: `Register lookup not needed: ${c.summary}` }
@@ -471,6 +494,18 @@ export async function registerCheck(input: RegisterInput, d: Deps): Promise<Regi
           : `No public register for ${dec.jurisdiction} is reachable by the agent yet; ${name}'s licensing there was not checked.`,
     })
     return { check: c, event: `Register not checked: ${c.summary}` }
+  }
+
+  // 2a) Finland: FIN-FSA's own published lists (supervised entities + warning list), cached; a hit settles the step.
+  // A miss falls through to the Keenable search (FIN-FSA site + EBA register: firms passported in from the EEA).
+  let fiMiss: string | undefined
+  let fiGap: string | undefined
+  if (plan.jurisdiction === 'FI' && d.finFsa) {
+    const fi = finFsaRegister({ domain, names: [dec.legalName, siteName], businessIds: fiSig.businessIds }, await d.finFsa(), now())
+    const why = fromSignals ? `the site names no country, but shows ${fromSignals}; ` : fromFinding ? `the site names no country, but a finding names the ${fromFinding}; ` : ''
+    if (fi.check) return { check: fi.check, event: why ? why + fi.event![0].toLowerCase() + fi.event!.slice(1) : fi.event!, ...(fi.error ? { incomplete: `Part of the FIN-FSA lookup for ${name} failed (${fi.error})` } : {}) }
+    fiMiss = fi.missNote
+    fiGap = fi.error
   }
 
   // 2) look up (Keenable, bounded)
@@ -512,9 +547,10 @@ export async function registerCheck(input: RegisterInput, d: Deps): Promise<Regi
     warningDate: warnHit?.publishedAt,
     statement: st.status === 'authorised' && st.main?.basis === 'regulator_statement' ? { date: mainHit?.publishedAt } : undefined,
   })
+  if (fiMiss && st.status === 'not_found') c.summary = `${fiMiss} ${c.summary}`
   // a partial search failure with nothing found is not "no entry": it was not fully read
   const partial = searchFailed > 0 && st.status === 'not_found'
-  const why = fromFinding ? `the site names no country, but a finding names the ${fromFinding}; ` : ''
+  const why = fromSignals ? `the site names no country, but shows ${fromSignals}; ` : fromFinding ? `the site names no country, but a finding names the ${fromFinding}; ` : ''
   const event =
     (why ? (x: string) => why + x[0].toLowerCase() + x.slice(1) : (x: string) => x)(
     (st.status === 'authorised'
@@ -522,7 +558,8 @@ export async function registerCheck(input: RegisterInput, d: Deps): Promise<Regi
       : st.status === 'warning'
         ? `Looked up ${name} on ${plan.short}: no authorisation entry; ${plan.jurisdiction === 'GB' ? 'FCA' : "the regulator's"} warning names ${st.warning?.matches === 'domain' ? 'the domain' : 'the firm'}`
         : `Looked up ${name} on ${plan.short}: no register match found`))
-  return { check: c, event, keenableMs, ...(partial ? { incomplete: `Part of the register lookup for ${name} failed (${found.errors[0]})` } : {}) }
+  const gap = [partial ? found.errors[0] : undefined, fiGap].filter(Boolean).join('; ')
+  return { check: c, event, keenableMs, ...(gap ? { incomplete: `Part of the register lookup for ${name} failed (${gap})` } : {}) }
 }
 
 function input_ask(d: Deps, m: ChatMessage[]): Promise<any> {

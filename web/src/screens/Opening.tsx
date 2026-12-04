@@ -69,6 +69,9 @@ export default function Opening() {
           </p>
           <div className="home-check arrive" style={{ '--delay': '0.3s' } as React.CSSProperties}>
             <NewCheckForm balance={balance} size="large" />
+            <Link className="home-proof" to="/proof" data-proof-link>
+              How well it works <span aria-hidden>→</span>
+            </Link>
           </div>
           {story && (
             <div className="home-example arrive" style={{ '--delay': '0.45s' } as React.CSSProperties}>

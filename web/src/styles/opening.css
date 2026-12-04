@@ -106,3 +106,18 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* "How well it works →" under the home check box (nav rework: Proof left the top bar) */
+.home-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: calc(4 * var(--k));
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+  text-decoration: none;
+}
+.home-proof:hover {
+  color: var(--text);
+}

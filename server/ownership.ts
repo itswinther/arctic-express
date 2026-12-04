@@ -81,6 +81,7 @@ async function decide(c: Context): Promise<Response | 'next'> {
   const buyer = buyerOf(c)
   if (m === 'POST' && path === '/api/verify') return buyer ? next() : c.json({ error: 'sign_in_required' }, 401)
   if (m === 'GET' && path === '/api/credits') return buyer ? next() : c.json({ error: 'sign_in_required' }, 401)
+  if (m === 'GET' && path === '/api/cases/search') return next() // its own rule: public cases + the buyer's own (server/casesearch.ts)
   let hit: RegExpMatchArray | null
   if (m === 'POST' && (hit = path.match(DECISION))) {
     const a = accessTo(decodeURIComponent(hit[1]), buyer)

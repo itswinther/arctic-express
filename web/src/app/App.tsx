@@ -9,6 +9,7 @@ import SignInPage from '../screens/SignIn'
 import { Pricing, Privacy, Terms } from '../screens/Legal'
 import { BatchNew, BatchQueue } from '../screens/Batch'
 import { Sweep } from '../screens/Pilot'
+import { SweepSample } from '../screens/SweepSample'
 import { AboutDataProvider } from '../screens/AboutData'
 import { PresenterProvider } from './presenter'
 
@@ -32,6 +33,7 @@ export function App() {
               <Route path="/signin" element={<SignInPage />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/sweep" element={<Sweep />} />
+              <Route path="/sweep/sample" element={<SweepSample />} />
               <Route path="/pilot" element={<Sweep />} />
               <Route path="/batch" element={<BatchNew />} />
               <Route path="/batch/:id" element={<BatchQueue />} />

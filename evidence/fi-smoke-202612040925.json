@@ -1,0 +1,272 @@
+{
+  "startedAt": "2026-12-04T09:25:44.866Z",
+  "purpose": "One live smoke run of the FIN-FSA register + warning-list path (server/register-fi.ts), not an evaluation: 2 warned + 1 supervised firm from data/labelled/firms-fi.json.",
+  "rows": [
+    {
+      "domain": "kaiveluno.com",
+      "label": "regulator_warning",
+      "why": "newest FIN-FSA warning naming a website (2026-11-16), foreign .com",
+      "id": "v_kaiveluno.com_202612040925",
+      "status": "done",
+      "seconds": 20.1,
+      "companyName": "Kaiveluno",
+      "captures": 3,
+      "firstSeenAt": "2026-12-04T09:25:46.235Z",
+      "riskBand": "escalate",
+      "flags": [
+        {
+          "id": "v_kaiveluno.com_202612040925:F0",
+          "kind": "no_history",
+          "severity": "medium",
+          "at": "2026-12-04T09:25:46.235Z",
+          "title": "No dated history",
+          "detail": "No archived capture or dated page of this domain was found before today; only the live site could be read.",
+          "sources": [
+            {
+              "url": "https://kaiveluno.com/",
+              "capturedAt": "2026-12-04T09:25:46.235Z"
+            }
+          ]
+        },
+        {
+          "id": "v_kaiveluno.com_202612040925:F1",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-04T09:25:54Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": [
+            {
+              "url": "https://kaiveluno.com/overview.html",
+              "capturedAt": "2026-12-04T09:25:54Z"
+            }
+          ]
+        },
+        {
+          "id": "v_kaiveluno.com_202612040925:F2",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-11-16T00:00:00Z",
+          "title": "Regulator warning (finanssivalvonta.fi)",
+          "detail": "On the FIN-FSA warning list since 2026-11-16 (unauthorised provision of services), naming kaiveluno.com.",
+          "sources": [
+            {
+              "url": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+              "publishedAt": "2026-11-16T00:00:00Z",
+              "capturedAt": "2026-12-04T09:24:30.271Z",
+              "quote": "Kaiveluno (kaiveluno.com), 2026-11-16: Unauthorised provision of services"
+            }
+          ]
+        }
+      ],
+      "finFsaFlag": "yes",
+      "register": {
+        "register": "none",
+        "jurisdiction": "FI",
+        "status": "not_applicable",
+        "summary": "The site describes information search software that needs no financial licence, so no regulator register was checked.",
+        "checkedAt": "2026-12-04T09:26:00.071Z",
+        "sources": []
+      },
+      "incomplete": [],
+      "memo": "The site shows no address and no Terms, Privacy Policy or pricing [v_kaiveluno.com_202612040925:F1], and no dated history exists before 2026-12-04 [v_kaiveluno.com_202612040925:F0]. A Finnish regulator warning dated 2026-11-16 names kaiveluno.com for unauthorised provision of services [v_kaiveluno.com_202612040925:F2]; the register lookup on 2026-12-04 returned not applicable [register]. A human should ask the merchant to explain the warning and the missing policies, and confirm the legal entity in the company registry.",
+      "events": [
+        "adverse_media: Searching adverse media and regulator warnings for \"Kaiveluno\"",
+        "adverse_media: 17 search results screened, 0 relevant",
+        "adverse_media: HIGH: Regulator warning (finanssivalvonta.fi)",
+        "register: Checking the financial regulator's register for \"Kaiveluno\"",
+        "register: Register lookup not needed: The site describes information search software that needs no financial licence, so no regulator register was checked.",
+        "done: Done in 20.1 s: 3 layers, 3 flags, escalate. 14 Keenable + 4 Time Machine calls (19 billable, 0 retries), 5 Verda calls (4455+1060 tokens on deepseek-4-1-flash-1017, Verda price: list-price); cost EUR 0.071"
+      ]
+    },
+    {
+      "domain": "aiprimetrader.fi",
+      "label": "regulator_warning",
+      "why": "FIN-FSA warning 2026-08-28, a .fi site (Finnish signals)",
+      "id": "v_aiprimetrader.fi_202612040926",
+      "status": "done",
+      "seconds": 11.6,
+      "captures": 0,
+      "riskBand": "escalate",
+      "flags": [
+        {
+          "id": "v_aiprimetrader.fi_202612040926:F0",
+          "kind": "no_history",
+          "severity": "high",
+          "at": "2026-12-04T09:26:12.155Z",
+          "title": "No web history",
+          "detail": "No dated capture of this website was found in the web index.",
+          "sources": []
+        },
+        {
+          "id": "v_aiprimetrader.fi_202612040926:F1",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-04T09:26:13.075Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms, Privacy Policy, visible pricing found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": [
+            {
+              "url": "https://aiprimetrader.fi/"
+            }
+          ]
+        },
+        {
+          "id": "v_aiprimetrader.fi_202612040926:F2",
+          "kind": "adverse_media",
+          "severity": "high",
+          "at": "2026-08-28T00:00:00Z",
+          "title": "Regulator warning (finanssivalvonta.fi)",
+          "detail": "On the FIN-FSA warning list since 2026-08-28 (unauthorised provision of services), naming aiprimetrader.fi.",
+          "sources": [
+            {
+              "url": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+              "publishedAt": "2026-08-28T00:00:00Z",
+              "capturedAt": "2026-12-04T09:24:30.271Z",
+              "quote": "aiprimetrader.fi (aiprimetrader.fi), 2026-08-28: Unauthorised provision of services"
+            }
+          ]
+        }
+      ],
+      "finFsaFlag": "yes",
+      "register": {
+        "register": "none",
+        "jurisdiction": "unknown",
+        "status": "not_checked",
+        "summary": "No company name or business line could be read from the site, so no regulator register was checked.",
+        "checkedAt": "2026-12-04T09:26:12.155Z",
+        "sources": []
+      },
+      "incomplete": [],
+      "memo": "The site aiprimetrader.fi has no dated web history [v_aiprimetrader.fi_202612040926:F0] and no terms, privacy policy or pricing [v_aiprimetrader.fi_202612040926:F1]. Finland's regulator warned on 2026-08-28 about unauthorised services naming this domain [v_aiprimetrader.fi_202612040926:F2]. The regulator register lookup was not completed on 2026-12-04 because no jurisdiction or company name could be read [register], so a human should check the Finnish register and ask the merchant for licence documents and its legal entity details.",
+      "events": [
+        "adverse_media: Searching adverse media and regulator warnings for \"aiprimetrader\"",
+        "adverse_media: 19 search results screened, 0 relevant",
+        "adverse_media: HIGH: Regulator warning (finanssivalvonta.fi)",
+        "register: Checking the financial regulator's register for \"aiprimetrader.fi\"",
+        "register: Register not checked: No company name or business line could be read from the site, so no regulator register was checked.",
+        "done: Done in 11.6 s: 0 layers, 3 flags, escalate. 13 Keenable + 4 Time Machine calls (17 billable, 0 retries), 2 Verda calls (3652+982 tokens on deepseek-4-1-flash-1017, Verda price: list-price); cost EUR 0.064"
+      ]
+    },
+    {
+      "domain": "holvi.com",
+      "label": "legitimate",
+      "why": "FIN-FSA supervised payment institution (business ID 2193756-4)",
+      "id": "v_holvi.com_202612040926",
+      "status": "done",
+      "seconds": 11.9,
+      "companyName": "Holvi",
+      "captures": 12,
+      "firstSeenAt": "2019-06-16T08:52:10Z",
+      "riskBand": "review",
+      "flags": [
+        {
+          "id": "v_holvi.com_202612040926:F0",
+          "kind": "policies_missing",
+          "severity": "medium",
+          "at": "2026-12-02T13:52:42Z",
+          "title": "Merchant policies missing",
+          "detail": "No Terms found on the site (archived policy URLs, live homepage and newest capture checked).",
+          "sources": [
+            {
+              "url": "https://holvi.com",
+              "capturedAt": "2026-12-02T13:52:42Z"
+            }
+          ]
+        },
+        {
+          "id": "v_holvi.com_202612040926:F1",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2022-12-21T15:10:27Z",
+          "title": "Customer complaints (trustpilot.com)",
+          "detail": "Trustpilot reviewer says account closed and funds not returned",
+          "sources": [
+            {
+              "url": "https://trustpilot.com/review/holvi.com?page=5",
+              "publishedAt": "2022-12-21T15:10:27Z",
+              "quote": "later they closed our account and asked us to provide a bank account where they would send the remaining balance. It has been 3 weeks since this ordeal and no one is telling us what is happening. The money is vanished."
+            }
+          ]
+        },
+        {
+          "id": "v_holvi.com_202612040926:F2",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-21T06:52:29Z",
+          "title": "Customer complaints (g2.com)",
+          "detail": "G2 reviewer alleges account frozen and closed without explanation, funds inaccessible",
+          "sources": [
+            {
+              "url": "https://g2.com/products/holvi/reviews?filters%5Bnps_score%5D%5B%5D=1",
+              "quote": "Nothing, SCAM! Do not use this service in any case."
+            }
+          ]
+        },
+        {
+          "id": "v_holvi.com_202612040926:F3",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-11-30T12:00:00Z",
+          "title": "Negative press (vivid.money)",
+          "detail": "Review roundup describes user reports of restricted/closed accounts and slow support",
+          "sources": [
+            {
+              "url": "https://vivid.money/en-de/blog/holvi-reviews",
+              "publishedAt": "2026-11-30T12:00:00Z",
+              "quote": "Some report an account that was restricted or closed, and they say they were never told the reasons for it."
+            }
+          ]
+        },
+        {
+          "id": "v_holvi.com_202612040926:F4",
+          "kind": "adverse_media",
+          "severity": "low",
+          "at": "2026-10-10T16:04:15Z",
+          "title": "Customer complaints (de.trustpilot.com)",
+          "detail": "German Trustpilot reviewer says business account closed and money not released",
+          "sources": [
+            {
+              "url": "https://de.trustpilot.com/review/holvi.com",
+              "publishedAt": "2026-10-10T16:04:15Z",
+              "quote": "Finger weg! SCAM!!! Unser Geschäftskonto wurde einfach geschlossen und unser Geld wird nicht freigegeben."
+            }
+          ]
+        }
+      ],
+      "finFsaFlag": "no",
+      "register": {
+        "register": "FIN-FSA list of supervised entities",
+        "jurisdiction": "FI",
+        "status": "authorised",
+        "summary": "Holvi Payment Services Oy is on FIN-FSA's list of supervised entities (Payment institution; business ID 2193756-4), matched by website, read 2026-12-04.",
+        "checkedAt": "2026-12-04T09:26:22.839Z",
+        "sources": [
+          {
+            "url": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+            "capturedAt": "2026-12-04T09:24:33.797Z",
+            "quote": "Holvi Payment Services Oy, business ID 2193756-4, holvi.com: Payment institution"
+          }
+        ],
+        "entityName": "Holvi Payment Services Oy",
+        "referenceNumber": "2193756-4"
+      },
+      "incomplete": [],
+      "memo": "The rule-based band is Review, with missing merchant policies [v_holvi.com_202612040926:F0] and several low-severity complaint reports dated 2022-12-21 to 2026-11-30 [v_holvi.com_202612040926:F1][v_holvi.com_202612040926:F2][v_holvi.com_202612040926:F3][v_holvi.com_202612040926:F4]. The regulator lookup on 2026-12-04 found an authorisation entry for Holvi Payment Services Oy (business ID 2193756-4) on the Finnish supervisory register [register]. A human should ask the merchant for its licence documents and an explanation of the complaints, and confirm in the company registry that this entity operates the site.",
+      "events": [
+        "adverse_media: Searching adverse media and regulator warnings for \"Holvi\"",
+        "adverse_media: LOW: Customer complaints (trustpilot.com)",
+        "adverse_media: LOW: Customer complaints (g2.com)",
+        "adverse_media: LOW: Negative press (vivid.money)",
+        "adverse_media: LOW: Customer complaints (de.trustpilot.com)",
+        "adverse_media: 17 search results screened, 4 relevant",
+        "adverse_media: Not on the FIN-FSA warning list (275 entries, read 2026-12-04); the list is not exhaustive",
+        "register: Checking the financial regulator's register for \"Holvi\"",
+        "register: Looked up Holvi on FIN-FSA's list of supervised entities: listed (business ID 2193756-4)",
+        "done: Done in 11.9 s: 12 layers, 5 flags, review. 6 Keenable + 24 Time Machine calls (30 billable, 0 retries), 16 Verda calls (16271+2831 tokens on deepseek-4-1-flash-1017, Verda price: list-price); cost EUR 0.114"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-04T09:26:28.503Z",
+  "followUp": "Added after this run (rows unchanged): the register line for kaiveluno.com read 'not applicable' (the model judged the site 'information search software') and for aiprimetrader.fi 'not checked' (no firm name read), while FIN-FSA's warning list names both domains (the flag was raised in both runs). Fix in server/register.ts: a FIN-FSA warning naming the website now outranks both readings (status warning, website matches only); covered by server/registerfi.test.ts. Not re-run live: one smoke run was asked for."
+}

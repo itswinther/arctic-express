@@ -1,0 +1,202 @@
+/* /sweep/sample: the Portfolio Sweep sample report. Builds on the batch queue (batch.css); base tokens only. */
+.ss-lede {
+  max-width: calc(720 * var(--k));
+}
+.ss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+button.batch-csv {
+  background: transparent;
+  color: var(--text);
+  font-family: var(--ui);
+  cursor: pointer;
+}
+
+/* a row is a button that opens its memo */
+.ss-row-btn {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ss-row-btn:hover {
+  background: var(--raise);
+}
+.ss-row-btn:hover .batch-open {
+  color: var(--text);
+}
+.ss-company {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--ui);
+  font-size: calc(14 * var(--k));
+  color: var(--muted);
+}
+.ss-f {
+  display: block;
+}
+.ss-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.ss-chev {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.2s var(--ease-out);
+}
+.ss-row.is-open .ss-chev,
+.ss-rest-toggle[aria-expanded='true'] .ss-chev {
+  transform: rotate(180deg);
+}
+.batch-row-link.ss-row-btn {
+  grid-template-columns: minmax(0, 1.5fr) calc(152 * var(--k)) minmax(0, 4fr) calc(72 * var(--k));
+}
+
+/* the memo under a row */
+.ss-expand {
+  padding: var(--s2) 0 var(--s4);
+  max-width: calc(880 * var(--k));
+  overflow-wrap: anywhere;
+}
+.ss-memo {
+  margin: 0 0 var(--s2);
+  font-size: calc(16 * var(--k));
+  line-height: calc(26 * var(--k));
+}
+.ss-memo.is-quiet,
+.ss-sign {
+  color: var(--muted);
+}
+.ss-sign {
+  margin: var(--s1) 0 0;
+  font-size: calc(13 * var(--k));
+}
+.ss-sign a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+/* the dated findings (PrintRecord.tsx FlagRecord), on screen */
+.ss .rec-flags {
+  list-style: none;
+  margin: var(--s3) 0 var(--s2);
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.ss .rec-flag {
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ss .rec-flag-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--s2);
+  margin: 0;
+  font-size: calc(15 * var(--k));
+}
+.ss .rec-date {
+  color: var(--muted);
+}
+.ss .rec-sev {
+  color: var(--muted);
+  min-width: calc(60 * var(--k));
+}
+.ss .rec-title {
+  font-weight: 600;
+}
+.ss .rec-id {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: calc(13 * var(--k));
+}
+.ss .rec-detail {
+  margin: 4px 0 0;
+  font-size: calc(15 * var(--k));
+  color: var(--muted);
+}
+.ss .rec-sources {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: calc(13 * var(--k));
+  color: var(--muted);
+}
+.ss .rec-sources a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+/* the rest, collapsed */
+.ss-rest-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: 56px;
+  margin-top: var(--s4);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: calc(16 * var(--k));
+  text-align: left;
+  cursor: pointer;
+}
+.ss-rest-toggle:hover {
+  color: var(--text);
+}
+.ss-rest {
+  border-top: 0;
+}
+.ss-rest.is-collapsed {
+  display: none;
+}
+.ss .ss-cta {
+  min-height: 44px;
+  font-size: calc(15 * var(--k));
+}
+.ss .ss-cta:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ss-left {
+  margin: var(--s1) 0 0;
+  padding-left: 1.2em;
+}
+
+@media (max-width: 560px) {
+  .batch-row-link.ss-row-btn {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ss-actions {
+    width: 100%;
+  }
+  .ss .ss-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .ss-open {
+    display: none;
+  }
+  .ss-company {
+    font-size: 13px;
+  }
+  .ss-memo {
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .ss .rec-flag-head,
+  .ss .rec-detail {
+    font-size: 14px;
+  }
+}

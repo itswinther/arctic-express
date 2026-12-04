@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSession } from './session'
+import { fmtCount } from '../lib/format'
 import '../styles/account.css'
 
 const GIS_SRC = 'https://accounts.google.com/gsi/client'
@@ -134,7 +135,7 @@ export default function SignInPage() {
             <h1 className="signin-h">You're signed in</h1>
             <p className="signin-p">
               {me.email}
-              {welcomed ? ` · ${welcomed} free checks added` : ''}
+              {welcomed ? ` · ${fmtCount(welcomed, 'free check')} added` : ''}
             </p>
             <Link to="/cases/new" className="cta">
               Check a website <span className="arrow">→</span>
@@ -143,7 +144,7 @@ export default function SignInPage() {
         ) : (
           <>
             <h1 className="signin-h">Sign in to Tervas</h1>
-            <p className="signin-p">{welcomeChecks} free checks on your first sign-in. No card.</p>
+            <p className="signin-p">{welcomeChecks > 0 ? `${welcomeChecks === 1 ? 'One free check' : `${welcomeChecks} free checks`} on your first sign-in. No card.` : 'Sign in to run checks and buy more.'}</p>
             <GoogleButton size="large" onDone={(r) => setWelcomed(r.welcomed)} />
           </>
         )}

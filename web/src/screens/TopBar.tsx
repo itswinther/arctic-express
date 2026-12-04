@@ -1,63 +1,103 @@
-// The thin top bar every screen shares: the wordmark (home) and the site nav on the left, page-specific items
-// (credits, the ⓘ entry) on the right. One nav on every page, so the site is navigated by clicking, never by URL.
-import { useEffect, useState, type ReactNode } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+// The thin top bar every screen shares: the wordmark (home), the same four destinations on every page, the page's own
+// items (credits, the ⓘ entry) and the account chip on the right. At phone width the four items sit behind a Menu
+// button (styles/mobile.css). Terms and Privacy live in the footer (SiteFooter), Proof is linked from home and /pricing.
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { BRAND } from '../app/brand'
 import { getCredits } from '../lib/api'
 import { AccountChip } from './SignIn'
 
-export function TopBar({ children, left, caseId }: { children?: ReactNode; left?: ReactNode; caseId?: string }) {
+/** `caseId` is accepted for older callers; the case page links to its own tree in the page body ("See its history in 3D"). */
+export function TopBar({ children, left }: { children?: ReactNode; left?: ReactNode; caseId?: string }) {
   return (
     <header className="bar">
       <div className="bar-left">
         <Link to="/" className="wordmark" aria-label={`${BRAND}, back to start`}>
           <img src="/brand/tervas-logo.png" alt={BRAND} className="wordmark-logo" />
         </Link>
-        <SiteNav caseId={caseId} />
+        <SiteNav />
         {left}
       </div>
       <div className="bar-right">
         {children}
         <AccountChip />
+        <MenuButton />
       </div>
     </header>
   )
 }
 
-/** The same three destinations on every page (the wow screen draws its own copy in web/src/wow/index.tsx). */
-/** On a case page, Tree view opens that company's rings. */
-export function SiteNav({ caseId }: { caseId?: string }) {
-  const cls = ({ isActive }: { isActive: boolean }) => `bar-link${isActive ? ' is-here' : ''}`
-  const hasCredits = useHasCredits()
+const ITEMS: { to: string; label: string; end?: boolean }[] = [
+  { to: '/', label: 'Check a business', end: true },
+  { to: '/wow', label: 'Tree view' },
+  { to: '/forest', label: 'Monitoring' },
+  { to: '/pricing', label: 'Pricing' },
+]
+
+/** The same four destinations on every page. "Check a business" is also current on /cases/new (the old check route). */
+export function SiteNav({ className = 'site-nav', onPick }: { className?: string; onPick?: () => void }) {
+  const { pathname } = useLocation()
+  const cls = (to: string) => ({ isActive }: { isActive: boolean }) =>
+    `bar-link${isActive || (to === '/' && pathname === '/cases/new') ? ' is-here' : ''}`
   return (
-    <nav className="site-nav" aria-label="Site">
-      <NavLink to="/cases/new" className={cls}>
-        Check a website
-      </NavLink>
-      <NavLink to={caseId ? `/wow?case=${encodeURIComponent(caseId)}` : '/wow'} className={cls}>
-        Tree view
-      </NavLink>
-      <NavLink to="/forest" className={cls}>
-        Forest
-      </NavLink>
-      <NavLink to="/proof" className={cls}>
-        Proof
-      </NavLink>
-      <NavLink to="/sweep" className={cls}>
-        Sweep
-      </NavLink>
-      {hasCredits && (
-        <NavLink to="/batch" className={cls}>
-          Batch
+    <nav className={className} aria-label="Site">
+      {ITEMS.map((it) => (
+        <NavLink key={it.to} to={it.to} end={it.end} className={cls(it.to)} onClick={onPick}>
+          {it.label}
         </NavLink>
-      )}
+      ))}
     </nav>
   )
 }
 
-// Batch is in the nav only for a buyer with credits: one balance read per page load, shared by every bar.
+/** Phone width only (hidden by CSS above it): opens the same four items; the page's ⓘ entry is reachable from here too. */
+function MenuButton() {
+  const [open, setOpen] = useState(false)
+  const [hasAbout, setHasAbout] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const { pathname, search } = useLocation()
+  useEffect(() => setOpen(false), [pathname, search])
+  useEffect(() => {
+    if (!open) return
+    setHasAbout(!!document.querySelector('.bar .about-entry'))
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
+  return (
+    <div className="nav-menu" ref={root}>
+      <button type="button" className="nav-menu-btn" aria-expanded={open} aria-controls="nav-menu-panel" onClick={() => setOpen((o) => !o)}>
+        {open ? 'Close' : 'Menu'}
+      </button>
+      {open && (
+        <div id="nav-menu-panel" className="nav-menu-panel">
+          <SiteNav className="nav-menu-list" onPick={() => setOpen(false)} />
+          {hasAbout && (
+            <button
+              type="button"
+              className="bar-link nav-menu-about"
+              onClick={() => {
+                setOpen(false)
+                document.querySelector<HTMLButtonElement>('.bar .about-entry')?.click()
+              }}
+            >
+              About this data ⓘ
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// "Check a list" (/batch) is offered only to a buyer with credits: one balance read per page load.
 let creditsOnce: Promise<boolean> | null = null
-function useHasCredits(): boolean {
+export function useHasCredits(): boolean {
   const [has, setHas] = useState(false)
   useEffect(() => {
     let alive = true

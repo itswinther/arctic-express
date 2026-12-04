@@ -6,7 +6,8 @@ import { CREDIT_PACK, CREDIT_PURCHASE, CREDITS_PER_VERIFICATION, MONITORING_PRIC
 import { BRAND, pageTitle } from '../app/brand'
 import { fmtCount, fmtEur } from '../lib/format'
 import { buyPack, CreditCount } from './NewCheck'
-import { TopBar } from './TopBar'
+import { SiteFooter } from './SiteFooter'
+import { TopBar, useHasCredits } from './TopBar'
 import { StandardPlans, SupportLine, SweepOffer } from './PricingPlans'
 import '../styles/legal.css'
 
@@ -19,15 +20,7 @@ function Page({ title, screen, children, aside }: { title: ReactNode; screen: st
   }, [screen])
   return (
     <main className="legal">
-      <TopBar>
-        <nav className="legal-nav" aria-label="Pricing and policies">
-          {(['pricing', 'terms', 'privacy'] as const).map((p) => (
-            <Link key={p} to={`/${p}`} className={`bar-link${screen.toLowerCase() === p ? ' is-here' : ''}`} aria-current={screen.toLowerCase() === p ? 'page' : undefined}>
-              {p[0].toUpperCase() + p.slice(1)}
-            </Link>
-          ))}
-        </nav>
-      </TopBar>
+      <TopBar />
       <div className={aside ? 'legal-split' : undefined}>
         <article className="legal-body">
           <h1 className="legal-h">{title}</h1>
@@ -35,6 +28,7 @@ function Page({ title, screen, children, aside }: { title: ReactNode; screen: st
         </article>
         {aside && <aside className="legal-aside">{aside}</aside>}
       </div>
+      <SiteFooter />
     </main>
   )
 }
@@ -42,6 +36,7 @@ function Page({ title, screen, children, aside }: { title: ReactNode; screen: st
 export function Pricing() {
   const [error, setError] = useState<string | null>(null)
   const [n, setN] = useState(CREDIT_PURCHASE.defaultCredits)
+  const hasCredits = useHasCredits()
   return (
     <Page
       screen="Pricing"
@@ -50,6 +45,14 @@ export function Pricing() {
         <>
           {/* Both offers (mik's pricing sheet): the done-for-you sweep here, the self-serve plans on the left. */}
           <SweepOffer />
+          {hasCredits && (
+            <p className="legal-note">
+              <Link to="/batch">Check a list</Link> of websites with your credits.
+            </p>
+          )}
+          <p className="legal-note">
+            <Link to="/proof">How well it works →</Link>
+          </p>
           <h2 className="legal-h2">Two units</h2>
           <dl className="legal-rows">
             <div>
@@ -92,8 +95,8 @@ export function Terms() {
   return (
     <Page screen="Terms" title="Terms">
       <p className="legal-lead">
-        {BRAND} is a hackathon demo built by the {BRAND} team at Arctic Express Ground Hack, 2026-12-03. Payments run in CREEM
-        test mode: no real money moves.
+        {BRAND} is built by the {BRAND} team (started at Arctic Express Ground Hack, 2026-12-03). Payments are taken by
+        CREEM, our merchant of record; prices are in euros, VAT added at checkout.
       </p>
       <h2 className="legal-h2">What a check is</h2>
       <p className="legal-text">
@@ -122,7 +125,7 @@ export function Privacy() {
   return (
     <Page screen="Privacy" title="Privacy">
       <p className="legal-lead">
-        {BRAND} checks businesses, not people. Operator: the {BRAND} team, for a hackathon demo in CREEM test mode.
+        {BRAND} checks businesses, not people. Operator: the {BRAND} team. Payments are taken by CREEM, our merchant of record.
       </p>
       <h2 className="legal-h2">What is processed</h2>
       <p className="legal-text">

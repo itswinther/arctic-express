@@ -3,7 +3,7 @@
 // Train round: a decision belongs to whoever made it. Local (operator) decisions live in <id>.json and are never shown
 // through the tunnel; a public browser's decision lives in <id>.<hash of its owner>.json and only that browser sees it.
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { CaseDecision, DecisionKind } from '../shared/contract.ts'
 import { validRunId } from './persist.ts'
@@ -38,6 +38,30 @@ export function loadDecision(id: string, owner: string | undefined = decisionOwn
   }
 }
 
+/** Every decision this requester recorded on a case, oldest first (append-only <file>.log.jsonl, same owner scoping as
+ *  loadDecision). A record written before the log existed is returned on its own; an unreadable line is skipped. */
+export function loadDecisionHistory(id: string, owner: string | undefined = decisionOwner()): CaseDecision[] {
+  if (!validRunId(id)) return []
+  const log = historyFile(decisionFile(id, owner))
+  if (existsSync(log)) {
+    const out: CaseDecision[] = []
+    for (const line of readFileSync(log, 'utf8').split('\n')) {
+      if (!line.trim()) continue
+      try {
+        const d = JSON.parse(line) as CaseDecision
+        if (d && d.verificationId === id && isDecisionKind(d.decision)) out.push(d)
+      } catch {
+        // a torn last line (crash mid-append) is skipped, the rest stays readable
+      }
+    }
+    if (out.length) return out
+  }
+  const current = loadDecision(id, owner)
+  return current ? [current] : []
+}
+
+const historyFile = (file: string) => file.replace(/\.json$/, '.log.jsonl')
+
 export type DecisionResult = { ok: true; decision: CaseDecision } | { ok: false; status: 400 | 403 | 404; error: string }
 
 /**
@@ -49,7 +73,7 @@ export type DecisionResult = { ok: true; decision: CaseDecision } | { ok: false;
 export function recordDecision(
   id: string,
   body: unknown,
-  ctx: { exists: boolean; frozen: boolean; publicRequest: boolean; owner?: string; now?: Date },
+  ctx: { exists: boolean; frozen: boolean; publicRequest: boolean; owner?: string; now?: Date; evidenceHash?: string },
 ): DecisionResult {
   if (!validRunId(id)) return { ok: false, status: 400, error: 'not a valid verification id' }
   if (!ctx.exists) return { ok: false, status: 404, error: 'not found' }
@@ -66,11 +90,14 @@ export function recordDecision(
     at: (ctx.now ?? new Date()).toISOString(),
     by: owner ? 'you' : 'the analyst',
     ...(note ? { note } : {}),
+    ...(ctx.evidenceHash ? { evidenceHash: ctx.evidenceHash } : {}),
+    decider: !owner ? 'operator' : owner.startsWith('buyer:') ? 'account' : 'browser',
   }
   const dir = decisionsDir()
   mkdirSync(dir, { recursive: true })
   const file = decisionFile(id, owner)
   writeFileSync(`${file}.tmp`, JSON.stringify(d, null, 2))
   renameSync(`${file}.tmp`, file)
+  appendFileSync(historyFile(file), `${JSON.stringify(d)}\n`) // the audit trail keeps every decision, the file above the latest
   return { ok: true, decision: d }
 }

@@ -46,7 +46,7 @@ const ok = (m: string) => (n++, console.log(`ok    ${m}`))
   const now = new Date('2026-12-03T14:50:00Z')
   const a = recordDecision(id, { decision: 'escalate_edd', note: '  FCA warning,\n ask for licence ' }, { exists: true, frozen: true, publicRequest: false, now })
   assert.ok(a.ok)
-  assert.deepEqual(loadDecision(id), { verificationId: id, decision: 'escalate_edd', at: '2026-12-03T14:50:00.000Z', by: 'the analyst', note: 'FCA warning, ask for licence' })
+  assert.deepEqual(loadDecision(id), { verificationId: id, decision: 'escalate_edd', at: '2026-12-03T14:50:00.000Z', by: 'the analyst', note: 'FCA warning, ask for licence', decider: 'operator' })
   recordDecision(id, { decision: 'request_info' }, { exists: true, frozen: true, publicRequest: false, now })
   const stored = JSON.parse(readFileSync(join(tmp, 'decisions', `${id}.json`), 'utf8'))
   assert.equal(stored.decision, 'request_info')
@@ -184,6 +184,8 @@ const ok = (m: string) => (n++, console.log(`ok    ${m}`))
     globalThis.fetch = realFetch
   }
   assert.equal(final!.status, 'done', final!.error)
+  // a finished run carries its evidence fingerprint (server/audit.ts), over the record as served
+  assert.equal(final!.evidenceHash, (await import('./audit.ts')).evidenceHash(final!))
   // seq stays in yield order
   events.forEach((e, i) => assert.equal(e.seq, i))
   // progress climbs one capture at a time, never down, and reaches the total

@@ -1,0 +1,255 @@
+/* "Download for the file" (PrintRecord.tsx): a case or the Sweep sample prints as a clean A4 record, black on white.
+   On screen only the small button exists and the paper record stays hidden; everything else is @media print. */
+.print-only {
+  display: none;
+}
+.print-btn {
+  margin-top: var(--s2);
+}
+.ss-actions .print-btn {
+  margin-top: 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm;
+  }
+  :root {
+    --ground: #fff;
+    --text: #000;
+    --muted: #333;
+    --accent: #000;
+    --review: #000;
+    --passed: #000;
+    --line: #bbb;
+    --line-strong: #888;
+    --raise: #fff;
+    --k: 1px;
+  }
+  html,
+  body,
+  #root {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+  }
+  body {
+    overflow: visible !important;
+    font-size: 10.5pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  /* chrome, 3D and controls never print */
+  .bar,
+  .site-nav,
+  .site-foot,
+  nav,
+  canvas,
+  .case-tree,
+  .about-entry,
+  .about-panel,
+  .about-scrim,
+  .cta,
+  .batch-csv,
+  .print-btn,
+  .pilot-buy,
+  .pilot-error,
+  .ss-rest-toggle,
+  .ss-open,
+  .ss-chev,
+  .cite,
+  [data-no-print] {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+
+  /* links show where they go; a link whose text is already its URL does not repeat it */
+  a {
+    text-decoration: underline;
+  }
+  a[href^='http']:not(.print-url)::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    overflow-wrap: anywhere;
+  }
+  .print-url {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- a case: the on-screen working view gives its place to the record ---------- */
+  .case {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .case > :not(.print-record) {
+    display: none !important;
+  }
+  .print-record {
+    font-family: var(--ui);
+  }
+
+  /* ---------- the record (case and sample) ---------- */
+  .rec-h {
+    margin: 0 0 4mm;
+    font-family: var(--display);
+    font-size: 20pt;
+    line-height: 1.15;
+  }
+  .rec-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2mm 8mm;
+    margin: 0 0 5mm;
+    padding: 3mm 0;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+  }
+  .rec-meta div {
+    display: flex;
+    gap: 3mm;
+    break-inside: avoid;
+  }
+  .rec-meta dt {
+    min-width: 28mm;
+    font-weight: 600;
+  }
+  .rec-meta dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .rec-h2 {
+    margin: 5mm 0 2mm;
+    font-size: 12pt;
+    break-after: avoid;
+  }
+  .rec-flags,
+  .rec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #bbb;
+  }
+  .rec-list li {
+    padding: 1mm 0;
+  }
+  .rec-flag {
+    padding: 2mm 0;
+    border-bottom: 1px solid #bbb;
+    break-inside: avoid;
+  }
+  .rec-flag-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 4mm;
+    margin: 0;
+  }
+  .rec-sev {
+    min-width: 16mm;
+  }
+  .rec-title {
+    font-weight: 600;
+  }
+  .rec-id {
+    font-weight: 400;
+  }
+  .rec-detail {
+    margin: 1mm 0 0;
+  }
+  .rec-sources {
+    list-style: none;
+    margin: 1mm 0 0;
+    padding: 0;
+    font-size: 9pt;
+  }
+  .rec-memo {
+    margin: 0 0 2mm;
+  }
+  .rec-foot {
+    margin: 6mm 0 0;
+    padding-top: 2mm;
+    border-top: 1px solid #000;
+    font-size: 8.5pt;
+  }
+
+  /* ---------- the Sweep sample: the report, every row (the collapsed rest too), open memos in full ---------- */
+  .batch.ss {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .ss .batch-h {
+    font-size: 20pt;
+  }
+  .ss .batch-counts {
+    margin: 4mm 0;
+    gap: 10mm;
+  }
+  .ss .batch-count dd {
+    font-size: 18pt;
+  }
+  .ss-rest.is-collapsed {
+    display: block !important;
+  }
+  .ss .batch-row {
+    break-inside: avoid;
+  }
+  .ss .batch-row-link.ss-row-btn {
+    display: grid;
+    grid-template-columns: 30% 20% 1fr;
+    grid-template-areas: none;
+    gap: 3mm;
+    min-height: 0;
+    padding: 1.5mm 0;
+    font-size: 9.5pt;
+  }
+  .ss .batch-domain,
+  .ss .batch-band,
+  .ss .batch-finding {
+    grid-area: auto;
+  }
+  .ss .batch-domain {
+    font-size: 9.5pt;
+  }
+  .ss .batch-band {
+    font-weight: 600;
+  }
+  .ss-row.is-open {
+    break-inside: auto;
+  }
+  .ss-expand {
+    padding: 1mm 0 3mm 4mm;
+    border-left: 2px solid #000;
+    font-size: 9.5pt;
+  }
+  .ss-memo,
+  .ss .rec-flag-head,
+  .ss .rec-detail {
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .ss .rec-sources,
+  .ss-sign {
+    font-size: 8.5pt;
+  }
+}
+
+@media print {
+  .print-record .rec-meta dd.mono { overflow-wrap: anywhere; }
+}

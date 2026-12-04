@@ -1,0 +1,22 @@
+[
+ {
+  "groupNumber": 4800,
+  "groupName": "Payment service providers",
+  "children": [
+   {
+    "groupNumber": 4805,
+    "groupName": "Finnish authorised payment institutions",
+    "children": [
+     {
+      "groupNumber": 4930,
+      "groupName": "Payment institution"
+     }
+    ]
+   },
+   {
+    "groupNumber": 4951,
+    "groupName": "Removed from the register"
+   }
+  ]
+ }
+]

@@ -11,6 +11,7 @@ import { HERO_DOMAIN } from '../lib/demo'
 import { AboutData, VerificationAbout, registerLine, useAbout } from './AboutData'
 import { CreditsLine, NewCheckForm, rateLimitedLine, useCredits } from './NewCheck'
 import { SiteFooter } from './SiteFooter'
+import { PrintButton, PrintRecord } from './PrintRecord'
 import { TopBar } from './TopBar'
 import { usePresenter } from '../app/presenter'
 import { useMonitor, type MonitorState } from './monitor'
@@ -431,6 +432,11 @@ function CaseBody({
         <div className="case-id">
           <h1 className="case-company">{v.companyName ?? v.domain}</h1>
           {v.companyName && <p className="case-domain mono">{v.domain}</p>}
+          {!running && v.layers.length > 0 && (
+            <Link className="case-3d" to={`/wow?case=${encodeURIComponent(v.id)}`} data-case-3d>
+              See its history in 3D <span aria-hidden>→</span>
+            </Link>
+          )}
           <dl className="case-meta">
             <div>
               <dt>Status</dt>
@@ -488,6 +494,7 @@ function CaseBody({
                 <p className="memo-sign mono">
                   Automated check, {v.model || 'model pending'}, {fmtDate(v.completedAt ?? v.requestedAt)}
                 </p>
+                {!running && <PrintButton className="watch-btn" />}
               </>
             ) : (
               <p className="memo-wait">{running ? 'The memo is written once the checks are done.' : 'No memo for this check.'}</p>
@@ -495,6 +502,13 @@ function CaseBody({
           </section>
         </aside>
       </div>
+      {!running && (
+        <PrintRecord
+          v={v}
+          band={status === 'error' ? 'Not set (the check stopped)' : band}
+          decision={decision ? `${decision.d} · recorded ${decision.at.slice(0, 16).replace('T', ' ')} UTC by ${decision.by}` : 'No decision recorded'}
+        />
+      )}
     </>
   )
 }
@@ -580,7 +594,7 @@ export default function CaseView() {
     <main className={`case${isNew ? ' is-new' : ''}`}>
       <TopBar caseId={v?.id}
       >
-        {/* Balance and the CREEM buy link only: a new check is "Check a website" in the nav (the bar's own search box,
+        {/* Balance and the CREEM buy link only: a new check is "Check a business" in the nav (the bar's own search box,
             run button and quantity box made it wider than the window at 1440). */}
         <CreditsLine balance={shownBalance} />
         {v && (

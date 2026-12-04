@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION } from '../../../shared/contract'
 import { PACKS, SALES_EMAIL, STARTER_CHECKS, SUPPORT_EMAIL } from '../../../server/packlist'
-import { fmtEur } from '../lib/format'
+import { fmtCount, fmtEur } from '../lib/format'
 import { useSession } from './session'
 import '../styles/account.css'
 
@@ -67,7 +67,7 @@ export function StandardPlans() {
           {
             key: 'trial',
             name: 'Free trial',
-            what: `${welcomeChecks} checks`,
+            what: fmtCount(welcomeChecks, 'check'),
             price: '€0',
             per: 'no card',
             action: me ? null : { label: 'Sign in', run: () => navigate('/signin') },

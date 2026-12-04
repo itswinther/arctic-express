@@ -6,13 +6,14 @@ import {
   CREDIT_PACK,
   CREDITS_PER_VERIFICATION,
   type AgentStep,
+  type CaseAudit,
   type Layer,
   type MerchantMonitor,
   type MonitoringUsage,
   type RegisterCheck,
   type Verification,
 } from '../../../shared/contract'
-import { getCredits } from '../lib/api'
+import { getAudit, getCredits } from '../lib/api'
 import { fmtCount, fmtDate, fmtEur } from '../lib/format'
 import '../styles/about.css'
 
@@ -359,6 +360,41 @@ function RegisterAbout({ r }: { r: RegisterCheck }) {
 const VERDA_PRICE_WORD: Record<string, string> = { 'verda-api': 'from the Verda API', 'list-price': 'list price', assumed: 'assumed' }
 
 /** Monitoring usage this month from GET /api/credits (CREEM usage meter); null until it answers or when absent. */
+/** The evidence fingerprint (GET /api/verify/:id/audit), read each time the panel opens so it follows a new decision.
+ *  State: this browser's latest decision against the record as it is now, else the stored fingerprint against now. */
+function AuditAbout({ id }: { id: string }) {
+  const { isOpen } = useAbout()
+  const [a, setA] = useState<CaseAudit | null | 'error'>(null)
+  useEffect(() => {
+    if (!isOpen) return
+    let alive = true
+    getAudit(id).then((r) => alive && setA(r.ok ? r.data : 'error'))
+    return () => void (alive = false)
+  }, [id, isOpen])
+  if (!a) return null
+  if (a === 'error')
+    return (
+      <AboutSection title="Audit trail" id="audit">
+        <p className="about-text">Evidence fingerprint: could not be read.</p>
+      </AboutSection>
+    )
+  const last = a.decisions.at(-1)
+  const matches = last && last.matchesCurrent !== null ? last.matchesCurrent : a.matches
+  const changed = last && last.matchesCurrent !== null ? 'changed since the decision' : 'changed since the check'
+  return (
+    <AboutSection title="Audit trail" id="audit">
+      <p className="about-text" data-evidence-hash={a.evidenceHash}>
+        Evidence fingerprint: <span className="mono" title={a.evidenceHash}>{a.evidenceHash.slice(0, 12)}…</span> ·{' '}
+        <span className={matches ? undefined : 'about-incomplete-k'}>{matches ? 'matches' : changed}</span>
+      </p>
+      <p className="about-text about-gap">
+        The fingerprint is a SHA-256 of everything shown on this case, recorded with each decision, so an auditor can prove
+        what the analyst saw.
+      </p>
+    </AboutSection>
+  )
+}
+
 function useMonitoringUsage(): MonitoringUsage | null {
   const [u, setU] = useState<MonitoringUsage | null>(null)
   useEffect(() => {
@@ -468,6 +504,8 @@ export function VerificationAbout({ v, monitor }: { v: Verification; monitor?: M
           <dd className="mono">{fmtDate(v.completedAt ?? v.requestedAt)}</dd>
         </dl>
       </AboutSection>
+
+      <AuditAbout id={v.id} />
 
       <AboutSection title="Calls">
         <dl className="about-dl">

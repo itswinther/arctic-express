@@ -139,7 +139,9 @@ async function run(domain: string): Promise<{ v: Verification; messages: string[
   )
   const { v } = await run('empty-site.com')
   assert.equal(v.status, 'done')
-  assert.equal(v.incomplete, undefined)
+  // the FIN-FSA list (register-fi.ts) is not faked here: unreadable, it is an honest register-step gap (informational),
+  // or absent when a cached copy in data/runtime/finfsa is fresh; every other part must be complete
+  assert.deepEqual(v.incomplete?.filter((g) => !(g.step === 'register' && g.message.startsWith('FIN-FSA'))) ?? [], [])
   const kinds = v.flags.map((f) => f.kind)
   assert.ok(kinds.includes('no_history') && kinds.includes('policies_missing'), `flags: ${kinds}`)
   console.log(`ok  all APIs empty (200): no incomplete, flags [${kinds.join(', ')}], band ${v.riskBand}`)

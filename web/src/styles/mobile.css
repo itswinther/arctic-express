@@ -547,3 +547,81 @@
     padding-right: env(safe-area-inset-right);
   }
 }
+
+/* ========== nav rework (first-visitor feedback, 2026-12-04): four items; at phone width behind a Menu button ========== */
+.nav-menu {
+  display: none;
+}
+@media (max-width: 600px) {
+  :root {
+    --barh: calc(64px + env(safe-area-inset-top));
+  }
+  .bar {
+    flex-wrap: nowrap;
+    padding-bottom: 0;
+  }
+  .bar .site-nav {
+    display: none;
+  }
+  .bar-right {
+    gap: 8px;
+  }
+  /* the "8 captures" ⓘ chip leaves the bar; the Menu lists "About this data ⓘ" when the page has one */
+  .bar .about-entry {
+    display: none;
+  }
+  .nav-menu {
+    display: block;
+  }
+  .nav-menu-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .bar:has(.nav-menu-panel) {
+    z-index: 60;
+  }
+  .nav-menu-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--barh);
+    display: flex;
+    flex-direction: column;
+    padding: 4px var(--margin) 16px;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .nav-menu-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .nav-menu-list .bar-link,
+  .nav-menu-about {
+    justify-content: flex-start;
+    min-height: 52px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-menu-list .bar-link.is-here {
+    color: var(--text);
+  }
+  .nav-menu-about {
+    width: 100%;
+    background: none;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    font: inherit;
+    font-size: 18px;
+    text-align: left;
+    color: var(--muted);
+    cursor: pointer;
+  }
+}

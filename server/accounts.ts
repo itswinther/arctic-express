@@ -18,8 +18,8 @@ import { loadVerification } from './persist.ts'
 import { ID_MAX } from './security.ts'
 
 // ---------- settings ----------
-/** Free checks for every new verified email (mik's pricing sheet: 10-check free trial). WELCOME_CHECKS overrides. */
-export const WELCOME_CHECKS_DEFAULT = 10
+/** Free checks for every new verified email: 1, so a visitor can try one check (owner 2026-12-04 11:10). WELCOME_CHECKS overrides. */
+export const WELCOME_CHECKS_DEFAULT = 1
 export function welcomeCredits(): number {
   const n = Number(envOptional('WELCOME_CHECKS') ?? WELCOME_CHECKS_DEFAULT)
   return (Number.isInteger(n) && n >= 0 && n <= 100 ? n : WELCOME_CHECKS_DEFAULT) * CREDITS_PER_VERIFICATION
@@ -155,7 +155,8 @@ export function signIn(rawEmail: string, opts: { via: 'google' | 'email'; name?:
       const n = welcomeCredits()
       if (n > 0) await creem.creditAccount(acc.id, n, `welcome-${customerId}`, `welcome: ${n / CREDITS_PER_VERIFICATION} free checks`)
       welcomed = n
-      rec.welcomedAt = now
+      // a sign-in while the welcome was 0 grants nothing and leaves the account eligible for a later welcome
+      if (n > 0) rec.welcomedAt = now
     }
     rec.lastSignInAt = now
     rec.via = [...new Set([...(rec.via ?? []), opts.via])]

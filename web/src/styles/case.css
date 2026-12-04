@@ -195,6 +195,18 @@
   font-size: calc(16 * var(--k));
   color: var(--muted);
 }
+.case-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: calc(14 * var(--k));
+  color: var(--text);
+  text-decoration: none;
+}
+.case-3d:hover {
+  text-decoration: underline;
+}
 .case-meta {
   display: flex;
   gap: var(--s5);

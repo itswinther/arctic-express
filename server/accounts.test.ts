@@ -131,7 +131,7 @@ const r1 = await post('/api/auth/google', { credential: token() })
 assert.equal(r1.status, 200)
 const me1 = (await r1.json()) as any
 assert.equal(me1.email, 'ana@buyer.example')
-assert.equal(me1.balance, 10, '10 welcome checks')
+assert.equal(me1.balance, 1, '1 welcome check')
 assert.equal(me1.created, true)
 const cust = buyerFromCookie(cookieOf(r1))
 assert.equal(cust, me1.customerId)
@@ -139,17 +139,17 @@ assert.match(r1.headers.get('set-cookie') ?? '', /HttpOnly; Secure; SameSite=Lax
 const r2 = await post('/api/auth/google', { credential: token({ email: 'ANA@buyer.example' }) })
 const me2 = (await r2.json()) as any
 assert.equal(me2.customerId, cust, 'same customer on the second sign-in (email case ignored)')
-assert.equal(me2.balance, 10, 'welcome credits not granted twice')
+assert.equal(me2.balance, 1, 'welcome credits not granted twice')
 assert.equal(me2.welcomed, 0)
 assert.deepEqual(created, ['ana@buyer.example'], 'customer created once')
-ok('1: new email -> one CREEM customer + 10 welcome credits; second sign-in same cust_, no second grant')
+ok('1: new email -> one CREEM customer + 1 welcome credit; second sign-in same cust_, no second grant')
 
 // A lost local cache (or another server) still never grants twice: CREEM idempotency_key welcome-<cust>.
 const { rmSync } = await import('node:fs')
 rmSync(process.env.TERVAS_ACCOUNTS_FILE!, { force: true })
 const again = await signIn('ana@buyer.example', { via: 'email' })
 assert.equal(again.customerId, cust)
-assert.equal(balances[`acc_${cust!.replace(/^cust_/, '')}`], 10, 'still 10 after a lost cache')
+assert.equal(balances[`acc_${cust!.replace(/^cust_/, '')}`], 1, 'still 1 after a lost cache')
 ok('1b: lost cache -> CREEM finds the customer, idempotency key blocks a second welcome grant')
 
 // Same email through the email link later -> same account (both prove the email).
@@ -164,12 +164,12 @@ const meForged = await app.request('/api/me', { headers: { cookie: `tervas_buyer
 assert.equal(await meForged.json(), null, 'forged cookie -> signed out')
 const meOk = (await (await app.request('/api/me', { headers: { cookie: cookieOf(r1) } })).json()) as any
 assert.equal(meOk.email, 'ana@buyer.example')
-assert.equal(meOk.balance, 10)
+assert.equal(meOk.balance, 1)
 const out = await post('/api/auth/logout', {}, cookieOf(r1))
 assert.match(out.headers.get('set-cookie') ?? '', /^tervas_buyer=; Path=\/; Max-Age=0/)
 const cfg = (await (await app.request('/api/auth/config')).json()) as any
 assert.equal(cfg.googleClientId, CLIENT_ID)
-assert.equal(cfg.welcomeChecks, 10)
+assert.equal(cfg.welcomeChecks, 1)
 ok('/api/me: null signed out or forged, email + balance signed in; logout clears the cookie; config gives the client id')
 
 // Keys are cached: one certs fetch per hour, plus at most one forced refetch a minute for an unknown kid.
@@ -248,5 +248,16 @@ assert.deepEqual(listA.map((x) => [x.id, x.domain, x.status]), [[A_RUN, 'shop-a.
 assert.deepEqual(await (await get('/api/account/checks', B)).json(), [])
 assert.equal((await get('/api/account/checks')).status, 401)
 ok("4: B and signed-out get 404 on A's check (read, events, decision, approve, watch); A reads it; my checks lists only mine")
+
+// 5. GET /api/cases/search (the search box on plain /wow): public cases + the buyer's own checks, never another buyer's.
+const search = async (q: string, cookie?: string) => ((await (await get(`/api/cases/search?q=${encodeURIComponent(q)}`, cookie)).json()) as any[])
+assert.deepEqual((await search('shop-a', A)).map((h) => h.id), [A_RUN], 'A finds its own check')
+assert.deepEqual(await search('shop-a', B), [], "B never finds A's check")
+assert.deepEqual(await search('shop-a'), [], 'signed out never finds a buyer check')
+assert.deepEqual(await search(''), [])
+assert.ok((await search('a')).length <= 8, 'at most 8')
+for (const h of await search('a')) assert.deepEqual(Object.keys(h).sort().filter((k) => k !== 'companyName'), ['domain', 'id'])
+assert.equal((await get(`/api/cases/search?q=${'x'.repeat(101)}`)).status, 400)
+ok("5: case search: the buyer's own checks only for that buyer; at most 8; {id, domain, companyName}")
 
 console.log(`PASS ${passed} accounts checks`)

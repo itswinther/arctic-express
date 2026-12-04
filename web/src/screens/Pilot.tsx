@@ -2,6 +2,7 @@
 // short lines, one buy button (CREEM checkout via POST /api/sweep/checkout), and a quiet line that starts the existing
 // 20-check pack checkout. Built for a phone first: the link is sent in DMs. Numbers come from shared/contract.ts.
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION, PORTFOLIO_SWEEP as SWEEP } from '../../../shared/contract'
 import { pageTitle } from '../app/brand'
 import { startSweepCheckout } from '../lib/api'
@@ -59,6 +60,11 @@ export function Sweep() {
             <li key={l}>{l}</li>
           ))}
         </ol>
+        <p className="pilot-quiet">
+          <Link to="/sweep/sample" data-sample-link>
+            See a sample report
+          </Link>
+        </p>
         <div className="pilot-buy">
           <button type="button" className="cta pilot-cta" onClick={() => void buy()} disabled={busy !== null} aria-busy={busy === 'sweep'} data-buy-sweep>
             {busy === 'sweep' ? 'Opening CREEM…' : `Buy the Sweep · ${fmtEur(SWEEP.priceEur)} + VAT`}

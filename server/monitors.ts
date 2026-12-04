@@ -694,7 +694,7 @@ export function viaTunnel(header: (name: string) => string | undefined): boolean
 
 const WEBHOOK_PATH = /^\/api\/webhooks\/(keenable|creem)$/
 // Public read API and the public actions on tervas.app (everything else under /api is refused through the tunnel).
-const PUBLIC_GET = [/^\/api\/health$/, /^\/api\/cases$/, /^\/api\/cases\/[^/]+$/, /^\/api\/verify\/[^/]+$/, /^\/api\/verify\/[^/]+\/events$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/credits$/, /^\/api\/monitors\/[^/]+$/, /^\/api\/batch\/[^/]+$/, /^\/api\/forest$/, /^\/api\/watchlist$/, /^\/api\/watchlist\/events$/, /^\/api\/me$/, /^\/api\/auth\/config$/, /^\/api\/access\/[^/]+$/, /^\/api\/account\/checks$/]
+const PUBLIC_GET = [/^\/api\/health$/, /^\/api\/cases$/, /^\/api\/cases\/[^/]+$/, /^\/api\/verify\/[^/]+$/, /^\/api\/verify\/[^/]+\/events$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/verify\/[^/]+\/audit$/, /^\/api\/credits$/, /^\/api\/monitors\/[^/]+$/, /^\/api\/batch\/[^/]+$/, /^\/api\/forest$/, /^\/api\/sweep\/sample(\.csv)?$/, /^\/api\/watchlist$/, /^\/api\/watchlist\/events$/, /^\/api\/me$/, /^\/api\/auth\/config$/, /^\/api\/access\/[^/]+$/, /^\/api\/account\/checks$/]
 const PUBLIC_POST = [/^\/api\/verify$/, /^\/api\/verify\/[^/]+\/decision$/, /^\/api\/credits\/checkout$/, /^\/api\/precheck\/checkout$/, /^\/api\/pilot\/checkout$/, /^\/api\/sweep\/checkout$/, /^\/api\/credits\/confirm$/, /^\/api\/monitors$/, /^\/api\/monitors\/[^/]+\/check$/, /^\/api\/batch$/, /^\/api\/watchlist\/alerts\/[^/]+\/review$/, /^\/api\/auth\/(google|logout)$/]
 
 /**

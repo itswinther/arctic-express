@@ -7,10 +7,12 @@ import {
   type AgentStep,
   type Batch,
   type BatchCreated,
+  type CaseAudit,
   type CaseDecision,
   type CreditBalance,
   type DecisionKind,
   type HistorySource,
+  type SweepSample,
   type Verification,
 } from '../../../shared/contract.ts'
 
@@ -139,6 +141,9 @@ export async function unwatchMonitor(domain: string): Promise<Result<null>> {
 
 /** The analyst's stored decision on a case; null when none is recorded. 404 = the endpoint or run is unknown (callers fall back to local state). */
 export const getDecision = (id: string) => call<CaseDecision | null>(`/api/verify/${encodeURIComponent(id)}/decision`)
+
+/** Evidence fingerprint (stored vs now) and this browser's decisions against it (server/audit.ts). */
+export const getAudit = (id: string) => call<CaseAudit>(`/api/verify/${encodeURIComponent(id)}/audit`)
 
 /** Record (replace) the analyst's decision; the server's record comes back and drives the audit line. */
 export const postDecision = (id: string, decision: DecisionKind, note?: string) =>
@@ -347,3 +352,7 @@ export async function startBatch(domains: string[]): Promise<{ ok: true; data: B
 
 export const getBatch = (id: string) => call<Batch>(`/api/batch/${encodeURIComponent(id)}`)
 export const batchCsvUrl = (id: string) => `/api/batch/${encodeURIComponent(id)}.csv`
+
+/** Public sample of the Portfolio Sweep report (built from the evaluation files in evidence/). */
+export const getSweepSample = () => call<SweepSample>('/api/sweep/sample')
+export const SWEEP_SAMPLE_CSV_URL = '/api/sweep/sample.csv'

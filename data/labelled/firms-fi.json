@@ -1,0 +1,340 @@
+{
+  "selection": {
+    "fetchedAt": "2026-12-04",
+    "regulator_warning": "The 30 newest entries of FIN-FSA's warning list \"Warnings concerning unauthorised service providers\" that name a website (https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/; data https://www.finanssivalvonta.fi/api/warninglist/datatable/UnauthorisedProvisionOfServices, read 2026-12-04T09:24:30.271Z), newest first by warning date (ties in list order); domain = the first website the entry names; entries naming no website (185 of 275) skipped. FIN-FSA publishes no per-entry page: listedSince is the entry's date on the list.",
+    "legitimate": "15 entities on FIN-FSA's list of supervised entities (https://www.finanssivalvonta.fi/en/registers/supervised-entities/; data https://www.finanssivalvonta.fi/api/supervised-entity-api/v1/all-supervised-entities, read 2026-12-04T09:24:33.797Z), not removed and with a website: the first 5 by name (Finnish alphabetical order) in each of the groups Payment institution, Commercial banks, Investment firms, one per website. businessId is the Y-tunnus the list gives.",
+    "note": "Chosen by these rules only, before any run, never by evaluation outcome. The pipeline was not tuned to these labels. Some warned .fi sites may already be gone (a site that no longer resolves is itself a result)."
+  },
+  "firms": [
+    {
+      "domain": "kaiveluno.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "Kaiveluno",
+      "listedSince": "2026-11-16"
+    },
+    {
+      "domain": "clsmanagement.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "CL Strategic Management",
+      "listedSince": "2026-11-02"
+    },
+    {
+      "domain": "minervajpn.co",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "minervajpn.co",
+      "listedSince": "2026-10-05"
+    },
+    {
+      "domain": "finoviaservices.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "finoviaservices.com",
+      "listedSince": "2026-10-02"
+    },
+    {
+      "domain": "helsinkifunding.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "helsinkifunding.com",
+      "listedSince": "2026-10-02"
+    },
+    {
+      "domain": "rahakone-rahoitus.io",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "rahakone-rahoitus.io",
+      "listedSince": "2026-09-18"
+    },
+    {
+      "domain": "standardswiss.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "Standard Swiss",
+      "listedSince": "2026-09-18"
+    },
+    {
+      "domain": "aiprimetrader.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "aiprimetrader.fi",
+      "listedSince": "2026-08-28"
+    },
+    {
+      "domain": "rastuxor.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "rastuxor.fi",
+      "listedSince": "2026-08-28"
+    },
+    {
+      "domain": "nestetulevaisuus.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "nestetulevaisuus.fi",
+      "listedSince": "2026-08-28"
+    },
+    {
+      "domain": "luzethxor.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "luzethxor.fi",
+      "listedSince": "2026-08-28"
+    },
+    {
+      "domain": "tjeltrix-ai-fi.app",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "Tjeltrix AI",
+      "listedSince": "2026-08-21"
+    },
+    {
+      "domain": "aurum.foundation",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "Aurum Foundation",
+      "listedSince": "2026-07-31"
+    },
+    {
+      "domain": "finnsmotion.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "Finnsmotion Trading Company",
+      "listedSince": "2026-07-24"
+    },
+    {
+      "domain": "westpoint.inc",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "Westpoint International",
+      "listedSince": "2026-07-24"
+    },
+    {
+      "domain": "bjornwahlrooskuuarvostus.blogspot.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "bjornwahlrooskuuarvostus.blogspot.com",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "golvurikenz.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "golvurikenz.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "instantrunsen.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "instantrunsen.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "suomitradeai.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "suomitradeai.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "vireelvon.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "vireelvon.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "securoomai.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "securoomai.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "finvistapro.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "finvistapro.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "quantumflowbit.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "quantumflowbit.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "kuuarvostus.fi",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "kuuarvostus.fi",
+      "listedSince": "2026-06-22"
+    },
+    {
+      "domain": "turvaluotto.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "turvaluotto.com",
+      "listedSince": "2026-06-16"
+    },
+    {
+      "domain": "vffkredit.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "vffkredit.com",
+      "listedSince": "2026-06-16"
+    },
+    {
+      "domain": "otsolaine.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "otsolaine.com",
+      "listedSince": "2026-06-12"
+    },
+    {
+      "domain": "evli-ia.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "evli-ia.com",
+      "listedSince": "2026-06-11"
+    },
+    {
+      "domain": "mandatumplc.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "mandatumplc.com",
+      "listedSince": "2026-05-26"
+    },
+    {
+      "domain": "lainasuomi.com",
+      "label": "regulator_warning",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/warning-lists/warnings-concerning-unauthorised-service-providers/",
+      "name": "LainaSuomi Oy",
+      "listedSince": "2026-04-27"
+    },
+    {
+      "domain": "euteller.com",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Euteller Oy",
+      "businessId": "2108090-0",
+      "group": "Payment institution"
+    },
+    {
+      "domain": "holvi.com",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Holvi Payment Services Oy",
+      "businessId": "2193756-4",
+      "group": "Payment institution"
+    },
+    {
+      "domain": "northcrypto.com",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "NorthCrypto Oy",
+      "businessId": "2918254-9",
+      "group": "Payment institution"
+    },
+    {
+      "domain": "paytrail.com",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Paytrail Oyj",
+      "businessId": "2122839-7",
+      "group": "Payment institution"
+    },
+    {
+      "domain": "sveapayments.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Svea Payments Oy",
+      "businessId": "2121703-0",
+      "group": "Payment institution"
+    },
+    {
+      "domain": "aktia.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Aktia Pankki Oyj",
+      "businessId": "2181702-8",
+      "group": "Commercial banks"
+    },
+    {
+      "domain": "alisapankki.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Alisa Pankki Oyj",
+      "businessId": "0533755-0",
+      "group": "Commercial banks"
+    },
+    {
+      "domain": "bonumpankki.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Bonum Pankki Oyj",
+      "businessId": "2192977-5",
+      "group": "Commercial banks"
+    },
+    {
+      "domain": "nordea.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Nordea Bank Oyj",
+      "businessId": "2858394-9",
+      "group": "Commercial banks"
+    },
+    {
+      "domain": "op.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "OP Yrityspankki Oyj",
+      "businessId": "0199920-7",
+      "group": "Commercial banks"
+    },
+    {
+      "domain": "afalonim.com",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Afalon Investment Management Oy",
+      "businessId": "2326933-6",
+      "group": "Investment firms"
+    },
+    {
+      "domain": "alexander.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Aktia Alexander Corporate Finance Oy",
+      "businessId": "2000780-8",
+      "group": "Investment firms"
+    },
+    {
+      "domain": "alexandria.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Alexandria Group Oyj",
+      "businessId": "1063450-9",
+      "group": "Investment firms"
+    },
+    {
+      "domain": "ampliawealth.com",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Amplia Wealth Finland Oy",
+      "businessId": "3297176-8",
+      "group": "Investment firms"
+    },
+    {
+      "domain": "aristoi.fi",
+      "label": "legitimate",
+      "labelSource": "https://www.finanssivalvonta.fi/en/registers/supervised-entities/",
+      "name": "Aristoi Capital Management Oy",
+      "businessId": "2866806-1",
+      "group": "Investment firms"
+    }
+  ]
+}

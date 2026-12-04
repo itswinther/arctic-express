@@ -105,6 +105,9 @@ export interface Verification {
    *  jurisdiction the site claims. Informational: it does NOT change riskBand (the evaluation numbers stay as frozen);
    *  the memo cites it. Absent on cases frozen before 14:15. */
   register?: RegisterCheck
+  /** SHA-256 (hex) of the canonical evidence the analyst sees (server/audit.ts), set when a run finishes. Absent on
+   *  frozen cases: computed on read. */
+  evidenceHash?: string
 }
 
 /** One regulator register lookup, done by the agent (Keenable search/fetch on the register's own site). */
@@ -149,6 +152,23 @@ export interface CaseDecision {
   at: string // ISO 8601
   by: string // "the analyst" in the demo
   note?: string
+  /** Fingerprint of the evidence this decision was made against (server/audit.ts). Absent on older records. */
+  evidenceHash?: string
+  /** Who decided, without naming them: the local operator, a signed-in account, or one public browser. */
+  decider?: 'operator' | 'account' | 'browser'
+}
+
+/** GET /api/verify/:id/audit: the evidence fingerprint and the caller's own decisions against it. */
+export interface CaseAudit {
+  id: string
+  /** The stored fingerprint, or (frozen cases) the one computed on read. */
+  evidenceHash: string
+  hashSource: 'stored' | 'computed_on_read'
+  /** The fingerprint of the record as it is now. */
+  recomputedHash: string
+  matches: boolean
+  /** matchesCurrent null: the decision was recorded before fingerprints existed. */
+  decisions: { decision: DecisionKind; at: string; evidenceHash: string | null; matchesCurrent: boolean | null }[]
 }
 
 export interface CreditBalance {
@@ -191,6 +211,8 @@ export interface Api {
   'GET /api/verify/:id/decision': CaseDecision | null
   /** Body: { decision: DecisionKind, note?: string }. Records (replaces) the decision; returns it. */
   'POST /api/verify/:id/decision': CaseDecision
+  /** Evidence fingerprint stored vs recomputed, and this caller's decisions with the fingerprint each was made against. */
+  'GET /api/verify/:id/audit': CaseAudit
   /** text/event-stream of AgentEvent */
   'GET /api/verify/:id/events': AgentEvent
   'GET /api/credits': CreditBalance
@@ -220,6 +242,7 @@ export interface Api {
   'POST /api/webhooks/keenable': unknown
   /** Forest + watchlist (train round 2026-12-04; Wow lane draws, Core serves). */
   'GET /api/forest': Forest
+  'GET /api/cases/search': { id: string; domain: string; companyName?: string }[]
   'GET /api/watchlist': { merchants: MerchantMonitor[]; alerts: WatchAlert[] }
   /** text/event-stream; one event per new alert. */
   'GET /api/watchlist/events': WatchAlert
@@ -232,6 +255,10 @@ export interface Api {
   'GET /api/batch/:id': Batch
   /** The same rows as text/csv (columns BATCH_CSV_COLUMNS); same buyer-only rule. */
   'GET /api/batch/:id.csv': string
+  /** Public sample of the Portfolio Sweep report, built from the evaluation file and its runs (server/sweepsample.ts). */
+  'GET /api/sweep/sample': SweepSample
+  /** The same rows as text/csv (columns SWEEP_SAMPLE_CSV_COLUMNS). */
+  'GET /api/sweep/sample.csv': string
 }
 
 // ---------- Portfolio Sweep product (owner, 2026-12-04 10:45; replaces the EUR 499 Founding pilot) ----------
@@ -437,3 +464,51 @@ export interface MerchantMonitor {
   /** Findings raised after approval, kind 'site_changed', title "Site changed after approval". */
   findings: Flag[]
 }
+
+// ---------- Portfolio Sweep sample report (/sweep/sample, train round 2026-12-04) ----------
+// Every number comes from the evaluation file and its runs in evidence/. Bands only, never a verdict on a firm.
+export interface SweepSampleRow {
+  rank: number // 1 = first in the report (Escalate first)
+  domain: string
+  companyName?: string
+  verificationId: string // the run in evidence/runs/
+  riskBand: RiskBand
+  /** The evaluation label (ground truth), with its source page. */
+  label: 'regulator_warning' | 'legitimate'
+  labelSource?: string
+  firstSeenAt?: string
+  captures: number
+  checkedAt: string // when the run finished
+  flagCounts: Record<Severity, number>
+  /** At most 2, most severe first, then newest; row wording (no source host, no verdict words). */
+  topFindings: { title: string; at: string; severity: Severity }[]
+  memo: string
+  model: string
+  flags: Flag[] // the full dated record, oldest first
+}
+export interface SweepSample {
+  generatedAt: string
+  evaluation: { file: string; startedAt: string; finishedAt?: string; firms: number; warned: number; licensed: number }
+  counts: Record<RiskBand, number>
+  /** Firms of the evaluation without a finished, complete record: counted here, never shown as "nothing above low". */
+  leftOut: { domain: string; reason: string }[]
+  rows: SweepSampleRow[] // ranked
+}
+export const SWEEP_SAMPLE_CSV_COLUMNS = [
+  'rank',
+  'domain',
+  'company',
+  'band',
+  'finding_1',
+  'finding_1_date',
+  'finding_2',
+  'finding_2_date',
+  'high',
+  'medium',
+  'low',
+  'first_seen',
+  'captures',
+  'checked_at',
+  'verification_id',
+  'evaluation_label',
+] as const

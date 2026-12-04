@@ -1,0 +1,80 @@
+[
+ {
+  "groups": [
+   {
+    "groupNumber": 4930,
+    "groupName": "Maksulaitos"
+   }
+  ],
+  "personsInCharge": [],
+  "supervisorsInFSA": [],
+  "authorisationsAndOtherOperationGrounds": [
+   {
+    "authorisationName": "Maksulaitoksen toimilupa"
+   }
+  ],
+  "providedServices": [
+   {
+    "serviceName": "1 Palvelut, joiden avulla käteinen raha talletetaan maksutilille sekä kaikki maksutilin hoitamisen edellyttämät operaatiot"
+   }
+  ],
+  "funds": [],
+  "principalOfAnAgent": [],
+  "tiedAgents": [],
+  "companyName": "Holvi Payment Services Oy",
+  "auxiliaryName": [
+   "Holvi Payment Services Ltd",
+   "Holvi Payment Services Oy"
+  ],
+  "marketingName": [],
+  "businessIdentityCode": "2193756-4",
+  "legalEntityIdentifier": "2549005IM0O4GMSQDJ13",
+  "homeState": "Suomi",
+  "telephone": "+358 75 325 2935",
+  "wwwAddress": "www.holvi.com",
+  "postalAddress": [
+   {
+    "address": "Kaikukatu 2C",
+    "zipCode": "00530",
+    "city": "HELSINKI",
+    "country": "Suomi"
+   }
+  ],
+  "visitingAddress": [
+   {
+    "address": "Hämeentie 11",
+    "address2": "5th floor",
+    "zipCode": "00530",
+    "city": "HELSINKI",
+    "country": "Suomi"
+   }
+  ],
+  "headOfficeAddress": [],
+  "officeAddress": [],
+  "dateOfCreditServicerAuthorisation": "2014-05-21"
+ },
+ {
+  "groups": [
+   {
+    "groupNumber": 4951,
+    "groupName": "Rekisteristä poistetut"
+   }
+  ],
+  "personsInCharge": [],
+  "supervisorsInFSA": [],
+  "authorisationsAndOtherOperationGrounds": [],
+  "providedServices": [],
+  "funds": [],
+  "principalOfAnAgent": [],
+  "tiedAgents": [],
+  "companyName": "4works Oy",
+  "auxiliaryName": [],
+  "marketingName": [],
+  "businessIdentityCode": "2955197-3",
+  "homeState": "Suomi",
+  "postalAddress": [],
+  "visitingAddress": [],
+  "headOfficeAddress": [],
+  "officeAddress": []
+ }
+]

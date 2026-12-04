@@ -34,7 +34,7 @@ export const useSession = create<SessionState>((set, get) => ({
   me: null,
   loaded: false,
   googleClientId: null,
-  welcomeChecks: 10,
+  welcomeChecks: 1,
   refresh: async () => {
     if (!configLoaded) {
       configLoaded = true

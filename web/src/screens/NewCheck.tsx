@@ -106,7 +106,8 @@ export function NewCheckForm({
   autoRun?: boolean
 }) {
   const navigate = useNavigate()
-  const [url, setUrl] = useState(initial)
+  // ?domain=<text> prefills the box (never runs it): the forest's "Check again now" and the /wow search link here
+  const [url, setUrl] = useState(() => initial || (new URLSearchParams(window.location.search).get('domain') ?? '').slice(0, 253))
   const [busy, setBusy] = useState(false)
   const autoStarted = useRef(false) // one run per mount, also under StrictMode's double effects
   const [error, setError] = useState<string | null>(null)
