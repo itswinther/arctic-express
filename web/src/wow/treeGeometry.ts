@@ -60,6 +60,8 @@ export interface TreeShape {
   trunkRadius: number
   /** Height on the trunk where the cross-section was "cut". */
   cutHeight: number
+  /** The trunk's centre line and radius, t = 0 at the root to 1 where the leader starts (scar notches sit on it). */
+  trunkAt: (t: number) => { point: THREE.Vector3; radius: number }
 }
 
 const cache = new Map<string, TreeShape>()
@@ -82,6 +84,7 @@ function buildTree(ageYears: number, seed: number): TreeShape {
   const leaves: THREE.Matrix4[] = []
   const up = new THREE.Vector3(0, 1, 0)
   let top = 0
+  let trunkAt: TreeShape['trunkAt'] = (t) => ({ point: new THREE.Vector3(0, t * trunkLength, 0), radius: trunkRadius })
 
   const branch = (start: THREE.Vector3, dir: THREE.Vector3, length: number, r0: number, level: number, isTrunk: boolean) => {
     // A gently bent curve: three control points drift sideways and lift towards the light.
@@ -97,6 +100,7 @@ function buildTree(ageYears: number, seed: number): TreeShape {
       const base = THREE.MathUtils.lerp(r0, r1, t)
       return isTrunk ? base * (1 + 0.45 * Math.exp(-t * 14)) : base
     }
+    if (isTrunk) trunkAt = (t) => ({ point: curve.getPointAt(t), radius: radiusAt(t) })
     parts.push(taperedTube(curve, radiusAt, isTrunk ? 18 : level > 1 ? 7 : 5, isTrunk ? 14 : level > 1 ? 8 : 5))
     const end = pts[3]
     top = Math.max(top, end.y)
@@ -134,7 +138,7 @@ function buildTree(ageYears: number, seed: number): TreeShape {
   branch(new THREE.Vector3(0, -0.05, 0), up.clone(), trunkLength, trunkRadius, depth, true)
   const wood = mergeGeometries(parts)!
   parts.forEach((p) => p.dispose())
-  return { wood, leaves, height: top, trunkRadius, cutHeight: Math.min(trunkLength * 0.3, 0.9) }
+  return { wood, leaves, height: top, trunkRadius, cutHeight: Math.min(trunkLength * 0.3, 0.9), trunkAt }
 }
 
 /** A leaf card drawn on a canvas: an alpha-tested oval leaf with a midrib. */

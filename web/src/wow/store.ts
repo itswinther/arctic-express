@@ -2,7 +2,8 @@
 import { create } from 'zustand'
 import { CUT_PX, RING_PX } from './theme'
 
-export type RingRef = { modelId: string; ring: number }
+/** A ring of a tree; `flag` names the finding the viewer picked on it (a ring can hold several). */
+export type RingRef = { modelId: string; ring: number; flag?: string }
 
 type WowState = {
   hover: RingRef | null

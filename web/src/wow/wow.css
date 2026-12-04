@@ -85,11 +85,9 @@
   left: var(--m);
   bottom: 44px;
   max-width: min(46vw, 640px);
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.8s ease 0.4s, transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) 0.4s;
+  /* Part of the first-frame still: in at once, a short fade only. */
+  animation: wow-in 0.4s ease both;
 }
-.wow-headline.is-in { opacity: 1; transform: none; }
 .wow-headline h1 {
   margin: 8px 0 0;
   font-family: 'Inter Tight', Inter, system-ui, sans-serif;
@@ -256,7 +254,7 @@
   font-size: 12.5px;
   color: var(--muted);
 }
-.wow-hint span {
+.wow-hint > span {
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -308,7 +306,7 @@
   font-size: 13px;
   color: var(--muted);
 }
-.wow-loading.is-done { opacity: 0; pointer-events: none; }
+.wow-loading.is-done { opacity: 0; pointer-events: none; transition-duration: 0.15s; }
 .wow-loading-rings {
   width: 120px;
   height: 120px;
@@ -351,4 +349,96 @@
   font-size: 11px;
   text-align: center;
   color: var(--text);
+}
+
+/* The scene layer: the canvas and the designed loading state behind the HUD. */
+.wow-scene { position: absolute; inset: 0; }
+.wow-scene > .wow-loading { place-content: center; }
+
+/* The dock holds the bottom HUD; on wide screens its children place themselves. */
+.wow-dock { display: contents; }
+
+/* Hint row: the compare chip is a real button (also Tab + Enter, like the C key). */
+.wow-hint { align-items: center; }
+.wow-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.wow-hint-btn:hover { border-color: rgba(236, 232, 225, 0.45); background: rgba(236, 232, 225, 0.08); }
+.wow-hint-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.wow-hint-btn[aria-pressed='true'] { border-color: rgba(236, 232, 225, 0.6); }
+.wow-hint-touch, .wow-hint-btn .wow-short { display: none; }
+.wow-hint-btn kbd { margin-right: 6px; }
+@media (pointer: coarse) {
+  .wow-hint .wow-hint-mouse { display: none; }
+  .wow-hint .wow-hint-touch { display: inline; }
+  .wow-crosshair { display: none; }
+}
+
+/* The finding's own date leads each extra finding on a card that holds several. */
+.wow-flag-date { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
+
+/* Phone: tree on top, the case below it (headline, findings, controls); nothing overlaps the tree. */
+@media (max-width: 640px) {
+  .wow-root { --m: 16px; font-size: 13px; }
+  .wow-topshade { height: 72px; }
+  .wow-nav { top: 14px; left: var(--m); right: var(--m); gap: 14px; font-size: 13px; flex-wrap: wrap; row-gap: 6px; }
+  .wow-nav .wow-wordmark { margin-right: 2px; }
+  .wow-nav .wow-wordmark img { height: 14px; }
+  .wow-scene { bottom: 46%; top: 44px; }
+  .wow-grid { display: none; }
+  .wow-readout { display: none; }
+  .wow-dock {
+    position: absolute;
+    inset: 54% 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px var(--m) 14px;
+    border-top: 1px solid var(--line);
+    background: var(--ground);
+    box-sizing: border-box;
+    min-height: 0;
+  }
+  .wow-dock > * { position: static; transform: none; max-width: none; margin: 0; }
+  .wow-headline h1 { font-size: 30px; margin-top: 4px; }
+  .wow-counter { margin-top: 8px; font-size: 12px; }
+  .wow-rail {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: auto;
+    padding: 10px 12px 6px;
+    display: flex;
+    flex-direction: column;
+    animation: none;
+  }
+  .wow-rail-head { margin-bottom: 4px; padding-bottom: 6px; }
+  .wow-rail ol { overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; min-height: 0; }
+  .wow-rail button { grid-template-columns: 84px 1fr auto; padding: 6px 8px; gap: 8px; }
+  .wow-hint { display: flex; flex-wrap: nowrap; gap: 6px; font-size: 11.5px; justify-content: space-between; }
+  .wow-hint > span { padding: 5px 9px; }
+  .wow-hint-btn .wow-long { display: none; }
+  .wow-hint-btn .wow-short { display: inline; }
+  .wow-hint-btn { padding: 4px 10px 4px 6px; }
+  .wow-hint-btn kbd { display: none; }
+  .wow-card {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-height: 62%;
+    border-radius: 14px 14px 0 0;
+    padding: 18px var(--m) 20px;
+  }
 }
