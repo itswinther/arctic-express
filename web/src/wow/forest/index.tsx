@@ -8,6 +8,7 @@ import { Component, useCallback, useMemo, type ReactNode } from 'react'
 import type * as THREE from 'three'
 import { pickQuality } from '../Stage'
 import { useReducedMotion } from '../useReducedMotion'
+import { usePageTitle } from '../usePageTitle'
 import ForestWorld from './world/ForestWorld'
 import ForestHud from './ui/ForestHud'
 import { useForestData } from './ui/data'
@@ -24,6 +25,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 export default function ForestScreen() {
   const data = useForestData()
+  usePageTitle('Monitoring · Tervas')
   const quality = useMemo(pickQuality, [])
   const reducedMotion = useReducedMotion()
   const onReady = useCallback((ctx: { renderer: THREE.WebGLRenderer; scene: THREE.Scene }) => {

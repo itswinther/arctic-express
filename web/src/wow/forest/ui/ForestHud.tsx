@@ -2,6 +2,7 @@
 // LIVE line, companies sidebar + keyboard, tree card (credit notice, watch), two-step open with the hand-over veil,
 // page ⓘ, loading state and control hint.
 // Values, never verdicts. Pointer events only on controls: the canvas underneath owns drag, hover and click.
+import { freezeCanvas } from '../../seamFreeze'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CREDIT_PACK, CREDITS_PER_VERIFICATION, MONITORING_PRICE_EUR } from '../../../../../shared/contract'
@@ -159,7 +160,7 @@ function AlertRail({ alerts, onReview, phone, trees }: { alerts: WatchAlert[]; o
       <>
         <button type="button" className={`forest-chip forest-mono${open.length ? ' has-open' : ''}`} onClick={() => setSheet((v) => !v)} aria-expanded={sheet}>
           {open.length ? <i aria-hidden /> : null}
-          {plural(open.length, 'open alert')}
+          {plural(open.length, 'new alert')}
         </button>
         {sheet && (
           <aside className="forest-rail is-sheet" aria-label="Alerts">
@@ -356,17 +357,14 @@ const writeSaved = (d: string | null) => {
   }
 }
 
-/** Warm what /wow will read for this tree while the user looks at the card, so it is ready under the veil.
- *  (The /wow chunk itself is not imported here: web/src/wow/index.tsx reads ?from= at module load.) */
+/** Warm what /wow will read for this tree while the user looks at the card, so it is ready under the veil: the tree
+ *  view's chunk, its 3D scene module, the case's static run and the case list (kept in memory there, so /wow mounts
+ *  with the story in hand and draws in its first commit). */
 const warmed = new Set<string>()
 function prefetchCase(tree: ForestTree) {
   if (warmed.has(tree.verificationId)) return
   warmed.add(tree.verificationId)
-  // Warm the tree view's chunk too, so the hand-over lands on a ready page (it reads its URL params per mount).
-  void import('../../index.tsx').catch(() => {})
-  const evaluated = tree.group === 'warned' || tree.group === 'licensed' || tree.group === 'young_licensed'
-  const url = evaluated ? `/wow/runs/${encodeURIComponent(tree.verificationId)}.json` : '/api/cases'
-  fetch(url, { headers: { accept: 'application/json' } }).catch(() => undefined)
+  void import('../../index.tsx').then((m) => m.preloadCase(tree.verificationId)).catch(() => {})
 }
 
 const LEAVE_VEIL_MS = 750
@@ -425,13 +423,20 @@ function useHandOver(trees: Map<string, ForestTree>, ready: boolean, reducedMoti
     const tree = trees.get(leaving.domain)
     const veilAt = reducedMotion ? 0 : LEAVE_VEIL_MS
     const goAt = reducedMotion ? 260 : LEAVE_GO_MS
-    const t1 = window.setTimeout(() => setVeil(true), veilAt)
+    // With a WebGL canvas to freeze, no veil: the forest's last frame is held over the route change and crossfades
+    // into /wow's first tree frame (seamFreeze). The veil element stays (transparent) to block input meanwhile.
+    const canvas = document.querySelector<HTMLCanvasElement>('.forest-root canvas')
+    const t1 = canvas ? 0 : window.setTimeout(() => setVeil(true), veilAt)
+    let gone = false
     const t2 = window.setTimeout(() => {
       if (!tree) return useForest.getState().setLeaving(null)
       writeSaved(tree.domain)
-      navigate(`/wow?case=${encodeURIComponent(tree.verificationId)}&from=forest`)
+      const go = () => !gone && navigate(`/wow?case=${encodeURIComponent(tree.verificationId)}&from=forest`)
+      if (canvas) void freezeCanvas(canvas).then(go)
+      else go()
     }, goAt)
     return () => {
+      gone = true
       clearTimeout(t1)
       clearTimeout(t2)
     }
@@ -777,7 +782,8 @@ export default function ForestHud({ data, reducedMotion }: ForestHudProps) {
         <p className="forest-mono forest-values">
           <span>{plural(data.forest.trees.length, 'company', 'companies')}</span>
           <span>{watching} watched</span>
-          <span className={openAlerts ? 'is-alert' : undefined}>{plural(openAlerts, 'open alert')}</span>
+          {/* Alerts are monitoring changes on watched sites, not the "Open cases" group: the label says which. */}
+          <span className={openAlerts ? 'is-alert' : undefined}>{plural(openAlerts, 'new alert')}{phone ? '' : ' on watched sites'}</span>
           <Info label="What the forest shows" className="is-page">
             <span className="forest-pop-lines">
               <span>A tree is one company Tervas has checked.</span>
